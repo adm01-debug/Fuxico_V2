@@ -1,15 +1,12 @@
 // FUXICO — Motor de despacho de testes A/B com holdout determinístico
 // Cron-only endpoint. Verify JWT desabilitado; execução restrita ao service_role.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 // Schema dinâmico: o cliente de serviço acessa tabelas sem tipos gerados.
 // deno-lint-ignore no-explicit-any
 type AdminClient = SupabaseClient<any>;
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 interface SegmentFilters {
   min_score?: number;
@@ -126,6 +123,7 @@ async function dispatchTest(admin: AdminClient, test: ABTestRow) {
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req.headers.get('origin'))
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";

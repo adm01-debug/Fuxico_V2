@@ -14,8 +14,9 @@
 
 const SECRET = Deno.env.get("MCP_SECRET");
 
+// Server-to-server apenas (MCP Worker). Sem CORS aberto: nenhum browser chama
+// esta funcao, e ela executa SQL com service_role.
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "x-mcp-secret, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
