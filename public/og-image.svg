@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Fuxico - plataforma de prospeccao e sequencias de e-mail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="90" r="220" fill="#6366f1" opacity="0.18"/>
+  <circle cx="120" cy="560" r="180" fill="#22d3ee" opacity="0.14"/>
+  <text x="80" y="250" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="104" font-weight="700">Fuxico</text>
+  <text x="80" y="330" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="38">Prospeccao, sequencias de e-mail e tracking em um so lugar</text>
+  <rect x="80" y="390" width="300" height="8" rx="4" fill="#6366f1"/>
+  <text x="80" y="500" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30">fuxico-v2.vercel.app</text>
+</svg>
