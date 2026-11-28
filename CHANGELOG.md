@@ -1837,6 +1837,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Restaura triggers ausentes de tracking e de user_preferences (#140) by @adm01-debug in [#140](https://github.com/adm01-debug/fuxico/pull/140)
 - Dominios de producao apontavam para fuxico.app, que nao resolve (#149) by @adm01-debug in [#149](https://github.com/adm01-debug/fuxico/pull/149)
 - Typecheck passa a verificar de verdade e zera os 97 erros (#150) by @adm01-debug in [#150](https://github.com/adm01-debug/fuxico/pull/150)
+- Fecha CORS wildcard em 7 edge functions expostas (#152) by @adm01-debug in [#152](https://github.com/adm01-debug/fuxico/pull/152)
 
 ### 📚 Documentação
 
@@ -1917,6 +1918,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Planos v5 e v7 passam a registrar o estado real medido (#151) by @adm01-debug in [#151](https://github.com/adm01-debug/fuxico/pull/151)
+- Update changelog [skip ci] by @github-actions[bot]
 
 ### 🔐 Segurança
 
