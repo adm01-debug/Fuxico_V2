@@ -13,19 +13,19 @@
 
 ## Plano v7 x estado real medido
 
-| Item do plano | Plano dizia | Estado real medido | Evidencia |
-|---------------|-------------|--------------------|-----------|
-| Edge Functions | 28 | **52** | `supabase/functions/*/index.ts` |
-| Migrations SQL | 47 | **229** | `supabase/migrations/*.sql` |
-| IP Whitelist nas edges | "0/22, arquivo nao usado" | **35 de 52** usam `_shared/security-middleware.ts`, que aplica `validateIPAccess` | `_shared/security-middleware.ts:27` |
-| Rate limiting | 27/28 | **Aplicado via o mesmo middleware** | `_shared/rate-limit.ts` |
-| Security headers | 27/28 | **Aplicado via o mesmo middleware** | `_shared/security-headers.ts` |
-| Validacao Zod | 28/28 | **37 de 52** validam payload com Zod | grep por `z.object` nas edges |
-| Testes de edge functions | 28/28 | **21** arquivos `index_test.ts` | `supabase/functions/*/index_test.ts` |
-| Scripts `package.json` | 8, faltam 6 | **16 scripts**, incluindo `typecheck`, `test:coverage`, `format:check`, `test:e2e`, `lint-staged` | `package.json:6-22` |
-| Integracoes `App.tsx` | 1/4 | Sentry + Web Vitals + ErrorBoundary + Toaster integrados | `src/App.tsx:16,19,63,65`; `src/main.tsx:5,6,10,50` |
-| Testes de componentes | 80 (faltam 14) | **174 componentes `.tsx`, 84 arquivos de teste, 1490 testes** | `npx vitest run` |
-| Acessibilidade `EmailDetail` | "0 aria, 0 role" | **Componente nao existe** | ver abaixo |
+| Item do plano                | Plano dizia               | Estado real medido                                                                                | Evidencia                                                                       |
+| ---------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Edge Functions               | 28                        | **52**                                                                                            | `supabase/functions/*/index.ts`                                                 |
+| Migrations SQL               | 47                        | **230**                                                                                           | `supabase/migrations/*.sql`                                                     |
+| IP Whitelist nas edges       | "0/22, arquivo nao usado" | **35 de 52** usam `_shared/security-middleware.ts`, que aplica `validateIPAccess`                 | `_shared/security-middleware.ts:27`                                             |
+| Rate limiting                | 27/28                     | **Aplicado via o mesmo middleware**                                                               | `_shared/rate-limit.ts`                                                         |
+| Security headers             | 27/28                     | **Aplicado via o mesmo middleware**                                                               | `_shared/security-headers.ts`                                                   |
+| Validacao Zod                | 28/28                     | **37 de 52** validam payload com Zod                                                              | grep por `z.object` e `_shared/schemas` nas edges (37 confirmado em 28/11/2026) |
+| Testes de edge functions     | 28/28                     | **21** arquivos `index_test.ts`                                                                   | `supabase/functions/*/index_test.ts`                                            |
+| Scripts `package.json`       | 8, faltam 6               | **17 scripts**, incluindo `typecheck`, `test:coverage`, `format:check`, `test:e2e`, `lint-staged` | `package.json:6-22`                                                             |
+| Integracoes `App.tsx`        | 1/4                       | Sentry + Web Vitals + ErrorBoundary + Toaster integrados                                          | `src/App.tsx:16,19,63,65`; `src/main.tsx:5,6,10,50`                             |
+| Testes de componentes        | 80 (faltam 14)            | **230 componentes `.tsx`, 86 arquivos de teste** (medido em 28/11/2026)                           | `npx vitest run`                                                                |
+| Acessibilidade `EmailDetail` | "0 aria, 0 role"          | **Componente nao existe**                                                                         | ver abaixo                                                                      |
 
 ### Itens sem correspondencia no repositorio
 

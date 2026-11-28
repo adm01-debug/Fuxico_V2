@@ -4,6 +4,7 @@
 
 import { useState, useEffect, useCallback, useMemo, type FormEvent } from 'react';
 import { log } from '@/lib/logger';
+import { passwordRequirements } from '@/schemas/password';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
 import {
@@ -62,17 +63,11 @@ const Auth = () => {
   }, []);
 
   const passwordStrength = useMemo(() => {
-    const pwRequirements = [
-      { test: (p: string) => p.length >= 8 },
-      { test: (p: string) => /[A-Z]/.test(p) },
-      { test: (p: string) => /[a-z]/.test(p) },
-      { test: (p: string) => /\d/.test(p) },
-      { test: (p: string) => /[!@#$%^&*(),.?":{}|<>]/.test(p) },
-    ];
+    const pwRequirements = passwordRequirements;
     const passed = pwRequirements.filter((req) => req.test(signupPassword));
     return {
       score: passed.length,
-      isValid: passed.length >= 4 && isBreached !== true,
+      isValid: passed.length === pwRequirements.length && isBreached !== true,
       isStrong: passed.length === 5 && isBreached === false,
       isBreached,
     };

@@ -1,22 +1,35 @@
-# Staging Environment — Setup Guide
+# Staging Environment — Setup
 
-## Objetivo
-Ambiente idêntico a prod, com dados sintéticos, para: E2E, chaos, DR drills, testes de load.
+> Revisado em 28/11/2026. **Nao existe ambiente de staging.** Este documento descreve o que seria
+> preciso para criar um, nao algo que ja roda. Nenhum dos passos abaixo foi executado.
 
-## Provisioning (30 min)
-1. Criar 2º projeto Lovable Cloud → `fuxico-staging`.
-2. Rodar `terraform workspace select staging && terraform apply` (ver `infra/terraform/`).
-3. Copiar migrations: `supabase db push --project-ref <staging>`.
-4. Seed sintético: `bun run seed:staging` (script gera 10k users, 100k emails fake).
-5. GitHub Actions: adicionar secrets `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_ANON_KEY`.
-6. Workflow `deploy.yml` — job `deploy-staging` já preparado (branch `staging`).
+## O que falta hoje
 
-## Uso
-- E2E: `PW_BASE_URL=https://staging.fuxico.dev bun run test:e2e`
-- Load: `STAGING_URL=... k6 run loadtests/performance.js`
-- Chaos: `STAGING_URL=... k6 run loadtests/chaos.js`
-- DR drill trimestral: ver `docs/DR_PLAN.md`.
+| Item                                                         | Estado                                                                                                           |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Projeto Supabase de staging                                  | nao existe                                                                                                       |
+| Workspace Terraform `staging`                                | so `infra/terraform/envs/staging.tfvars.example` (exemplo, nao aplicado)                                         |
+| Script `seed:staging`                                        | **existe** — `scripts/seed-staging.ts` + entrada no `package.json`; recusa rodar se a URL não contiver `staging` |
+| Edge function `reset-staging-data`                           | **nao existe**                                                                                                   |
+| Job `deploy-staging` nos workflows                           | **nao existe**                                                                                                   |
+| Secrets `STAGING_SUPABASE_URL` / `STAGING_SUPABASE_ANON_KEY` | nao configurados                                                                                                 |
+| `loadtests/` (k6)                                            | **existem**: `performance.js`, `chaos.js`, `chaos-extended.js` — mas sem ambiente alvo                           |
+
+## Como criar (se for decidido)
+
+1. Criar projeto Supabase novo e anotar `project-ref`.
+2. `supabase db push --project-ref <staging>` — aplica as 229 migrations.
+3. Script de seed **já existe** (`scripts/seed-staging.ts`, com guarda que recusa rodar fora de staging). Cria 100 usuários × 500 e-mails em `tracked_emails`. **Nunca executado** — não há ambiente de staging.
+4. Configurar os secrets no GitHub: `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_ANON_KEY`.
+5. Adicionar um job `deploy-staging` no workflow de deploy, condicionado a uma branch `staging`.
+6. Rodar `PW_BASE_URL=https://<staging> npm run test:e2e` e
+   `STAGING_URL=https://<staging> k6 run loadtests/performance.js`.
 
 ## Dados
-- Sintéticos apenas (`faker-js/faker`). Nunca copiar prod → staging (LGPD).
-- Reset semanal via cron edge function `reset-staging-data`.
+
+- So sinteticos. Nunca copiar producao para staging (LGPD).
+- Reset: precisa de job proprio de cron; hoje nao ha.
+
+## Custo
+
+Um segundo projeto Supabase tem custo mensal. Decisao do dono antes de qualquer passo acima.

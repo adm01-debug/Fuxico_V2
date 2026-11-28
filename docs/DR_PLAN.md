@@ -1,30 +1,64 @@
-# 🛡️ Disaster Recovery (DR) Plan — FUXICO
+# Plano de Disaster Recovery (DR) — FUXICO
 
-## 1. Estratégia de Backup
-- **PostgreSQL:** Backups contínuos (WAL-G) + Point-in-Time Recovery (PITR) via Supabase.
-- **Storage:** Cross-region replication ativado para o bucket `tracked-documents`.
-- **Configuração:** Secrets armazenados no Supabase Vault e Lovable Cloud.
+> Revisado em 28/11/2026 com o estado real do projeto `xmyvefffgltlrobazrmg` (regiao `us-east-1`).
 
-## 2. Cenários de Falha
+## 1. Estado real dos backups
 
-### A. Queda total da região Supabase
-- **Ação:** Provisionar novo projeto em região alternativa (ex: US-East-1 → SA-East-1).
-- **RTO (Recovery Time Objective):** 4 horas.
-- **RPO (Recovery Point Objective):** 5 minutos (PITR).
+Consulta `GET /v1/projects/xmyvefffgltlrobazrmg/database/backups` em 28/11/2026:
 
-### B. Corrupção de Dados (Erro Humano)
-- **Ação:** Restaurar banco para timestamp anterior via PITR.
-- **RTO:** 1 hora.
-- **RPO:** Timestamp do erro - 1 min.
+```json
+{
+  "region": "us-east-1",
+  "walg_enabled": true,
+  "pitr_enabled": false,
+  "backups": []
+}
+```
 
-## 3. Procedimento de Restore
-1. Acessar painel Supabase → Database → Backups.
-2. Selecionar "Restore to point in time".
-3. Definir o timestamp desejado.
-4. Validar integridade dos dados após restore.
-5. Atualizar DNS/Secrets se o projeto mudar de ID.
+| Item                               | Estado             | Consequencia                                                                                                    |
+| ---------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| WAL-G (backup continuo)            | **ligado**         | existe recuperacao para um ponto do dia                                                                         |
+| PITR (Point-in-Time Recovery)      | **desligado**      | **nao** da para restaurar para "14h32 de ontem"; so para o snapshot diario                                      |
+| Replicacao cross-region do Storage | **nao confirmada** | o documento anterior afirmava que estava ativa; nao ha evidencia                                                |
+| Terraform aplicado                 | **nao**            | `infra/terraform/README.md:3` diz "template pronto, requer tokens" e nao ha `tfstate`. Nada do IaC foi aplicado |
 
-## 4. Teste de Restore
-- **Frequência:** Trimestral.
-- **Responsável:** Time de DevOps/SRE.
-- **Critério de Aceite:** Dados de 10 usuários randômicos batem com o backup.
+O documento anterior prometia RPO de 5 minutos via PITR. **Com `pitr_enabled: false` o RPO real e o
+intervalo do backup diario** — ate 24h de perda.
+
+### Acao recomendada
+
+Ativar PITR no plano do Supabase para este projeto. E decisao de custo, portanto do dono.
+
+## 2. Cenarios
+
+### A. Queda total da regiao `us-east-1`
+
+- **Acao**: criar projeto novo em outra regiao, aplicar as 229 migrations, repontar os secrets
+  (`SUPABASE_URL`, chaves, `SUPABASE_DB_URL`) nas Edge Functions e na Vercel.
+- **RTO**: 4 horas (depende de rodar todas as migrations em ordem).
+- **RPO**: o ultimo backup diario.
+
+### B. Corrupcao de dados por erro humano
+
+- **Acao**: restaurar o backup diario mais recente anterior ao erro.
+- **RTO**: 1 hora.
+- **RPO**: ate 24h. Sem PITR nao existe recuperacao "para 1 minuto antes do erro".
+
+### C. Falha so no frontend
+
+- Nao precisa de DR de banco. Promover o deploy anterior na Vercel. Ver `ROLLBACK.md`.
+
+## 3. Procedimento de restore
+
+1. Supabase > Database > Backups.
+2. Selecionar o backup diario desejado.
+3. Restaurar. **Se PITR estiver ativo**, escolher "point in time" em vez do snapshot.
+4. Validar: contagem de `tracked_emails`, `auth.users` e a ultima execucao em `cron.job_run_details`.
+5. Se o projeto mudou de ID, atualizar os secrets das Edge Functions e o `.env` da Vercel.
+
+## 4. Teste de restore
+
+- **Frequencia desejada**: trimestral.
+- **Responsavel**: dono do produto (nao ha time de DevOps/SRE neste projeto).
+- **Criterio de aceite**: contagem de 3 tabelas de referencia bate com o momento do backup.
+- **Ultimo teste registrado**: nenhum.

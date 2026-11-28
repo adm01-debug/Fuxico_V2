@@ -3,15 +3,17 @@
 ## API REST
 
 ### Criar Tracking
+
 ```bash
-curl -X POST https://api.fuxico.app/create-tracking \
+curl -X POST https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/create-tracking \
   -H "Authorization: Bearer TOKEN" \
   -d '{"recipientEmail":"user@example.com","subject":"Test"}'
 ```
 
 ### Obter Estatísticas
+
 ```bash
-curl https://api.fuxico.app/get-tracking-stats \
+curl https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/get-tracking-stats \
   -H "Authorization: Bearer TOKEN"
 ```
 
@@ -32,7 +34,7 @@ app.post('/webhook', (req, res) => {
 // Sincronizar contato
 await bitrix24.syncContact({
   email: 'user@example.com',
-  trackingId: 'abc123'
+  trackingId: 'abc123',
 });
 ```
 

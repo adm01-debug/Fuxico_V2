@@ -12,9 +12,13 @@
 Create `.env` file:
 
 ```env
-VITE_SUPABASE_URL=https://[PROJECT_ID].supabase.co
-VITE_SUPABASE_ANON_KEY=[ANON_KEY]
+VITE_SUPABASE_URL=https://xmyvefffgltlrobazrmg.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
+
+> **Nao use `VITE_SUPABASE_ANON_KEY`.** `src/integrations/supabase/client.ts:8` le apenas
+> `VITE_SUPABASE_PUBLISHABLE_KEY`. Com o nome antigo o cliente sobe com `undefined` e o app quebra no
+> boot. O `.env.example` do repositorio ja esta correto.
 
 ## Local Development
 
@@ -39,7 +43,7 @@ npm run build
 supabase login
 
 # Link project
-supabase link --project-ref [PROJECT_ID]
+supabase link --project-ref xmyvefffgltlrobazrmg
 
 # Push database migrations
 supabase db push

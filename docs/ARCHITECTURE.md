@@ -20,7 +20,7 @@ React Dashboard (Vite)    ──┘                    │
 | ------------------- | ---------------------------- | --------------------------- |
 | Pages               | `src/pages/`                 | **20**                      |
 | Hooks customizados  | `src/hooks/`                 | **56**                      |
-| Componentes         | `src/components/`            | **174** `.tsx`              |
+| Componentes         | `src/components/`            | **230** `.tsx`              |
 | shadcn/ui           | `src/components/ui/`         | **62**                      |
 | Utilitarios         | `src/lib/`                   | **16**                      |
 | Integracao Supabase | `src/integrations/supabase/` | cliente + `types.ts` gerado |

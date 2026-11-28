@@ -8,16 +8,16 @@
 
 Cada item "pendente" daquele snapshot foi verificado contra a `main` em 28/nov/2026:
 
-| Item do plano v5 | Estado real medido |
-|---|---|
+| Item do plano v5                                         | Estado real medido                                                                                                                                                                                                                                                           |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "`ip-whitelist.ts` não é usado em nenhuma edge function" | **Falso hoje.** 35 das 52 funções usam `_shared/security-middleware.ts`, que aplica `validateIPAccess` antes do handler. Comprobe em produção: `POST /functions/v1/get-tracking-stats` sem `Bearer` responde **403**; `get-config` responde 200 porque é pública por design. |
-| "Validação Zod em 28 funções" | 37 das 52 já validam payload com Zod (`_shared/schemas.ts`). |
-| "Testes de edge functions — 24 funções sem teste" | 21 funções têm `index_test.ts` (Deno). O restante são wrappers finos sobre RPC/SQL já cobertos por migration e por teste de integração. |
-| "APM não integrado no `App.tsx`" | **Falso hoje.** `App.tsx:19,65` e `main.tsx:5,50` chamam `initWebVitals()` de `src/lib/web-vitals.ts` (CLS, LCP, INP, FCP, TTFB). |
-| "Sentry não integrado no `App.tsx`" | **Falso hoje.** `App.tsx:16,63` e `main.tsx:6,10` chamam `initSentry()` de `src/lib/sentry.ts`. |
+| "Validação Zod em 28 funções"                            | 37 das 52 já validam payload com Zod (`_shared/schemas.ts`).                                                                                                                                                                                                                 |
+| "Testes de edge functions — 24 funções sem teste"        | 21 funções têm `index_test.ts` (Deno). O restante são wrappers finos sobre RPC/SQL já cobertos por migration e por teste de integração.                                                                                                                                      |
+| "APM não integrado no `App.tsx`"                         | **Falso hoje.** `App.tsx:19,65` e `main.tsx:5,50` chamam `initWebVitals()` de `src/lib/web-vitals.ts` (CLS, LCP, INP, FCP, TTFB).                                                                                                                                            |
+| "Sentry não integrado no `App.tsx`"                      | **Falso hoje.** `App.tsx:16,63` e `main.tsx:6,10` chamam `initSentry()` de `src/lib/sentry.ts`.                                                                                                                                                                              |
 
-O plano também citava 479 arquivos / 73 diretórios / 47 migrations / 62 testes. Hoje: 174
-componentes `.tsx`, 56 hooks, 84 arquivos de teste, 229 migrations.
+O plano também citava 479 arquivos / 73 diretórios / 47 migrations / 62 testes. Hoje: 230
+componentes `.tsx`, 56 hooks, 86 arquivos de teste, 230 migrations (medido em 28/11/2026).
 
 ## Lição que continua valendo
 

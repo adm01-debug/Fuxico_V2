@@ -6,21 +6,21 @@
 
 ## Placar
 
-| Onda citada | Estado | Evidencia medida |
-| --- | --- | --- |
-| 1 - Particionamento mensal | **OK** | **352** particoes no schema `public`; 6 funcoes `ensure_*_partition`; `run_retention_cleanup()` existe; RLS+FORCE em todas as particoes de `audit_logs` |
-| 2 - Optimistic locking + EXCLUDE | **OK** | **21** tabelas com coluna `version INTEGER`; **2** constraints EXCLUDE (`scheduled_emails_no_duplicate_pending`, `sequence_enrollments_no_duplicate_active`); `increment_version_column()` existe |
-| 3 - Indices de FKs | Nao reverificado | requer consulta de cobertura por FK; nao medi nesta rodada |
-| 4 - MV `email_stats_mv` | **OK** | MV existe (`relkind='m'`) com **1 indice UNIQUE**; `refresh_email_stats_mv()` usa `CONCURRENTLY` com fallback; `get_emails_with_stats` e `SECURITY DEFINER` |
-| 5 - pgTAP | **OK** | `supabase/tests/rls/partitioning-and-versioning.test.sql` existe |
-| 6 - `admin_slow_queries` + `reset_slow_query_stats` | **OK** | `pg_stat_statements` instalada em `extensions`; funcao existe |
-| 7 - BRIN + statistics tuning | **PARCIAL** | **0 indices BRIN** no banco. `attstattarget` estava no padrao e **foi aplicado em 28/11/2026** nas 9 colunas citadas — agora 500 |
-| 8 - Indices parciais + `admin_table_health` | **OK** | **11** indices parciais nas tabelas citadas; **5** views `admin_*` |
-| 9 - pg_cron | **OK** | **31 jobs ativos**, incluindo `fuxico-ensure-future-partitions`, `fuxico-retention-cleanup`, `fuxico-refresh-email-stats-mv` |
-| 10 - Covering indexes | **OK** | **3** indices com `INCLUDE` |
-| 11 - CHECK constraints | **OK** | **22** CHECK com `email` no nome, entre outras; `admin_data_integrity_check()` existe |
-| 12 - `audit_sensitive_change()` | **OK** | funcao existe e esta aplicada em **12** triggers |
-| 13 - `admin_ops_dashboard()` | **OK** | existe, `SECURITY DEFINER`, com `statement_timeout` de 5s (adicionado em 28/11/2026) |
+| Onda citada                                         | Estado           | Evidencia medida                                                                                                                                                                                  |
+| --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 - Particionamento mensal                          | **OK**           | **352** particoes no schema `public`; 6 funcoes `ensure_*_partition`; `run_retention_cleanup()` existe; RLS+FORCE em todas as particoes de `audit_logs`                                           |
+| 2 - Optimistic locking + EXCLUDE                    | **OK**           | **21** tabelas com coluna `version INTEGER`; **2** constraints EXCLUDE (`scheduled_emails_no_duplicate_pending`, `sequence_enrollments_no_duplicate_active`); `increment_version_column()` existe |
+| 3 - Indices de FKs                                  | Nao reverificado | requer consulta de cobertura por FK; nao medi nesta rodada                                                                                                                                        |
+| 4 - MV `email_stats_mv`                             | **OK**           | MV existe (`relkind='m'`) com **1 indice UNIQUE**; `refresh_email_stats_mv()` usa `CONCURRENTLY` com fallback; `get_emails_with_stats` e `SECURITY DEFINER`                                       |
+| 5 - pgTAP                                           | **OK**           | `supabase/tests/rls/partitioning-and-versioning.test.sql` existe                                                                                                                                  |
+| 6 - `admin_slow_queries` + `reset_slow_query_stats` | **OK**           | `pg_stat_statements` instalada em `extensions`; funcao existe                                                                                                                                     |
+| 7 - BRIN + statistics tuning                        | **PARCIAL**      | **0 indices BRIN** no banco. `attstattarget` estava no padrao e **foi aplicado em 28/11/2026** nas 9 colunas citadas — agora 500                                                                  |
+| 8 - Indices parciais + `admin_table_health`         | **OK**           | **11** indices parciais nas tabelas citadas; **5** views `admin_*`                                                                                                                                |
+| 9 - pg_cron                                         | **OK**           | **31 jobs ativos**, incluindo `fuxico-ensure-future-partitions`, `fuxico-retention-cleanup`, `fuxico-refresh-email-stats-mv`                                                                      |
+| 10 - Covering indexes                               | **OK**           | **3** indices com `INCLUDE`                                                                                                                                                                       |
+| 11 - CHECK constraints                              | **OK**           | **22** CHECK com `email` no nome, entre outras; `admin_data_integrity_check()` existe                                                                                                             |
+| 12 - `audit_sensitive_change()`                     | **OK**           | funcao existe e esta aplicada em **12** triggers                                                                                                                                                  |
+| 13 - `admin_ops_dashboard()`                        | **OK**           | existe, `SECURITY DEFINER`, com `statement_timeout` de 5s (adicionado em 28/11/2026)                                                                                                              |
 
 **21 de 22 verificaveis estao ok. 1 nao foi medido (Onda 3).**
 
@@ -45,10 +45,10 @@ select count(*) from pg_index i
 
 E em `tracked_emails`:
 
-| Coluna | `attstattarget` |
-| --- | --- |
-| `tracking_id` | `null` (padrao) |
-| `user_id` | `null` (padrao) |
+| Coluna            | `attstattarget` |
+| ----------------- | --------------- |
+| `tracking_id`     | `null` (padrao) |
+| `user_id`         | `null` (padrao) |
 | `recipient_email` | `null` (padrao) |
 
 **Statistics target: aplicado em 28/11/2026** pela migration

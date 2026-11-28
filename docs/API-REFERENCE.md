@@ -5,7 +5,7 @@ Complete API documentation for FUXICO Email Tracking System.
 ## Base URL
 
 ```
-Production: https://your-project.supabase.co/functions/v1
+Production: https://xmyvefffgltlrobazrmg.supabase.co/functions/v1
 Development: http://localhost:54321/functions/v1
 ```
 
@@ -30,6 +30,7 @@ POST /create-tracking
 ```
 
 **Request Body:**
+
 ```json
 {
   "recipient_email": "user@example.com",
@@ -42,6 +43,7 @@ POST /create-tracking
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -60,6 +62,7 @@ GET /get-tracking-stats
 ```
 
 **Query Parameters:**
+
 - `user_id`: UUID (required)
 - `date_from`: ISO datetime
 - `date_to`: ISO datetime
@@ -67,6 +70,7 @@ GET /get-tracking-stats
 - `offset`: number (default: 0)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -105,6 +109,7 @@ POST /track-document
 ```
 
 **Request Body:**
+
 ```json
 {
   "document_id": "uuid",
@@ -125,6 +130,7 @@ POST /report-bounce
 ```
 
 **Request Body:**
+
 ```json
 {
   "tracking_id": "uuid",
@@ -140,6 +146,7 @@ POST /check-deliverability
 ```
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com",
@@ -159,6 +166,7 @@ POST /generate-followup
 ```
 
 **Request Body:**
+
 ```json
 {
   "email_id": "uuid",
@@ -174,6 +182,7 @@ POST /suggest-subject
 ```
 
 **Request Body:**
+
 ```json
 {
   "email_body": "Your email content...",
@@ -189,6 +198,7 @@ POST /ai-insights
 ```
 
 **Request Body:**
+
 ```json
 {
   "user_id": "uuid",
@@ -208,6 +218,7 @@ POST /bitrix24-sync
 ```
 
 **Request Body:**
+
 ```json
 {
   "action": "sync_contacts|sync_deals|full_sync",
@@ -223,6 +234,7 @@ POST /webhook-dispatch
 ```
 
 **Request Body:**
+
 ```json
 {
   "event_type": "email.opened|email.clicked|email.bounced",
@@ -238,6 +250,7 @@ POST /zapier-webhook
 ```
 
 **Request Body:**
+
 ```json
 {
   "trigger_type": "new_open",
@@ -256,6 +269,7 @@ GET /health-check
 ```
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -271,6 +285,7 @@ POST /geo-lookup
 ```
 
 **Request Body:**
+
 ```json
 {
   "ip_address": "192.168.1.1",
@@ -282,14 +297,14 @@ POST /geo-lookup
 
 ## Error Codes
 
-| Code | Description |
-|------|-------------|
-| 400 | Bad Request - Invalid parameters |
-| 401 | Unauthorized - Missing/invalid token |
-| 403 | Forbidden - Insufficient permissions |
-| 404 | Not Found - Resource doesn't exist |
-| 429 | Too Many Requests - Rate limited |
-| 500 | Internal Server Error |
+| Code | Description                          |
+| ---- | ------------------------------------ |
+| 400  | Bad Request - Invalid parameters     |
+| 401  | Unauthorized - Missing/invalid token |
+| 403  | Forbidden - Insufficient permissions |
+| 404  | Not Found - Resource doesn't exist   |
+| 429  | Too Many Requests - Rate limited     |
+| 500  | Internal Server Error                |
 
 ## Rate Limits
 
@@ -325,4 +340,4 @@ POST /geo-lookup
 
 ---
 
-*Last updated: January 2026*
+_Last updated: January 2026_

@@ -1,80 +1,64 @@
-# FUXICO - Estratégia de Rollback
+# FUXICO — Estrategia de Rollback
 
-## 📋 Visão Geral
+> Revisado em 28/11/2026. O documento anterior era de dezembro/2024 e citava Lovable, uma "equipe"
+> com on-call em 3 niveis e feature flags `VITE_ENABLE_*` que nao existem no codigo.
 
-Este documento descreve os procedimentos para rollback em caso de problemas após deploy.
+## Quando fazer rollback
 
-## 🚨 Quando Fazer Rollback
+- Erro acima de 5% ou P95 acima de 2 s (ver `SLO.md` — os limiares existem, o alerta nao).
+- Funcionalidade critica quebrada: login, envio de campanha, tracking pixel.
+- Dados corrompidos por migration.
 
-Faça rollback imediatamente se:
-- Taxa de erro > 5%
-- Response time P95 > 2s
-- Funcionalidade crítica quebrada
-- Dados corrompidos
+## 1. Frontend (Vercel)
 
-## 📝 Procedimentos
-
-### 1. Rollback de Frontend (Lovable/Vercel)
+O deploy da Vercel e automatico a cada merge em `main`.
 
 ```bash
-# Via CLI
-vercel rollback [deployment-id]
-
-# Via GitHub
-git revert HEAD
-git push origin main
+# promover o deploy anterior para producao
+vercel rollback <deployment-id> --token $VERCEL_TOKEN
 ```
 
-### 2. Rollback de Edge Functions
+Sem token, pelo painel: Vercel > projeto `fuxico-v2` > Deployments > escolher o anterior >
+"Promote to Production".
+
+**Alternativa via git**: `git revert <merge-commit>` e push. E mais lento (passa por CI + build) que
+promover o deploy anterior, e nao deve ser usado para incidente em andamento.
+
+## 2. Edge Functions
+
+O deploy e feito pelo workflow `deploy-functions` a partir do codigo em `supabase/functions/<nome>`.
 
 ```bash
-# Via Supabase CLI
-supabase functions deploy [function-name] --legacy-bundle
-
-# Ou restaurar versão anterior
-git checkout HEAD~1 -- supabase/functions/[function-name]
-git commit -m "rollback: [function-name]"
+# reverter um arquivo e redeployar
+git revert <commit> -- supabase/functions/<nome>
 git push
 ```
 
-### 3. Rollback de Banco de Dados
+Nao ha versionamento de edge function no Supabase — a versao ativa e sempre a ultima publicada.
 
-```sql
--- CUIDADO: Operações destrutivas!
--- Sempre fazer backup antes
+## 3. Banco de dados
 
--- Rollback de migration
--- Via Supabase Dashboard > Database > Migrations
+**Migrations nao tem rollback automatico.** O `supabase db push` nao suporta `down` nativo.
 
--- Ou manualmente
-DROP TABLE IF EXISTS [new_table];
-ALTER TABLE [table] DROP COLUMN IF EXISTS [new_column];
-```
+Opcoes, em ordem de seguranca:
 
-### 4. Rollback de Feature Flag
+1. **Restaurar backup** — ver `DR_PLAN.md`. Lembrar: `pitr_enabled: false`, entao o RPO e o backup
+   diario.
+2. **Migration corretiva** — escrever uma nova migration que desfaca a anterior. Preferivel quando os
+   dados ainda nao foram corrompidos.
+3. **Ajuste manual via SQL** — so com registro do que foi feito. Nunca `DROP TABLE` sem backup.
 
-```bash
-# Desabilitar feature problemática
-# .env ou Supabase Secrets
-VITE_ENABLE_[FEATURE]=false
-```
+Nao existe tabela de "feature flag" no banco nem variavel `VITE_ENABLE_*` no codigo. Para desligar
+uma funcionalidade, o caminho e remover o deploy ou a policy, nao uma flag.
 
-## ✅ Checklist Pós-Rollback
+## Checklist pos-rollback
 
-- [ ] Verificar métricas normalizaram
-- [ ] Testar funcionalidades críticas
-- [ ] Notificar equipe
-- [ ] Documentar incidente
-- [ ] Criar issue para investigação
+- [ ] `curl -I https://fuxico-v2.vercel.app/` devolve 200
+- [ ] Login funciona (testar com uma conta real)
+- [ ] `select count(*) from cron_job_failures where failed_at > now() - interval '1 hour';` sem crescimento
+- [ ] Registrar o que aconteceu e por que
 
-## 📞 Escalation
+## Escalation
 
-| Nível | Ação | Tempo |
-|-------|------|-------|
-| 1 | Dev on-call investiga | 0-15min |
-| 2 | Rollback se não resolvido | 15-30min |
-| 3 | Escalar para Lead | 30min+ |
-
----
-
-*Última atualização: Dezembro 2024*
+Nao ha on-call. O projeto tem um unico responsavel: o dono do produto. Ate ele ser avisado, os
+sintomas ficam visiveis apenas pelos logs da Vercel e do Supabase.

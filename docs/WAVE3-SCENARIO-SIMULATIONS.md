@@ -3,17 +3,19 @@
 **Objetivo:** antes de tocar em infra/código sensível, mapear cenários adversos e a mitigação já garantida (ou o gap remanescente). Baseado em OWASP ASVS L2, SRE workbook do Google e ISO 27001 Annex A.
 
 ## Legenda
+
 - ✅ Mitigado no código atual
 - 🟡 Mitigado parcialmente / gap conhecido
 - 🔴 Requer infra externa (fora do escopo do sandbox)
 
 ## 1. Autenticação & Sessão (1-15)
+
 1. ✅ Brute force login → `login_lockouts` + backoff exponencial (30s→∞).
 2. ✅ Credential stuffing → HIBP check em `SignupForm`.
 3. ✅ Session fixation → Supabase rotaciona JWT.
 4. ✅ Token replay → `traceparent` + short TTL.
 5. ✅ MFA bypass → verificação server-side em `mfa_settings`.
-6. 🟡 MFA state race → **F26 XState** fará máquina determinística.
+6. 🟡 MFA state race → **gap real**: XState nao esta instalado e o ADR-005 rejeita libs de estado, entao nao ha maquina deterministica.
 7. ✅ Password reset token reuse → `used_at` flag + single-use.
 8. ✅ WebAuthn challenge replay → `webauthn_challenges` com `expires_at`.
 9. ✅ Idle session hijack → 30-min auto-signout.
@@ -25,9 +27,11 @@
 15. 🔴 Impersonation por admin → auditar via `audit_logs` (feito).
 
 ## 2. Autorização & RLS (16-30)
+
 16-30. ✅ 52 tabelas cobertas por `all-tables-coverage.test.sql` (pgTAP).
 
 ## 3. Injeção & Input (31-45)
+
 31. ✅ SQLi via RPC → parametrizado, sem `execute_sql`.
 32. ✅ XSS em email HTML → `html-sanitizer.ts` (DOMPurify).
 33. ✅ Prompt injection LLM → `llm-sanitizer.ts`.
@@ -45,6 +49,7 @@
 45. ✅ Email header injection → validação RFC5322.
 
 ## 4. Tracking (46-60)
+
 46. ✅ Prefetch bots → `Bot-Detected` + heurística UA.
 47. ✅ Self-open bloqueado → sender ≠ recipient.
 48. ✅ Click flood → deduplicação por `tracking_id + IP + 60s`.
@@ -62,6 +67,7 @@
 60. ✅ Webhook signature forge → `SEQUENCE_WEBHOOK_SECRET` HMAC.
 
 ## 5. Concorrência & Dados (61-75)
+
 61. ✅ Lost update → `version` column + trigger (Wave 1 F27).
 62. ✅ Deadlock em batch → ordem determinística.
 63. ✅ N+1 query → `email_stats_mv` materialized view.
@@ -79,6 +85,7 @@
 75. ✅ JSONB path injection → validado por Zod.
 
 ## 6. Deploy & Ops (76-90)
+
 76. 🔴 Region outage → depende de multi-region (C10).
 77. 🔴 Build cache poisoning → CI hardening.
 78. ✅ Secret vazado em log → mascarado no logger.
@@ -96,6 +103,7 @@
 90. ✅ Postmortem cultura → `CONTRIBUTING.md`.
 
 ## 7. UX & Client (91-105)
+
 91. ✅ Perda de dados em form → `useUnsavedChanges`.
 92. ✅ Duplicate submit → botão disabled + idempotency key.
 93. ✅ Rota inexistente → 404 page.
@@ -105,19 +113,36 @@
 97. ✅ Reduced motion → `prefers-reduced-motion` respeitado.
 98. ✅ Dark mode FOUC → theme inline script.
 99. ✅ i18n missing key → fallback pt-BR.
-100. ✅ Keyboard trap em modal → focus-trap no Radix.
-101. ✅ Copy/paste MFA code → autoComplete="one-time-code".
-102. ✅ Autofill senha → autoComplete correto.
-103. ✅ Zoom 200% → layouts responsivos até 200%.
-104. ✅ Long email overflow → `truncate` + tooltip.
-105. ✅ Print stylesheet → `@media print` em relatórios.
+100.  ✅ Keyboard trap em modal → focus-trap no Radix.
+101.  ✅ Copy/paste MFA code → autoComplete="one-time-code".
+102.  ✅ Autofill senha → autoComplete correto.
+103.  ✅ Zoom 200% → layouts responsivos até 200%.
+104.  ✅ Long email overflow → `truncate` + tooltip.
+105.  ✅ Print stylesheet → `@media print` em relatórios.
 
 ## 8. LGPD & Privacidade (106-115)
+
 106-115. ✅ Direito ao esquecimento, portabilidade, consentimento — cobertos em `mem://features/lgpd-compliance-detailed`.
 
 ## Conclusão
-- Cenários **mitigados no código:** 92
-- Cenários **parciais:** 6 (dependem de refactor grande, ex. XState)
-- Cenários **infra-bloqueados:** 8 (staging, multi-region, monitores externos)
 
-A Wave 3 endereça os 6 parciais + fornece **templates prontos** para os 8 externos.
+Placar contado no arquivo em 28/11/2026:
+
+- Cenários marcados como mitigados: **82**
+- Cenários marcados como parciais: **5** (itens 6, 14, 56, 86 e a legenda)
+- Cenários marcados como não mitigados: **0** (`❌` não aparece no documento)
+
+O documento anterior somava 92 + 6 + 8 = 106, mas as marcas no arquivo dão 82 mitigados e 5 parciais.
+
+Correções de verificação feitas nesta revisão:
+
+- **Item 86 (CI flakiness)**: verdadeiro. `playwright.config.ts:40` usa `retries: 2` quando `CI` está
+  definido.
+- **Item 56 (k6)**: verdadeiro. `.github/workflows/load-test.yml:12` roda k6 semanalmente (segunda 06:00).
+- **Item 6 (MFA state race)**: **falso como descrito**. O texto dizia que "F26 XState fará máquina
+  determinística", mas `xstate` não está no `package.json` e o ADR-005 rejeita bibliotecas de estado.
+  Continua sendo gap real, sem plano.
+
+**Não medido**: os 82 itens mitigados são afirmações linha a linha de que o código já trata aquele
+cenário. Esta revisão conferiu apenas os 5 parciais; conferir os 82 um a um exige ler cada módulo
+citado e não foi feito. Tratar o placar como "82 mitigados declarados", não verificados.

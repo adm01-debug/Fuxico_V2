@@ -28,8 +28,7 @@ design (ex.: `track-pixel`, `get-config`) ou tem autenticacao propria.
 
 ### Secao 3 - "Componentes sem teste (0% cobertura)"
 
-**Superado.** Hoje: **174 componentes `.tsx`** e **85 arquivos de teste /
-1497 testes** em `src/__tests__/`. A cobertura nao e 100% de todos os
+**Superado.** Hoje: **230 componentes `.tsx`** e **86 arquivos de teste** em `src/__tests__/` (medido em 28/11/2026). A cobertura nao e 100% de todos os
 componentes — e impossivel afirmar que e — mas os componentes de negocio
 (dashboard, features, hooks) estao cobertos.
 
@@ -70,13 +69,13 @@ arquivo nao significa zero na tela.
 
 ## Metricas: v1 x hoje
 
-| Metrica | v1 | Hoje |
-|---------|----|------|
-| Arquivos | 405 | ver `docs/agentes/mapa-repo.md` |
-| Edge Functions | 25 | **52** |
-| Migrations SQL | 42 | **229** |
-| Arquivos de teste | 56 | **85 arquivos / 1497 testes** |
-| Componentes `.tsx` | - | **174** |
+| Metrica            | v1  | Hoje                                   |
+| ------------------ | --- | -------------------------------------- |
+| Arquivos           | 405 | ver `docs/agentes/mapa-repo.md`        |
+| Edge Functions     | 25  | **52**                                 |
+| Migrations SQL     | 42  | **229**                                |
+| Arquivos de teste  | 56  | **86 arquivos** (medido em 28/11/2026) |
+| Componentes `.tsx` | -   | **230** (62 em `ui/`)                  |
 
 ---
 
