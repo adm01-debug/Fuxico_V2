@@ -1836,6 +1836,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Migrations de RPCs admin e cron com sintaxe valida (faltava ';' nos delimitadores) (#138) by @adm01-debug in [#138](https://github.com/adm01-debug/fuxico/pull/138)
 - Restaura triggers ausentes de tracking e de user_preferences (#140) by @adm01-debug in [#140](https://github.com/adm01-debug/fuxico/pull/140)
 - Dominios de producao apontavam para fuxico.app, que nao resolve (#149) by @adm01-debug in [#149](https://github.com/adm01-debug/fuxico/pull/149)
+- Typecheck passa a verificar de verdade e zera os 97 erros (#150) by @adm01-debug in [#150](https://github.com/adm01-debug/fuxico/pull/150)
 
 ### 📚 Documentação
 
@@ -1872,6 +1873,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Add final audit v2 - all verified ✅ by @adm01-debug
 - Add CRUD improvements documentation [18/18] by @adm01-debug
 - Add technical documentation README by @adm01-debug
+- Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
