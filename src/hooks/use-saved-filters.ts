@@ -110,8 +110,7 @@ export function useSavedFilters(entityType: string) {
   const updateMutation = useMutation({
     mutationFn: async (input: UpdateFilterInput): Promise<SavedFilter> => {
       const { id, ...changes } = input;
-      const payload: { name?: string; filters?: Json; is_default?: boolean } =
-        {};
+      const payload: { name?: string; filters?: Json; is_default?: boolean } = {};
       if (changes.name !== undefined) payload.name = changes.name.trim();
       if (changes.filters !== undefined) payload.filters = changes.filters as Json;
       if (changes.is_default !== undefined) payload.is_default = changes.is_default;
