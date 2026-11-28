@@ -170,8 +170,9 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 > `cleanup-old-data`, `create-document-tracking`, `export-stats`, `generate-report`,
 > `generate-tracked-pdf`, `process-scheduled-emails`, `register-bounce`, `schedule-email`,
 > `send-email-notification`, `send-notification`, `sync-crm`) — são nomes de uma versão anterior do
-> sistema. O projeto tem **52 edge functions**; a lista completa e correta está em
-> `docs/agentes/banco.md`. Onde havia correspondência, o nome atual é:
+> sistema. O projeto tem **52 edge functions**. A lista completa e correta é o próprio diretório
+> `supabase/functions/` (cada subpasta é uma função); `docs/agentes/banco.md` descreve os wrappers
+> de autorização, não a lista nominal. Onde havia correspondência, o nome atual é:
 >
 > | Nome antigo no blueprint                           | Edge function real                                   |
 > | -------------------------------------------------- | ---------------------------------------------------- |
