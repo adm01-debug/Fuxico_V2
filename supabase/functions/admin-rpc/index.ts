@@ -3,12 +3,8 @@
 // chama a função solicitada com service_role. Elimina exposição direta das
 // funções admin_* à role authenticated.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { getCorsHeaders } from '../_shared/cors.ts';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
 
 // Allowlist explícito — nenhuma outra função é chamável via este endpoint
 const ALLOWED = new Set([
@@ -62,6 +58,8 @@ interface RpcBody {
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req.headers.get('origin'))
+  const json = (payload: unknown, status = 200) => jsonWith(corsHeaders, payload, status)
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -127,7 +125,7 @@ Deno.serve(async (req) => {
   }
 });
 
-function json(payload: unknown, status = 200): Response {
+function jsonWith(corsHeaders: Record<string, string>, payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     status,

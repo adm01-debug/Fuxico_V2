@@ -6,12 +6,11 @@
 // =============================================================================
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { requireEnv } from '../_shared/env.ts'
+import { getCorsHeaders } from '../_shared/cors.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-}
+// CORS restrito: esta funcao devolve dados pessoais (LGPD). Nunca usar '*'.
+// A origem e resolvida por requisicao (sem estado de modulo, que vazaria entre chamadas concorrentes).
+type Cors = Record<string, string>
 
 const INLINE_THRESHOLD_BYTES = 2 * 1024 * 1024 // 2MB
 const SIGNED_URL_TTL_SECONDS = 24 * 3600
@@ -23,6 +22,9 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders: Cors = getCorsHeaders(req.headers.get('origin'))
+  const json = (body: unknown, status = 200) => jsonWith(corsHeaders, body, status)
+
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   const authHeader = req.headers.get('Authorization')
@@ -169,7 +171,7 @@ Deno.serve(async (req) => {
   }
 })
 
-function json(body: unknown, status = 200) {
+function jsonWith(corsHeaders: Cors, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
