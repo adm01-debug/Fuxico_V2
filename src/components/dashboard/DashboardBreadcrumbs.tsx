@@ -49,6 +49,9 @@ const TAB_CATEGORIES: Record<TabId, { category: string; categoryTab?: TabId }> =
   whatsapp: { category: 'Integrações', categoryTab: 'integrations' },
   trends: { category: 'Analytics', categoryTab: 'reports' },
   tracking_history: { category: 'Rastreamento', categoryTab: 'emails' },
+  polls: { category: 'Engajamento', categoryTab: 'leads' },
+  'api-keys': { category: 'Integrações', categoryTab: 'integrations' },
+  'custom-domains': { category: 'Integrações', categoryTab: 'integrations' },
 };
 
 const TAB_LABELS: Record<TabId, string> = {
@@ -86,6 +89,9 @@ const TAB_LABELS: Record<TabId, string> = {
   benchmark: 'Benchmark',
   segmentation: 'Segmentação',
   tracking_history: 'Histórico de Tracking',
+  polls: 'Enquetes',
+  'api-keys': 'API & Zapier',
+  'custom-domains': 'Domínio próprio',
 };
 
 export function DashboardBreadcrumbs({

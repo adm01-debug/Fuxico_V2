@@ -10,6 +10,7 @@ import {
   type CSSProperties,
 } from 'react';
 import * as RechartsPrimitive from 'recharts';
+import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 
 import { cn } from '@/lib/utils';
 
@@ -105,6 +106,7 @@ const ChartTooltip = RechartsPrimitive.Tooltip;
 const ChartTooltipContent = forwardRef<
   HTMLDivElement,
   ComponentProps<typeof RechartsPrimitive.Tooltip> &
+    Partial<RechartsPrimitive.TooltipContentProps<ValueType, NameType>> &
     ComponentProps<'div'> & {
       hideLabel?: boolean;
       hideIndicator?: boolean;
@@ -182,7 +184,7 @@ const ChartTooltipContent = forwardRef<
 
             return (
               <div
-                key={item.dataKey}
+                key={String(item.dataKey)}
                 className={cn(
                   'flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground',
                   indicator === 'dot' && 'items-center'
@@ -250,11 +252,12 @@ const ChartLegend = RechartsPrimitive.Legend;
 
 const ChartLegendContent = forwardRef<
   HTMLDivElement,
-  ComponentProps<'div'> &
-    Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
-      hideIcon?: boolean;
-      nameKey?: string;
-    }
+  ComponentProps<'div'> & {
+    hideIcon?: boolean;
+    nameKey?: string;
+    payload?: readonly RechartsPrimitive.LegendPayload[];
+    verticalAlign?: 'top' | 'bottom' | 'middle';
+  }
 >(({ className, hideIcon = false, payload, verticalAlign = 'bottom', nameKey }, ref) => {
   const { config } = useChart();
 

@@ -313,7 +313,9 @@ function GeoAnalyticsTabBase() {
                       outerRadius={100}
                       paddingAngle={5}
                       dataKey="value"
-                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                      label={({ name, percent }) =>
+                        `${name} ${(((percent ?? 0) as number) * 100).toFixed(0)}%`
+                      }
                       labelLine={false}
                     >
                       {pieData.map((entry, index) => (
@@ -326,7 +328,7 @@ function GeoAnalyticsTabBase() {
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '8px',
                       }}
-                      formatter={(value: number) => [value, 'Total']}
+                      formatter={(value) => [value as number, 'Total']}
                     />
                   </PieChart>
                 </ResponsiveContainer>

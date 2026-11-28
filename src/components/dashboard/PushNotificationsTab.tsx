@@ -206,7 +206,7 @@ export default function PushNotificationsTab() {
     key: PreferenceKey | 'sound_enabled' | 'desktop_enabled' | 'auto_reminder_enabled',
     value: boolean
   ) => {
-    updatePreferences.mutate({ [key]: value });
+    updatePreferences({ [key]: value });
   };
 
   const handleMarkRead = async (id: string) => {
