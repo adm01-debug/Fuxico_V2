@@ -11,10 +11,11 @@ export function getAPISecurityHeaders(): Record<string, string> {
   return {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
-  'X-XSS-Protection': '1; mode=block',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'X-XSS-Protection': '0',
+    'Content-Security-Policy':
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
     'Cache-Control': 'private, no-cache',
     'Content-Type': 'application/json; charset=utf-8',
   };
@@ -28,8 +29,8 @@ export function getTrackingSecurityHeaders(): Record<string, string> {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'ALLOWALL',
     'Cache-Control': 'no-cache, no-store, must-revalidate',
-    'Pragma': 'no-cache',
-    'Expires': '0',
+    Pragma: 'no-cache',
+    Expires: '0',
   };
 }
 
@@ -41,7 +42,7 @@ export function addSecurityHeaders(
   type: 'default' | 'tracking' | 'api' = 'default'
 ): Response {
   let securityHeaders: Record<string, string>;
-  
+
   switch (type) {
     case 'tracking':
       securityHeaders = getTrackingSecurityHeaders();
@@ -50,13 +51,13 @@ export function addSecurityHeaders(
     default:
       securityHeaders = getAPISecurityHeaders();
   }
-  
+
   const newHeaders = new Headers(response.headers);
-  
+
   for (const [key, value] of Object.entries(securityHeaders)) {
     newHeaders.set(key, value);
   }
-  
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -77,7 +78,7 @@ export function secureJsonResponse(
 ): Response {
   let status = 200;
   let additionalHeaders: Record<string, string> = {};
-  
+
   if (typeof statusOrInit === 'number') {
     // API legada: secureJsonResponse(data, 200, corsHeaders)
     status = statusOrInit;
@@ -89,16 +90,14 @@ export function secureJsonResponse(
       const init = statusOrInit as ResponseInit;
       status = init.status || 200;
       if (init.headers) {
-        additionalHeaders = Object.fromEntries(
-          new Headers(init.headers).entries()
-        );
+        additionalHeaders = Object.fromEntries(new Headers(init.headers).entries());
       }
     } else {
       // Just headers passed: secureJsonResponse(data, corsHeaders)
       additionalHeaders = statusOrInit as Record<string, string>;
     }
   }
-  
+
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -117,7 +116,7 @@ export function secureErrorResponse(
   additionalHeaders?: Record<string, string>
 ): Response {
   const body = typeof error === 'string' ? { error } : error;
-  
+
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -136,7 +135,7 @@ export function secureResponse(
   type: 'default' | 'tracking' | 'api' = 'api'
 ): Response {
   let securityHeaders: Record<string, string>;
-  
+
   switch (type) {
     case 'tracking':
       securityHeaders = getTrackingSecurityHeaders();
@@ -145,15 +144,15 @@ export function secureResponse(
     default:
       securityHeaders = getAPISecurityHeaders();
   }
-  
+
   const headers = new Headers(init.headers);
-  
+
   for (const [key, value] of Object.entries(securityHeaders)) {
     if (!headers.has(key)) {
       headers.set(key, value);
     }
   }
-  
+
   return new Response(body, {
     ...init,
     headers,
