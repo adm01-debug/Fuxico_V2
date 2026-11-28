@@ -1,43 +1,40 @@
-# Arquitetura Detalhada
+# Arquitetura detalhada
 
-## Visão Geral
+> Revisado em 28/11/2026. Os numeros anteriores (35 edge functions, PostgreSQL 15, 12 tabelas,
+> 18 indices) eram de um snapshot inicial e estavam errados por ordem de grandeza.
+
+## Visao geral
 
 ```
-┌─────────────────┐     ┌─────────────────┐
-│  Chrome Ext     │────▶│   Supabase      │
-└─────────────────┘     │   Edge Func     │
-                        └────────┬────────┘
-┌─────────────────┐              │
-│   React App     │──────────────┤
-└─────────────────┘              ▼
-                        ┌─────────────────┐
-                        │   PostgreSQL    │
-                        │   + RLS         │
-                        └─────────────────┘
+Chrome Extension  ──▶  Supabase Edge Functions (52, Deno)  ──▶  PostgreSQL 17.6 (136 tabelas, RLS)
+React App         ──▶                │
+                                    ├──▶  Realtime
+                                    └──▶  pg_cron (31 jobs)
 ```
 
 ## Componentes
 
 ### Frontend
-- React 18 + TypeScript
-- TanStack Query (cache)
-- shadcn/ui (componentes)
+
+- React 18 + TypeScript + Vite
+- TanStack Query (cache) e TanStack Virtual (tabelas longas)
+- shadcn/ui (62 componentes em `src/components/ui`)
+- 20 pages, 56 hooks, 174 componentes
 
 ### Backend
-- 35 Edge Functions
-- Deno runtime
-- Zod validation
 
-### Database
-- PostgreSQL 15
-- 12 tabelas principais
-- RLS em todas tabelas
-- 18 índices otimizados
+- **52** Edge Functions em Deno, TypeScript
+- `_shared/`: `cors.ts`, `security-middleware.ts`, `schemas.ts`, `url-validator.ts`, `llm-sanitizer.ts`,
+  `html-sanitizer.ts`, `ip-whitelist.ts`, `logger.ts`
+- Validacao Zod em **37** das 52 funcoes
 
-## Fluxo de Dados
+### Banco
 
-1. Email enviado com pixel
-2. Destinatário abre → GET /track-pixel
-3. Edge Function registra evento
-4. Dashboard atualiza via realtime
-5. Webhook dispara para integrações
+- PostgreSQL **17.6**
+- **136** tabelas base, **0** sem RLS
+- **352** particoes mensais
+- **312** indices em tabelas base
+- **21** tabelas com optimistic locking (`version` + `increment_version_column()`)
+
+Para a visao por dominio e as FKs principais, ver `DATABASE_ER_DIAGRAM.md`.
+Para as camadas de seguranca e fluxos de tracking, ver `ARCHITECTURE.md`.

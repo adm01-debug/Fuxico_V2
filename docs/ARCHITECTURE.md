@@ -1,78 +1,88 @@
-# FUXICO Architecture
+# FUXICO — Arquitetura
 
-## System Overview
+> Revisado em 28/11/2026 com as contagens medidas no repositorio e no banco de producao
+> (`xmyvefffgltlrobazrmg`). Os numeros anteriores deste documento eram de um estagio muito
+> inicial do projeto e estavam errados por ordem de grandeza.
+
+## Visao geral
 
 ```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  Chrome Ext.    │────▶│   Supabase      │────▶│   PostgreSQL    │
-│  (Gmail)        │     │   Edge Functions│     │   (RLS)         │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  React Frontend │     │   Realtime      │     │   Materialized  │
-│  (Dashboard)    │◀────│   Subscriptions │     │   Views         │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
+Chrome Extension (Gmail)  ──┐
+                            ├──▶  Supabase Edge Functions (Deno, 52)  ──▶  PostgreSQL 17.6 (136 tabelas, RLS)
+React Dashboard (Vite)    ──┘                    │
+                                                 ├──▶  Realtime subscriptions
+                                                 └──▶  pg_cron (31 jobs) ──▶ materialized view
 ```
 
-## Component Architecture
+## Frontend (React 18 + Vite + TypeScript)
 
-### Frontend (React 18)
+| Camada              | Caminho                      | Arquivos                    |
+| ------------------- | ---------------------------- | --------------------------- |
+| Pages               | `src/pages/`                 | **20**                      |
+| Hooks customizados  | `src/hooks/`                 | **56**                      |
+| Componentes         | `src/components/`            | **174** `.tsx`              |
+| shadcn/ui           | `src/components/ui/`         | **62**                      |
+| Utilitarios         | `src/lib/`                   | **16**                      |
+| Integracao Supabase | `src/integrations/supabase/` | cliente + `types.ts` gerado |
 
-| Layer | Location | Files |
-|-------|----------|-------|
-| Pages | src/pages/ | 5 pages |
-| Hooks | src/hooks/ | 13 custom hooks |
-| Components | src/components/ | 78 TSX components |
-| UI | src/components/ui/ | 49 shadcn components |
-| Libs | src/lib/ | 8 utilities |
+Os numeros antigos (5 pages, 13 hooks, 78 componentes) vinham de um snapshot do inicio do projeto.
 
-### Backend (Supabase Edge Functions)
+## Backend (Supabase Edge Functions)
 
-| Function | Purpose | Auth |
-|----------|---------|------|
-| create-tracking | Create email tracking | Required |
-| get-tracking-stats | Fetch statistics | Required |
-| track-pixel | Record email opens | Public |
-| track-link | Record link clicks | Public |
-| webhook-dispatch | External webhooks | Required |
-| bitrix24-sync | CRM integration | Required |
+**52** funcoes em `supabase/functions/`, todas `index.ts` com handler `Deno.serve`.
 
-### Database Schema
+| Funcao               | Proposito                       | Auth                      |
+| -------------------- | ------------------------------- | ------------------------- |
+| `create-tracking`    | Cria o registro de rastreamento | JWT                       |
+| `get-tracking-stats` | Estatisticas agregadas          | JWT                       |
+| `track-pixel`        | Registra abertura de e-mail     | Publica (proposital)      |
+| `track-link`         | Registra clique em link         | Publica                   |
+| `webhook-dispatch`   | Webhooks de saida               | JWT ou secret             |
+| `bitrix24-sync`      | Integracao CRM                  | JWT                       |
+| ...                  | mais 46                         | ver `supabase/functions/` |
 
-#### Core Tables
-- `tracked_emails` - Email tracking records
-- `tracking_events` - Open/click events
-- `tracked_links` - Link tracking
-- `tracked_documents` - Document tracking
+**22 das 52** usam `protectedHandler` de `_shared/security-middleware.ts`. As outras 30 usam outro
+esquema (JWT direto, `x-mcp-secret`, `service_role` server-to-server, ou sao publicas por design —
+`track-pixel`, `track-link`, `unsubscribe`, `track-document`).
 
-#### Supporting Tables
-- `user_preferences` - User settings
-- `user_roles` - RBAC roles
-- `email_audit_logs` - Audit trail
-- `fraud_alerts` - Security alerts
+**37 das 52** validam entrada com Zod (`_shared/schemas.ts` ou `*.zod.ts` ao lado da funcao).
 
-### Security Layers
+## Banco de dados (PostgreSQL 17.6)
 
-1. **Network**: CORS, Rate Limiting, CSP Headers
-2. **Authentication**: JWT via Supabase Auth
-3. **Authorization**: Row Level Security (RLS)
-4. **Validation**: Zod schemas on all inputs
-5. **Monitoring**: Structured logging, APM
+**136 tabelas** no schema `public`, **0 sem RLS**.
 
-## Data Flow
+- **352 particoes** declarativas (mensais) em tabelas append-only.
+- **312 indices** em tabelas base + particoes (584 no total do schema).
+- **21 tabelas** com coluna `version` para optimistic locking.
+- `email_stats_mv`: materialized view agregando `tracked_emails` x `tracking_events`, com indice
+  UNIQUE e refresh `CONCURRENTLY`.
+- **31 cron jobs** ativos, incluindo particionamento futuro, retention e refresh da MV.
 
-### Email Tracking Flow
-1. Chrome Extension intercepts Gmail send
-2. Creates tracking via Edge Function
-3. Injects pixel and rewrites links
-4. Email sent with tracking
-5. Recipient opens → pixel fires → event recorded
-6. Dashboard updates via Realtime subscription
+Detalhamento por dominio: `DATABASE_ER_DIAGRAM.md`.
 
-### Document Tracking Flow
-1. User uploads document
-2. Generates tracked PDF with watermark
-3. Viewer opens document
-4. Events recorded (view, scroll, time)
-5. Analytics aggregated in materialized view
+## Camadas de seguranca
+
+1. **Rede**: CORS restrito a `APP_URL` (desde 28/11/2026, PR #152 — antes 7 edges devolviam `*`),
+   rate limiting, CSP sem `unsafe-inline`.
+2. **Autenticacao**: JWT do Supabase Auth, MFA/TOTP em `mfa_settings`, passkeys em `webauthn_credentials`.
+3. **Autorizacao**: RLS em 100% das tabelas + 44 de 45 funcoes `admin_*` restritas a `service_role`.
+4. **Validacao**: Zod nas edges; constraints CHECK e EXCLUDE no banco.
+5. **Anti-SSRF**: `_shared/url-validator.ts` bloqueia IPs privados, `localhost` e metadata endpoints.
+6. **Monitoramento**: `security_events`, `audit_logs` particionado, `cron_job_failures`.
+   **Sem canal de alerta configurado** — ver `AUDITORIA-BACKEND-SR-2026-07.md`, F-07.
+
+## Fluxo de rastreamento de e-mail
+
+1. A extensao Chrome intercepta o envio no Gmail.
+2. Chama `create-tracking`, que grava em `tracked_emails` e devolve o `tracking_id`.
+3. O HTML do e-mail recebe o pixel e tem os links reescritos para `track-link`.
+4. O destinatario abre → o pixel dispara `track-pixel` → linha em `tracking_events`.
+5. Clicar num link → `track-link` → `link_click_events` → redireciona para o destino original.
+6. O dashboard atualiza por Realtime; `email_stats_mv` e recalculada pelo cron.
+
+## Fluxo de rastreamento de documento
+
+1. Upload do documento → `create-watermarked-pdf` gera o PDF marcado.
+2. `track-document` serve o arquivo e registra a visualizacao.
+3. Eventos (visualizacao, scroll, tempo) vao para `document_events`.
+4. Consolidacao no dashboard.

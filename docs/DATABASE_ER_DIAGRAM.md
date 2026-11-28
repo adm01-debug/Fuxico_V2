@@ -1,14 +1,15 @@
 # FUXICO — Database ER Diagram
 
-**Última atualização:** 2026-07-11 (pós-migration `add_optimistic_locking_version`)
+**Ultima atualizacao:** 2026-11-28 (contagens medidas em producao)
 
 ## Visão geral
 
-O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em 7 domínios funcionais. Todas as tabelas user-facing possuem RLS habilitado e políticas por `auth.uid()`.
+O banco de dados FUXICO possui **136 tabelas base** no schema `public` (mais **352 particoes** declarativas), organizadas em 7 domínios funcionais. **Nenhuma das 136 tabelas esta sem RLS** — verificado por `pg_class.relrowsecurity` em 28/11/2026.
 
 ## Domínios
 
 ### 1. Tracking Core (fundação do produto)
+
 - `tracked_emails` (+ `version`) — registro-mestre de cada e-mail rastreado
 - `tracking_events` — pixel opens e link clicks (append-only)
 - `tracked_links` — mapeamento de links dentro dos e-mails
@@ -19,6 +20,7 @@ O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em
 - `email_stats_mv` — materialized view agregando estatísticas por e-mail
 
 ### 2. Sequências & Automação
+
 - `email_sequences` (+ `version`) — definição de régua
 - `sequence_steps` — passos ordenados de cada sequência
 - `sequence_enrollments` — destinatários inscritos
@@ -30,6 +32,7 @@ O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em
 - `ab_tests` — variantes A/B por campanha
 
 ### 3. Segurança & Auth
+
 - `user_roles` (RBAC) — papéis por usuário
 - `role_permissions` / `permissions` — matriz permissão × papel
 - `mfa_settings` — TOTP config
@@ -44,6 +47,7 @@ O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em
 - `fraud_alerts` — anomalias detectadas
 
 ### 4. Deliverability & Reputação
+
 - `domain_reputation` — score por domínio remetente
 - `deliverability_logs` — logs SPF/DKIM/DMARC
 - `bounce_alerts` — alertas de taxa de bounce
@@ -51,6 +55,7 @@ O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em
 - `unsubscribed_emails` — LGPD compliance
 
 ### 5. Integrações & CRM
+
 - `bitrix24_config` — configuração Bitrix24
 - `gmail_configurations` — tokens Gmail (extensão)
 - `whatsapp_configs` — provedor WhatsApp
@@ -59,12 +64,14 @@ O banco de dados FUXICO possui **52 tabelas** no schema `public`, organizadas em
 - `contact_scores` — lead scoring calculado
 
 ### 6. Notificações & Relatórios
+
 - `notification_history` — histórico de notificações in-app
 - `scheduled_reports` — relatórios agendados
 - `user_preferences` — preferências UI/notificação por usuário
 - `feature_flags` — feature toggles
 
 ### 7. White-label
+
 - `whitelabel_config` — branding por usuário/organização
 
 ## Optimistic Locking
@@ -95,7 +102,9 @@ Materialized view:
   email_stats_mv  ← agrega  tracked_emails × tracking_events
 ```
 
-## Índices críticos
+## Indices criticos
+
+O schema tem **312 indices em tabelas base** (584 incluindo particoes). Os citados abaixo continuam sendo os de maior impacto.
 
 - `tracking_events(tracking_id, created_at DESC)` — dedupe + keyset pagination
 - `tracked_emails(user_id, created_at DESC, id DESC)` — cursor pagination
