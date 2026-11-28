@@ -1,119 +1,99 @@
-# 🔒 FUXICO - IP Whitelist Security
+# FUXICO - Controle de acesso por IP nas Edge Functions
 
-## Configuração de IPs Confiáveis
+> Documento reescrito em 28/11/2026. A versao anterior descrevia um comportamento que nunca
+> existiu no codigo. O que segue foi lido de `supabase/functions/_shared/ip-whitelist.ts` e
+> conferido contra os secrets do projeto em producao.
 
-O FUXICO implementa uma camada de segurança baseada em IP whitelist para restringir o acesso às Edge Functions apenas a IPs autorizados.
+## O que existe de verdade
 
-## 🚀 Como Configurar
+`supabase/functions/_shared/ip-whitelist.ts` expoe duas coisas:
 
-### Método 1: Variável de Ambiente (Recomendado)
+| Export | Funcao |
+| --- | --- |
+| `isIPAllowed(req)` | compara o IP do cliente com `DEFAULT_WHITELIST` (`127.0.0.1`, `::1`) somado a variavel de ambiente `ALLOWED_IPS` (lista separada por virgula) |
+| `validateIPAccess(req)` | devolve `null` (libera) ou uma `Response` 403 com `{ error: 'IP_NOT_ALLOWED' }` |
+| `hasBearerToken(req)` | `true` quando o header `Authorization` traz `Bearer <algo>` |
 
-Configure a variável `WHITELISTED_IPS` no Supabase Dashboard:
+### A regra que importa: JWT tem precedencia sobre IP
+
+```
+requisicao
+   |
+   +-- tem Authorization: Bearer <token>?  --> SIM --> libera o check de IP
+   |                                                   (a autorizacao real
+   |                                                    acontece dentro da funcao:
+   |                                                    JWT + role + RLS)
+   |
+   +-- trafego anonimo --> IP na lista permitida? --> SIM --> libera
+                                                  --> NAO --> 403 IP_NOT_ALLOWED
+```
+
+**A whitelist de IP nao e autorizacao.** Ela nunca foi pensada para isso: o IP de um usuario
+final varia (celular, rede movel, VPN), entao a lista padrao `127.0.0.1/::1` respondia 403 para
+todo mundo. Isso ja deixou 21 funcoes inacessiveis em producao (mesmo problema documentado em
+`cleanup-security-data`). Por isso requisicoes autenticadas passam direto para a validacao de JWT,
+role e RLS — que e o controle de acesso que de fato protege os dados.
+
+Na pratica, hoje a whitelist so afeta **trafego anonimo**. Se voce quiser restringir algo por IP,
+torne a funcao exigir JWT.
+
+## Configuracao
+
+### Variavel de ambiente
+
+O nome correto e **`ALLOWED_IPS`** (a versao antiga deste doc dizia `WHITELISTED_IPS`, que o
+codigo nunca le).
 
 ```bash
-# Supabase Dashboard > Project Settings > Edge Functions > Secrets
-
-WHITELISTED_IPS=203.0.113.50,198.51.100.25,192.0.2.100
+supabase secrets set ALLOWED_IPS="203.0.113.50,198.51.100.25" --project-ref xmyvefffgltlrobazrmg
 ```
 
-### Método 2: Arquivo de Configuração
+Estado atual do projeto `xmyvefffgltlrobazrmg`: **`ALLOWED_IPS` nao esta definida**. Ou seja,
+so `127.0.0.1` e `::1` estao na whitelist — o que, pela regra acima, significa bloqueio apenas de
+trafego anonimo sem token.
 
-Edite o arquivo `supabase/functions/_shared/ip-whitelist.ts`:
+### Lista padrao no codigo
 
-```typescript
-export const WHITELISTED_IPS: string[] = [
-  '127.0.0.1',           // Localhost
-  '203.0.113.50',        // IP do Escritório
-  '198.51.100.25',       // VPN da Empresa
-  '192.0.2.0/24',        // Range de IPs (CIDR)
-];
-```
+`DEFAULT_WHITELIST` em `ip-whitelist.ts:14-18` — apenas localhost. Nao coloque IP de cliente ali;
+use a variavel de ambiente.
 
-## 📋 IPs para Adicionar
+### Ambiente de desenvolvimento
 
-| Ambiente | IP | Descrição |
-|----------|-----|-----------|
-| Desenvolvimento | `127.0.0.1`, `::1` | Localhost |
-| Escritório | `SEU_IP_AQUI` | IP fixo do escritório |
-| VPN | `SEU_IP_VPN` | Servidor VPN |
-| Produção | `SEU_IP_SERVIDOR` | Servidor de produção |
-| CI/CD | `IPs_GITHUB_ACTIONS` | GitHub Actions runners |
+Quando `ENVIRONMENT` e diferente de `production`, IPs locais e `unknown` sao liberados
+(`ip-whitelist.ts:31-34`).
 
-## 🔓 Endpoints Públicos
+## Onde a verificacao e aplicada
 
-Os seguintes endpoints **NÃO** são protegidos por IP (precisam ser acessíveis por clientes de email):
+`validateIPAccess` e chamado pelo `_shared/security-middleware.ts`, usado por **35 das 52 edge
+functions**. A medicao completa (quais funcoes, quais tem rate limit e security headers) esta em
+`docs/IMPLEMENTACAO-CONCLUIDA-v6.md`.
 
-- `track-pixel` - Pixel de rastreamento
-- `track-link` - Rastreamento de links
-- `track-document` - Rastreamento de documentos
-- `track-standalone-link` - Links standalone
-- `track-beacon` - Beacon tracking
-- `unsubscribe` - Cancelamento de inscrição
+## Endpoints publicos
 
-## 🛡️ Como Funciona
+A lista de endpoints que precisam ficar fora de qualquer restricao por IP **nao esta no codigo**
+(a versao antiga deste doc apresentava uma lista fixa em `ip-whitelist.ts`, que nao existe). Ela
+e consequencia da regra: funcoes chamadas por cliente de email (`track-pixel`, `track-link`,
+`track-document`, `track-standalone-link`, `track-beacon`, `unsubscribe`) recebem trafego anonimo
+de qualquer IP, logo jamais podem exigir whitelist.
+
+## Logs
+
+Quando `validateIPAccess` bloqueia, emite:
 
 ```
-┌─────────────────┐
-│  Request Entry  │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐     ┌─────────────────┐
-│  Is Public      │ YES │  Allow Access   │
-│  Endpoint?      │────▶│  (No IP Check)  │
-└────────┬────────┘     └─────────────────┘
-         │ NO
-         ▼
-┌─────────────────┐     ┌─────────────────┐
-│  IP in          │ YES │  Allow Access   │
-│  Whitelist?     │────▶│  (Log Access)   │
-└────────┬────────┘     └─────────────────┘
-         │ NO
-         ▼
-┌─────────────────┐
-│  403 Forbidden  │
-│  Log & Block    │
-└─────────────────┘
+[Security] Access denied for IP: <ip>
 ```
 
-## 📝 Logs de Segurança
+A versao antiga deste doc mostrava um JSON estruturado com `type: "security_event"` e
+`path: "/create-tracking"` — esse formato nao existe no codigo.
 
-Todas as tentativas de acesso são logadas:
+## Verificacao
 
-```json
-{
-  "type": "security_event",
-  "event": "access_denied",
-  "ip": "192.168.1.100",
-  "timestamp": "2025-12-25T10:30:00Z",
-  "path": "/create-tracking"
-}
-```
-
-## ⚠️ Importante
-
-1. **Sempre teste** após adicionar novos IPs
-2. **Mantenha backup** dos IPs configurados
-3. **Monitore os logs** para detectar tentativas de acesso não autorizado
-4. **Atualize regularmente** quando IPs mudarem
-
-## 🔧 Comandos Úteis
-
-### Descobrir seu IP público:
 ```bash
-curl ifconfig.me
-# ou
-curl api.ipify.org
+# anonimo, sem token: deve dar 403 se o IP nao estiver em ALLOWED_IPS
+curl -i https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/health-check
+
+# autenticado: nao sofre check de IP (vai falhar na validacao de JWT, nao em 403 de IP)
+curl -i -H "Authorization: Bearer $TOKEN" \
+  https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/health-check
 ```
-
-### Testar acesso:
-```bash
-curl -I https://seu-projeto.supabase.co/functions/v1/health-check
-```
-
-## 📞 Suporte
-
-Se você for bloqueado acidentalmente:
-1. Verifique seu IP atual
-2. Adicione à whitelist via Supabase Dashboard
-3. Aguarde ~1 minuto para propagação

@@ -1,128 +1,66 @@
-# FUXICO - Melhorias CRUD Implementadas
+# FUXICO - Melhorias CRUD: o que existe de fato
 
-> Data: 26 de Dezembro de 2025
-> Status: 18/18 Implementadas
+> Reescrito em 28/11/2026. A versao anterior afirmava "18/18 Implementadas" e listava 14 arquivos
+> como criados. **12 deles nunca existiram no repositorio.** O que segue foi medido no commit
+> atual e no banco de producao (`xmyvefffgltlrobazrmg`).
 
-## Resumo das Implementacoes
+## Estado real
 
-### Migrations SQL
-- `20251226_001_saved_filters.sql` - Tabela para filtros salvos
-- `20251226_002_entity_versions.sql` - Sistema de versionamento
+### Existe e esta em uso
 
-### Hooks Criados
-1. `use-saved-filters.ts` - Gerenciamento de filtros salvos
-2. `use-fulltext-search.ts` - Busca fulltext em multiplas colunas
-3. `use-bulk-actions.ts` - Acoes em massa (delete, restore)
-4. `use-duplicate.ts` - Duplicacao de registros
-5. `use-version-history.ts` - Historico de versoes
-6. `use-infinite-scroll.ts` - Scroll infinito com paginacao
-7. `use-activity-history.ts` - Historico de atividades
+| Item | Arquivo | Onde e consumido |
+| --- | --- | --- |
+| Filtros salvos | `src/hooks/use-saved-filters.ts` | `EmailFilters.tsx:53`, exportado em `hooks/index.ts` |
+| Busca fulltext | `src/hooks/use-fulltext-search.ts` | `GlobalSearchDialog.tsx:43-44` |
+| Tabela `saved_filters` | `supabase/migrations/20251226_001_saved_filters.sql` | existe em producao |
+| Tabela `entity_versions` | `supabase/migrations/20251226_002_entity_versions.sql` | existe em producao |
 
-### Componentes Criados
-1. `SavedFiltersDropdown.tsx` - Dropdown de filtros salvos
-2. `AdvancedSearch.tsx` - Busca avancada com preview
-3. `DataImporter.tsx` - Import CSV/Excel unificado
-4. `BulkActionsBar.tsx` - Barra de acoes em massa
-5. `VersionHistoryPanel.tsx` - Painel de historico de versoes
+Ambos os hooks tem teste: `use-saved-filters.test.ts` e `use-global-data-search.test.tsx`.
 
-### Libs/Utils Criados
-1. `csv-importer.ts` - Importacao de CSV com validacao Zod
-2. `excel-importer.ts` - Importacao de Excel (XLSX/XLS)
+### Nunca existiu (planejado, nao entregue)
 
-## Como Usar
+Estes arquivos constam na versao antiga do documento mas **nao estao no repositorio**:
 
-### Filtros Salvos
+- Hooks: `use-bulk-actions.ts`, `use-duplicate.ts`, `use-version-history.ts`,
+  `use-infinite-scroll.ts`, `use-activity-history.ts`
+- Componentes: `SavedFiltersDropdown.tsx`, `AdvancedSearch.tsx`, `DataImporter.tsx`,
+  `BulkActionsBar.tsx`, `VersionHistoryPanel.tsx`
+- Libs: `csv-importer.ts`, `excel-importer.ts`
+
+Nao ha codigo morto escondido: os arquivos simplesmente nunca foram criados. O checklist
+"18/18" da versao antiga era aspiracional.
+
+## Como usar o que existe
+
+### Filtros salvos
+
 ```tsx
-import { SavedFiltersDropdown } from '@/components/dashboard/SavedFiltersDropdown';
 import { useSavedFilters } from '@/hooks/use-saved-filters';
 
-// No componente
-<SavedFiltersDropdown
-  entityType="emails"
-  currentFilters={filters}
-  onApplyFilter={setFilters}
-/>
+const { filters, save, remove, apply } = useSavedFilters('emails');
 ```
 
-### Busca Fulltext
+A tabela `saved_filters` guarda `entity_type`, `name` e o JSON de filtros por usuario.
+
+### Busca fulltext
+
 ```tsx
-import { useEmailSearch } from '@/hooks/use-fulltext-search';
+import { useFulltextSearch } from '@/hooks/use-fulltext-search';
 
-const { searchTerm, setSearchTerm, results, isSearching } = useEmailSearch();
+const { results, isSearching, search } = useFulltextSearch('tracked_emails', ['subject', 'recipient']);
 ```
 
-### Import CSV/Excel
-```tsx
-import { DataImporter } from '@/components/dashboard/DataImporter';
-import { z } from 'zod';
+Ver `GlobalSearchDialog.tsx:43-44` para o uso real em producao.
 
-const schema = z.object({
-  email: z.string().email(),
-  subject: z.string(),
-});
+## O que falta, em ordem de valor
 
-<DataImporter
-  schema={schema}
-  onImport={handleImport}
-  entityName="Emails"
-  open={showImport}
-  onOpenChange={setShowImport}
-/>
-```
+1. **Acoes em massa** (`use-bulk-actions` + `BulkActionsBar`): selecionar varios registros e
+   deletar/restaurar de uma vez. Hoje e um por um.
+2. **Import CSV/Excel** (`csv-importer` + `DataImporter`): hoje a unica entrada e manual ou via API.
+3. **Versionamento de fato** (`VersionHistoryPanel` + triggers): a tabela `entity_versions` existe
+   em producao, mas tem **0 linhas e 0 triggers** — nada grava nela e nao ha tela que leia. Hoje o
+   "sistema de versionamento" e so uma tabela vazia.
+4. **Scroll infinito** (`use-infinite-scroll`): as listas carregam paginadas com botao.
 
-### Bulk Actions
-```tsx
-import { useBulkActions } from '@/hooks/use-bulk-actions';
-import { BulkActionsBar } from '@/components/dashboard/BulkActionsBar';
-
-const bulk = useBulkActions({
-  table: 'tracked_emails',
-  queryKey: ['emails'],
-});
-
-<BulkActionsBar
-  selectedCount={bulk.selectedCount}
-  onAction={bulk.executeAction}
-  onClear={bulk.clearSelection}
-/>
-```
-
-### Versionamento
-```tsx
-import { VersionHistoryPanel } from '@/components/dashboard/VersionHistoryPanel';
-
-<VersionHistoryPanel entityType="emails" entityId={emailId} />
-```
-
-### Infinite Scroll
-```tsx
-import { useInfiniteScroll } from '@/hooks/use-infinite-scroll';
-
-const { data, loadMoreRef, hasMore, isFetchingMore } = useInfiniteScroll({
-  table: 'tracked_emails',
-  pageSize: 20,
-});
-
-// No final da lista
-<div ref={loadMoreRef}>
-  {isFetchingMore && <Loader />}
-</div>
-```
-
-## Checklist de Validacao
-
-- [x] Filtros Salvos
-- [x] Busca Fulltext
-- [x] Import CSV
-- [x] Import Excel
-- [x] Bulk Actions
-- [x] Duplicacao
-- [x] Versionamento
-- [x] Infinite Scroll
-- [x] Activity History
-
-## Proximos Passos
-
-1. Integrar componentes nas paginas existentes
-2. Adicionar testes unitarios
-3. Configurar triggers de versionamento nas tabelas criticas
+O item 3 e o mais incompleto: foi anunciado como pronto, mas nada grava nem le. Para valer, precisa
+de trigger nas tabelas criticas + painel de leitura.
