@@ -67,9 +67,13 @@ query — confira a MV antes de mexer em SQL.
 - Admin só pelo proxy: `admin-rpc` valida o JWT do chamador, confere `role = 'admin'` via `has_role` e só
   então chama a função `admin_*` pedida (lista fixa de funções permitidas no topo do arquivo). **Nunca**
   dê `GRANT` de função `admin_*` direto para `authenticated` — o proxy existe por isso.
-- Eventos: `security_events` (particionada) alimenta `alert-dispatcher`, que grava `alert_dispatch_log`.
-  Canais declarados em `observability/alerts.yml` (Slack e PagerDuty); **nada no código dispara
-  PagerDuty** — o YAML é declarativo.
+- Eventos: `security_events` (particionada) alimenta dois caminhos de alerta. (1) A funcao de banco
+  `dispatch_critical_alerts`, agendada em `dispatch_critical_alerts_daily` (06:15), grava no canal
+  `in_app` de `alert_dispatch_log` e **esse canal funciona** (medido 28/11/2026: 5 enviados, 0
+  falhas), aparecendo na rota `/security` via `SecurityAlertsList`. (2) A edge `alert-dispatcher`,
+  agendada em `fuxico-dispatch-alerts` (a cada 5 min), so sabe enviar para Slack; sem o secret
+  `ALERT_SLACK_WEBHOOK_URL` ela grava `skipped` (364 linhas assim ate 28/11/2026).
+  `observability/alerts.yml` declara 10 regras e **nao e importado por nada**; PagerDuty nao existe.
 - `ALLOWED_IPS` + `supabase/functions/_shared/ip-whitelist.ts` restringem edges — **só tráfego anônimo**
   (Bearer token passa direto para a checagem de JWT/role da função). Aplicado por `protectedHandler` em
   22 das 52 funções; as outras 19 validam autorização próprias (JWT, `SEQUENCE_WEBHOOK_SECRET` ou
