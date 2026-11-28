@@ -126,3 +126,23 @@ describe('Edge Function Security', () => {
     });
   });
 });
+
+describe('CORS — origens do dominio de producao', () => {
+  it('deve aceitar o dominio real de producao (fuxico-v2.vercel.app)', async () => {
+    const { isOriginAllowed, getCorsHeaders } =
+      await import('@/../supabase/functions/_shared/cors');
+    const origin = 'https://fuxico-v2.vercel.app';
+    expect(isOriginAllowed(origin)).toBe(true);
+    expect(getCorsHeaders(origin)['Access-Control-Allow-Origin']).toBe(origin);
+  });
+
+  it('deve aceitar previews do projeto Vercel do Fuxico', async () => {
+    const { isOriginAllowed } = await import('@/../supabase/functions/_shared/cors');
+    expect(isOriginAllowed('https://fuxico-v2-git-main-adm01.vercel.app')).toBe(true);
+  });
+
+  it('nao deve liberar vercel.app de terceiro', async () => {
+    const { isOriginAllowed } = await import('@/../supabase/functions/_shared/cors');
+    expect(isOriginAllowed('https://site-de-outra-pessoa.vercel.app')).toBe(false);
+  });
+});
