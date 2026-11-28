@@ -135,11 +135,16 @@ chrome-extension/              # Extensão Chrome (opcional)
 | `unsubscribed_emails` | Emails descadastrados | email, reason, source |
 | `standalone_tracked_links` | Links avulsos rastreados | link_id, original_url, click_count |
 
-### Views Materializadas
+### Views e Views Materializadas
 
-| View | Descrição |
-|------|-----------|
-| `email_stats_mv` | Estatísticas agregadas de emails (open_count, click_count, first_opened_at, etc.) |
+Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_coverage`,
+`admin_slow_queries`, `admin_table_health` (painel de manutenção) e `v_tracking_summary`
+(usada por `src/pages/TrackingAnalytics.tsx:46,50` e pela edge de estatísticas).
+
+| View | Tipo | Descrição |
+|------|------|-----------|
+| `email_stats_mv` | materializada | Estatísticas agregadas de emails (open_count, click_count, first_opened_at, etc.) |
+| `tracking_events_monthly_agg` | materializada | Agregação mensal de eventos de tracking, para dashboard e relatórios |
 
 ### Funções de Banco
 
