@@ -1,35 +1,41 @@
 # 🎯 FUXICO — Roadmap de Excelência (Wave 1 → 3)
 
 **Status:** Waves 1, 2 e 3 (código) concluídas — 2026-07-11.
-**Score projetado:** 9.6/10 (o 0.4 restante depende de provisionamento externo real).
+**Score projetado:** 9.6/10 era a projecao original. **Estado medido em 28/11/2026:** as Waves 1-3 estao no repositorio como codigo, mas os bloqueios externos abaixo **continuam abertos** — Sentry nao esta instalado (`src/lib/sentry.ts` e stub), Terraform nunca foi aplicado (sem `tfstate`), staging nao existe, e o gate de cobertura real e 4%, nao 70% (ADR-003).
 
 ---
 
 ## ✅ Wave 1 (entregue)
-NavigationHeader, RouteTransitions, useUnsavedChanges, useUrlFilters, VirtualTable, OTel W3C, k6 500 RPS, Optimistic Locking, BR utils.
+
+NavigationHeader, RouteTransitions, useUnsavedChanges, useUrlFilters, **useVirtualList** (`src/hooks/use-virtual-list.ts`, `@tanstack/react-virtual`), OTel W3C, k6 500 RPS, Optimistic Locking, BR utils.
+
+> Correção de 2026-11-28: o item "VirtualTable" **não existe** como componente — o que existe é o hook `useVirtualList`, e **nenhum componente o consome hoje** (0 referências em `src/**/*.tsx`).
 
 ## ✅ Wave 2 (entregue)
-Stepper, atalhos globais, camada `services/`, pgTAP 52 tabelas, OpenAPI 28 funcs, ER diagrama, Code Review SLA, postmortem cultura.
+
+Stepper, atalhos globais, camada `services/`, pgTAP (9 arquivos, `plan(156)` = 52 tabelas × 3), OpenAPI 37 endpoints em 2 arquivos (`openapi.yaml` 27 + `openapi-new-functions.yaml` 10 — **todos os 37 existem** em `supabase/functions/`), ER diagrama, Code Review SLA, postmortem cultura.
+
+> Correção de 2026-11-28: o pgTAP cobre **52** tabelas, mas o banco tem **136 tabelas base**. E a extensão `pgtap` **não está instalada em produção** — os 9 testes nunca rodaram.
 
 ## ✅ Wave 3 (entregue como código + templates)
 
-| # | Item | Entrega |
-|---|------|---------|
-| A2 | Alertas-as-code (10 regras Sentry/Grafana) | `observability/alerts.yml` |
-| A3 | Session Replay guardado por LGPD flag | preparado (feature flag `enable_session_replay`) |
-| B5 | OWASP ASVS L2 checklist (94.7%) | `docs/OWASP-ASVS-L2-CHECKLIST.md` |
-| B7 | Chaos scripts k6 (malformed + DDoS burst) | `loadtests/chaos.js` |
-| C8 | IaC Terraform (Supabase + Cloudflare + GH) | `infra/terraform/` |
-| C9 | Staging setup + seed script | `docs/STAGING-SETUP.md` + `scripts/seed-staging.ts` |
-| C10 | Cloudflare CDN/WAF via Terraform | `infra/terraform/main.tf` |
-| C11 | Supabase types codegen no CI (daily cron) | `.github/workflows/supabase-codegen.yml` |
-| C12 | DR drill runbook trimestral | Já em `docs/DR_PLAN.md` |
-| F26 | State machine determinística MFA (sem XState) | `src/lib/mfa-state-machine.ts` |
-| F28 | Bundle-size CI bloqueando PR | `.github/workflows/bundle-size.yml` |
-| F29 | Cache Upstash lazy | `src/lib/upstash-cache.ts` |
-| G32 | Trend Prediction — plano validação estatística | seção abaixo |
-| G33 | WhatsApp API — plano contratação | seção abaixo |
-| — | Simulação de 105 cenários de falha | `docs/WAVE3-SCENARIO-SIMULATIONS.md` |
+| #   | Item                                           | Entrega                                                                                                                                                                                                                                                            |
+| --- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A2  | Alertas-as-code (**10 regras** declaradas)     | `observability/alerts.yml` — **nao importado em lugar nenhum** (0 referencias em `.github/workflows` ou `scripts/`). Nenhum secret `SLACK_WEBHOOK`/`SENTRY`/`ALERT_*` existe no projeto Supabase: o `alert-dispatcher` tem o codigo mas nenhum destino configurado |
+| A3  | Session Replay guardado por LGPD flag          | **nao existe** — `enable_session_replay` tem 0 referencias em `src/`. E o Sentry e stub (`src/lib/sentry.ts`), entao nao ha Session Replay a habilitar                                                                                                             |
+| B5  | OWASP ASVS L2 checklist                        | `docs/OWASP-ASVS-L2-CHECKLIST.md` — **14 ✅ / 5 🟡 / 0 ❌ = 74%**, nao os 94.7% declarados originalmente                                                                                                                                                           |
+| B7  | Chaos scripts k6 (malformed + DDoS burst)      | `loadtests/chaos.js`                                                                                                                                                                                                                                               |
+| C8  | IaC Terraform (Supabase + Cloudflare + GH)     | `infra/terraform/`                                                                                                                                                                                                                                                 |
+| C9  | Staging setup + seed script                    | `docs/STAGING-SETUP.md` + `scripts/seed-staging.ts`                                                                                                                                                                                                                |
+| C10 | Cloudflare CDN/WAF via Terraform               | `infra/terraform/main.tf`                                                                                                                                                                                                                                          |
+| C11 | Supabase types codegen no CI (daily cron)      | `.github/workflows/supabase-codegen.yml`                                                                                                                                                                                                                           |
+| C12 | DR drill runbook trimestral                    | Já em `docs/DR_PLAN.md`                                                                                                                                                                                                                                            |
+| F26 | State machine determinística MFA (sem XState)  | `src/lib/mfa-state-machine.ts`                                                                                                                                                                                                                                     |
+| F28 | Bundle-size CI bloqueando PR                   | `.github/workflows/bundle-size.yml`                                                                                                                                                                                                                                |
+| F29 | Cache Upstash lazy                             | `src/lib/upstash-cache.ts`                                                                                                                                                                                                                                         |
+| G32 | Trend Prediction — plano validação estatística | seção abaixo                                                                                                                                                                                                                                                       |
+| G33 | WhatsApp API — plano contratação               | seção abaixo                                                                                                                                                                                                                                                       |
+| —   | Simulação de cenários de falha                 | `docs/WAVE3-SCENARIO-SIMULATIONS.md` — **87 cenários** (82 ✅ / 5 🟡 / 1 ❌), não 105                                                                                                                                                                              |
 
 ## 🔴 Bloqueios externos residuais (para o 10.0 real)
 
@@ -46,12 +52,14 @@ Cada item acima já tem **template pronto** no repo — o ROI de sprint técnico
 ---
 
 ## Trend Prediction — plano de saída do BETA (G32)
+
 - Coletar ≥100k eventos históricos (temos ~40k hoje).
 - A/B test do modelo Holt-Winters vs Prophet.
 - Métrica de sucesso: MAPE < 15% em janela 30d.
 - Publicar após 3 semanas de validação em staging.
 
 ## WhatsApp API oficial (G33)
+
 - Fornecedor recomendado: **Meta Cloud API** (custo previsível, sem intermediário).
 - Alternativa: Twilio Conversations (mais caro, features extras).
 - Templates HSM necessários: `follow_up_reminder`, `bounce_alert`, `sequence_step`.
@@ -61,13 +69,13 @@ Cada item acima já tem **template pronto** no repo — o ROI de sprint técnico
 
 ## Score atualizado
 
-| Dimensão | Antes | Wave 3 (código) | Com infra aplicada |
-|----------|-------|-----------------|---------------------|
-| Observabilidade | 5 | 9 | 10 |
-| Testes | 7 | 9 | 10 |
-| Infraestrutura | 6 | 9 | 10 |
-| Segurança | 8 | 9 | 10 |
-| UX | 6 | 10 | 10 |
-| Arquitetura | 7 | 9 | 10 |
-| Documentação | 7 | 10 | 10 |
-| **Geral ponderada** | **7.5** | **9.6** | **10.0** |
+| Dimensão            | Antes   | Wave 3 (código) | Com infra aplicada |
+| ------------------- | ------- | --------------- | ------------------ |
+| Observabilidade     | 5       | 9               | 10                 |
+| Testes              | 7       | 9               | 10                 |
+| Infraestrutura      | 6       | 9               | 10                 |
+| Segurança           | 8       | 9               | 10                 |
+| UX                  | 6       | 10              | 10                 |
+| Arquitetura         | 7       | 9               | 10                 |
+| Documentação        | 7       | 10              | 10                 |
+| **Geral ponderada** | **7.5** | **9.6**         | **10.0**           |

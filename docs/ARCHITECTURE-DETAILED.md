@@ -19,7 +19,7 @@ React App         ──▶                │
 - React 18 + TypeScript + Vite
 - TanStack Query (cache) e TanStack Virtual (tabelas longas)
 - shadcn/ui (62 componentes em `src/components/ui`)
-- 20 pages, 56 hooks, 174 componentes
+- 20 pages, 56 hooks, 230 componentes `.tsx` (62 em `ui/`)
 
 ### Backend
 
