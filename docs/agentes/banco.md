@@ -42,10 +42,10 @@ desse Worker **com um segmento-segredo em claro no path** — não reutilize ess
 
 | O que         | Valor                                                                                                                                                                         | Evidência                                              |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Tabelas       | **122**                                                                                                                                                                       | bloco `Tables` de `src/integrations/supabase/types.ts` |
+| Tabelas       | **132**                                                                                                                                                                       | bloco `Tables` de `src/integrations/supabase/types.ts` |
 | Views         | **7** (`admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_coverage`, `admin_slow_queries`, `admin_table_health`, `email_stats_mv`, `tracking_events_monthly_agg`) | bloco `Views` do mesmo arquivo                         |
 | Funções       | **123**                                                                                                                                                                       | bloco `Functions` do mesmo arquivo                     |
-| Migrations    | **209** `.sql`                                                                                                                                                                | `ls supabase/migrations/*.sql \| wc -l`                |
+| Migrations    | **229** `.sql`                                                                                                                                                                | `ls supabase/migrations/*.sql \| wc -l`                |
 | Testes de RLS | **9** arquivos pgTAP                                                                                                                                                          | `supabase/tests/rls/*.test.sql`                        |
 | Seed oficial  | **não existe** (`supabase/seed.sql` ausente)                                                                                                                                  | seeds avulsos em `scripts/seed-*`                      |
 
@@ -81,14 +81,41 @@ específica para partições em `supabase/tests/rls/partition-rls-coverage.test.
 **52 funções** em `supabase/functions/` (52 diretórios, 52 blocos `[functions.*]` em
 `supabase/config.toml`), **todas com `verify_jwt = false`**. Não há verificação de JWT na borda: cada
 função precisa validar sozinha. Os módulos compartilhados que fazem isso estão em
-`supabase/functions/_shared/` (14 arquivos): `security-middleware.ts`, `ip-whitelist.ts`, `rate-limit.ts`,
-`cors.ts`, `security-headers.ts`, `url-validator.ts`, `schemas.ts` (Zod), `html-sanitizer.ts`,
-`llm-sanitizer.ts`, `circuit-breaker.ts`, `env.ts`, `logger.ts`, `otel.ts`, `tracking-inject.ts`.
+`supabase/functions/_shared/` (20 arquivos): `security-middleware.ts`, `ip-whitelist.ts`, `cron-auth.ts`,
+`rate-limit.ts`, `cors.ts`, `security-headers.ts`, `url-validator.ts`, `schemas.ts` (Zod),
+`html-sanitizer.ts`, `llm-sanitizer.ts`, `circuit-breaker.ts`, `domain-verification.ts`,
+`email-audit.ts`, `signatures.ts`, `env.ts`, `logger.ts`, `otel.ts`, `tracking-inject.ts` e dois arquivos
+de teste (`email-audit_test.ts`, `signatures_test.ts`).
 
-Função nova **sem** `security-middleware`/`ip-whitelist` fica aberta na internet. Públicas por design
-(documentado no cabeçalho de cada arquivo): `track-pixel`, `track-link`, `track-beacon`,
-`track-document`, `track-standalone-link`, `unsubscribe`, `vote-poll`, `webhook-dispatch`,
-`zapier-webhook`, `get-config`. Qualquer outra que não valide autorização é bug.
+### Como o IP whitelist é aplicado (dois wrappers, não um)
+
+`_shared/security-middleware.ts` exporta dois wrappers e **22 das 52 funções usam `protectedHandler`**,
+que é quem chama `validateIPAccess`:
+
+| Wrapper            | Aplica IP whitelist | Uso                                                     |
+| ------------------ | ------------------- | ------------------------------------------------------- |
+| `protectedHandler` | sim                 | funções de usuário final e administrativas (22 funções) |
+| `publicHandler`    | não                 | tracking, unsubscribe, webhook de entrada (11 funções)  |
+
+`validateIPAccess` **só bloqueia requisição anônima**: se o header `Authorization` trouxer um Bearer
+token, ela deixa passar e a checagem de JWT/role acontece dentro da função. Isso é intencional — a
+whitelist padrão é `127.0.0.1`/`::1`, e aplicá-la a todo request derrubaria o dashboard para qualquer
+usuário real (ver o comentário em `ip-whitelist.ts`).
+
+As demais 19 funções não usam os wrappers porque têm autorização própria e mais forte: `admin-rpc`
+(JWT + `has_role`), `mcp-query`, `dsar-export`, `refresh-stats`, `gmail-auth`, `get-tracking-history`,
+`generate-followup`, `suggest-subject`, `send-slack-notification` (JWT via `auth.getUser`),
+`webhook-sequences` (`SEQUENCE_WEBHOOK_SECRET`), e as de cron (`verifyCronRequest`: `alert-dispatcher`,
+`ab-test-dispatch`, `process-sequences`, `process-scheduled-reports`, `webhook-retry-worker`,
+`cold-archive-verifier`).
+
+**Variável de ambiente:** o código lê **`ALLOWED_IPS`** (`ip-whitelist.ts:25`), não `WHITELISTED_IPS`.
+Configurar o nome errado no painel não tem efeito nenhum — a lista cai no default só-loopback.
+
+Função nova **sem** `security-middleware`/`ip-whitelist` e sem uma dessas checagens próprias fica aberta
+na internet. Públicas por design (documentado no cabeçalho de cada arquivo): `track-pixel`, `track-link`,
+`track-beacon`, `track-document`, `track-standalone-link`, `unsubscribe`, `vote-poll`, `webhook-dispatch`,
+`zapier-webhook`, `get-config`.
 
 Funções com `service_role` que **precisam** de checagem de papel: `admin-rpc` (valida JWT + `has_role`
 antes de chamar `admin_*`), `mcp-query`, `refresh-stats`, `ab-test-dispatch` (cron), `process-sequences`,

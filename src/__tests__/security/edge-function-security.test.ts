@@ -104,7 +104,7 @@ describe('Edge Function Security', () => {
     const SECURITY_HEADERS = {
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
-      'X-XSS-Protection': '1; mode=block',
+      'X-XSS-Protection': '0',
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'Content-Security-Policy': "default-src 'none'",
     };

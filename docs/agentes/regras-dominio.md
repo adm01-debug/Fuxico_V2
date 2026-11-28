@@ -18,13 +18,13 @@ Rotas (router inline em `src/App.tsx`): públicas `/`, `/auth`, `/pricing`, `/pr
 
 ## Captura de eventos — quatro caminhos, não um
 
-| Caminho | Edge | Tabelas |
-|---|---|---|
-| Pixel invisível (abertura) | `track-pixel` | `tracked_emails` → `tracking_events` |
-| Link reescrito (clique) | `track-link` | `tracked_links` → `link_click_events` |
-| Link avulso | `track-standalone-link` | `standalone_tracked_links` → `link_click_events` |
-| Beacon de abertura | `track-beacon` | `tracking_events` |
-| Documento | `track-document` | `tracked_documents` → `document_events` |
+| Caminho                    | Edge                    | Tabelas                                          |
+| -------------------------- | ----------------------- | ------------------------------------------------ |
+| Pixel invisível (abertura) | `track-pixel`           | `tracked_emails` → `tracking_events`             |
+| Link reescrito (clique)    | `track-link`            | `tracked_links` → `link_click_events`            |
+| Link avulso                | `track-standalone-link` | `standalone_tracked_links` → `link_click_events` |
+| Beacon de abertura         | `track-beacon`          | `tracking_events`                                |
+| Documento                  | `track-document`        | `tracked_documents` → `document_events`          |
 
 Três regras que não estão óbvias no código:
 
@@ -70,11 +70,13 @@ query — confira a MV antes de mexer em SQL.
 - Eventos: `security_events` (particionada) alimenta `alert-dispatcher`, que grava `alert_dispatch_log`.
   Canais declarados em `observability/alerts.yml` (Slack e PagerDuty); **nada no código dispara
   PagerDuty** — o YAML é declarativo.
-- `WHITELISTED_IPS` + `supabase/functions/_shared/ip-whitelist.ts` restringem edges; `SECURITY.md`
-  declara rate limits (público 1000 rpm / autenticado 100 rpm / admin 200 rpm). São declarações do
-  documento: **NÃO VERIFICADO** em runtime.
-- `SECURITY.md:55` declara `X-XSS-Protection: 1; mode=block` e `nginx.conf:17` manda
-  `X-XSS-Protection "0"`. Divergência documento × config — não "corrija" um lado sem decidir os dois.
+- `ALLOWED_IPS` + `supabase/functions/_shared/ip-whitelist.ts` restringem edges — **só tráfego anônimo**
+  (Bearer token passa direto para a checagem de JWT/role da função). Aplicado por `protectedHandler` em
+  22 das 52 funções; as outras 19 validam autorização próprias (JWT, `SEQUENCE_WEBHOOK_SECRET` ou
+  `verifyCronRequest`). O nome da variável é `ALLOWED_IPS`, **não** `WHITELISTED_IPS`.
+- `SECURITY.md` declarava `X-XSS-Protection: 1; mode=block` enquanto `nginx.conf:17` manda `0`. Unificado
+  em **`0`**: o filtro XSS legado cria vulnerabilidades e é ignorado pelos navegadores atuais; a proteção
+  real é a CSP.
 
 ## Integrações de saída
 
