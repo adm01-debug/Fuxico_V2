@@ -6147,7 +6147,7 @@ export type Database = {
       record_login_attempt: {
         Args: {
           _email: string;
-          _ip_address: string;
+          _ip_address?: string;
           _metadata?: Json;
           _success?: boolean;
           _user_agent?: string;

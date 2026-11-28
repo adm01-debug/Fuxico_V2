@@ -7,6 +7,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/use-auth';
 import { log } from '@/lib/logger';
 
@@ -88,7 +89,7 @@ export function useSavedFilters(entityType: string) {
           user_id: user.id,
           entity_type: entityType,
           name: input.name.trim(),
-          filters: input.filters,
+          filters: input.filters as Json,
           is_default: input.is_default ?? false,
         })
         .select(SAVED_FILTERS_COLUMNS)
@@ -109,10 +110,10 @@ export function useSavedFilters(entityType: string) {
   const updateMutation = useMutation({
     mutationFn: async (input: UpdateFilterInput): Promise<SavedFilter> => {
       const { id, ...changes } = input;
-      const payload: { name?: string; filters?: Record<string, unknown>; is_default?: boolean } =
+      const payload: { name?: string; filters?: Json; is_default?: boolean } =
         {};
       if (changes.name !== undefined) payload.name = changes.name.trim();
-      if (changes.filters !== undefined) payload.filters = changes.filters;
+      if (changes.filters !== undefined) payload.filters = changes.filters as Json;
       if (changes.is_default !== undefined) payload.is_default = changes.is_default;
 
       const { data, error } = await supabase

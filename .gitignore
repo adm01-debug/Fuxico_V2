@@ -57,3 +57,6 @@ graphify-out/
 
 # Worktrees isolados de agentes (Agent tool, isolation: worktree) — efêmeros, nunca versionar
 .claude/worktrees/
+
+# TypeScript incremental build info
+*.tsbuildinfo

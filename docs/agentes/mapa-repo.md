@@ -24,19 +24,19 @@ como apresentação, não como inventário.
 | Onde                                                        | O que tem                                                                                                                                                                                         |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/`                                                      | front Vite + React + TS. `App.tsx` tem o router inline (não há `router.tsx`)                                                                                                                      |
-| `src/components/` (168 arq.)                                | UI: `admin/`, `auth/`, `dashboard/`, `landing/`, `navigation/`, `onboarding/`, `ui/` (primitivos shadcn)                                                                                          |
-| `src/pages/` (22)                                           | 18 páginas de rota + `permissions/`                                                                                                                                                               |
-| `src/features/` (25)                                        | módulos por domínio: `audit/`, `crm/`, `security/`, `sequences/`, `tracking/`                                                                                                                     |
-| `src/hooks/` (50)                                           | hooks de dados/UI `use-*.ts` + barrel `index.ts`                                                                                                                                                  |
-| `src/lib/` (15)                                             | `admin-rpc.ts`, `auth-guards.ts`, `mfa-state-machine.ts`, `logger.ts`, `otel.ts`, `sentry.ts`, `upstash-cache.ts`, `theme.tsx`, `web-vitals.ts`, `secure-random.ts`, `br-formats.ts`, `utils.ts`… |
+| `src/components/` (182 arq.)                                | UI: `admin/`, `auth/`, `dashboard/`, `landing/`, `navigation/`, `onboarding/`, `ui/` (primitivos shadcn)                                                                                          |
+| `src/pages/` (23)                                           | 18 páginas de rota + `permissions/`                                                                                                                                                               |
+| `src/features/` (7)                                        | módulos por domínio: `audit/`, `crm/`, `polls/`, `security/`, `sequences/`, `signatures/`, `tracking/`                                                                                                                     |
+| `src/hooks/` (56)                                           | hooks de dados/UI `use-*.ts` + barrel `index.ts`                                                                                                                                                  |
+| `src/lib/` (16)                                             | `admin-rpc.ts`, `auth-guards.ts`, `mfa-state-machine.ts`, `logger.ts`, `otel.ts`, `sentry.ts`, `upstash-cache.ts`, `theme.tsx`, `web-vitals.ts`, `secure-random.ts`, `br-formats.ts`, `utils.ts`… |
 | `src/contexts/`                                             | `AuthContext.tsx`, `AccessibilityContext.tsx` (+ os `*-context.ts` com o contexto puro)                                                                                                           |
 | `src/integrations/`                                         | `supabase/{client.ts, types.ts (gerado), previewAuthStorage.ts}` e `lovable/index.ts`                                                                                                             |
 | `src/schemas/`                                              | Zod: `security.ts`, `tracking.ts`                                                                                                                                                                 |
 | `src/i18n/`                                                 | `i18next` + locales `pt-BR`, `en`, `es`                                                                                                                                                           |
-| `src/__tests__/` (72)                                       | suíte Vitest **centralizada**: `business/`(26), `hooks/`(14), `security/`(10), `design/`(10), `lib/`(7), `services/`(2), `components/`(2), `features/`(1)                                         |
+| `src/__tests__/` (83)                                       | suíte Vitest **centralizada**: `business/`(26), `hooks/`(21), `security/`(10), `design/`(10), `lib/`(9), `components/`(4), `services/`(2), `features/`(1)                                         |
 | `src/test/`                                                 | `setup.ts` + `mocks/{supabase,react-query}.ts`                                                                                                                                                    |
-| `supabase/functions/`                                       | 52 edge functions Deno + `_shared/` (14 módulos: segurança, CORS, rate limit, Zod, sanitizers, OTel)                                                                                              |
-| `supabase/migrations/`                                      | 209 `.sql` (a maioria `<timestamp>_<uuid>` herdada do Lovable)                                                                                                                                    |
+| `supabase/functions/`                                       | 52 edge functions Deno + `_shared/` (20 módulos: segurança, CORS, rate limit, Zod, sanitizers, OTel)                                                                                              |
+| `supabase/migrations/`                                      | 229 `.sql` (a maioria `<timestamp>_<uuid>` herdada do Lovable)                                                                                                                                    |
 | `supabase/tests/rls/`                                       | 9 testes pgTAP de RLS/RPC — nenhum workflow os roda                                                                                                                                               |
 | `e2e/`                                                      | 5 specs Playwright (`auth.setup.ts`, `accessibility`, `critical-flows`, `dashboard`, `visual`)                                                                                                    |
 | `chrome-extension/`                                         | extensão MV3 do Gmail, JS puro, sem build — ver `docs/agentes/extensao-chrome.md`                                                                                                                 |
@@ -59,22 +59,19 @@ vários saltos de versão major (confirmado por auditoria de diff entre os dois 
 `bundle-size.yml` roda `bun install --frozen-lockfile` e constrói com esses pacotes defasados — os
 resultados de tamanho de bundle não refletem o estado real de `package.json`.
 
-**Tailwind v4 parcialmente quebrado:** `@tailwindcss/postcss` foi adicionado ao `package.json` e ao
-`postcss.config.js` para resolver o erro de plugin PostCSS, mas `npm run build` **e `npm run dev`**
-continuam falhando com HTTP 500 porque `tailwind.config.ts` usa a API de configuração JS do v3
-(`theme.extend.colors`, plugins) que o engine v4 não lê. A migração real requer substituir
-`tailwind.config.ts` + as diretivas `@tailwind base/components/utilities` em `src/index.css` pela
-sintaxe CSS-first do v4 (`@import "tailwindcss";` + `@theme {}`) — trabalho com impacto visual que
-precisa de QA e é item de **chame o dono**.
+**Tailwind está no v3 e funciona:** `tailwindcss@^3.4.17`, `postcss.config.js` registra o plugin
+`tailwindcss` (não `@tailwindcss/postcss`) e `src/index.css` usa `@tailwind base/components/utilities`.
+`npm run build` conclui com exit 0. A migração para o v4 continua **não feita** por decisão consciente
+(mudança visual ampla, exige QA) — se alguém for fazer, tem de trocar `tailwind.config.ts` e as
+diretivas por `@import "tailwindcss";` + `@theme {}` na mesma PR.
 
 - unit só do que você tocou: `npx vitest run <caminho>` (include do Vitest:
   `src/**/*.{test,spec}.{ts,tsx}`, env jsdom, setup `src/test/setup.ts`);
-- typecheck: **use sempre `npx tsc --noEmit -p tsconfig.app.json`** (`strict: true`,
-  `strictNullChecks: true`). `npm run typecheck` (`tsc --noEmit` sem `-p`) é **no-op silencioso**:
-  `tsconfig.json` raiz tem `"files": []` e só `"references"`, então o compilador verifica zero arquivos
-  e sai com código 0 qualquer que seja o estado do código. Há **84 erros de TS pré-existentes** em
-  `tsconfig.app.json` que esse atalho esconde — verificados com `typescript@5.9.3`, todos anteriores às
-  correções desta sessão e não relacionados ao downgrade de versão;
+- typecheck: `npm run typecheck` já aponta para `tsc --noEmit -p tsconfig.app.json` (`strict: true`,
+  `strictNullChecks: true`) e **verifica de verdade** — o projeto está com **zero erros de TS**. Não
+  volte para `tsc --noEmit` puro: `tsconfig.json` raiz tem `"files": []` e só `"references"`, então o
+  compilador verificaria zero arquivos e sairia com código 0 qualquer que fosse o estado do código
+  (foi assim que ~97 erros passaram despercebidos até nov/2026);
 - lint dos arquivos tocados: `npx eslint <arquivos>`; formato: `npm run format:check`;
 - E2E: `npm run test:e2e` **não coleta nada hoje** — `playwright.config.ts:16` tem
   `testDir: './e2e/tests'` e essa pasta não existe; as specs estão em `e2e/`. Rodar qualquer config

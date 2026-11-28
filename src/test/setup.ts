@@ -1,4 +1,7 @@
-import '@testing-library/jest-dom';
+// jest-dom v7: o entry `/vitest` é o que registra os matchers E os tipos do
+// `expect` do Vitest — sem ele os 16 erros de `toBeInTheDocument`/`toHaveAttribute`
+// aparecem no typecheck.
+import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 
 // Mock matchMedia

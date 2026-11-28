@@ -121,7 +121,9 @@ export function useTestWebhook() {
           throw new Error('Localhost URLs are not allowed');
         }
       } catch (e) {
-        if (e instanceof TypeError) throw new Error('Invalid URL format', { cause: e });
+        if (e instanceof TypeError) {
+          throw Object.assign(new TypeError(`Invalid URL format: ${e.message}`), { cause: e });
+        }
         throw e;
       }
 
@@ -253,7 +255,7 @@ export function useReplayFailedWebhooks() {
         _limit: limit,
       });
       if (error) throw new Error(error.message);
-      return data as ReplayFailedWebhooksResult;
+      return data as unknown as ReplayFailedWebhooksResult;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['webhook-logs'] });

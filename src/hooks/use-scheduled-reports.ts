@@ -126,7 +126,7 @@ export function useScheduledReports() {
       // SECURITY: Verify ownership with user_id filter
       const { data, error } = await supabase
         .from('scheduled_reports')
-        .update(update)
+        .update(update as never)
         .eq('id', id)
         .eq('user_id', requireUserId(user))
         .select()

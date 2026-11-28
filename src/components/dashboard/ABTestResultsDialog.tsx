@@ -143,7 +143,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                   background: 'hsl(var(--card))',
                   border: '1px solid hsl(var(--border))',
                 }}
-                formatter={(v: number) => `${v.toFixed(2)}%`}
+                formatter={(v) => `${Number(v).toFixed(2)}%`}
               />
               <Legend />
               <Bar dataKey="A" fill="hsl(var(--primary))" name="Variante A" radius={[4, 4, 0, 0]} />

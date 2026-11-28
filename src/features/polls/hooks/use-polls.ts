@@ -131,7 +131,7 @@ export function usePollVotes(pollId: string | null) {
       const { data, error } = await supabase
         .from('poll_votes')
         .select('id, poll_id, option_id, voter_name, voter_email, created_at')
-        .eq('poll_id', pollId)
+        .eq('poll_id', pollId as string)
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;

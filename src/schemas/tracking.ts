@@ -11,7 +11,7 @@ export const emailAuditLogSchema = z.object({
   timestamp: z.string().datetime(),
   is_external: z.boolean(),
   external_domain: z.string().nullable(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   created_at: z.string().datetime(),
 });
 
@@ -26,7 +26,7 @@ export const fraudAlertSchema = z.object({
   is_resolved: z.boolean(),
   resolved_by: z.string().uuid().nullable(),
   resolved_at: z.string().datetime().nullable(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   created_at: z.string().datetime(),
 });
 

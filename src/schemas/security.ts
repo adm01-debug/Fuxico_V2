@@ -8,7 +8,7 @@ export const securityEventSchema = z.object({
   description: z.string(),
   ip_address: z.string().nullable(),
   user_agent: z.string().nullable(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   created_at: z.string().datetime(),
 });
 
