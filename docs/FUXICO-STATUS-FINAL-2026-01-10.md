@@ -6,19 +6,19 @@
 
 ## Placar de contagens
 
-| Item | Declarado (jan/2026) | Medido (28/11/2026) |
-| --- | --- | --- |
-| Total de arquivos | 864 | **939** rastreados pelo git |
-| Edge Functions | 35 | **52** |
-| `types.ts` nas edges | **28** "todos existem" | **0**. Nao existe nenhum `types.ts` em `supabase/functions` |
-| Validacao Zod nas edges | 36 (103%) | **21 arquivos** importam Zod/`_shared/schemas` |
-| Hooks customizados | 55 | **56** |
-| Componentes dashboard | 69 | **57** |
-| Testes `.ts` | 180 | **74** |
-| Testes `.tsx` | 69 | **12** |
-| Migrations SQL | 58 | **229** |
-| Workflows CI/CD | 9 | **12** |
-| Documentacao | 30 | **53** |
+| Item                    | Declarado (jan/2026)   | Medido (28/11/2026)                                         |
+| ----------------------- | ---------------------- | ----------------------------------------------------------- |
+| Total de arquivos       | 864                    | **939** rastreados pelo git                                 |
+| Edge Functions          | 35                     | **52**                                                      |
+| `types.ts` nas edges    | **28** "todos existem" | **0**. Nao existe nenhum `types.ts` em `supabase/functions` |
+| Validacao Zod nas edges | 36 (103%)              | **21 arquivos** importam Zod/`_shared/schemas`              |
+| Hooks customizados      | 55                     | **56**                                                      |
+| Componentes dashboard   | 69                     | **57**                                                      |
+| Testes `.ts`            | 180                    | **74**                                                      |
+| Testes `.tsx`           | 69                     | **12**                                                      |
+| Migrations SQL          | 58                     | **229**                                                     |
+| Workflows CI/CD         | 9                      | **12**                                                      |
+| Documentacao            | 30                     | **53**                                                      |
 
 ## 1. "28/28 `types.ts` existem" - FALSO
 

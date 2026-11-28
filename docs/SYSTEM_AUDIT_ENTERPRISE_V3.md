@@ -6,46 +6,46 @@
 
 ## Status real
 
-| Metrica declarada | Declarado | Medido em 28/11/2026 |
-| --- | --- | --- |
-| Cobertura de testes | 85% | **10,46%** de linhas (hooks 13,49%, lib 49,78%) |
-| Funcionalidades implementadas | 92% | os modulos citados existem; ver ressalvas abaixo |
-| Edge functions | "40+" | **52** |
-| `protectedHandler` em "todas as funcoes internas" | todas | **22 de 52** |
+| Metrica declarada                                 | Declarado | Medido em 28/11/2026                             |
+| ------------------------------------------------- | --------- | ------------------------------------------------ |
+| Cobertura de testes                               | 85%       | **10,46%** de linhas (hooks 13,49%, lib 49,78%)  |
+| Funcionalidades implementadas                     | 92%       | os modulos citados existem; ver ressalvas abaixo |
+| Edge functions                                    | "40+"     | **52**                                           |
+| `protectedHandler` em "todas as funcoes internas" | todas     | **22 de 52**                                     |
 
 ## Funcionalidades: cada caminho citado foi verificado
 
 Todos os arquivos que o documento cita **existem de verdade**. Diferente dos outros relatorios
 auditados nesta rodada, aqui nao ha arquivo fantasma.
 
-| Funcionalidade | Caminho | Existe |
-| --- | --- | --- |
-| Tracking de Email (Pixel) | `supabase/functions/track-pixel` | sim |
-| Tracking de Links | `supabase/functions/track-link` | sim |
-| Tracking de Documentos | `supabase/functions/track-document` | sim |
-| Tracking Standalone | `supabase/functions/track-standalone-link` | sim |
-| Geo Analytics | `supabase/functions/geo-lookup` | sim |
-| Smart Segmentation | `src/components/dashboard/SmartSegmentationTab.tsx` | sim |
-| IA Subject Optimizer | `supabase/functions/suggest-subject` | sim |
-| AI Insights | `supabase/functions/ai-insights` | sim |
-| Processamento de Sequencias | `supabase/functions/process-sequences` | sim |
-| Follow-up Reminders | `src/__tests__/business/auto-reminder.test.ts` | sim |
-| Trend Prediction | `src/components/dashboard/TrendPredictionTab.tsx` | sim |
-| IP Whitelisting | `supabase/functions/_shared/ip-whitelist.ts` | sim |
-| Audit Log | `supabase/functions/log-security-event` | sim |
-| MFA | `src/pages/MFAVerify.tsx` | sim |
-| Rate Limiting | `supabase/functions/check-rate-limit` | sim |
+| Funcionalidade              | Caminho                                             | Existe |
+| --------------------------- | --------------------------------------------------- | ------ |
+| Tracking de Email (Pixel)   | `supabase/functions/track-pixel`                    | sim    |
+| Tracking de Links           | `supabase/functions/track-link`                     | sim    |
+| Tracking de Documentos      | `supabase/functions/track-document`                 | sim    |
+| Tracking Standalone         | `supabase/functions/track-standalone-link`          | sim    |
+| Geo Analytics               | `supabase/functions/geo-lookup`                     | sim    |
+| Smart Segmentation          | `src/components/dashboard/SmartSegmentationTab.tsx` | sim    |
+| IA Subject Optimizer        | `supabase/functions/suggest-subject`                | sim    |
+| AI Insights                 | `supabase/functions/ai-insights`                    | sim    |
+| Processamento de Sequencias | `supabase/functions/process-sequences`              | sim    |
+| Follow-up Reminders         | `src/__tests__/business/auto-reminder.test.ts`      | sim    |
+| Trend Prediction            | `src/components/dashboard/TrendPredictionTab.tsx`   | sim    |
+| IP Whitelisting             | `supabase/functions/_shared/ip-whitelist.ts`        | sim    |
+| Audit Log                   | `supabase/functions/log-security-event`             | sim    |
+| MFA                         | `src/pages/MFAVerify.tsx`                           | sim    |
+| Rate Limiting               | `supabase/functions/check-rate-limit`               | sim    |
 
 ## Checklist de hardening (secao 5)
 
-| Item | Declarado | Medido |
-| --- | --- | --- |
-| CORS so em dominios autorizados | OK | **OK** desde 28/11/2026 (PR #152). Antes disso 7 edges devolviam `*` |
-| Sem `unsafe-inline` na CSP | OK | **OK**. `security-headers.ts:15` tem CSP sem `unsafe-inline` nem `unsafe-eval` |
-| N+1 em `useCampaigns` | OK | **OK**. `src/hooks/use-campaigns.ts` existe com queries em batch |
-| Testes E2E (Playwright) | em progresso | **OK**. 4 specs: `critical-flows`, `dashboard`, `accessibility`, `visual` (265 linhas no total) |
-| Virtualizacao de tabelas | **nao** | **feito**. `@tanstack/react-virtual` instalado; `EmailTable.tsx:16` usa `useVirtualizer`, com fallback sem virtualizacao para listas de ate 30 itens (`EmailTable.tsx:222`) |
-| Integracao WhatsApp | em progresso | **nao existe**. Nenhum arquivo em `supabase/functions` menciona WhatsApp |
+| Item                            | Declarado    | Medido                                                                                                                                                                      |
+| ------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CORS so em dominios autorizados | OK           | **OK** desde 28/11/2026 (PR #152). Antes disso 7 edges devolviam `*`                                                                                                        |
+| Sem `unsafe-inline` na CSP      | OK           | **OK**. `security-headers.ts:15` tem CSP sem `unsafe-inline` nem `unsafe-eval`                                                                                              |
+| N+1 em `useCampaigns`           | OK           | **OK**. `src/hooks/use-campaigns.ts` existe com queries em batch                                                                                                            |
+| Testes E2E (Playwright)         | em progresso | **OK**. 4 specs: `critical-flows`, `dashboard`, `accessibility`, `visual` (265 linhas no total)                                                                             |
+| Virtualizacao de tabelas        | **nao**      | **feito**. `@tanstack/react-virtual` instalado; `EmailTable.tsx:16` usa `useVirtualizer`, com fallback sem virtualizacao para listas de ate 30 itens (`EmailTable.tsx:222`) |
+| Integracao WhatsApp             | em progresso | **nao existe**. Nenhum arquivo em `supabase/functions` menciona WhatsApp                                                                                                    |
 
 ## Seguranca: o que o documento acertou
 
