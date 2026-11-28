@@ -1919,6 +1919,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Planos v5 e v7 passam a registrar o estado real medido (#151) by @adm01-debug in [#151](https://github.com/adm01-debug/fuxico/pull/151)
 - Update changelog [skip ci] by @github-actions[bot]
+- Update changelog [skip ci] by @github-actions[bot]
+- Auditorias e plano CRUD passam a registrar o estado medido (#153) by @adm01-debug in [#153](https://github.com/adm01-debug/fuxico/pull/153)
 
 ### 🔐 Segurança
 
