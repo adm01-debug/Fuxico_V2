@@ -9,7 +9,7 @@
 
 NavigationHeader, RouteTransitions, useUnsavedChanges, useUrlFilters, **useVirtualList** (`src/hooks/use-virtual-list.ts`, `@tanstack/react-virtual`), OTel W3C, k6 500 RPS, Optimistic Locking, BR utils.
 
-> Correção de 2026-11-28: o item "VirtualTable" **não existe** como componente — o que existe é o hook `useVirtualList`, e **nenhum componente o consome hoje** (0 referências em `src/**/*.tsx`).
+> Correcao de 2026-11-28: nao existe componente chamado "VirtualTable". A virtualizacao e feita com `useVirtualizer` de `@tanstack/react-virtual` dentro de `src/components/dashboard/EmailTable.tsx:215`, e o hook `src/hooks/use-virtual-list.ts` tambem existe (este sim sem consumidor). A tabela de e-mails **e virtualizada**.
 
 ## ✅ Wave 2 (entregue)
 

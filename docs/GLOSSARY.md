@@ -54,12 +54,10 @@ Abertura e clique **não** são gravados em delivery_status. Os eventos ficam na
 tabela de eventos de tracking; delivery_status registra apenas o estado do
 envio.
 
-**Pendência registrada:** as colunas opens e clicks **não existem** em
-nenhuma tabela/view do schema public (medido em 28/11/2026). O hook
-src/hooks/use-email-filters.ts declara sortBy: 'opens' | 'clicks' e, no modo
-de filtragem, compara (email.opens || 0) > 0 — com o campo undefined o
-resultado é sempre "não aberto".
-
-Na prática **isso não afeta a tela hoje**: useEmailFilters não é importado por
-nenhum componente (0 consumidores em src/). É código que existe mas não está
-ligado à UI.
+**Correcao de 28/11/2026:** as colunas `opens` e `clicks` **nao existem** em
+nenhuma tabela/view do schema `public`. Elas sao campos calculados do tipo
+`TrackedEmail` (`src/features/tracking/lib/tracking-api.ts:12`), preenchidos
+pela contagem de eventos em `use-tracking.ts:285-287`. O filtro
+`use-email-filters.ts` existe para comparar com esses valores, e o
+`EmailTable.tsx:212` o consome — **o filtro "Abertos"/"Clicados" funciona
+normalmente**.
