@@ -4,60 +4,62 @@ Ler quando for rodar SQL, criar/aplicar migration, montar Postgres local ou audi
 Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco neste repo é fácil: há **três**
 project refs diferentes no código.
 
-## Qual é o banco — ainda não resolvido
+## Qual é o banco — RESOLVIDO
 
-| ref                        | onde aparece (arquivo:linha)                                                                                                                                                                                                                                                   | o que isso significa                                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| **`xmyvefffgltlrobazrmg`** | `supabase/config.toml:1` (`project_id`)                                                                                                                                                                                                                                        | é o alvo de qualquer comando `supabase` CLI rodado na raiz      |
-| **`blopallcxuotfutblkoe`** | `public/_redirects:6` e `:7` (proxy público de tracking), `.github/workflows/load-test.yml` (fallback de `BASE_URL`), `supabase/functions/mcp-query/index.ts:5` (comentário de deploy), 2 migrations (`20260712205807_358fabe8....sql:4`, `20260723130526_153af818....sql:20`) | é o ref que **recebe tráfego real de pixel/clique** em produção |
-| **`npjfwzzapbtcguoupozd`** | `chrome-extension/config.js:10` (`SUPABASE_URL`) e `:11` (anon key JWT commitada), `index.html:43-44` (`preconnect`/`dns-prefetch`), `SYSTEM_AUDIT.md`                                                                                                                         | é o ref que a **extensão do Gmail** e o preconnect do HTML usam |
+O projeto oficial é **`xmyvefffgltlrobazrmg`** (nome `Fuxico_V2`, status `ACTIVE_HEALTHY`).
 
-O front **não** tem ref hardcoded: `src/integrations/supabase/client.ts:7-8` lê `VITE_SUPABASE_URL` e
-`VITE_SUPABASE_PUBLISHABLE_KEY` do ambiente — ou seja, o banco que o dashboard usa depende das env vars
-do Vercel, que não são legíveis com o token desta sessão (**NÃO VERIFICADO**).
+| Fonte | Ref | Situação |
+| ----- | --- | -------- |
+| `supabase/config.toml:1` | `xmyvefffgltlrobazrmg` | alvo de qualquer comando `supabase` CLI na raiz |
+| `public/_redirects` | `xmyvefffgltlrobazrmg` | proxy público de pixel/clique aponta para o ref oficial |
+| `chrome-extension/config.js:10` | `xmyvefffgltlrobazrmg` | extensão do Gmail |
+| `index.html:51-52` | `xmyvefffgltlrobazrmg` | `preconnect` / `dns-prefetch` |
+| `src/integrations/supabase/client.ts:7-8` | via `VITE_SUPABASE_URL` | o front não tem ref hardcoded |
 
-**Regra:** antes de qualquer SQL, migration ou deploy de edge function, **confirme com o dono qual ref é o
-oficial**. Não deduza pelo `config.toml`: ele não é o ref que atende o tracking em produção.
+**Os dois refs antigos citados neste documento estão mortos.** Verificado por
+`GET /v1/projects/<ref>`: `blopallcxuotfutblkoe` e `npjfwzzapbtcguoupozd` devolvem
+**403** — não pertencem mais à conta. Todo o código já aponta para o ref oficial;
+não há remanescente para migrar.
+
+### Como rodar SQL (o caminho real)
+
+`POST https://api.supabase.com/v1/projects/xmyvefffgltlrobazrmg/database/query`
+com `Authorization: Bearer <SUPABASE_ACCESS_TOKEN>` (token `sbp_...`) e corpo
+`{"query":"..."}`. Responde JSON com as linhas. Foi assim que o estado abaixo foi
+medido nesta sessão.
 
 ## MCP para SQL — não existe para este projeto
 
-Os MCPs Supabase carregados nas sessões atuais são de **outros** projetos:
+Os MCPs Supabase carregados nas sessões são de **outros** projetos
+(`pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln`, `tnnnlkbymytvtqngbbqh`). **Nunca**
+rodar `apply_migration`, `execute_sql` de escrita ou `deploy_edge_function` neles a
+partir deste repo. Use a Management API acima ou o CLI.
 
-| MCP                             | ref                    | papel                     |
-| ------------------------------- | ---------------------- | ------------------------- |
-| `SUPABASE - GESTÃO DE CLIENTES` | `pgxfvjmuubtbowutlide` | CRM de outro sistema      |
-| `SUPABASE - GESTÃO DE PRODUTOS` | `doufsxqlfjyuvxuezpln` | Catálogo de outro sistema |
-| `SUPABASE - ZAPP WEB V2 - MCP`  | `tnnnlkbymytvtqngbbqh` | banco do Zapp Web V2      |
+Existe ainda `supabase/functions/mcp-query/`, um proxy `service_role` para um Worker
+Cloudflare (`MCP_SECRET` nas edges). `scripts/seed-via-mcp.py:11` tem a URL desse
+Worker **com um segmento-segredo em claro no path** — não reutilize em resposta,
+log ou PR.
 
-Verificado nesta sessão por `get_project_url` nos dois primeiros. **Nunca** rodar `apply_migration`,
-`execute_sql` de escrita ou `deploy_edge_function` neles a partir deste repo — nome parecido não é o mesmo
-projeto. Sem MCP do Fuxico, diagnóstico de banco depende do painel do Supabase ou de um MCP novo: peça ao
-dono em vez de improvisar.
+## Estado do schema (medido no banco ao vivo)
 
-Existe ainda um caminho próprio de SQL: a edge function `supabase/functions/mcp-query/` é um proxy
-`service_role` para um Worker Cloudflare (`MCP_SECRET` nas edges). `scripts/seed-via-mcp.py:11` tem a URL
-desse Worker **com um segmento-segredo em claro no path** — não reutilize essa URL em resposta, log ou PR.
+| O que | Valor | Evidência |
+| ----- | ----- | --------- |
+| Tabelas | **136** (inclui partições filhas) | `select tablename from pg_tables where schemaname='public'` |
+| Tabelas sem RLS | **0** | `... and not rowsecurity` retornou 0 linhas |
+| Migrations | **229** `.sql` | `ls supabase/migrations/*.sql \| wc -l` |
+| Testes de RLS | **9** arquivos pgTAP | `supabase/tests/rls/*.test.sql` |
+| Seed oficial | **não existe** (`supabase/seed.sql` ausente) | seeds avulsos em `scripts/seed-*` |
 
-## Estado do schema
+`src/integrations/supabase/types.ts` é **gerado** (`supabase gen types`) pelo
+workflow `supabase-codegen.yml`. Esse workflow **falha todos os dias** (ver
+`docs/agentes/github-ci.md`; correção na PR #146), então os tipos no repo podem
+estar atrasados em relação ao banco.
 
-| O que         | Valor                                                                                                                                                                         | Evidência                                              |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Tabelas       | **132**                                                                                                                                                                       | bloco `Tables` de `src/integrations/supabase/types.ts` |
-| Views         | **7** (`admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_coverage`, `admin_slow_queries`, `admin_table_health`, `email_stats_mv`, `tracking_events_monthly_agg`) | bloco `Views` do mesmo arquivo                         |
-| Funções       | **123**                                                                                                                                                                       | bloco `Functions` do mesmo arquivo                     |
-| Migrations    | **229** `.sql`                                                                                                                                                                | `ls supabase/migrations/*.sql \| wc -l`                |
-| Testes de RLS | **9** arquivos pgTAP                                                                                                                                                          | `supabase/tests/rls/*.test.sql`                        |
-| Seed oficial  | **não existe** (`supabase/seed.sql` ausente)                                                                                                                                  | seeds avulsos em `scripts/seed-*`                      |
-
-`src/integrations/supabase/types.ts` é **gerado** (`supabase gen types`) pelo workflow
-`supabase-codegen.yml` — não edite à mão. Esse workflow **falha todos os dias** (ver
-`docs/agentes/github-ci.md`), então os tipos no repo podem estar atrasados em relação ao banco.
-
-Tabelas particionadas aparecem com sufixo `_default` nos tipos (`audit_logs_default`,
+Tabelas particionadas aparecem com sufixo `_default` (`audit_logs_default`,
 `login_attempts_default`, `rate_limit_logs_default`, `security_events_default`,
-`tracking_events_default`) — a partição `_default` é parte do schema, não tabela órfã. Há cobertura de RLS
-específica para partições em `supabase/tests/rls/partition-rls-coverage.test.sql`.
-
+`tracking_events_default`, `webhook_logs_default`) — a partição `_default` é parte
+do schema, não tabela órfã. Há cobertura de RLS específica para partições em
+`supabase/tests/rls/partition-rls-coverage.test.sql`.
 ## Regras de migration
 
 1. **Ordem obrigatória: arquivo → PR → merge em `main` → deploy do código → apply.** Nunca DDL a partir

@@ -88,18 +88,31 @@
 
 | Métrica | Antes | Depois |
 |---------|-------|--------|
-| IP Whitelist | 0% | 100% |
+| IP Whitelist | 0% | 100% (via `_shared/security-middleware.ts`) |
 | Testes Componentes | 80 | 94 |
 | Testes Pages | 1 | 5 |
 | Scripts package.json | 8 | 15 |
 | Integrações App.tsx | 1/4 | 4/4 |
 | Acessibilidade | Parcial | Completo |
 
+> **Correção de medição (aplicada depois).** A linha "Testes Pages 1 -> 5" não se
+> confirma no repositório: dos 20 arquivos em `src/pages/`, apenas **3** eram
+> importados por algum teste (e isso só passou a valer quando
+> `src/__tests__/pages/public-pages.test.tsx` foi criado — NotFound, Privacy e
+> Pricing). O `pages.test.tsx` citado como "1" testa `PrivateRoute` e
+> `ErrorBoundary`, não uma page. As 17 pages restantes seguem sem teste de page.
+>
+> Hoje: **85 arquivos / 1497 testes**, 52 edges, 229 migrations, 16 scripts no
+> `package.json`.
+
 ---
 
 ## 🔗 REPOSITÓRIO
 
-https://github.com/adm01-debug/fuxico
+https://github.com/adm01-debug/Fuxico_V2
+
+> O documento original apontava `https://github.com/adm01-debug/fuxico`, que não é
+> o repositório deste projeto.
 
 ---
 
