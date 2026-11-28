@@ -3,7 +3,7 @@
 ## Base URL
 
 ```
-https://[PROJECT_ID].supabase.co/functions/v1
+https://xmyvefffgltlrobazrmg.supabase.co/functions/v1
 ```
 
 ## Authentication
@@ -23,6 +23,7 @@ POST /create-tracking
 ```
 
 **Request Body:**
+
 ```json
 {
   "recipientEmail": "user@example.com",
@@ -33,11 +34,12 @@ POST /create-tracking
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
   "trackingId": "abc123",
-  "pixelUrl": "https://.../track-pixel?t=abc123",
+  "pixelUrl": "https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/track-pixel?t=abc123",
   "links": []
 }
 ```
@@ -49,12 +51,14 @@ GET /get-tracking-stats?limit=100&offset=0
 ```
 
 **Query Parameters:**
+
 - `limit` (optional): 1-500, default 100
 - `offset` (optional): default 0
 - `cursor` (optional): ISO datetime for pagination
 - `status` (optional): all|opened|clicked|bounced
 
 **Response:**
+
 ```json
 {
   "emails": [...],
@@ -85,22 +89,22 @@ Records click event and redirects to original URL.
 
 ## Rate Limits
 
-| Endpoint | Limit |
-|----------|-------|
-| create-tracking | 100/min |
-| get-tracking-stats | 60/min |
-| track-pixel | 200/min |
-| track-link | 100/min |
+| Endpoint           | Limit   |
+| ------------------ | ------- |
+| create-tracking    | 100/min |
+| get-tracking-stats | 60/min  |
+| track-pixel        | 200/min |
+| track-link         | 100/min |
 
 ## Error Codes
 
-| Code | Description |
-|------|-------------|
-| 400 | Validation error |
-| 401 | Unauthorized |
-| 404 | Resource not found |
-| 429 | Rate limit exceeded |
-| 500 | Internal server error |
+| Code | Description           |
+| ---- | --------------------- |
+| 400  | Validation error      |
+| 401  | Unauthorized          |
+| 404  | Resource not found    |
+| 429  | Rate limit exceeded   |
+| 500  | Internal server error |
 
 ## Webhooks
 
