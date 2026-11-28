@@ -784,36 +784,36 @@ USING (auth.uid() = user_id);
 
 ### Essencial
 
-- [ ] Estrutura de pastas padrão
-- [ ] Supabase client configurado
-- [ ] AuthContext implementado
-- [ ] ProtectedRoute configurado
-- [ ] Tema (dark/light) configurado
-- [ ] Toast notifications (Sonner)
-- [ ] React Query provider
+- [x] Estrutura de pastas padrão (`src/components`, `hooks`, `pages`, `lib`)
+- [x] Supabase client configurado (`src/integrations/supabase/client.ts`)
+- [x] AuthContext implementado (`src/contexts/AuthContext.tsx`)
+- [x] Rotas protegidas configuradas — o componente se chama **`PrivateRoute`**, não `ProtectedRoute`, e envolve cada rota privada em `App.tsx`
+- [x] Tema (dark/light) configurado (`src/lib/theme.tsx`, `ThemeProvider` em `App.tsx`)
+- [x] Toast notifications (`sonner` no `package.json`)
+- [x] React Query provider (`QueryClientProvider` em `App.tsx:70`)
 
 ### Backend
 
-- [ ] Edge Functions com Zod validation
-- [ ] Logger estruturado
-- [ ] CORS headers
-- [ ] RLS em todas as tabelas
-- [ ] Funções de banco otimizadas
+- [ ] Edge Functions com Zod validation — **parcial: 20 das 52** importam Zod
+- [x] Logger estruturado (`src/lib/logger.ts`)
+- [x] CORS headers (`supabase/functions/_shared/cors.ts`)
+- [x] RLS em todas as tabelas (136 tabelas base, nenhuma sem RLS)
+- [x] Funções de banco otimizadas (9 colunas com `statistics target` 500, `statement_timeout` em `admin_ops_dashboard`)
 
 ### Frontend
 
-- [ ] shadcn/ui configurado
-- [ ] TailwindCSS customizado
-- [ ] Hooks de dados (React Query)
-- [ ] Hooks utilitários
-- [ ] Componentes reutilizáveis
+- [x] shadcn/ui configurado (`components.json`)
+- [x] TailwindCSS customizado (`tailwind.config.ts`)
+- [x] Hooks de dados (React Query) — 56 hooks em `src/hooks`
+- [x] Hooks utilitários (incluídos nos 56)
+- [x] Componentes reutilizáveis (230 `.tsx`, dos quais 62 em `src/components/ui`)
 
 ### Qualidade
 
-- [ ] Testes unitários (Vitest)
-- [ ] Testes E2E (opcional)
-- [ ] TypeScript strict
-- [ ] ESLint configurado
+- [x] Testes unitários (Vitest) — 86 arquivos `.test.ts(x)`
+- [x] Testes E2E — 5 specs Playwright em `e2e/`
+- [x] TypeScript strict (`tsconfig.app.json`)
+- [x] ESLint configurado (`eslint.config.js`)
 
 ---
 
