@@ -1921,6 +1921,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Auditorias e plano CRUD passam a registrar o estado medido (#153) by @adm01-debug in [#153](https://github.com/adm01-debug/fuxico/pull/153)
+- Update changelog [skip ci] by @github-actions[bot]
 
 ### 🔐 Segurança
 
@@ -1979,6 +1980,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Desacopla deploy das edge functions do deploy do front (#123) by @adm01-debug in [#123](https://github.com/adm01-debug/fuxico/pull/123)
 - Elimina vulnerabilidades high/low via overrides (#144) by @adm01-debug in [#144](https://github.com/adm01-debug/fuxico/pull/144)
 - Alinhar docs e header XSS com o codigo real (#147) by @adm01-debug in [#147](https://github.com/adm01-debug/fuxico/pull/147)
+- Prettier nos docs da auditoria e limites de upload no storage (#155) by @adm01-debug in [#155](https://github.com/adm01-debug/fuxico/pull/155)
 
 ### 🧪 Testes
 
