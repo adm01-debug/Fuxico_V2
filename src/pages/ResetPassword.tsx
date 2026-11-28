@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import { PASSWORD_MIN_LENGTH, passwordPolicySchema } from '@/schemas/password';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,15 +15,7 @@ import {
 } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { Lock, Eye, EyeOff, Loader2, CheckCircle, AlertTriangle } from 'lucide-react';
-import { z } from 'zod';
-
-const passwordSchema = z
-  .string()
-  .min(8, 'Senha deve ter no mínimo 8 caracteres')
-  .regex(/[A-Z]/, 'Senha deve ter pelo menos uma letra maiúscula')
-  .regex(/[a-z]/, 'Senha deve ter pelo menos uma letra minúscula')
-  .regex(/\d/, 'Senha deve ter pelo menos um número')
-  .regex(/[^A-Za-z\d]/, 'Senha deve ter pelo menos um caractere especial');
+const passwordSchema = passwordPolicySchema;
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
@@ -253,7 +246,7 @@ export default function ResetPassword() {
               <p>A senha deve conter:</p>
               <ul className="list-inside list-disc space-y-0.5">
                 <li className={password.length >= 8 ? 'text-green-600' : ''}>
-                  Mínimo 8 caracteres
+                  Mínimo {PASSWORD_MIN_LENGTH} caracteres
                 </li>
                 <li className={/[A-Z]/.test(password) ? 'text-green-600' : ''}>
                   Uma letra maiúscula

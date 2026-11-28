@@ -3,6 +3,7 @@ import { useMemo, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Check, X, Loader2, AlertTriangle } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { PASSWORD_MIN_LENGTH, passwordRequirements } from '@/schemas/password';
 
 interface PasswordStrengthIndicatorProps {
   password: string;
@@ -16,13 +17,7 @@ interface PasswordRequirement {
   test: (password: string) => boolean;
 }
 
-const requirements: PasswordRequirement[] = [
-  { label: 'Mínimo 8 caracteres', test: (p) => p.length >= 8 },
-  { label: 'Letra maiúscula', test: (p) => /[A-Z]/.test(p) },
-  { label: 'Letra minúscula', test: (p) => /[a-z]/.test(p) },
-  { label: 'Número', test: (p) => /\d/.test(p) },
-  { label: 'Caractere especial (!@#$%^&*)', test: (p) => /[!@#$%^&*(),.?":{}|<>]/.test(p) },
-];
+const requirements: PasswordRequirement[] = passwordRequirements;
 
 const strengthConfig = {
   0: { label: 'Muito fraca', color: 'bg-destructive', textColor: 'text-destructive' },
@@ -105,7 +100,7 @@ export function PasswordStrengthIndicator({
 
   // Check for breached passwords with debounce
   useEffect(() => {
-    if (!password || password.length < 8) {
+    if (!password || password.length < PASSWORD_MIN_LENGTH) {
       setIsBreached(null);
       onBreachCheck?.(null);
       return;
@@ -245,7 +240,7 @@ export function PasswordStrengthIndicator({
                   ),
                 ],
                 [
-                  password.length >= 8,
+                  password.length >= PASSWORD_MIN_LENGTH,
                   () => (
                     <>
                       <Loader2 className="h-3 w-3 flex-shrink-0" />
