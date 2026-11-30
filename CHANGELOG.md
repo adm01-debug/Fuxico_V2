@@ -1922,6 +1922,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Auditorias e plano CRUD passam a registrar o estado medido (#153) by @adm01-debug in [#153](https://github.com/adm01-debug/fuxico/pull/153)
 - Update changelog [skip ci] by @github-actions[bot]
+- Update changelog [skip ci] by @github-actions[bot]
+- **agentes**: Worktree só em ~/projetos/_worktrees e regra de onde fica o código (#157) by @adm01-debug in [#157](https://github.com/adm01-debug/fuxico/pull/157)
 
 ### 🔐 Segurança
 
