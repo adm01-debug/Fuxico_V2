@@ -80,7 +80,7 @@
     "input-otp": "^1.5.0",
     "jsdom": "^25.0.0",
     "jspdf": "^4.2.1",
-    "jspdf-autotable": "^5.0.8",
+    "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.50.0",
     "papaparse": "^5.7.0",
     "react": "^19.3.1",
