@@ -240,7 +240,13 @@ jobs:
           name: dist
           path: dist
 
+      # Nao ha secret VERCEL_TOKEN no repo: a integracao nativa GitHub x Vercel
+      # publica o front em producao. Sem `continue-on-error` o step falhava com
+      # `##[error] Input required and not supplied: vercel-token`, o job seguinte
+      # era pulado e o job inteiro era reportado `success` — verde sem health
+      # check nenhum. Mesmo tratamento do deploy.yml.
       - name: Deploy to Vercel
+        continue-on-error: true
         uses: amondnet/vercel-action@v42
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -252,5 +258,5 @@ jobs:
       - name: Verify deployment health
         run: |
           sleep 10
-          curl -sf https://fuxico.app/health || echo "Health check pending - verify manually"
+          curl -sf https://fuxico-v2.vercel.app/  || echo "Health check pending - verify manually"
         continue-on-error: true
