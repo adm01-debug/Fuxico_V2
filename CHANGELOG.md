@@ -1299,6 +1299,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Add English translations by @adm01-debug
 - Add Spanish translations by @adm01-debug
 
+### Infra
+
+- Passa --yes no deploy das edge functions (#142) by @adm01-debug in [#142](https://github.com/adm01-debug/fuxico/pull/142)
+
 ### Merge
 
 - Master para main by @adm01-debug
@@ -1926,6 +1930,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - **agentes**: Worktree só em ~/projetos/_worktrees e regra de onde fica o código (#157) by @adm01-debug in [#157](https://github.com/adm01-debug/fuxico/pull/157)
+- Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 
