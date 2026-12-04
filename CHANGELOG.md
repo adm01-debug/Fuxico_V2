@@ -1302,6 +1302,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Infra
 
 - Passa --yes no deploy das edge functions (#142) by @adm01-debug in [#142](https://github.com/adm01-debug/fuxico/pull/142)
+- CI deixa de reportar verde com deploy quebrado (#148) by @adm01-debug in [#148](https://github.com/adm01-debug/fuxico/pull/148)
+- Corrige secret vazio no codegen de tipos do Supabase (#146) by @adm01-debug in [#146](https://github.com/adm01-debug/fuxico/pull/146)
 
 ### Merge
 
@@ -1930,6 +1932,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - **agentes**: Worktree só em ~/projetos/_worktrees e regra de onde fica o código (#157) by @adm01-debug in [#157](https://github.com/adm01-debug/fuxico/pull/157)
+- Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
