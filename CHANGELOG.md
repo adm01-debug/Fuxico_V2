@@ -1846,6 +1846,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Fecha CORS wildcard em 7 edge functions expostas (#152) by @adm01-debug in [#152](https://github.com/adm01-debug/fuxico/pull/152)
 - **deps**: Cross-spawn 7.1.2 fecha vulnerabilidade crítica (#168) by @adm01-debug in [#168](https://github.com/adm01-debug/fuxico/pull/168)
 - **deps**: Cross-spawn 7.1.2 também no bun.lock (#169) by @adm01-debug in [#169](https://github.com/adm01-debug/fuxico/pull/169)
+- Consolida as duas constraints duplicadas de delivery_status (#156) by @adm01-debug in [#156](https://github.com/adm01-debug/fuxico/pull/156)
 
 ### 📚 Documentação
 
@@ -1936,6 +1937,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
+- Update changelog [skip ci] by @github-actions[bot]
 
 ### 🔐 Segurança
 
@@ -1995,6 +1997,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Elimina vulnerabilidades high/low via overrides (#144) by @adm01-debug in [#144](https://github.com/adm01-debug/fuxico/pull/144)
 - Alinhar docs e header XSS com o codigo real (#147) by @adm01-debug in [#147](https://github.com/adm01-debug/fuxico/pull/147)
 - Prettier nos docs da auditoria e limites de upload no storage (#155) by @adm01-debug in [#155](https://github.com/adm01-debug/fuxico/pull/155)
+- **types**: Regenerate Supabase types
 
 ### 🧪 Testes
 
