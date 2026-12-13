@@ -100,7 +100,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 
 ## Serviços
 - **Vercel** — ler `docs/agentes/vercel-deploy.md` ao confirmar deploy ou mexer em env/domínio. Projeto
-  `fuxico-v2` (`prj_sqvItwORPVg56sLBTOW3DrUiQmdY`, team `team_QyN41X0q8hrqhW80AwokbFLv`). O deploy real sai
+  `fuxico-v2` (`prj_sqvItwORPVg56sLBTOW3DrUiQmdY`, team `team_RYtxTa2SnebW6ylLtaurvM2K`). O deploy real sai
   pela integração Git do Vercel (checks "Vercel Preview Comments"/"Vercel Agent Review" nas PRs); os jobs
   `deploy` de `ci.yml` e `deploy.yml` usam secrets que **não existem** no repo. Nunca segredo de servidor no
   Vercel; `VITE_*` é público e vai para o bundle.
