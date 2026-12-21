@@ -10,7 +10,6 @@ const benefits = [
     title: 'Detecção de Self-Opens',
     desc: 'Ignora automaticamente quando você mesmo abre o email',
   },
-  { title: 'Integração com CRM', desc: 'Sincronize atividades automaticamente com Bitrix24' },
   { title: 'Auditoria Completa', desc: 'Controle total sobre emails da sua equipe' },
 ];
 

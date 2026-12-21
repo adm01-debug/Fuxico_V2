@@ -12,9 +12,6 @@ verify_jwt = false
 [functions.alert-dispatcher]
 verify_jwt = false
 
-[functions.bitrix24-sync]
-verify_jwt = false
-
 [functions.check-deliverability]
 verify_jwt = false
 

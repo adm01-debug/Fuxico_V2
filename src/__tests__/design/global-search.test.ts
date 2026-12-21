@@ -49,7 +49,6 @@ describe('GlobalSearchDialog - Navigation Items', () => {
     'users',
     'config',
     'integrations',
-    'bitrix',
     'whatsapp',
     'webhooks',
   ];
@@ -130,7 +129,6 @@ describe('GlobalSearchDialog - Keywords', () => {
     'template',
     'auditoria',
     'whatsapp',
-    'bitrix',
     'crm',
     'segmento',
     'bounce',
