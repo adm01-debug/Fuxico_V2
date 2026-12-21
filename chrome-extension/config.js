@@ -57,7 +57,6 @@ const FUXICO_CONFIG = {
     DOCUMENT_TRACKING: true,
     BOUNCE_DETECTION: true,
     EMAIL_AUDIT: true,
-    BITRIX_INTEGRATION: true,
     WEBHOOKS: true,
     GEOLOCATION: false,
   },
@@ -113,7 +112,6 @@ const FUXICO_CONFIG = {
           DOCUMENT_TRACKING: remoteConfig.features.documentTracking ?? this.FEATURES.DOCUMENT_TRACKING,
           BOUNCE_DETECTION: remoteConfig.features.bounceDetection ?? this.FEATURES.BOUNCE_DETECTION,
           EMAIL_AUDIT: remoteConfig.features.emailAudit ?? this.FEATURES.EMAIL_AUDIT,
-          BITRIX_INTEGRATION: remoteConfig.features.bitrixIntegration ?? this.FEATURES.BITRIX_INTEGRATION,
           WEBHOOKS: remoteConfig.features.webhooks ?? this.FEATURES.WEBHOOKS,
           GEOLOCATION: remoteConfig.features.geolocation ?? this.FEATURES.GEOLOCATION,
         };

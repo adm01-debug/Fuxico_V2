@@ -84,7 +84,6 @@ query — confira a MV antes de mexer em SQL.
 
 ## Integrações de saída
 
-`bitrix24-sync` (webhook configurado em Settings → Integrações, guardado em `user_preferences`),
 `zapier-webhook` (entrada, pública por design), `webhook-dispatch` (saída, pública por design) com
 `webhook_configs`, `webhook_logs`, `webhook_idempotency`, `webhook_circuit_state` e
 `webhook-retry-worker` (reprocessa pendentes via `pg_cron`). Há **circuit breaker**

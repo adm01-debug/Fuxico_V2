@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-import { Eye, MousePointerClick, FileText, Building2, Shield, Bell } from 'lucide-react';
+import { Eye, MousePointerClick, FileText, Shield, Bell } from 'lucide-react';
 import { fadeInUp, staggerContainer } from './animations';
 
 const features = [
@@ -25,13 +25,6 @@ const features = [
     description: 'Envie PDFs e documentos com rastreamento de visualização por página',
     gradient: 'from-violet-500 to-purple-600',
     bgGlow: 'bg-violet-500/10',
-  },
-  {
-    icon: Building2,
-    title: 'Integração Bitrix24',
-    description: 'Sincronize automaticamente com seu CRM favorito',
-    gradient: 'from-amber-500 to-orange-600',
-    bgGlow: 'bg-amber-500/10',
   },
   {
     icon: Shield,

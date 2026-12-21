@@ -284,13 +284,6 @@ const NAVIGATION_ITEMS: Array<{
     category: 'Integrações',
   },
   {
-    id: 'bitrix',
-    label: 'Bitrix24',
-    icon: Globe,
-    keywords: ['bitrix', 'crm', 'bitrix24'],
-    category: 'Integrações',
-  },
-  {
     id: 'whatsapp',
     label: 'WhatsApp',
     icon: MessageSquare,

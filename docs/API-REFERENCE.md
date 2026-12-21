@@ -211,22 +211,6 @@ POST /ai-insights
 
 ### Integrations
 
-#### Bitrix24 Sync
-
-```http
-POST /bitrix24-sync
-```
-
-**Request Body:**
-
-```json
-{
-  "action": "sync_contacts|sync_deals|full_sync",
-  "entity_ids": [],
-  "force": false
-}
-```
-
 #### Webhook Dispatch
 
 ```http

@@ -75,7 +75,7 @@ supabase/functions/
 |-----------|---------|------|------------|
 | Tracking | track-pixel, track-link, track-document | Não* | Alto |
 | CRUD | create-tracking, get-tracking-stats | Sim | Médio |
-| Integração | bitrix24-sync, webhook-dispatch | Sim | Baixo |
+| Integração | webhook-dispatch | Sim | Baixo |
 | Utilitários | geo-lookup, health-check | Não | Alto |
 
 *Funções de tracking não requerem auth pois são chamadas por clientes de email

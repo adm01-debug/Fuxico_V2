@@ -54,7 +54,7 @@ Parâmetros de comportamento (também sobrescrevíveis pelo `get-config`):
 | `INTERVALS.TOKEN_REFRESH` | 30 min |
 | `INTERVALS.CONFIG_REFRESH` | 1 h |
 | `DETECTION.SELF_OPEN_THRESHOLD_MS` | 2 min (abertura do próprio remetente não conta) |
-| `FEATURES` | `EMAIL_TRACKING`, `LINK_TRACKING`, `DOCUMENT_TRACKING`, `BOUNCE_DETECTION`, `EMAIL_AUDIT`, `BITRIX_INTEGRATION`, `WEBHOOKS` ligados; **`GEOLOCATION: false`** |
+| `FEATURES` | `EMAIL_TRACKING`, `LINK_TRACKING`, `DOCUMENT_TRACKING`, `BOUNCE_DETECTION`, `EMAIL_AUDIT`, `WEBHOOKS` ligados; **`GEOLOCATION: false`** |
 
 `GEOLOCATION: false` é deliberado no arquivo: a edge `geo-lookup` existe, mas a extensão não a usa.
 Ligar isso é decisão de produto (privacidade), não de implementação.
