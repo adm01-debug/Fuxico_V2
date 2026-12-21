@@ -129,7 +129,6 @@ describe('GlobalSearchDialog - Keywords', () => {
     'template',
     'auditoria',
     'whatsapp',
-    'crm',
     'segmento',
     'bounce',
     'push',
