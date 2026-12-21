@@ -22,7 +22,6 @@ O **FUXICO** é um sistema completo de rastreamento de emails que permite:
 - 📄 **Rastrear documentos** PDF com análise de visualização
 - 📊 **Analytics** detalhados de engajamento
 - 🔔 **Notificações** em tempo real
-- 🔄 **Integração** com Bitrix24 CRM
 
 ### Stack Tecnológico
 
@@ -62,7 +61,7 @@ O **FUXICO** é um sistema completo de rastreamento de emails que permite:
 ┌─────────────────────────────────────────────────────────────────┐
 │                     EDGE FUNCTIONS (Supabase)                    │
 │  ┌────────────────┐  ┌────────────────┐  ┌─────────────────┐   │
-│  │ track-pixel    │  │ create-tracking│  │ bitrix24-sync   │   │
+│  │ track-pixel    │  │ create-tracking│  │ ai-insights     │   │
 │  │ track-link     │  │ get-stats      │  │ webhook-dispatch│   │
 │  │ track-document │  │ geo-lookup     │  │ ...             │   │
 │  └────────────────┘  └────────────────┘  └─────────────────┘   │
@@ -118,9 +117,6 @@ npm run dev
 VITE_SUPABASE_URL=https://xxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJ...
 
-# Bitrix24 (opcional)
-BITRIX24_WEBHOOK_URL=https://xxx.bitrix24.com/rest/xxx/xxx/
-
 # Geolocalização
 IP_GEOLOCATION_API_KEY=xxx
 ```
@@ -135,7 +131,6 @@ IP_GEOLOCATION_API_KEY=xxx
 | `track-link` | GET `/track-link/:id` | Registra clique em link |
 | `create-tracking` | POST `/create-tracking` | Cria novo tracking |
 | `get-tracking-stats` | GET `/get-tracking-stats` | Retorna estatísticas |
-| `bitrix24-sync` | POST `/bitrix24-sync` | Sincroniza com CRM |
 
 ---
 

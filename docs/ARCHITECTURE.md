@@ -38,7 +38,6 @@ Os numeros antigos (5 pages, 13 hooks, 78 componentes) vinham de um snapshot do 
 | `track-pixel`        | Registra abertura de e-mail     | Publica (proposital)      |
 | `track-link`         | Registra clique em link         | Publica                   |
 | `webhook-dispatch`   | Webhooks de saida               | JWT ou secret             |
-| `bitrix24-sync`      | Integracao CRM                  | JWT                       |
 | ...                  | mais 46                         | ver `supabase/functions/` |
 
 **22 das 52** usam `protectedHandler` de `_shared/security-middleware.ts`. As outras 30 usam outro

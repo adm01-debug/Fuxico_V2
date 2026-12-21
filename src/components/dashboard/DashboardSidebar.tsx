@@ -10,7 +10,6 @@ import {
   BarChart3,
   Settings,
   Users,
-  Building2,
   Shield,
   Activity,
   TrendingUp,
@@ -95,7 +94,6 @@ export type TabId =
   | 'audit'
   | 'users'
   | 'config'
-  | 'bitrix'
   | 'webhooks'
   | 'integrations'
   | 'api-keys'
@@ -270,7 +268,6 @@ function useMenuCategories(): MenuCategory[] {
       icon: Plug,
       items: [
         { id: 'integrations', label: 'Slack/Teams', icon: Plug },
-        { id: 'bitrix', label: 'Bitrix24', icon: Building2 },
         { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, badge: 'new' as const },
         { id: 'webhooks', label: 'Webhooks', icon: Webhook },
         { id: 'api-keys', label: 'API & Zapier', icon: KeyRound, badge: 'new' as const },

@@ -86,18 +86,6 @@ export { useScheduledReports } from './use-scheduled-reports';
 // INTEGRATIONS HOOKS
 // =============================================================================
 export {
-  useBitrix24Config,
-  useBitrix24Activities,
-  useBitrix24Contacts,
-  useBitrix24Deals,
-  useSyncContact,
-  useRegisterActivity,
-  useCreateDeal,
-  useSendNotification,
-  useBitrix24Status,
-  useTestBitrix24Connection,
-} from '@/features/crm/hooks/use-bitrix24';
-export {
   useWebhookConfig,
   useWebhookLogs,
   useSaveWebhookConfig,

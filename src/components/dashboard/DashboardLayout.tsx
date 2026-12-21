@@ -37,7 +37,6 @@ const TemplatesTab = lazy(() => import('@/components/dashboard/TemplatesTab'));
 const AuditTab = lazy(() => import('@/pages/AuditLogs'));
 const UserRolesTab = lazy(() => import('@/components/dashboard/UserRolesTab'));
 const AuditConfigTab = lazy(() => import('@/components/dashboard/AuditConfigTab'));
-const BitrixTab = lazy(() => import('@/components/dashboard/BitrixTab'));
 const WebhookTab = lazy(() => import('@/components/dashboard/WebhookTab'));
 const SlackTeamsTab = lazy(() => import('@/components/dashboard/SlackTeamsTab'));
 const LeadScoringTab = lazy(() => import('@/components/dashboard/LeadScoringTab'));
@@ -97,7 +96,6 @@ const TAB_COMPONENTS: Record<TabId, React.LazyExoticComponent<React.ComponentTyp
   audit: AuditTab,
   users: UserRolesTab,
   config: AuditConfigTab,
-  bitrix: BitrixTab,
   webhooks: WebhookTab,
   integrations: SlackTeamsTab,
   trends: TrendPredictionTab,
@@ -137,7 +135,6 @@ const TAB_LABELS: Record<TabId, string> = {
   audit: 'Segurança',
   users: 'Usuários',
   config: 'Configuração',
-  bitrix: 'Bitrix24',
   webhooks: 'Webhooks',
   integrations: 'Slack/Teams',
   trends: 'Tendências',
@@ -182,7 +179,6 @@ const TAB_SKELETON_VARIANTS: Partial<
   audit: 'table',
   users: 'table',
   config: 'form',
-  bitrix: 'form',
   webhooks: 'form',
   integrations: 'form',
   trends: 'chart',

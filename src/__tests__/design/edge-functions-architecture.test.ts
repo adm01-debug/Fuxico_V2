@@ -12,7 +12,6 @@ const functionsDir = path.resolve(__dirname, '../../../supabase/functions');
 describe('Edge Functions - Existence', () => {
   const requiredFunctions = [
     'ai-insights',
-    'bitrix24-sync',
     'check-deliverability',
     'check-rate-limit',
     'cleanup-security-data',

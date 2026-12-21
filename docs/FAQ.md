@@ -25,7 +25,7 @@ A: Detectamos por IP e user-agent do remetente.
 A: Depende do plano. Free: 100/mês, Pro: ilimitado.
 
 **Q: Como integrar com meu CRM?**
-A: Via webhooks ou integração nativa com Bitrix24.
+A: Via webhooks.
 
 **Q: A API tem rate limiting?**
 A: Sim, 100 requests/minuto por usuário.

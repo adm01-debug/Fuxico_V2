@@ -56,7 +56,7 @@ O banco de dados FUXICO possui **136 tabelas base** no schema `public` (mais **3
 
 ### 5. Integrações & CRM
 
-- `bitrix24_config` — configuração Bitrix24
+- `bitrix24_config` — tabela órfã (integração Bitrix24 descomissionada; sem uso no código)
 - `gmail_configurations` — tokens Gmail (extensão)
 - `whatsapp_configs` — provedor WhatsApp
 - `webhook_configs` / `webhook_logs` — webhooks outbound

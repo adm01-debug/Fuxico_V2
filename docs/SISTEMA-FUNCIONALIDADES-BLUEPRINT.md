@@ -101,7 +101,6 @@ chrome-extension/              # Extensão Chrome (opcional)
 | `user_preferences` | Preferências do usuário  | notify_on_open, notify_on_click, sound_enabled, auto_reminder_enabled |
 | `alert_thresholds` | Limites de alerta        | bounce_rate_warning, bounce_rate_critical, low_open_rate              |
 | `webhook_configs`  | Configuração de webhooks | url, events[], is_active, secret                                      |
-| `bitrix24_config`  | Integração Bitrix24      | webhook_url, enabled, auto_sync_contacts                              |
 
 ### Tabelas de Suporte
 
@@ -177,8 +176,7 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 > | Nome antigo no blueprint                           | Edge function real                                   |
 > | -------------------------------------------------- | ---------------------------------------------------- |
 > | `register-bounce`                                  | `report-bounce`                                      |
-> | `sync-crm`, `bitrix24-webhook`                     | `bitrix24-sync`                                      |
-> | `ai-subject-suggestions`                           | `suggest-subject`                                    |
+> > | `ai-subject-suggestions`                           | `suggest-subject`                                    |
 > | `ai-email-analysis`                                | `ai-insights`                                        |
 > | `create-document-tracking`, `generate-tracked-pdf` | `create-watermarked-pdf`, `generate-signed-document` |
 > | `send-email-notification`, `send-notification`     | `send-push-notification`, `send-slack-notification`  |
@@ -218,7 +216,6 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 
 | Function           | Método | Auth   | Descrição                     |
 | ------------------ | ------ | ------ | ----------------------------- |
-| `bitrix24-webhook` | POST   | Secret | Webhook do Bitrix24           |
 | `webhook-dispatch` | POST   | JWT    | Dispara webhooks configurados |
 | `sync-crm`         | POST   | JWT    | Sincroniza com CRM            |
 
@@ -491,7 +488,6 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 
 | Funcionalidade   | Ferramenta/Componente                  |
 | ---------------- | -------------------------------------- |
-| Bitrix24         | `bitrix24_config` + `bitrix24-webhook` |
 | HubSpot          | `crm/hubspot-adapter.ts`               |
 | Salesforce       | `crm/salesforce-adapter.ts`            |
 | Pipedrive        | `crm/pipedrive-adapter.ts`             |
@@ -518,7 +514,6 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 
 | CRM            | Tipo    | Funcionalidades                  |
 | -------------- | ------- | -------------------------------- |
-| **Bitrix24**   | Webhook | Sync contatos, deals, atividades |
 | **HubSpot**    | API     | Sync contatos, deals             |
 | **Salesforce** | API     | Sync leads, oportunidades        |
 | **Pipedrive**  | API     | Sync pessoas, deals              |

@@ -27,7 +27,6 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
         documents: true,
         links: true,
         audit: true,
-        bitrix24: true,
         zapier: true
       },
       limits: {
