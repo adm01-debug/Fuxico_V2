@@ -50,7 +50,7 @@ auditados nesta rodada, aqui nao ha arquivo fantasma.
 ## Seguranca: o que o documento acertou
 
 - **SSRF**: `_shared/url-validator.ts` bloqueia `::1`, `localhost`, `169.254.169.254` e IPs privados
-  (linhas 17-36). Usado por `bitrix24-sync`, `send-slack-notification`, `track-link` e
+  (linhas 17-36). Usado por `send-slack-notification`, `track-link` e
   `webhook-dispatch`.
 - **Prompt injection**: `_shared/llm-sanitizer.ts` existe.
 - **HTML**: `_shared/html-sanitizer.ts` existe.

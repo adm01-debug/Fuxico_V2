@@ -209,7 +209,6 @@ paths:
   /check-deliverability: { get: { tags: [Deliverability], summary: Verifica SPF/DKIM/DMARC, responses: { "200": { description: OK } } } }
   /log-email-activity: { post: { tags: [Audit], summary: Log de atividade, responses: { "200": { description: OK } } } }
   /log-security-event: { post: { tags: [Audit], summary: Log de evento de segurança, responses: { "200": { description: OK } } } }
-  /bitrix24-sync: { post: { tags: [CRM], summary: Sincroniza com Bitrix24, responses: { "200": { description: OK } } } }
   /geo-lookup: { get: { tags: [Analytics], summary: Geolocalização por IP, responses: { "200": { description: OK } } } }
   /get-config: { get: { tags: [Config], summary: Config pública do usuário, responses: { "200": { description: OK } } } }
   /health-check:

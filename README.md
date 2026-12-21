@@ -106,7 +106,7 @@ Documentação completa: [docs/openapi.yaml](docs/openapi.yaml)
 - ✅ Detecção de self-opens
 - ✅ Detecção de bounces
 - ✅ Notificações em tempo real
-- ✅ Integração com CRMs (Bitrix24, HubSpot, Salesforce, Pipedrive)
+- ✅ Integração com CRMs (HubSpot, Salesforce, Pipedrive)
 - ✅ Auditoria de emails
 - ✅ Alertas de fraude
 - ✅ Internacionalização (PT-BR, EN-US, ES)

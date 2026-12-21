@@ -42,7 +42,6 @@ src/
 ├── __tests__/
 │   ├── hooks/
 │   │   ├── use-tracking.test.ts
-│   │   ├── use-bitrix24.test.ts
 │   │   └── ...
 │   ├── lib/
 │   │   ├── logger.test.ts

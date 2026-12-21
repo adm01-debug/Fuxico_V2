@@ -28,16 +28,6 @@ app.post('/webhook', (req, res) => {
 });
 ```
 
-## Bitrix24
-
-```javascript
-// Sincronizar contato
-await bitrix24.syncContact({
-  email: 'user@example.com',
-  trackingId: 'abc123',
-});
-```
-
 ## Zapier
 
 Trigger: Email Opened
