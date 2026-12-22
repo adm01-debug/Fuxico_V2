@@ -112,8 +112,9 @@ Estado dos scripts existentes (verificado):
 
 ## Grafo de código (graphify) — detalhes
 
-`bash scripts/graphify/setup.sh`; precisa de `uv` ou `pipx`. `graphify-out/` e os hooks que o graphify
-grava em `.husky/` ficam no `.gitignore`: cada clone gera o seu. Frescura: compare
+`bash scripts/graphify/setup.sh`; precisa de `uv` ou `pipx`. De `graphify-out/` só `GRAPH_REPORT.md` e
+`manifest.json` vão para o Git; `graph.json`, `graph.html` e os hooks que o graphify grava em `.husky/`
+ficam no `.gitignore` (cada clone gera os seus). Frescura: compare
 `git rev-parse --short HEAD` com a linha "Built from commit" de `graphify-out/GRAPH_REPORT.md`; se
 divergir, `graphify update .` (só AST, sem custo de API). Os hooks `PreToolUse` de `.claude/settings.json`
 chamam `graphify hook-guard` e não fazem nada onde o graphify não estiver instalado. Em sessão de nuvem,
