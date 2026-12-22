@@ -1847,6 +1847,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - **deps**: Cross-spawn 7.1.2 fecha vulnerabilidade crítica (#168) by @adm01-debug in [#168](https://github.com/adm01-debug/fuxico/pull/168)
 - **deps**: Cross-spawn 7.1.2 também no bun.lock (#169) by @adm01-debug in [#169](https://github.com/adm01-debug/fuxico/pull/169)
 - Consolida as duas constraints duplicadas de delivery_status (#156) by @adm01-debug in [#156](https://github.com/adm01-debug/fuxico/pull/156)
+- Corrige os tipos dos filtros salvos e tira do prettier o types.ts gerado (#181) by @adm01-debug in [#181](https://github.com/adm01-debug/fuxico/pull/181)
 
 ### 📚 Documentação
 
@@ -1933,6 +1934,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - **agentes**: Worktree só em ~/projetos/_worktrees e regra de onde fica o código (#157) by @adm01-debug in [#157](https://github.com/adm01-debug/fuxico/pull/157)
+- Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
