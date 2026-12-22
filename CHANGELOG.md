@@ -1941,6 +1941,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
+- Update changelog [skip ci] by @github-actions[bot]
 
 ### 🔐 Segurança
 
@@ -2002,6 +2003,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Prettier nos docs da auditoria e limites de upload no storage (#155) by @adm01-debug in [#155](https://github.com/adm01-debug/fuxico/pull/155)
 - **types**: Regenerate Supabase types
 - Descomissiona integracao Bitrix24 do Fuxico (#172) by @adm01-debug in [#172](https://github.com/adm01-debug/fuxico/pull/172)
+- Versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#180) by @adm01-debug in [#180](https://github.com/adm01-debug/fuxico/pull/180)
 
 ### 🧪 Testes
 
