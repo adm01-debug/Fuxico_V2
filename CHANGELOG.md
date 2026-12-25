@@ -1942,6 +1942,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
 - Update changelog [skip ci] by @github-actions[bot]
+- Update changelog [skip ci] by @github-actions[bot]
+- **design**: Adiciona auditoria de design, padrão-alvo e plano de 150 etapas (#182) by @adm01-debug in [#182](https://github.com/adm01-debug/fuxico/pull/182)
 
 ### 🔐 Segurança
 
