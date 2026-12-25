@@ -8,7 +8,7 @@ Ler quando for confirmar um deploy, mexer em env vars, domínio ou deploy de edg
 | O que                        | Valor                                                                                                                  | Evidência                                 |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | Projeto Vercel               | `fuxico-v2` · ID `prj_sqvItwORPVg56sLBTOW3DrUiQmdY`                                                                    | `mcp__Vercel__list_projects`              |
-| Team                         | ID `team_QyN41X0q8hrqhW80AwokbFLv`                                                                                     | mesma chamada                             |
+| Team                         | ID `team_RYtxTa2SnebW6ylLtaurvM2K`                                                                                     | mesma chamada                             |
 | `vercel.json`                | **existe** — 2 rewrites de tracking + SPA fallback `/(.*) → /index.html`                                               | `vercel.json`                             |
 | Framework / build / output   | Vite + React · `npm run build` · `dist/` · Node 20                                                                     | `package.json`, `ci.yml:15`               |
 | `og-image`                   | `public/og-image.svg` (1200×630) — `og:image`, `twitter:image`, `canonical`, `og:url` em `index.html` apontam para ele | `index.html:15-69`                        |
