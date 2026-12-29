@@ -66,7 +66,9 @@ const PollsTab = lazy(() => import('@/components/dashboard/PollsTab'));
 const InsightsTab = lazy(() =>
   import('@/components/dashboard/InsightsTab').then((m) => ({ default: m.InsightsTab }))
 );
-const CrmTab = lazy(() => import('@/components/dashboard/CrmTab').then((m) => ({ default: m.CrmTab })));
+const CrmTab = lazy(() =>
+  import('@/components/dashboard/CrmTab').then((m) => ({ default: m.CrmTab }))
+);
 
 // =============================================================================
 // MAPEAMENTO DE COMPONENTES

@@ -127,17 +127,19 @@ function ActivitiesPanel() {
         </Button>
       </CardHeader>
       <CardContent>
-        {status === 'loading' ? (
+        {status === 'loading' && (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-16 w-full" />
             ))}
           </div>
-        ) : status === 'empty' ? (
+        )}
+        {status === 'empty' && (
           <div className="py-10 text-center text-sm text-muted-foreground">
             Nenhuma atividade registrada ainda.
           </div>
-        ) : (
+        )}
+        {status === 'ready' && (
           <ScrollArea className="h-[400px] pr-3">
             <div className="space-y-2">
               {activities.map((activity: CrmActivity) => (
@@ -297,17 +299,17 @@ function ContactsPanel() {
           />
         </div>
 
-        {status === 'loading' ? (
+        {status === 'loading' && (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-20 w-full" />
             ))}
           </div>
-        ) : status === 'empty' ? (
-          <div className="py-10 text-center text-sm text-muted-foreground">
-            {emptyMessage}
-          </div>
-        ) : (
+        )}
+        {status === 'empty' && (
+          <div className="py-10 text-center text-sm text-muted-foreground">{emptyMessage}</div>
+        )}
+        {status === 'ready' && (
           <ScrollArea className="h-[400px] pr-3">
             <div className="space-y-2">
               {filtered.map((contact) => (
@@ -520,17 +522,19 @@ function DealsPanel() {
         </div>
       </CardHeader>
       <CardContent>
-        {status === 'loading' ? (
+        {status === 'loading' && (
           <div className="space-y-2">
             {[1, 2].map((i) => (
               <Skeleton key={i} className="h-24 w-full" />
             ))}
           </div>
-        ) : status === 'empty' ? (
+        )}
+        {status === 'empty' && (
           <div className="py-10 text-center text-sm text-muted-foreground">
             Nenhum negócio encontrado. Crie o primeiro para começar o funil.
           </div>
-        ) : (
+        )}
+        {status === 'ready' && (
           <ScrollArea className="h-[400px] pr-3">
             <div className="space-y-2">
               {deals.map((deal) => (
@@ -804,9 +808,7 @@ function ConfigPanel() {
             <Label>Etapa padrão de novos negócios</Label>
             <Select
               value={settings.defaultDealStage}
-              onValueChange={(value) =>
-                updateSettings({ defaultDealStage: value as CrmDealStage })
-              }
+              onValueChange={(value) => updateSettings({ defaultDealStage: value as CrmDealStage })}
               disabled={isUpdating}
             >
               <SelectTrigger className="w-full sm:w-[240px]">
@@ -857,9 +859,7 @@ function CrmTabBase() {
               </CardDescription>
             </div>
           </div>
-          <Badge variant={enabled ? 'default' : 'secondary'}>
-            {enabled ? 'Ativo' : 'Inativo'}
-          </Badge>
+          <Badge variant={enabled ? 'default' : 'secondary'}>{enabled ? 'Ativo' : 'Inativo'}</Badge>
         </CardHeader>
       </Card>
 

@@ -147,7 +147,14 @@ export {
   useDeleteDeal,
   useTestCrmConnection,
 } from '@/features/crm/hooks/use-crm';
-export type { CrmContact, CrmDeal, CrmActivity, CrmSettings, CrmDealStage, CrmActivityType } from '@/features/crm/hooks/use-crm';
+export type {
+  CrmContact,
+  CrmDeal,
+  CrmActivity,
+  CrmSettings,
+  CrmDealStage,
+  CrmActivityType,
+} from '@/features/crm/hooks/use-crm';
 
 // =============================================================================
 // TOAST

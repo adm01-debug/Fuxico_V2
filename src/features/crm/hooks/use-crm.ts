@@ -11,12 +11,7 @@ import { log } from '@/lib/logger';
 export type CrmDealStage = 'NEW' | 'CONTACTED' | 'QUALIFIED' | 'PROPOSAL' | 'WON' | 'LOST';
 
 export type CrmActivityType =
-  | 'email_open'
-  | 'link_click'
-  | 'document_view'
-  | 'email_sent'
-  | 'note'
-  | 'deal_stage';
+  'email_open' | 'link_click' | 'document_view' | 'email_sent' | 'note' | 'deal_stage';
 
 export const DEAL_STAGES: { value: CrmDealStage; label: string }[] = [
   { value: 'NEW', label: 'Novo' },
@@ -107,8 +102,7 @@ function mapSettings(row: SettingsRow): CrmSettings {
   return {
     enabled: row.enabled ?? DEFAULT_SETTINGS.enabled,
     autoSyncContacts: row.auto_sync_contacts ?? DEFAULT_SETTINGS.autoSyncContacts,
-    autoRegisterActivities:
-      row.auto_register_activities ?? DEFAULT_SETTINGS.autoRegisterActivities,
+    autoRegisterActivities: row.auto_register_activities ?? DEFAULT_SETTINGS.autoRegisterActivities,
     autoCreateDeals: row.auto_create_deals ?? DEFAULT_SETTINGS.autoCreateDeals,
     sendNotifications: row.send_notifications ?? DEFAULT_SETTINGS.sendNotifications,
     defaultDealStage: (row.default_deal_stage as CrmDealStage) ?? DEFAULT_SETTINGS.defaultDealStage,
@@ -257,7 +251,11 @@ export function useUpsertContact() {
     },
     onError: (error: Error) => {
       log.error('Failed to upsert CRM contact', error);
-      toast({ title: 'Erro ao salvar contato', description: error.message, variant: 'destructive' });
+      toast({
+        title: 'Erro ao salvar contato',
+        description: error.message,
+        variant: 'destructive',
+      });
     },
   });
 }
