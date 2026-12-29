@@ -51,6 +51,7 @@ const TAB_CATEGORIES: Record<TabId, { category: string; categoryTab?: TabId }> =
   polls: { category: 'Engajamento', categoryTab: 'leads' },
   'api-keys': { category: 'Integrações', categoryTab: 'integrations' },
   'custom-domains': { category: 'Integrações', categoryTab: 'integrations' },
+  crm: { category: 'Engajamento', categoryTab: 'leads' },
 };
 
 const TAB_LABELS: Record<TabId, string> = {
@@ -71,6 +72,7 @@ const TAB_LABELS: Record<TabId, string> = {
   campaigns: 'Campanhas',
   abtesting: 'Teste A/B',
   unsubscribe: 'Exclusão',
+  crm: 'CRM',
   sequences: 'Sequências',
   templates: 'Templates',
   audit: 'Auditoria',

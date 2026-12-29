@@ -129,6 +129,34 @@ export { useSequenceWebhookLogs } from '@/features/sequences/hooks/useSequenceWe
 export { useDashboardWidgets } from './use-dashboard-widgets';
 
 // =============================================================================
+// CRM (substituto nativo do Bitrix24)
+// =============================================================================
+export {
+  DEAL_STAGES,
+  useCrmSettings,
+  useCrmStatus,
+  useCrmContacts,
+  useUpsertContact,
+  useUpdateContact,
+  useDeleteContact,
+  useCrmActivities,
+  useRegisterActivity,
+  useCrmDeals,
+  useCreateDeal,
+  useUpdateDeal,
+  useDeleteDeal,
+  useTestCrmConnection,
+} from '@/features/crm/hooks/use-crm';
+export type {
+  CrmContact,
+  CrmDeal,
+  CrmActivity,
+  CrmSettings,
+  CrmDealStage,
+  CrmActivityType,
+} from '@/features/crm/hooks/use-crm';
+
+// =============================================================================
 // TOAST
 // =============================================================================
 export { useToast, toast } from './use-toast';

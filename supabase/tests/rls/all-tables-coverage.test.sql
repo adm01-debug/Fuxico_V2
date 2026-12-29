@@ -9,14 +9,14 @@
 -- =============================================================================
 
 BEGIN;
-SELECT plan(156);  -- 52 tabelas × 3 asserções
+SELECT plan(171);  -- 57 tabelas × 3 asserções
 
 DO $$
 DECLARE
   t TEXT;
   tables TEXT[] := ARRAY[
     'ab_tests','active_sessions','alert_thresholds','audit_config','audit_logs',
-    'bitrix24_config','blocked_ips','bounce_alerts','campaigns','contact_scores',
+    'blocked_ips','bounce_alerts','campaigns','contact_scores',
     'deliverability_logs','document_events','domain_reputation','email_audit_logs',
     'email_sequences','email_templates','email_verification_tokens','feature_flags',
     'follow_up_reminders','fraud_alerts','geo_whitelist','gmail_configurations',
@@ -28,7 +28,8 @@ DECLARE
     'tracked_documents','tracked_emails','tracked_links','tracking_events',
     'unsubscribed_emails','user_preferences','user_roles','webauthn_challenges',
     'webauthn_credentials','webhook_configs','webhook_logs','whatsapp_configs',
-    'whitelabel_config'
+    'whitelabel_config',
+    'crm_contacts','crm_lists','crm_deals','crm_activities','crm_settings'
   ];
 BEGIN
   FOREACH t IN ARRAY tables LOOP
