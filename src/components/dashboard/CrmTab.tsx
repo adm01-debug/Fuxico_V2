@@ -99,12 +99,18 @@ function ActivityIcon({ type }: { type: CrmActivityType }) {
   }
 }
 
+type PanelStatus = 'loading' | 'empty' | 'ready';
+
 // =============================================================================
 // ATIVIDADES
 // =============================================================================
 
 function ActivitiesPanel() {
   const { data: activities = [], isLoading, refetch, isFetching } = useCrmActivities();
+  const isEmpty = activities.length === 0;
+  let status: PanelStatus = 'ready';
+  if (isLoading) status = 'loading';
+  else if (isEmpty) status = 'empty';
 
   return (
     <Card>
@@ -121,13 +127,13 @@ function ActivitiesPanel() {
         </Button>
       </CardHeader>
       <CardContent>
-        {isLoading ? (
+        {status === 'loading' ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-16 w-full" />
             ))}
           </div>
-        ) : activities.length === 0 ? (
+        ) : status === 'empty' ? (
           <div className="py-10 text-center text-sm text-muted-foreground">
             Nenhuma atividade registrada ainda.
           </div>
@@ -203,6 +209,12 @@ function ContactsPanel() {
         (contact.company ?? '').toLowerCase().includes(term)
     );
   }, [contacts, search]);
+
+  const emptyMessage =
+    contacts.length === 0 ? 'Nenhum contato cadastrado ainda.' : 'Nenhum contato encontrado.';
+  let status: PanelStatus = 'ready';
+  if (isLoading) status = 'loading';
+  else if (filtered.length === 0) status = 'empty';
 
   const openNew = () => {
     setEditing(null);
@@ -285,15 +297,15 @@ function ContactsPanel() {
           />
         </div>
 
-        {isLoading ? (
+        {status === 'loading' ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-20 w-full" />
             ))}
           </div>
-        ) : filtered.length === 0 ? (
+        ) : status === 'empty' ? (
           <div className="py-10 text-center text-sm text-muted-foreground">
-            {contacts.length === 0 ? 'Nenhum contato cadastrado ainda.' : 'Nenhum contato encontrado.'}
+            {emptyMessage}
           </div>
         ) : (
           <ScrollArea className="h-[400px] pr-3">
@@ -455,6 +467,10 @@ const EMPTY_DEAL_FORM: DealFormState = { title: '', email: '', value: '', stage:
 
 function DealsPanel() {
   const { data: deals = [], isLoading, refetch, isFetching } = useCrmDeals();
+  const isEmpty = deals.length === 0;
+  let status: PanelStatus = 'ready';
+  if (isLoading) status = 'loading';
+  else if (isEmpty) status = 'empty';
   const createDeal = useCreateDeal();
   const updateDeal = useUpdateDeal();
   const deleteDeal = useDeleteDeal();
@@ -504,13 +520,13 @@ function DealsPanel() {
         </div>
       </CardHeader>
       <CardContent>
-        {isLoading ? (
+        {status === 'loading' ? (
           <div className="space-y-2">
             {[1, 2].map((i) => (
               <Skeleton key={i} className="h-24 w-full" />
             ))}
           </div>
-        ) : deals.length === 0 ? (
+        ) : status === 'empty' ? (
           <div className="py-10 text-center text-sm text-muted-foreground">
             Nenhum negócio encontrado. Crie o primeiro para começar o funil.
           </div>
