@@ -41,7 +41,7 @@ invencao — as 28 funcoes listadas existem, mas o arquivo `types.ts` atribuido 
 Das 35 funcoes listadas, **todas existem**. Mas 15 nao importam Zod:
 
 ```
-check-rate-limit, cleanup-security-data, log-security-event, totp, bitrix24-sync,
+check-rate-limit, cleanup-security-data, log-security-event, totp,
 generate-followup, geo-lookup, get-config, get-tracking-stats, health-check,
 send-batch-emails, send-mail-merge, send-mass-email, send-slack-notification,
 suggest-subject
@@ -51,7 +51,7 @@ Estado real: **21 arquivos** em `supabase/functions` importam `zod` ou `_shared/
 Do total de **52** edges, **37** tem validacao Zod (**71%**).
 
 As 15 sem Zod nao sao todas problematicas: `cleanup-security-data`, `log-security-event`,
-`totp` e `bitrix24-sync` sao chamadas internas com payload controlado; `health-check` e publica mas
+`totp` e uma chamada interna com payload controlado; `health-check` e publica mas
 so le. Ainda assim, o numero do documento e falso.
 
 ## 3. Categorias que o documento lista depois da secao 2

@@ -38,7 +38,7 @@
 | Item do pacote | Estado | Evidencia |
 | --- | --- | --- |
 | `AdvancedAnalytics.tsx` | **nao existe com esse nome** | a funcionalidade foi entregue como `TrackingAnalytics.tsx` + `GeoAnalyticsTab.tsx` + `RealtimeAnalyticsTab.tsx` |
-| `crm-integration.ts` / adapter Bitrix24 | **nunca implementado** | nenhum arquivo de integracao CRM no repo |
+| `crm-integration.ts` / adapter Bitrix24 | **substituido** | o Bitrix24 foi descontinuado; o CRM passou a ser nativo — `crm_contacts`, `crm_deals`, `crm_activities`, `crm_settings` + `src/features/crm/hooks/use-crm.ts` + `src/components/dashboard/CrmTab.tsx` (PR #185) |
 
 ## Metricas de impacto prometidas x realidade
 
@@ -53,5 +53,5 @@
 ## O que continua valendo como pendencia
 
 1. **Cobertura 10,46%** — o unico item de qualidade do pacote que de fato nao foi cumprido.
-2. **Integracao CRM (Bitrix24)** — nunca iniciada; se ainda for prioridade de negocio, e trabalho do
-   zero, nao continuacao.
+2. **Integracao CRM** — resolvida por substituicao: o CRM e nativo (PR #185). O que falta e migrar
+   dados historicos do Bitrix24, se o dono tiver exportacao; ate hoje as tabelas legadas estavam vazias.

@@ -165,7 +165,7 @@ Views comuns: `admin_cache_hit_ratio`, `admin_cron_status`, `admin_partition_cov
 ## 4. EDGE FUNCTIONS (BACKEND)
 
 > **Revisado em 28/11/2026.** As tabelas abaixo citavam **26 nomes**, dos quais **15 não existem** no
-> repositório (`ai-email-analysis`, `ai-subject-suggestions`, `bitrix24-webhook`, `check-reminders`,
+> repositório (`ai-email-analysis`, `ai-subject-suggestions`, `check-reminders`,
 > `cleanup-old-data`, `create-document-tracking`, `export-stats`, `generate-report`,
 > `generate-tracked-pdf`, `process-scheduled-emails`, `register-bounce`, `schedule-email`,
 > `send-email-notification`, `send-notification`, `sync-crm`) — são nomes de uma versão anterior do
