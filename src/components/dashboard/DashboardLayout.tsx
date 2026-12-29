@@ -66,6 +66,7 @@ const PollsTab = lazy(() => import('@/components/dashboard/PollsTab'));
 const InsightsTab = lazy(() =>
   import('@/components/dashboard/InsightsTab').then((m) => ({ default: m.InsightsTab }))
 );
+const CrmTab = lazy(() => import('@/components/dashboard/CrmTab').then((m) => ({ default: m.CrmTab })));
 
 // =============================================================================
 // MAPEAMENTO DE COMPONENTES
@@ -109,6 +110,7 @@ const TAB_COMPONENTS: Record<TabId, React.LazyExoticComponent<React.ComponentTyp
   tracking_history: TrackingHistoryTab,
   'api-keys': ApiKeysTab,
   'custom-domains': CustomDomainsTab,
+  crm: CrmTab,
 };
 
 const TAB_LABELS: Record<TabId, string> = {
@@ -148,6 +150,7 @@ const TAB_LABELS: Record<TabId, string> = {
   tracking_history: 'Histórico de Tracking',
   'api-keys': 'API & Zapier',
   'custom-domains': 'Dominio proprio',
+  crm: 'CRM',
 };
 
 // =============================================================================
@@ -158,6 +161,7 @@ const TAB_SKELETON_VARIANTS: Partial<
   Record<TabId, 'table' | 'metrics' | 'chart' | 'form' | 'activity' | 'dashboard'>
 > = {
   home: 'dashboard',
+  crm: 'table',
   emails: 'table',
   links: 'table',
   documents: 'table',

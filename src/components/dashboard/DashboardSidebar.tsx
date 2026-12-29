@@ -41,6 +41,7 @@ import {
   BellDot,
   KeyRound,
   Vote,
+  Building2,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -107,7 +108,8 @@ export type TabId =
   | 'benchmark'
   | 'segmentation'
   | 'polls'
-  | 'tracking_history';
+  | 'tracking_history'
+  | 'crm';
 
 interface MenuItem {
   id: TabId;
@@ -232,6 +234,7 @@ function useMenuCategories(): MenuCategory[] {
         { id: 'polls', label: 'Enquetes', icon: Vote },
         { id: 'abtesting', label: 'Teste A/B', icon: FlaskConical },
         { id: 'unsubscribe', label: 'Exclusão', icon: UserX },
+        { id: 'crm', label: 'CRM', icon: Building2, badge: 'new' as const },
       ],
     },
     {

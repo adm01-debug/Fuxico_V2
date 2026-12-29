@@ -1,7 +1,6 @@
 import { memo, useMemo, useState } from 'react';
 import {
   Activity,
-  ActivityIcon as ActivityLucide,
   AlertCircle,
   Briefcase,
   Building2,
@@ -757,7 +756,7 @@ function ConfigPanel() {
             {testConnection.isPending ? (
               <Loader2 className="mr-1 h-4 w-4 animate-spin" />
             ) : (
-              <ActivityLucide className="mr-1 h-4 w-4" />
+              <Activity className="mr-1 h-4 w-4" />
             )}
             Testar conexão
           </Button>
