@@ -1,0 +1,187 @@
+-- FUXICO - Versionamento de entidades: liga os triggers que faltavam
+--
+-- Contexto: as migrations 20241231000001 e 20251226_002 criaram a tabela
+-- entity_versions, as policies e a funcao create_entity_version(), mas
+-- NUNCA criaram um CREATE TRIGGER. Resultado em producao: tabela com 0 linhas,
+-- 0 triggers e nenhuma referencia em src/. A funcao create_entity_version()
+-- tambem nao existe no banco (a migration nunca foi aplicada).
+-- Esta migration fecha o trabalho: corrige a funcao, cria um trigger generico
+-- e o aplica nas entidades de negocio versionaveis, e fecha o furo de RLS
+-- que permitia INSERT anonimo (policy com role public e WITH CHECK changed_by IS NULL).
+
+-- ---------------------------------------------------------------------------
+-- 1. Funcao de captura de versao
+-- ---------------------------------------------------------------------------
+-- Substitui a versao antiga (que nao existe no banco). Corrige tres defeitos:
+--   * sem SET search_path em funcao SECURITY DEFINER (vetor de escalada);
+--   * row_to_json(OLD) sem to_jsonb -> preserva o cast correto para JSONB;
+--   * max(version_number)+1 sujeito a corrida -> usa advisory lock por entidade.
+CREATE OR REPLACE FUNCTION public.create_entity_version()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  next_version INT;
+  v_entity_id  UUID;
+BEGIN
+  -- Na exclusao ainda temos OLD; em INSERT/UPDATE o alvo e OLD (estado anterior).
+  v_entity_id := OLD.id;
+
+  -- Serializa a numeracao por entidade: dois updates simultaneos nao geram
+  -- o mesmo version_number (a constraint unique_version falharia o segundo).
+  PERFORM pg_advisory_xact_lock(hashtext(TG_TABLE_NAME || ':' || v_entity_id::text));
+
+  SELECT COALESCE(MAX(version_number), 0) + 1
+    INTO next_version
+    FROM public.entity_versions
+   WHERE entity_type = TG_TABLE_NAME
+     AND entity_id   = v_entity_id;
+
+  INSERT INTO public.entity_versions (
+    entity_type, entity_id, version_number, data, changed_by, change_summary
+  ) VALUES (
+    TG_TABLE_NAME,
+    v_entity_id,
+    next_version,
+    to_jsonb(OLD),
+    auth.uid(),
+    'Auto-save antes de ' || lower(TG_OP)
+  );
+
+  RETURN COALESCE(NEW, OLD);
+END;
+$function$;
+
+REVOKE EXECUTE ON FUNCTION public.create_entity_version() FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.create_entity_version() FROM anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 2. Triggers nas entidades versionaveis
+-- ---------------------------------------------------------------------------
+-- Entidades de negocio com id UUID cuja edicao precisa de historico e reverter.
+-- Trigger de linha, AFTER, dispara em UPDATE e DELETE (o estado anterior e o
+-- que interessa para auditoria e rollback). Sempre DROP + CREATE para a
+-- migration ser idempotente.
+DO $$
+DECLARE
+  t TEXT;
+  tabelas TEXT[] := ARRAY[
+    'crm_contacts',
+    'crm_deals',
+    'crm_lists',
+    'campaigns',
+    'email_templates',
+    'email_sequences',
+    'sequence_steps',
+    'feature_flags',
+    'whatsapp_configs',
+    'webhook_configs',
+    'saved_filters',
+    'user_preferences',
+    'alert_thresholds',
+    'custom_domains',
+    'whitelabel_config',
+    'mfa_settings',
+    'gmail_configurations',
+    'polls',
+    'scheduled_reports',
+    'tracked_documents'
+  ];
+BEGIN
+  FOREACH t IN ARRAY tabelas LOOP
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = t
+         AND column_name = 'id' AND data_type = 'uuid'
+    ) THEN
+      EXECUTE format('DROP TRIGGER IF EXISTS trg_%1$s_entity_version ON public.%1$I', t);
+      EXECUTE format(
+        'CREATE TRIGGER trg_%1$s_entity_version
+           AFTER UPDATE OR DELETE ON public.%1$I
+           FOR EACH ROW EXECUTE FUNCTION public.create_entity_version()', t);
+    END IF;
+  END LOOP;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 3. Fecha o furo de RLS
+-- ---------------------------------------------------------------------------
+-- A policy "Users can insert versions" tinha role {public} e
+-- WITH CHECK (auth.uid() = changed_by OR changed_by IS NULL): um anonimo
+-- podia inserir linhas com changed_by NULL. Os triggers sao SECURITY DEFINER
+-- e rodam como owner, portanto nao dependem desta policy para gravar.
+DROP POLICY IF EXISTS "Users can insert versions" ON public.entity_versions;
+DROP POLICY IF EXISTS "Users can create versions" ON public.entity_versions;
+
+CREATE POLICY "Authenticated users can insert own versions"
+  ON public.entity_versions FOR INSERT TO authenticated
+  WITH CHECK (auth.uid() = changed_by);
+
+-- ---------------------------------------------------------------------------
+-- 4. Indice para buscar a ultima versao de uma entidade
+-- ---------------------------------------------------------------------------
+CREATE INDEX IF NOT EXISTS idx_versions_entity_version_desc
+  ON public.entity_versions(entity_type, entity_id, version_number DESC);
+
+-- ---------------------------------------------------------------------------
+-- 5. Restaurar uma versao anterior
+-- ---------------------------------------------------------------------------
+-- Copia o snapshot para a tabela viva. Restrito a admin: reverter um registro
+-- de negocio e acao privilegiada. SECURITY INVOKER de proposito: quem executa
+-- deve passar pela RLS da tabela destino.
+CREATE OR REPLACE FUNCTION public.restore_entity_version(p_version_id UUID)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_row      public.entity_versions;
+  v_payload  JSONB;
+  v_cols     TEXT;
+  v_sets     TEXT;
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Apenas administradores podem restaurar versoes'
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+
+  SELECT * INTO v_row FROM public.entity_versions WHERE id = p_version_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Versao % nao encontrada', p_version_id USING ERRCODE = 'no_data_found';
+  END IF;
+
+  -- Cast explicito para jsonb: o operador ->> e ambiguo (json x jsonb).
+  v_payload := to_jsonb(v_row.data) - 'id';
+
+  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key,
+                           key,
+                           CASE jsonb_typeof(value)
+                             WHEN 'number' THEN 'numeric'
+                             WHEN 'boolean' THEN 'boolean'
+                             ELSE 'text'
+                           END), ', ' ORDER BY key)
+    INTO v_sets
+    FROM jsonb_each(v_payload);
+
+  IF v_sets IS NULL THEN
+    RAISE EXCEPTION 'Snapshot sem campos restauraveis';
+  END IF;
+
+  v_cols := format('UPDATE public.%I SET %s WHERE id = $2', v_row.entity_type, v_sets);
+  EXECUTE v_cols USING v_payload, v_row.entity_id;
+
+  RETURN jsonb_build_object(
+    'entity_type', v_row.entity_type,
+    'entity_id',   v_row.entity_id,
+    'version_number', v_row.version_number
+  );
+END;
+$function$;
+
+REVOKE EXECUTE ON FUNCTION public.restore_entity_version(UUID) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.restore_entity_version(UUID) FROM anon;
+GRANT EXECUTE ON FUNCTION public.restore_entity_version(UUID) TO authenticated;
