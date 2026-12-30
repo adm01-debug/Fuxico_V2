@@ -31,7 +31,8 @@ DROP TRIGGER IF EXISTS trg_whitelabel_config_entity_version ON public.whitelabel
 DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
 CREATE POLICY "Authenticated users can view versions" ON public.entity_versions
-  FOR SELECT USING ((changed_by = auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role));
+  FOR SELECT TO authenticated
+  USING (((changed_by = auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role)));
 CREATE POLICY "Users can insert versions" ON public.entity_versions
   AS PERMISSIVE FOR INSERT TO public
   WITH CHECK ((auth.uid() = changed_by) OR (changed_by IS NULL));
