@@ -213,7 +213,7 @@ CREATE OR REPLACE FUNCTION public.indicadores_360_fuxico(
 )
 RETURNS jsonb
 LANGUAGE plpgsql
-STABLE
+VOLATILE
 SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $fn$

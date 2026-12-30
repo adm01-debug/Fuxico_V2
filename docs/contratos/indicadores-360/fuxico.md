@@ -43,6 +43,10 @@ não tem dado no Fuxico — não há registro de resposta nem evento de horário
 - **Chave:** toda chamada leva `X-Indicadores-Chave`. A chave em claro é mostrada **uma única vez**, no
   momento da emissão (`indicadores_360_chave_emitir`); o banco guarda só o hash SHA-256 em
   `public.indicadores_360_chaves`, tabela que nem `anon` nem `authenticated` conseguem ler.
+- **Leitura do cadastro de chaves (regra 6151):** o administrador vê nome, estado e datas pela visao
+  `public.indicadores_360_chaves_publicas`. A visao roda com o dono (`security_invoker = false`) e filtra
+  `where public.has_role(auth.uid(), 'admin'::app_role)` no proprio `WHERE`; nao expoe a coluna `chave_hash`.
+  Nenhum papel de aplicacao recebe `GRANT` na tabela base. Nao ha leitura direta de chave por usuario logado.
 - **Emissão e revogação**: `indicadores_360_chave_emitir(nome text)` e
   `indicadores_360_chave_revogar(nome text)` exigem papel `admin`. Revogar não apaga a linha nem o nome;
   só desliga (`ativo = false`), e a chave passa a responder 401.

@@ -31,10 +31,27 @@ BEGIN
     RAISE EXCEPTION 'permissoes da porta fora do esperado';
   END IF;
 
-  -- 3. a tabela de chaves nao e legivel pelo usuario logado nem pelo visitante
+  -- 3. a tabela de chaves nao e legivel pelo usuario logado nem pelo visitante.
+  --    O cadastro sai por uma visao mascarada, aberta so para authenticated e
+  --    sem a coluna do hash.
   IF has_table_privilege('anon', 'public.indicadores_360_chaves', 'SELECT')
      OR has_table_privilege('authenticated', 'public.indicadores_360_chaves', 'SELECT') THEN
     RAISE EXCEPTION 'tabela de chaves legivel por anon/authenticated';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.indicadores_360_chaves_publicas', 'SELECT') THEN
+    RAISE EXCEPTION 'visao de chaves legivel pelo visitante';
+  END IF;
+
+  IF NOT has_table_privilege('authenticated', 'public.indicadores_360_chaves_publicas', 'SELECT') THEN
+    RAISE EXCEPTION 'admin nao consegue ler o cadastro pela visao mascarada';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public'
+                AND table_name = 'indicadores_360_chaves_publicas'
+                AND column_name = 'chave_hash') THEN
+    RAISE EXCEPTION 'a visao publica carrega a coluna chave_hash';
   END IF;
 
   -- 4. envelope: hora com fuso certo, e nada antes da estreia
