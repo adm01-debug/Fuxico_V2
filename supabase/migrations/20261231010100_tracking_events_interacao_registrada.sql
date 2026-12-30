@@ -82,9 +82,9 @@ begin
 end;
 $$;
 
-revoke all on function public.tracking_event_para_interacao(public.tracking_events) from public;
+revoke all on function public.tracking_event_para_interacao(public.tracking_events) from public, anon, authenticated;
 grant execute on function public.tracking_event_para_interacao(public.tracking_events)
-  to anon, authenticated, service_role;
+  to service_role;
 revoke all on function public.tracking_events_publicar_interacao() from public, anon, authenticated;
 
 drop trigger if exists tracking_events_publicar_interacao on public.tracking_events;

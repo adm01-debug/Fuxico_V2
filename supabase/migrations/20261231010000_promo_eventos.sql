@@ -59,6 +59,7 @@ begin
   return new;
 end;
 $$;
+revoke all on function public.evento_destino_ligou() from public, anon, authenticated;
 drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
 create trigger trg_evento_destino_ligou before insert or update of ativo, tipos on public.evento_destinos
   for each row execute function public.evento_destino_ligou();
@@ -605,6 +606,33 @@ grant execute on function public.eventos_receber_historico(text, uuid, text, tex
 -- SEM processado_em: aparece em `evento_fila_motivos` e em
 -- `evento_inbox_sem_tratador`, e volta por `eventos_reprocessar_sem_tratador` quando
 -- a regra existir. O remetente segue recebendo 200: a entrega dele deu certo.
+-- A assinatura de cada tratador conhecido. `public.tarefas_processar_evento` so
+-- existe depois da adocao do `promo_tarefas` (que exige `promo_acessos`); sem ele,
+-- o sistema nao tem tratador e o evento espera na inbox (motivo 'sem_tratador')
+-- em vez de quebrar com 42883.
+-- Assinatura real do tratador, lida do proprio banco. Devolve NULL quando o
+-- tratador existe so como esqueleto (corpo sem `return` nem `perform`, caso do
+-- `tarefas_processar_evento` que vem nos modelos soltos do Fuxico): chamar
+-- esqueleto estoura 42883 e derrubaria o fato, entao ele conta como ausente.
+create or replace function public.evento_tratador_assinatura(p_fn text)
+returns text
+language sql
+stable
+set search_path = ''
+as $$
+  select case
+           when p.prorettype = 'void'::regtype then p_fn || '()'
+           else p_fn || '(' || pg_get_function_identity_arguments(p.oid) || ')'
+         end
+    from pg_proc p
+   where p.oid = to_regprocedure(p_fn || case when p_fn = 'public.tarefas_processar_evento'
+                                              then '(uuid,text,text,jsonb)' else '(uuid)' end)
+     and (p.prosrc ~* 'return' or p.prosrc ~* 'perform' or p.prosrc ~* 'insert'
+          or p.prosrc ~* 'update' or p.prosrc ~* 'delete');
+$$;
+revoke all on function public.evento_tratador_assinatura(text) from public, anon, authenticated;
+grant execute on function public.evento_tratador_assinatura(text) to service_role;
+
 create or replace function public.evento_inbox_processar(p_evento_id uuid, p_processar text default null)
 returns jsonb
 language plpgsql
@@ -628,8 +656,7 @@ begin
   -- o evento fica na inbox para o tratador futuro. Nao e erro do emissor.
   -- O tratador do kit tem 4 argumentos (id, tipo, origem, dados), todos ja
   -- lidos da linha em `i`; a assinatura de 1 argumento nunca existiu.
-  if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento'
-                                  then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then
+  if public.evento_tratador_assinatura(v_fn) is null then
     update public.evento_inbox set motivo = 'sem_tratador'
      where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
     return null;
