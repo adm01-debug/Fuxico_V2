@@ -31,6 +31,11 @@ drop table if exists public.contratos_produzidos;
 drop table if exists public.evento_destinos;
 
 -- 4) funcoes de apoio
+drop function if exists public.eventos_rota_testar(p_origem text, p_destino text);
+drop function if exists public.eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer);
+drop function if exists public.eventos_destino_ativar(p_nome text, p_ativo boolean);
+drop function if exists public.eventos_destino_aceitar_historico(p_nome text, p_aceita boolean);
+drop function if exists public.eventos_contrato_ativar(p_tipo text, p_ativo boolean, p_por text);
 drop function if exists public.eventos_republicar_como_atual(p_tipo text, p_limite integer);
 drop function if exists public.eventos_republicar_sem_destino(p_tipo text, p_limite integer);
 drop function if exists public.eventos_republicar(p_tipo text, p_limite integer, p_historico boolean);
@@ -53,3 +58,4 @@ drop function if exists public.eventos_publicar_em(p_tipo text, p_origem text, p
 drop function if exists public.evento_destino_ligou();
 drop function if exists public.evento_inbox_ao_receber();
 drop function if exists public.evento_inbox_processar(p_evento_id uuid, p_processar text);
+drop function if exists public.evento_tratador_assinatura(p_fn text);

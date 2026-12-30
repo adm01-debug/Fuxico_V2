@@ -154,3 +154,9 @@ verify_jwt = false
 verify_jwt = false
 
 
+
+[functions.eventos-inbox]
+verify_jwt = false
+
+[functions.eventos-despachante]
+verify_jwt = false
