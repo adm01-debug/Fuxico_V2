@@ -32,9 +32,10 @@ import {
 interface ActiveSessionsListProps {
   limit?: number;
   compact?: boolean;
+  onViewAll?: () => void;
 }
 
-export function ActiveSessionsList({ limit, compact = false }: ActiveSessionsListProps) {
+export function ActiveSessionsList({ limit, compact = false, onViewAll }: ActiveSessionsListProps) {
   const { user, session } = useAuth();
   const queryClient = useQueryClient();
 
@@ -275,8 +276,8 @@ export function ActiveSessionsList({ limit, compact = false }: ActiveSessionsLis
         })}
       </div>
 
-      {compact && sessions.length > 0 && (
-        <Button variant="link" className="h-10 w-full" size="sm">
+      {compact && sessions.length > 0 && onViewAll && (
+        <Button variant="link" className="h-10 w-full" size="sm" onClick={onViewAll}>
           Ver todas as sessões →
         </Button>
       )}

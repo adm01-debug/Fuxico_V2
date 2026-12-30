@@ -100,8 +100,8 @@ estiver ativa. Não bloqueia nenhuma entrega.
 
 - **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
 - **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
-- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **42** (`16 A · 16 E · 8 C · 0 D · 2 B`); F3 **5** (`0 A · 5 E`).
-- Total **92** itens: **A** 34 · **E** 38 · **C** 11 · **D** 6 · **B** 3 - soma 92. **0 sem veredito**.
+- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`).
+- Total **92** itens: **A** 35 · **E** 38 · **C** 9 · **D** 6 · **B** 4 - soma 92. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
 
