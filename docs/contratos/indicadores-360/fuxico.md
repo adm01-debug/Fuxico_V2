@@ -57,6 +57,18 @@ não tem dado no Fuxico — não há registro de resposta nem evento de horário
 - **`desde`** é aceito e ignorado: o Fuxico sempre devolve o período corrente completo (`periodo.tipo = 'dia'`).
   Ajuda a economizar banda, não é obrigação, e uma chamada idempotente no mesmo segundo devolve o mesmo
   recorte.
+- **Por que `anon` executa a porta (é de propósito):** o Promo 360 chama a porta por HTTP, e o gateway do
+  Supabase entrega toda chamada HTTP como papel `anon` — ele valida `apikey` e `Authorization: Bearer`, mas
+  não vira usuário logado. A autenticação real da porta é a chave no cabeçalho `X-Indicadores-Chave`, como
+  manda `Promo_360_V1/docs/contratos/indicadores-360/_modelo.md` (transporte: chave própria em
+  `Authorization: Bearer`, ou `X-Indicadores-Chave` atrás de gateway). Chave ausente ou inválida levanta
+  `42501` **antes** de qualquer consulta e o gateway devolve **401**; sem chave não sai um único indicador.
+  É o mesmo desenho já usado pelo Champions. Fechar `EXECUTE` para `anon` quebraria a porta em produção.
+- **Administração não é aberta a `anon`:** `indicadores_360_chave_emitir`, `indicadores_360_chave_revogar`
+  e `indicadores_360_versao` são `REVOKE` de `PUBLIC` e de `anon, authenticated` e só têm `GRANT` para
+  `authenticated, service_role`. Além do `GRANT`, cada função confere o papel **negando por padrão**: se
+  `auth.uid()` for nulo ou o usuário não for `admin`, levanta `42501`. As duas barreiras são independentes,
+  então reconceder `EXECUTE` por engano não abre a administração.
 - **Nunca 200 vazio:** fora do ar é 503 e chave errada é 401; a porta só devolve 200 com envelope válido.
 - **Recorte:** todos os campos de recorte vêm nulos. O Fuxico não separa por empresa, setor ou pessoa —
   sem `organization_id` na base, `recorte.empresa` é sempre `null`.
