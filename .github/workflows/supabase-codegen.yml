@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -25,11 +26,18 @@ jobs:
             > src/integrations/supabase/types.ts
 
       - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [[ -n "$(git status --porcelain src/integrations/supabase/types.ts)" ]]; then
             git config user.name "fuxico-bot"
             git config user.email "bot@fuxico.dev"
             git add src/integrations/supabase/types.ts
             git commit -m "chore(types): regenerate Supabase types"
-            git push
+            BRANCH="chore/supabase-types-automatico"
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(types): regenera tipos do Supabase" \
+              --body "Tipos gerados automaticamente pelo workflow Supabase Types Codegen." \
+              || gh pr edit "$BRANCH" --body "Tipos regenerados pelo workflow Supabase Types Codegen."
           fi
