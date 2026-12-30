@@ -422,6 +422,7 @@ export default function DashboardLayout() {
                     <ActiveComponent
                       onNavigate={handleTabChange}
                       onCreateTracking={handleCreateTracking}
+                      onOpenShortcuts={() => setShortcutsOpen(true)}
                     />
                   ) : (
                     <ActiveComponent />

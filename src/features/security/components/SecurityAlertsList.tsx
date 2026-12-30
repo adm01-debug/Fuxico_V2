@@ -11,9 +11,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 interface SecurityAlertsListProps {
   limit?: number;
   compact?: boolean;
+  onViewAll?: () => void;
 }
 
-export function SecurityAlertsList({ limit, compact = false }: SecurityAlertsListProps) {
+export function SecurityAlertsList({ limit, compact = false, onViewAll }: SecurityAlertsListProps) {
   const { user } = useAuth();
 
   const { data: alerts, isLoading } = useQuery({
@@ -171,8 +172,8 @@ export function SecurityAlertsList({ limit, compact = false }: SecurityAlertsLis
         );
       })}
 
-      {compact && alerts.length > 0 && (
-        <Button variant="link" className="h-10 w-full" size="sm">
+      {compact && alerts.length > 0 && onViewAll && (
+        <Button variant="link" className="h-10 w-full" size="sm" onClick={onViewAll}>
           Ver todos os alertas →
         </Button>
       )}
