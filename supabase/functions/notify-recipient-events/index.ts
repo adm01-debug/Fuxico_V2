@@ -82,7 +82,14 @@ async function dispatchWebhook(
       }
 
       const body = await res.json().catch(() => ({}));
-      return (body as { skipped?: boolean }).skipped ? 'skipped' : 'delivered';
+      const parsed = body as { skipped?: boolean; success?: boolean };
+      if (parsed.skipped) return 'skipped';
+      // O dispatcher responde 200 mesmo quando o destino falha; a verdade esta em success.
+      if (parsed.success !== true) {
+        console.warn('[notify-recipient-events] webhook nao entregou', webhookEvent);
+        return 'not_delivered';
+      }
+      return 'delivered';
     } finally {
       clearTimeout(timer);
     }
