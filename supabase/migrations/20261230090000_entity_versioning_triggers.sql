@@ -115,6 +115,7 @@ $$;
 -- e rodam como owner, portanto nao dependem desta policy para gravar.
 DROP POLICY IF EXISTS "Users can insert versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Users can create versions" ON public.entity_versions;
+DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
 
 CREATE POLICY "Authenticated users can insert own versions"
   ON public.entity_versions FOR INSERT TO authenticated
