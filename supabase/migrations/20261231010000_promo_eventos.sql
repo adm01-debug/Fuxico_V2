@@ -1451,6 +1451,29 @@ grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
 -- Sem policy para anon/authenticated = nenhuma linha (deny por padrão); service_role ignora RLS.
 
 -- -----------------------------------------------------------------------------
+-- Tratador do motor de tarefas do kit (`tarefas_processar_evento`). O Fuxico NAO adotou o
+-- motor de tarefas (`regras_tarefa`/`tarefas`/`promo_acessos` nao existem aqui), entao o nome
+-- existe como stub inerte: `evento_corpo_esqueleto` o reconhece como esqueleto, a guarda de
+-- `evento_inbox_processar` cai em motivo 'sem_tratador' e o evento fica na inbox — sem 42883 e
+-- sem derrubar o fato. Quando o motor de tarefas entrar, esta funcao e substituida.
+create or replace function public.tarefas_processar_evento(
+  p_evento_id uuid,
+  p_tipo      text,
+  p_origem    text,
+  p_dados     jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+begin
+  return null;
+end;
+$fn$;
+revoke all on function public.tarefas_processar_evento(uuid, text, text, jsonb) from public, anon, authenticated;
+grant execute on function public.tarefas_processar_evento(uuid, text, text, jsonb) to service_role;
+
 -- Ajustes do proprio sistema (0.23.4). Quem muda uma funcao, visao ou regra do kit guarda a mudanca em
 -- `public.promo_kit_ajustes_do_sistema()`; cada modelo a chama no fim, e subir de versao nao a desfaz.
 -- O kit nunca cria essa funcao. Ela roda com quem aplica a migration, nunca com o app.
