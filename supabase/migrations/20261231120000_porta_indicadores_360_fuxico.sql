@@ -99,6 +99,7 @@ DECLARE
   v_fim       timestamptz;
   v_periodo   jsonb;
   v_recorte   jsonb;
+  v_referencia text;
   v_itens     jsonb := '[]'::jsonb;
   v_dimensoes jsonb := '[]'::jsonb;
   v_enviados  int;
@@ -132,6 +133,13 @@ BEGIN
     'sistema', null, 'etapa', null, 'turno', null, 'cargo', null
   );
 
+  -- O schema exige, quando `referencia_abrir` vem preenchido, que seja um
+  -- endereco https do sistema dono (LEIAME, secao 4). O Fuxico aponta para a
+  -- lista de eventos da propria caixa de e-mails.
+  v_referencia := 'https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/'
+                  || 'tracking-events?fonte=fuxico&desde='
+                  || to_char(v_inicio AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"');
+
   -- Antes da estreia o envelope vai completo, mas sem item nenhum.
   IF v_dia >= c_estreia THEN
 
@@ -154,7 +162,7 @@ BEGIN
         'valor',           v_enviados,
         'unidade',         'e-mails',
         'n_amostra',       v_enviados,
-        'referencia_abrir', null
+        'referencia_abrir', v_referencia
       ));
     END IF;
 
@@ -167,7 +175,7 @@ BEGIN
         'valor',           v_entregues,
         'unidade',         'mensagens',
         'n_amostra',       v_enviados,
-        'referencia_abrir', null
+        'referencia_abrir', v_referencia
       ));
     END IF;
 
@@ -180,7 +188,7 @@ BEGIN
         'valor',           v_rejeitados,
         'unidade',         'mensagens',
         'n_amostra',       v_enviados,
-        'referencia_abrir', null
+        'referencia_abrir', v_referencia
       ));
     END IF;
 

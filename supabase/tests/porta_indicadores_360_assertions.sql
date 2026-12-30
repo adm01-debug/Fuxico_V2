@@ -83,7 +83,8 @@ BEGIN
   v_r := public.indicadores_360_fuxico();
 
   SELECT count(*) INTO v_n FROM jsonb_array_elements(v_r->'itens') e
-   WHERE coalesce(e->>'referencia_abrir', '') !~ '^https://'
+   WHERE (e->>'referencia_abrir' IS NOT NULL
+        AND e->>'referencia_abrir' !~ '^https://')
      OR jsonb_typeof(e#>'{recorte,setor}') <> 'null'
      OR jsonb_typeof(e#>'{recorte,empresa}') <> 'null'
      OR (e->>'n_amostra')::int = 0
