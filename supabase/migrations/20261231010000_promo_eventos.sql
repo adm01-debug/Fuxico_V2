@@ -627,8 +627,7 @@ as $$
     from pg_proc p
    where p.oid = to_regprocedure(p_fn || case when p_fn = 'public.tarefas_processar_evento'
                                               then '(uuid,text,text,jsonb)' else '(uuid)' end)
-     and (p.prosrc ~* 'return' or p.prosrc ~* 'perform' or p.prosrc ~* 'insert'
-          or p.prosrc ~* 'update' or p.prosrc ~* 'delete');
+     and not public.evento_corpo_esqueleto(p.prosrc);
 $$;
 revoke all on function public.evento_tratador_assinatura(text) from public, anon, authenticated;
 grant execute on function public.evento_tratador_assinatura(text) to service_role;
