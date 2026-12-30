@@ -132,3 +132,13 @@ export { useDashboardWidgets } from './use-dashboard-widgets';
 // TOAST
 // =============================================================================
 export { useToast, toast } from './use-toast';
+// =============================================================================
+// VERSION HISTORY
+// =============================================================================
+export {
+  useVersionHistory,
+  useRestoreVersion,
+  VERSIONED_ENTITIES,
+  type EntityVersion,
+  type VersionedEntity,
+} from './use-version-history';

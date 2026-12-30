@@ -1020,6 +1020,228 @@ export type Database = {
         }
         Relationships: []
       }
+      crm_activities: {
+        Row: {
+          contact_email: string | null
+          contact_id: string | null
+          created_at: string
+          description: string
+          id: string
+          subject: string
+          tracking_id: string | null
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_email?: string | null
+          contact_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          subject: string
+          tracking_id?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          subject?: string
+          tracking_id?: string | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_contacts: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          emails_opened: number
+          emails_sent: number
+          id: string
+          last_contacted: string | null
+          list_ids: string[]
+          name: string | null
+          notes: string
+          phone: string | null
+          source: string
+          tags: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          emails_opened?: number
+          emails_sent?: number
+          id?: string
+          last_contacted?: string | null
+          list_ids?: string[]
+          name?: string | null
+          notes?: string
+          phone?: string | null
+          source?: string
+          tags?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          emails_opened?: number
+          emails_sent?: number
+          id?: string
+          last_contacted?: string | null
+          list_ids?: string[]
+          name?: string | null
+          notes?: string
+          phone?: string | null
+          source?: string
+          tags?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      crm_deals: {
+        Row: {
+          closed_at: string | null
+          contact_id: string | null
+          created_at: string
+          currency: string
+          id: string
+          notes: string
+          source: string | null
+          stage: string
+          title: string
+          updated_at: string
+          user_id: string
+          value: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string
+          source?: string | null
+          stage?: string
+          title: string
+          updated_at?: string
+          user_id: string
+          value?: number | null
+        }
+        Update: {
+          closed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string
+          source?: string | null
+          stage?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_deals_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_lists: {
+        Row: {
+          contact_count: number
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_count?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_count?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      crm_settings: {
+        Row: {
+          auto_create_deals: boolean
+          auto_register_activities: boolean
+          auto_sync_contacts: boolean
+          created_at: string
+          default_deal_stage: string
+          enabled: boolean
+          send_notifications: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_create_deals?: boolean
+          auto_register_activities?: boolean
+          auto_sync_contacts?: boolean
+          created_at?: string
+          default_deal_stage?: string
+          enabled?: boolean
+          send_notifications?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          auto_create_deals?: boolean
+          auto_register_activities?: boolean
+          auto_sync_contacts?: boolean
+          created_at?: string
+          default_deal_stage?: string
+          enabled?: boolean
+          send_notifications?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cron_job_failures: {
         Row: {
           attempts: number
@@ -3491,43 +3713,6 @@ export type Database = {
         }
         Relationships: []
       }
-      security_events_2026_06: {
-        Row: {
-          created_at: string
-          description: string
-          event_type: string
-          id: string
-          ip_address: string | null
-          metadata: Json | null
-          severity: string
-          user_agent: string | null
-          user_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          description: string
-          event_type: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          severity?: string
-          user_agent?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          event_type?: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          severity?: string
-          user_agent?: string | null
-          user_id?: string | null
-        }
-        Relationships: []
-      }
       security_events_2026_07: {
         Row: {
           created_at: string
@@ -4472,46 +4657,6 @@ export type Database = {
             referencedColumns: ["tracking_id"]
           },
         ]
-      }
-      tracking_events_2026_06: {
-        Row: {
-          created_at: string
-          event_type: string
-          id: string
-          ip_address: string | null
-          is_self_open: boolean | null
-          link_url: string | null
-          metadata: Json | null
-          referer: string | null
-          tracking_id: string
-          user_agent: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          event_type: string
-          id?: string
-          ip_address?: string | null
-          is_self_open?: boolean | null
-          link_url?: string | null
-          metadata?: Json | null
-          referer?: string | null
-          tracking_id: string
-          user_agent?: string | null
-        }
-        Update: {
-          created_at?: string
-          event_type?: string
-          id?: string
-          ip_address?: string | null
-          is_self_open?: boolean | null
-          link_url?: string | null
-          metadata?: Json | null
-          referer?: string | null
-          tracking_id?: string
-          user_agent?: string | null
-        }
-        Relationships: []
       }
       tracking_events_2026_07: {
         Row: {
@@ -5956,6 +6101,14 @@ export type Database = {
       }
     }
     Functions: {
+      create_entity_version: {
+        Args: Record<PropertyKey, never>
+        Returns: unknown
+      }
+      restore_entity_version: {
+        Args: { p_version_id: string }
+        Returns: Json
+      }
       admin_alert_sanity_check: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -6506,6 +6659,42 @@ export type Database = {
           _user_id: string
         }
         Returns: string
+      }
+      crm_create_deal: {
+        Args: {
+          p_email?: string
+          p_source?: string
+          p_stage?: string
+          p_title: string
+          p_value?: number
+        }
+        Returns: {
+          id: string
+          is_new: boolean
+        }[]
+      }
+      crm_register_activity: {
+        Args: {
+          p_description?: string
+          p_email?: string
+          p_subject: string
+          p_tracking_id?: string
+          p_type: string
+        }
+        Returns: string
+      }
+      crm_upsert_contact: {
+        Args: {
+          p_company?: string
+          p_email: string
+          p_name?: string
+          p_phone?: string
+          p_source?: string
+        }
+        Returns: {
+          id: string
+          is_new: boolean
+        }[]
       }
       db_health_check: { Args: Record<PropertyKey, never>; Returns: Json }
       dispatch_critical_alerts: {

@@ -13,17 +13,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Plus, Trash2, Loader2, Flag, Settings2 } from 'lucide-react';
+import { Plus, Trash2, Loader2, Flag, Settings2, History } from 'lucide-react';
 import { useFeatureFlags } from '@/hooks/use-feature-flags';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useWhitelabel } from '@/hooks/use-whitelabel';
 import { Separator } from '@/components/ui/separator';
+import { VersionHistoryPanel } from '@/components/dashboard/VersionHistoryPanel';
 
 function FeatureFlagsTabBase() {
   const { flags, isLoading, toggleFlag, createFlag, deleteFlag } = useFeatureFlags();
   const { config: wlConfig, saveConfig: saveWlConfig } = useWhitelabel();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [historyFlagId, setHistoryFlagId] = useState<string | null>(null);
   const [newFlag, setNewFlag] = useState({ key: '', name: '', description: '' });
   const [wlForm, setWlForm] = useState({
     custom_domain: wlConfig?.custom_domain || '',
@@ -167,6 +169,15 @@ function FeatureFlagsTabBase() {
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
+                      onClick={() => setHistoryFlagId(flag.id)}
+                      aria-label={`Historico de ${flag.name}`}
+                    >
+                      <History className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8"
                       onClick={() => deleteFlag.mutate(flag.id)}
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -184,6 +195,23 @@ function FeatureFlagsTabBase() {
       </Card>
 
       <Separator />
+
+      <Dialog
+        open={!!historyFlagId}
+        onOpenChange={(open) => {
+          if (!open) setHistoryFlagId(null);
+        }}
+      >
+        <DialogContent className="max-h-[80vh] max-w-2xl overflow-hidden">
+          <DialogHeader>
+            <DialogTitle>Historico da flag</DialogTitle>
+            <DialogDescription>
+              Versoes gravadas automaticamente antes de cada alteracao
+            </DialogDescription>
+          </DialogHeader>
+          <VersionHistoryPanel entityType="feature_flags" entityId={historyFlagId} canRestore />
+        </DialogContent>
+      </Dialog>
 
       {/* White-label Config */}
       <Card>
