@@ -2,7 +2,7 @@
 // FUXICO - Smart Contact Segmentation Tab
 // =============================================================================
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,6 @@ import {
   TrendingUp,
   UserX,
   RefreshCw,
-  Download,
   Eye,
   MousePointerClick,
   Loader2,
@@ -26,6 +25,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recha
 import { EmptyState } from '@/components/ui/empty-state';
 import { TableSkeleton } from '@/components/ui/skeletons';
 import { toast } from '@/hooks/use-toast';
+import { useIsAdmin } from '@/hooks';
 import {
   useContactScores,
   useRecalculateScores,
@@ -74,16 +74,12 @@ function formatRate(value: number | null): string {
   return value === null ? '—' : `${value}%`;
 }
 
-/** Escapa aspas e embrulha em quotes para CSV. */
-function csvCell(value: string | number | null): string {
-  const text = String(value ?? '').replace(/"/g, '""');
-  return `"${text}"`;
-}
-
 export default function SmartSegmentationTab() {
   const { data: contacts, isLoading, isError, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
-  const [isExporting, setIsExporting] = useState(false);
+  // A RPC recalculate_all_contact_scores exige identidade, nao papel: a UI nao
+  // pode oferecer o gatilho para quem nao gerencia a base.
+  const { data: isAdmin, isLoading: isLoadingRole } = useIsAdmin();
 
   const rows = useMemo<ContactScore[]>(() => contacts ?? [], [contacts]);
 
@@ -250,52 +246,6 @@ export default function SmartSegmentationTab() {
     }
   }, [recalculate]);
 
-  /**
-   * Exporta apenas dados de score/engajamento. O e-mail nao entra no CSV:
-   * a regra do ecossistema (6151) proibe expor dado pessoal direto na tabela;
-   * mascaramento exigiria visao propria, fora do escopo desta tela.
-   */
-  const handleExport = useCallback(() => {
-    if (rows.length === 0) {
-      toast({ title: 'Nada para exportar', description: 'Não há contatos classificados ainda.' });
-      return;
-    }
-    setIsExporting(true);
-    try {
-      const header = ['Nivel', 'Score de engajamento', 'E-mails enviados', 'Aberturas', 'Cliques', 'Bounces', 'Ultima interacao'];
-      const lines = rows.map((row) =>
-        [
-          csvCell(levelOf(row) ?? 'sem classificacao'),
-          csvCell(row.engagement_score ?? 0),
-          csvCell(row.total_emails_sent ?? 0),
-          csvCell(row.total_opens ?? 0),
-          csvCell(row.total_clicks ?? 0),
-          csvCell(row.total_bounces ?? 0),
-          csvCell(row.last_interaction_at ?? ''),
-        ].join(',')
-      );
-      const csv = [header.join(','), ...lines].join('\n');
-      const blob = new Blob([`\ufeff${csv}`], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `segmentacao-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      toast({ title: 'Exportação concluída', description: `${rows.length} contato(s) exportado(s).` });
-    } catch (error) {
-      toast({
-        title: 'Falha ao exportar',
-        description: error instanceof Error ? error.message : 'Tente novamente.',
-        variant: 'destructive',
-      });
-    } finally {
-      setIsExporting(false);
-    }
-  }, [rows]);
-
   if (isLoading) {
     return (
       <div className="space-y-6">
@@ -308,7 +258,7 @@ export default function SmartSegmentationTab() {
             <p className="text-sm text-muted-foreground">Carregando contatos classificados…</p>
           </div>
         </div>
-        <TableSkeleton rows={6} />
+        <TableSkeleton />
       </div>
     );
   }
@@ -364,34 +314,22 @@ export default function SmartSegmentationTab() {
             )}
             {totalContacts} contato(s)
           </Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-1.5"
-            onClick={handleRecalculate}
-            disabled={recalculate.isPending}
-          >
-            {recalculate.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCw className="h-4 w-4" />
-            )}
-            Recalcular
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-1.5"
-            onClick={handleExport}
-            disabled={isExporting || rows.length === 0}
-          >
-            {isExporting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4" />
-            )}
-            Exportar
-          </Button>
+          {!isLoadingRole && isAdmin && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5"
+              onClick={handleRecalculate}
+              disabled={recalculate.isPending}
+            >
+              {recalculate.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <RefreshCw className="h-4 w-4" />
+              )}
+              Recalcular
+            </Button>
+          )}
         </div>
       </div>
 
@@ -400,7 +338,9 @@ export default function SmartSegmentationTab() {
           type="leads"
           title="Nenhum contato classificado ainda"
           description="A segmentação usa o histórico de abertura e clique dos e-mails enviados. Recalcule para classificar os contatos existentes."
-          action={{ label: 'Recalcular segmentação', onClick: handleRecalculate }}
+          action={
+            isAdmin ? { label: 'Recalcular segmentação', onClick: handleRecalculate } : undefined
+          }
         />
       ) : (
         <>
