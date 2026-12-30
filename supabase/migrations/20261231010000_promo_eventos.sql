@@ -614,6 +614,24 @@ grant execute on function public.eventos_receber_historico(text, uuid, text, tex
 -- tratador existe so como esqueleto (corpo sem `return` nem `perform`, caso do
 -- `tarefas_processar_evento` que vem nos modelos soltos do Fuxico): chamar
 -- esqueleto estoura 42883 e derrubaria o fato, entao ele conta como ausente.
+create or replace function public.evento_corpo_esqueleto(p_prosrc text)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $fn$
+  select coalesce(
+           regexp_replace(
+             regexp_replace(
+               regexp_replace(
+                 regexp_replace(lower(coalesce(p_prosrc, '')), '''[^'']*''', ' ', 'g'),
+                 '(begin|end|null|return|::[a-z_ ]+|\{\}|\[\])', ' ', 'g'),
+               '\s+', ' ', 'g'),
+             '[; ]', '', 'g'),
+           '') = '';
+$fn$;
+
+revoke all on function public.evento_corpo_esqueleto(text) from public, anon, authenticated;
 create or replace function public.evento_tratador_assinatura(p_fn text)
 returns text
 language sql
