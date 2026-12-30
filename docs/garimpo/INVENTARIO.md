@@ -7,7 +7,7 @@ registrada do dono · **NÃO VERIFICADO** sem evidência.
 
 Fonte **F1 — Entregas** (PRs fechadas sem juntar, inclusive com ramo apagado).
 
-## F1.1 — PRs `adm01-debug` fechadas sem merge (10 medidas)
+## F1.1 - PRs `adm01-debug` fechadas sem merge (12 medidas)
 
 | # | origem | o que faz | veredito | evidência | destino |
 |---|---|---|---|---|---|
@@ -21,6 +21,8 @@ Fonte **F1 — Entregas** (PRs fechadas sem juntar, inclusive com ramo apagado).
 | G008 | PR #183 | resgate do stash0 (3 commits) | **A** | a guarda já está na main; o resto era regressivo. Tag `arquivo/20261229/resgate-stash0` → `6e72d343` | nada a fazer |
 | G009 | PR #189 | publicar `interacao.registrada` | **B** | o kit `vendor-sync` 0.23.4 + migration `20261231010000_promo_eventos.sql` (#190) fazem mais e são o caminho aprovado pelo coordenador (l.5657) | nada a fazer |
 | G010 | PR #187 | DROP do Bitrix24 | **E** | 0 funcionalidade perdida: `src/` não tem código Bitrix24, `bitrix24_config` e `bitrix24_sync_logs` com 0 linhas; retirada por ordem registrada (l.4920) | nada a fazer |
+| G049 | PR #154 (FECHADA) | fecha exposicao de `admin_system_health_score` e eleva statistics target | **A** | ja esta na main como `20261127230000_revoke_admin_system_health_score_exposure.sql` e `20261127233000_statistics_target_alta_cardinalidade.sql`, medidas EXISTE em producao (laudo l.7901) | substituida pela #186, mergeada |
+| G050 | PR #170 (FECHADA) | docs: instrucoes apontam para a equipe Vercel nova (Team ID) | **A** | a main ja tem o Team ID correto; a PR so mudava texto em `docs/` | descartada, ramo excluido |
 
 ## F1.2 — PRs Dependabot fechadas (38 medidas)
 
@@ -96,8 +98,27 @@ estiver ativa. Não bloqueia nenhuma entrega.
 
 ## Resumo da F1
 
-- **10** PRs `adm01-debug` fechadas: **A** ×8 (G001-G008), **B** ×1 (G009), **E** ×1 (G010). Nenhuma funcionalidade perdida.
+- **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
 - **38** PRs Dependabot fechadas: **A** ×8 (G011-G018), **E** ×21 (G019-G039), **D** ×6 (G040-G045), **C** ×3 (G046-G048).
-- Total **48** itens: **A** 16 · **E** 22 · **D** 6 · **C** 3 · **B** 1 — soma 48. **0 sem veredito**.
+- Total **50** itens: **A** 18 · **E** 22 · **D** 6 · **C** 3 · **B** 1 - soma 50. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
+
+---
+
+## F3 - Apagado na historia
+
+Arquivos que existiram, foram apagados e **nao estao na main hoje**. Medido com
+`git log origin/main --diff-filter=D --name-only --format= -- src supabase api server apps packages`
+cruzado com `git ls-tree -r origin/main` (mesmo criterio do `garimpo_confere.py`).
+Sao **exatamente 5**, e todos os 5 sao Bitrix24:
+
+| ID | Caminho apagado | O que fazia | Veredito | Evidencia |
+|---|---|---|---|---|
+| G051 | `src/components/dashboard/BitrixTab.tsx` | aba de configuracao do Bitrix24 na tela de integracoes | **E** | removido por ordem do dono (substituicao do Bitrix24); nada no sistema consome |
+| G052 | `src/features/crm/hooks/use-bitrix24.ts` | hooks de leitura/escrita nas tabelas `bitrix24_*` | **E** | idem; o CRM nativo (`use-crm.ts`) e o substituto |
+| G053 | `supabase/functions/bitrix24-sync/index.ts` | edge function de sincronizacao com o Bitrix24 | **E** | idem; `bitrix24_config` e `bitrix24_sync_logs` tinham 0 linhas - nada a migrar |
+| G054 | `supabase/functions/bitrix24-sync/index_test.ts` | teste da edge acima | **E** | idem, morre junto |
+| G055 | `supabase/functions/migrate-helper/index.ts` | helper de migracao de dados do Bitrix24 | **E** | idem; nunca rodou com dado real |
+
+**Nenhum** arquivo nao-Bitrix foi apagado e deixado fora da main. Zero trabalho de agente perdido nesta fonte.
