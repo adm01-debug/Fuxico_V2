@@ -76,10 +76,12 @@ BEGIN
     RAISE EXCEPTION 'entregou % itens antes da data de estreia', jsonb_array_length(v_r->'itens');
   END IF;
 
-  -- 5. como se ja tivesse estreado: a mesma funcao de calculo com a data puxada para tras
+  -- 5. como se ja tivesse estreado: a mesma funcao de calculo com a data puxada para tras.
+  --    A troca e cirurgica (so a condicao de corte): o envelope anuncia a estreia
+  --    real e o teste confere isso logo abaixo, entao trocar tudo se autoinvalidaria.
   v_def := pg_get_functiondef('public.indicadores_360_fuxico_calcular(timestamptz)'::regprocedure);
-  IF position('2027-01-05' IN v_def) = 0 THEN RAISE EXCEPTION 'data de estreia mudou: ajuste este teste'; END IF;
-  EXECUTE replace(v_def, '2027-01-05', '2020-01-01');
+  IF position('v_dia >= c_estreia' IN v_def) = 0 THEN RAISE EXCEPTION 'condicao de corte mudou: ajuste este teste'; END IF;
+  EXECUTE replace(v_def, 'v_dia >= c_estreia', 'true');
   v_r := public.indicadores_360_fuxico();
 
   SELECT count(*) INTO v_n FROM jsonb_array_elements(v_r->'itens') e
