@@ -39,6 +39,13 @@ BEGIN
    WHERE entity_type = TG_TABLE_NAME
      AND entity_id   = v_entity_id;
 
+  -- Loggi: o gatilho e SECURITY DEFINER e roda dentro da transacao do usuario.
+  -- Duas gravacoes simultaneas na mesma entidade calculavam o mesmo
+  -- version_number e a constraint unique_version derrubava a segunda gravacao
+  -- (o UPDATE do usuario falhava por causa do historico). O advisory lock
+  -- acima cobre o caminho normal; o ON CONFLICT fecha o resto (lock perdido,
+  -- duas sessoes em bases diferentes, chamada manual). Historico duplicado e
+  -- aceitavel; perder a gravacao do usuario nao e.
   INSERT INTO public.entity_versions (
     entity_type, entity_id, version_number, data, changed_by, change_summary
   ) VALUES (
@@ -48,7 +55,8 @@ BEGIN
     to_jsonb(OLD),
     auth.uid(),
     'Auto-save antes de ' || lower(TG_OP)
-  );
+  )
+  ON CONFLICT (entity_type, entity_id, version_number) DO NOTHING;
 
   RETURN COALESCE(NEW, OLD);
 END;
@@ -113,8 +121,18 @@ $$;
 -- WITH CHECK (auth.uid() = changed_by OR changed_by IS NULL): um anonimo
 -- podia inserir linhas com changed_by NULL. Os triggers sao SECURITY DEFINER
 -- e rodam como owner, portanto nao dependem desta policy para gravar.
+DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
+
+CREATE POLICY "Authenticated users can view versions"
+  ON public.entity_versions FOR SELECT TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR changed_by = auth.uid()
+  );
+
 DROP POLICY IF EXISTS "Users can insert versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Users can create versions" ON public.entity_versions;
+DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
 
 CREATE POLICY "Authenticated users can insert own versions"
   ON public.entity_versions FOR INSERT TO authenticated
@@ -143,6 +161,7 @@ DECLARE
   v_payload  JSONB;
   v_cols     TEXT;
   v_sets     TEXT;
+  v_linhas   BIGINT;
 BEGIN
   IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
     RAISE EXCEPTION 'Apenas administradores podem restaurar versoes'
@@ -157,15 +176,39 @@ BEGIN
   -- Cast explicito para jsonb: o operador ->> e ambiguo (json x jsonb).
   v_payload := to_jsonb(v_row.data) - 'id';
 
-  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key,
-                           key,
-                           CASE jsonb_typeof(value)
-                             WHEN 'number' THEN 'numeric'
-                             WHEN 'boolean' THEN 'boolean'
-                             ELSE 'text'
-                           END), ', ' ORDER BY key)
+  -- A chave primaria nunca e reescrita, e cada campo so entra no SET quando o
+  -- texto do snapshot e convertivel ao tipo real da coluna. Sem isso um numero
+  -- em coluna uuid (ou uma data ISO em timestamptz por outro caminho) derrubava
+  -- o UPDATE inteiro com cast invalido.
+  WITH campos AS (
+    SELECT key,
+           value,
+           att.atttypid::regtype::text AS tipo
+      FROM jsonb_each(v_payload)
+      JOIN pg_attribute att
+        ON att.attrelid = format('public.%I', v_row.entity_type)::regclass
+       AND att.attname   = key
+       AND att.attnum    > 0
+       AND NOT att.attisdropped
+      WHERE key <> 'id'
+  ), validos AS (
+    SELECT key,
+           CASE jsonb_typeof(value)
+             WHEN 'number'  THEN 'numeric'
+             WHEN 'boolean' THEN 'boolean'
+             ELSE tipo
+           END AS cast_tipo
+      FROM campos
+     WHERE CASE jsonb_typeof(value)
+             WHEN 'number'  THEN tipo IN ('smallint','integer','bigint','numeric','real','double precision','money')
+             WHEN 'boolean' THEN tipo = 'boolean'
+             WHEN 'null'    THEN TRUE
+             ELSE tipo NOT IN ('uuid','json','jsonb','smallint','integer','bigint','numeric','real','double precision','boolean')
+           END
+  )
+  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key, key, cast_tipo), ', ' ORDER BY key)
     INTO v_sets
-    FROM jsonb_each(v_payload);
+    FROM validos;
 
   IF v_sets IS NULL THEN
     RAISE EXCEPTION 'Snapshot sem campos restauraveis';
@@ -173,6 +216,18 @@ BEGIN
 
   v_cols := format('UPDATE public.%I SET %s WHERE id = $2', v_row.entity_type, v_sets);
   EXECUTE v_cols USING v_payload, v_row.entity_id;
+
+  -- Loggi: a funcao e SECURITY INVOKER, entao a RLS da tabela destino pode
+  -- filtrar a linha. Sem esta conferencia um admin devolvia "restaurado" para
+  -- registro de outra organizacao sem ter alterado nada. Zero linha alterada
+  -- agora e erro explicito, nunca sucesso silencioso.
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  IF v_linhas = 0 THEN
+    RAISE EXCEPTION
+      'Nada restaurado: registro % de % nao existe ou nao esta acessivel para este usuario',
+      v_row.entity_id, v_row.entity_type
+      USING ERRCODE = 'no_data_found';
+  END IF;
 
   RETURN jsonb_build_object(
     'entity_type', v_row.entity_type,
