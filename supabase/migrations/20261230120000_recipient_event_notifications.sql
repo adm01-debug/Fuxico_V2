@@ -55,6 +55,12 @@ COMMENT ON FUNCTION public.notify_recipient_event() IS
 
 DROP TRIGGER IF EXISTS trg_notify_recipient_event ON public.tracking_events;
 
+-- Funcao SECURITY DEFINER so pode ser executada pelo dono do gatilho.
+-- Sem isto ela herda EXECUTE para PUBLIC e qualquer visitante sem login
+-- consegue chamar a function pela API REST.
+REVOKE ALL ON FUNCTION public.notify_recipient_event() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.notify_recipient_event() FROM anon, authenticated;
+
 CREATE TRIGGER trg_notify_recipient_event
 AFTER INSERT ON public.tracking_events
 FOR EACH ROW
