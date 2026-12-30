@@ -39,6 +39,13 @@ BEGIN
    WHERE entity_type = TG_TABLE_NAME
      AND entity_id   = v_entity_id;
 
+  -- Loggi: o gatilho e SECURITY DEFINER e roda dentro da transacao do usuario.
+  -- Duas gravacoes simultaneas na mesma entidade calculavam o mesmo
+  -- version_number e a constraint unique_version derrubava a segunda gravacao
+  -- (o UPDATE do usuario falhava por causa do historico). O advisory lock
+  -- acima cobre o caminho normal; o ON CONFLICT fecha o resto (lock perdido,
+  -- duas sessoes em bases diferentes, chamada manual). Historico duplicado e
+  -- aceitavel; perder a gravacao do usuario nao e.
   INSERT INTO public.entity_versions (
     entity_type, entity_id, version_number, data, changed_by, change_summary
   ) VALUES (
@@ -48,7 +55,8 @@ BEGIN
     to_jsonb(OLD),
     auth.uid(),
     'Auto-save antes de ' || lower(TG_OP)
-  );
+  )
+  ON CONFLICT (entity_type, entity_id, version_number) DO NOTHING;
 
   RETURN COALESCE(NEW, OLD);
 END;
@@ -153,6 +161,7 @@ DECLARE
   v_payload  JSONB;
   v_cols     TEXT;
   v_sets     TEXT;
+  v_linhas   BIGINT;
 BEGIN
   IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
     RAISE EXCEPTION 'Apenas administradores podem restaurar versoes'
@@ -207,6 +216,18 @@ BEGIN
 
   v_cols := format('UPDATE public.%I SET %s WHERE id = $2', v_row.entity_type, v_sets);
   EXECUTE v_cols USING v_payload, v_row.entity_id;
+
+  -- Loggi: a funcao e SECURITY INVOKER, entao a RLS da tabela destino pode
+  -- filtrar a linha. Sem esta conferencia um admin devolvia "restaurado" para
+  -- registro de outra organizacao sem ter alterado nada. Zero linha alterada
+  -- agora e erro explicito, nunca sucesso silencioso.
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  IF v_linhas = 0 THEN
+    RAISE EXCEPTION
+      'Nada restaurado: registro % de % nao existe ou nao esta acessivel para este usuario',
+      v_row.entity_id, v_row.entity_type
+      USING ERRCODE = 'no_data_found';
+  END IF;
 
   RETURN jsonb_build_object(
     'entity_type', v_row.entity_type,
