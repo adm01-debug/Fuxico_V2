@@ -33,11 +33,14 @@ export function useWhatsAppStats() {
     queryKey: ['whatsapp-stats', user?.id],
     enabled: !!user,
     queryFn: async (): Promise<WhatsAppStats> => {
+      const userId = user?.id;
+      if (!userId) return EMPTY_WHATSAPP_STATS;
+
       const messages = supabase.from('whatsapp_messages' as never);
 
       const { error } = await messages
         .select('id', { head: true, count: 'exact' })
-        .eq('user_id', user!.id)
+        .eq('user_id', userId)
         .limit(1);
 
       // Tabela ausente (PGRST205 / 42P01) = nao ha fonte de mensagens.
@@ -45,7 +48,7 @@ export function useWhatsAppStats() {
 
       const { data, error: rowsError } = await messages
         .select('delivery_status, metadata')
-        .eq('user_id', user!.id);
+        .eq('user_id', userId);
 
       if (rowsError) return EMPTY_WHATSAPP_STATS;
 
