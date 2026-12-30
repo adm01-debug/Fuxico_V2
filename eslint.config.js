@@ -6,7 +6,13 @@ import tseslint from "typescript-eslint";
 import sonarjs from "eslint-plugin-sonarjs";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  { ignores: [
+    "dist",
+    // codigo vendorizado do kit Promo_Tarefas 0.23.4 (nao se edita; sincronizado por vendor-sync)
+    "supabase/functions/_shared/promo-tarefas/**",
+    "supabase/functions/eventos-inbox/**",
+    "supabase/functions/eventos-despachante/**",
+  ] },
   {
     extends: [
       js.configs.recommended,
