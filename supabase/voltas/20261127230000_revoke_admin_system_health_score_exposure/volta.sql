@@ -1,7 +1,8 @@
 -- Desfazer de 20261127230000_revoke_admin_system_health_score_exposure.sql
 -- Nao apaga dado. Devolve permissao de execucao e remove o teto de tempo.
--- Volta 1: devolve EXECUTE de admin_system_health_score() a anon/authenticated/PUBLIC,
---          como estava antes do REVOKE.
+-- Volta 1: devolve EXECUTE de admin_system_health_score() a authenticated,
+--          como estava antes do REVOKE. NAO devolve a anon: visitante sem login
+--          nunca mais alcanca esta funcao, nem pelo desfazer.
 -- Volta 2: remove a linha do set_config('statement_timeout','5000',true) que a
 --          migration injetou no inicio do corpo de admin_ops_dashboard().
 --          O comentario original do arquivo documenta que a funcao ja barra
@@ -11,7 +12,6 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
-GRANT EXECUTE ON FUNCTION public.admin_system_health_score() TO anon;
 GRANT EXECUTE ON FUNCTION public.admin_system_health_score() TO authenticated;
 
 DO $$
