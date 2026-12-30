@@ -18,6 +18,14 @@
 -- resposta ao pixel. Nenhuma tabela, coluna ou dado existente e alterado.
 -- =============================================================================
 
+-- A tabela so aceitava open e click, entao reply e bounce nunca chegavam
+-- a lugar nenhum: o E283 promete os tres eventos, o CHECK tem de aceitar.
+ALTER TABLE public.tracking_events
+  DROP CONSTRAINT IF EXISTS tracking_events_event_type_check;
+ALTER TABLE public.tracking_events
+  ADD CONSTRAINT tracking_events_event_type_check
+  CHECK (event_type = ANY (ARRAY['open'::text, 'click'::text, 'reply'::text, 'bounce'::text]));
+
 CREATE OR REPLACE FUNCTION public.notify_recipient_event()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -31,8 +39,10 @@ BEGIN
 
   BEGIN
     PERFORM net.http_post(
-      url     := rtrim(current_setting('app.settings.supabase_url', true), '/')
-                 || '/functions/v1/notify-recipient-events',
+      -- Literal de proposito: app.settings.supabase_url nao esta definido neste
+      -- projeto (pg_settings nao tem nenhuma chave app.settings.*), e a versao
+      -- anterior montava 'null/functions/v1/...' e falhava calada no EXCEPTION.
+      url     := 'https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/notify-recipient-events',
       body    := jsonb_build_object(
                    'event_type',       NEW.event_type,
                    'tracking_id',      NEW.tracking_id,
