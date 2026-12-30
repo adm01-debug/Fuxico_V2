@@ -2,7 +2,7 @@
 // FUXICO - Smart Contact Segmentation Tab
 // =============================================================================
 
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -16,14 +16,20 @@ import {
   Download,
   Eye,
   MousePointerClick,
+  Loader2,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/hooks/use-auth';
 import { matchFirst } from '@/lib/variant';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import { EmptyState } from '@/components/ui/empty-state';
+import { TableSkeleton } from '@/components/ui/skeletons';
+import { toast } from '@/hooks/use-toast';
+import {
+  useContactScores,
+  useRecalculateScores,
+  type ContactScore,
+} from '@/hooks/use-lead-scoring';
 
 interface Segment {
   id: string;
@@ -34,28 +40,39 @@ interface Segment {
   bgColor: string;
   count: number;
   percentage: number;
-  avgOpenRate: number;
-  avgClickRate: number;
+  /** null quando nao existe denominador (ninguem recebeu e-mail no segmento) */
+  avgOpenRate: number | null;
+  avgClickRate: number | null;
   criteria: string[];
 }
 
-export default function SmartSegmentationTab() {
-  const { user } = useAuth();
+/** Media de aberturas/cliques por e-mail enviado. Sem enviados, nao ha taxa. */
+function rate(numerator: number, sent: number): number | null {
+  if (sent <= 0) return null;
+  return Math.round((numerator / sent) * 1000) / 10;
+}
 
-  const { data: contacts = [] } = useQuery({
-    queryKey: ['contact-scores', user?.id],
-    queryFn: async () => {
-      if (!user) return [];
-      const { data } = await supabase
-        .from('contact_scores')
-        .select('*')
-        .eq('user_id', user.id)
-        .order('engagement_score', { ascending: false })
-        .limit(500);
-      return data || [];
-    },
-    enabled: !!user,
-  });
+function pct(count: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.round((count / total) * 100);
+}
+
+function formatRate(value: number | null): string {
+  return value === null ? '—' : `${value}%`;
+}
+
+/** Remove acentos e caracteres que quebram CSV. */
+function csvCell(value: string | number): string {
+  const text = String(value).replace(/"/g, '""');
+  return `"${text}"`;
+}
+
+export default function SmartSegmentationTab() {
+  const { data: contacts, isLoading, isError, refetch } = useContactScores();
+  const recalculate = useRecalculateScores();
+  const [isExporting, setIsExporting] = useState(false);
+
+  const rows: ContactScore[] = contacts ?? [];
 
   const segments: Segment[] = useMemo(() => {
     const total = contacts.length || 100; // fallback for demo
