@@ -17,6 +17,26 @@ DROP FUNCTION IF EXISTS public.indicadores_360_chave_revogar(text);
 DROP FUNCTION IF EXISTS public.indicadores_360_versao(text);
 
 DROP VIEW  IF EXISTS public.indicadores_360_chaves_publicas;
+
+-- Guarda de vazio: a tabela de chaves nao pode ser apagada com cadastro dentro.
+-- Se houver chave ativa, o desfazer para aqui e diz o que fazer, em vez de
+-- levantar a mao e perder os cadastros em silencio.
+DO $guarda$
+DECLARE
+  v_total bigint;
+BEGIN
+  IF to_regclass('public.indicadores_360_chaves') IS NULL THEN
+    RETURN;
+  END IF;
+  EXECUTE 'SELECT count(*) FROM public.indicadores_360_chaves' INTO v_total;
+  IF v_total > 0 THEN
+    RAISE EXCEPTION
+      'desfazer recusado: public.indicadores_360_chaves tem % chave(s); revogue e confira antes', v_total
+      USING HINT = 'Se a perda e intencional, rode: DROP TABLE public.indicadores_360_chaves;';
+  END IF;
+END
+$guarda$;
+
 DROP TABLE IF EXISTS public.indicadores_360_chaves;
 
 COMMIT;

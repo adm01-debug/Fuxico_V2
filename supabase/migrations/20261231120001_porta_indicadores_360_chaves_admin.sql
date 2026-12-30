@@ -17,7 +17,10 @@ AS $fn$
 DECLARE
   v_chave text;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin'::app_role) THEN
+  -- Sem sessao (visitante, ou o gateway chamando com apikey so) nao emite:
+  -- auth.uid() nulo nao pode virar passe livre.
+  IF auth.uid() IS NULL
+     OR NOT public.has_role(auth.uid(), 'admin'::app_role) THEN
     RAISE EXCEPTION 'apenas administrador emite chave de indicadores'
       USING ERRCODE = '42501';
   END IF;
@@ -56,7 +59,8 @@ AS $fn$
 DECLARE
   v_afetadas int;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin'::app_role) THEN
+  IF auth.uid() IS NULL
+     OR NOT public.has_role(auth.uid(), 'admin'::app_role) THEN
     RAISE EXCEPTION 'apenas administrador revoga chave de indicadores'
       USING ERRCODE = '42501';
   END IF;

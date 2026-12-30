@@ -199,7 +199,11 @@ BEGIN
     'fonte',            'fuxico',
     'gerado_em',        v_gerado,
     'sinal_de_vida',    v_gerado,
-    'data_de_estreia',  to_char(c_estreia, 'YYYY-MM-DD'),
+    -- Literal repetido de proposito: e dado do contrato, nao variavel de
+    -- simulacao. O teste da porta forca a data de corte trocando um unico
+    -- trecho de texto, entao o envelope tem de continuar anunciando a estreia
+    -- real depois da troca.
+    'data_de_estreia',  '2027-01-05',
     'itens',            v_itens,
     'dimensoes',        v_dimensoes
   );
