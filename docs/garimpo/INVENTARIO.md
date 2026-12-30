@@ -3,11 +3,11 @@
 Método: `~/projetos/_docs/ECOSSISTEMA-COORDENACAO/PLANO-MESTRE/GARIMPO.md`.
 Uma linha por item. Vereditos: **A** já está na main, igual ou melhor · **B** outra coisa faz tudo o que ele fazia ·
 **C** parcial/ausente e deveria existir: terminar · **D** planejado e nunca iniciado · **E** removido por ordem
-registrada do dono · **NÃO VERIFICADO** sem evidência.
+registrada do dono · **Nao verificado** (sem evidencia medida).
 
 Fonte **F1 — Entregas** (PRs fechadas sem juntar, inclusive com ramo apagado).
 
-## F1.1 — PRs `adm01-debug` fechadas sem merge (10 medidas)
+## F1.1 - PRs `adm01-debug` fechadas sem merge (12 medidas)
 
 | # | origem | o que faz | veredito | evidência | destino |
 |---|---|---|---|---|---|
@@ -21,6 +21,8 @@ Fonte **F1 — Entregas** (PRs fechadas sem juntar, inclusive com ramo apagado).
 | G008 | PR #183 | resgate do stash0 (3 commits) | **A** | a guarda já está na main; o resto era regressivo. Tag `arquivo/20261229/resgate-stash0` → `6e72d343` | nada a fazer |
 | G009 | PR #189 | publicar `interacao.registrada` | **B** | o kit `vendor-sync` 0.23.4 + migration `20261231010000_promo_eventos.sql` (#190) fazem mais e são o caminho aprovado pelo coordenador (l.5657) | nada a fazer |
 | G010 | PR #187 | DROP do Bitrix24 | **E** | 0 funcionalidade perdida: `src/` não tem código Bitrix24, `bitrix24_config` e `bitrix24_sync_logs` com 0 linhas; retirada por ordem registrada (l.4920) | nada a fazer |
+| G049 | PR #154 (FECHADA) | fecha exposicao de `admin_system_health_score` e eleva statistics target | **A** | ja esta na main como `20261127230000_revoke_admin_system_health_score_exposure.sql` e `20261127233000_statistics_target_alta_cardinalidade.sql`, medidas EXISTE em producao (laudo l.7901) | substituida pela #186, mergeada |
+| G050 | PR #170 (FECHADA) | docs: instrucoes apontam para a equipe Vercel nova (Team ID) | **A** | a main ja tem o Team ID correto; a PR so mudava texto em `docs/` | descartada, ramo excluido |
 
 ## F1.2 — PRs Dependabot fechadas (38 medidas)
 
@@ -96,8 +98,103 @@ estiver ativa. Não bloqueia nenhuma entrega.
 
 ## Resumo da F1
 
-- **10** PRs `adm01-debug` fechadas: **A** ×8 (G001-G008), **B** ×1 (G009), **E** ×1 (G010). Nenhuma funcionalidade perdida.
-- **38** PRs Dependabot fechadas: **A** ×8 (G011-G018), **E** ×21 (G019-G039), **D** ×6 (G040-G045), **C** ×3 (G046-G048).
-- Total **48** itens: **A** 16 · **E** 22 · **D** 6 · **C** 3 · **B** 1 — soma 48. **0 sem veredito**.
+- **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
+- **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
+- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **42** (`16 A · 16 E · 8 C · 0 D · 2 B`); F3 **5** (`0 A · 5 E`).
+- Total **92** itens: **A** 34 · **E** 38 · **C** 11 · **D** 6 · **B** 3 - soma 92. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
+
+---
+
+## F2 - Git (ramos, tags, stash, worktrees)
+
+Medido em 30/12 no clone oficial (`~/projetos/Fuxico_V2`), com `git fetch` de
+`+refs/heads/*` e `+refs/pull/*/head`, e `git rev-list --is-shallow-repository` = `false`.
+Todos os diffs sairam de `git merge-base origin/main <ref>` antes do `git diff`
+(diff direto contra a `main` da falso positivo com o que a `main` ganhou depois).
+
+### F2.1 - Ramos remotos sem PR aberta e sem merge (5)
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G056 | F2 | `chore/changelog-automatico` | 1 commit exclusivo gerado pelo workflow de Changelog | **A** | commit pertence ao mecanismo da #191, mergeada em `06b9366c`; o workflow regenera a cada push | nada a fazer |
+| G057 | F2 | `claude/feat-crm-nativo-261229-1800` | 2 commits exclusivos do CRM nativo | **C** | PR #185 aberta (espera E258) | entrar pela #185 |
+| G058 | F2 | `claude/feat-e283-interacao-registrada-261231-0100` | 4 commits exclusivos da E283 | **C** | PR #190 aberta, pedido de marca publicado (`494c03da`) | entrar pela #190 |
+| G059 | F2 | `claude/feat-entity-versioning-261230-1000` | 6 commits exclusivos do versionamento de entidade | **C** | PR #188 aberta, pedido de marca publicado (`9fbc9c99`) | entrar pela #188 |
+| G060 | F2 | `claude/fix-e406-dados-reais-261230-1621` | 5 commits exclusivos da E406 | **C** | PR #193 aberta, pedido de marca publicado (`6a2df42f`) | entrar pela #193 |
+
+### F2.2 - Ramos do Dependabot (11)
+
+Medido por ramo com `git diff --stat $(git merge-base origin/main <ramo>) <ramo> -- package.json package-lock.json bun.lock`:
+**todos os 11 tocam apenas `package.json` e `package-lock.json`** (o do lighthouse toca so o workflow e o lock).
+Nenhum toca `src/`, `supabase/` ou `docs/`. As PRs foram fechadas por ordem do dono: os bumps nao foram adotados.
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G061 | F2 | `dependabot/github_actions/treosh/lighthouse-ci-action-13` | bump de action | **A** | `package.json` do ramo identico ao da `main` pelo merge-base; nada exclusivo | nada a fazer |
+| G062 | F2 | `.../i18next-browser-languagedetector-8.3.2` | `^8.2.1` para `^8.3.2` | **E** | main segue em `^8.2.1`; PR fechada, bump nao adotado | nada a fazer |
+| G063 | F2 | `.../jsdom-31.3.0` | `^25.0.0` para `^31.3.0` (salto maior) | **E** | main segue em `^25.0.0`; PR fechada | nada a fazer |
+| G064 | F2 | `.../jspdf-autotable-5.0.9` | `^5.0.8` para `^5.0.9` | **E** | main segue em `^5.0.8`; PR fechada | nada a fazer |
+| G065 | F2 | `.../lucide-react-1.94.0` | `^1.50.0` para `^1.94.0` | **E** | main segue em `^1.50.0`; PR fechada | nada a fazer |
+| G066 | F2 | `.../multi-2e854bce51` | `papaparse` `^5.7.0` para `^5.7.2` e `@types/papaparse` `^5.5.2` para `^5.5.3` | **E** | main segue em `^5.7.0` e `^5.5.2`; PR fechada | nada a fazer |
+| G067 | F2 | `.../radix-11e2de15d2` | 24 pacotes `@radix-ui/*` para minor novo | **E** | main segue nas versoes antigas; PR fechada | nada a fazer |
+| G068 | F2 | `.../react-fb320c680d` | `react-day-picker`, `react-hook-form`, `react-i18next`, `react-router-dom` e outros para minor novo | **E** | main segue nas versoes antigas; PR fechada | nada a fazer |
+| G069 | F2 | `.../tanstack-33c9078d83` | `@tanstack/react-query` `^5.104.1` para `^5.108.9` e `react-virtual` `^3.14.13` para `^3.15.4` | **E** | main segue nas antigas; PR fechada | nada a fazer |
+| G070 | F2 | `.../terser-5.51.4` | `^5.44.1` para `^5.51.4` | **E** | main segue em `^5.44.1`; PR fechada | nada a fazer |
+| G071 | F2 | `.../testing-library/jest-dom-8.0.0` | `^7.0.1` para `^8.0.0` (salto maior) | **E** | main segue em `^7.0.1`; PR fechada | nada a fazer |
+
+### F2.3 - Tags de preservacao (13)
+
+Todas criadas para nao perder o conteudo de PRs e ramos encerrados. Nenhuma deve ser apagada.
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G072 | F2 | `arquivo/20261229/computador_local` | aponta para `1cc0c503` | **A** | `git merge-base --is-ancestor` = SIM, ja dentro da `main` | preservar |
+| G073 | F2 | `arquivo/20261229/claude-infra-deploy-functions-yes-261127-1003` | `019b8b45` | **A** | conteudo das 2 migrations ja na `main` (`20261127230000` e `20261127233000`) | preservar |
+| G074 | F2 | `arquivo/20261229/claude-infra-codegen-secret-261128-1317` | `cb1c63f9` | **A** | segredo do codegen ja configurado na #191 | preservar |
+| G075 | F2 | `arquivo/20261229/claude-infra-ci-verde-verdadeiro-261128-1338` | `de5b8c4d` | **A** | guarda correspondente ja na `main` (PR #183 medida e encerrada) | preservar |
+| G076 | F2 | `arquivo/20261229/claude-fix-delivery-status-constraint-261128-1851` | `95435aba` | **A** | `git cherry` no ramo original = 0 exclusivos | preservar |
+| G077 | F2 | `arquivo/20261229/claude-fix-cross-spawn-critico-261201-0751` | `bee7a419` | **A** | `git cherry` no ramo original = 0 exclusivos | preservar |
+| G078 | F2 | `arquivo/20261229/claude-fix-cross-spawn-bunlock-261201-0811` | `38fa0d5d` | **A** | `git cherry` no ramo original = 0 exclusivos | preservar |
+| G079 | F2 | `arquivo/20261229/claude-docs-regra-pastas-locais-261130-1000` | `35aea03d` | **A** | `git cherry` no ramo original = 0 exclusivos | preservar |
+| G080 | F2 | `arquivo/20261229/resgate-stash0` | `6e72d343` | **A** | parte ja na `main`; o resto era regressivo (PR #183) | preservar |
+| G081 | F2 | `arquivo/20261229/infra-perf01-statistics` | `3151e083` | **A** | substituto e a PR #186, mergeada em `32b72d01` | preservar |
+| G082 | F2 | `arquivo/20261229/pr189` | `6888b6fe` | **A** | conteudo util da PR #189 foi incorporado na #190 | preservar |
+| G083 | F2 | `arquivo/2026-12-29/pr187` e `arquivo/20261230/pr187-drop-bitrix` | `4494f0d5` | **E** | DROP do Bitrix24, fechado por ordem do dono | preservar |
+| G084 | F2 | `refs/arquivo/bundles/...` (`refs/arquivo` e `refs/autosave`) | 245 refs | **A** | backup de PRs feito pelo vigia; nada perdido | preservar |
+
+### F2.4 - Stash (1)
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G085 | F2 | `stash@{0}` em `claude/feat-e283-webhook-trigger-261230-1130` | versao antiga da E283; mexe em delivery status (`return 'delivered'`, `clearTimeout`) | B | a versao nova (kit, PR #190) faz o mesmo e mais | nunca apagar (`stash drop` proibido pelo recado 7545) |
+
+### F2.5 - Ramos locais e worktrees (6 worktrees)
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G086 | F2 | clone oficial `~/projetos/Fuxico_V2` | `main` em `7f4c7f28` | **A** | ramo oficial | manter |
+| G087 | F2 | worktree `drop-bitrix` | ramo `claude/chore-drop-bitrix-tables-261229-2200` (`4494f0d5`), 2 commits exclusivos | **A** | conteudo preservado nas tags `arquivo/2026-12-29/pr187` e `arquivo/20261230/pr187-drop-bitrix` e em `prhead/187` | pode ser removida (disco); conteudo fica nas tags |
+| G088 | F2 | worktree `e283` | ramo `claude/feat-e283-webhook-trigger-261230-1130` (`6888b6fe`), 3 commits exclusivos | **B** | rumo antigo superado pela #190; commit preservado em `arquivo/20261229/pr189` e `prhead/189` | pode ser removida (disco) |
+| G089 | F2 | worktree `e283kit` | ramo `claude/feat-e283-interacao-registrada-261231-0100` (`494c03da`) | **C** | PR #190 aberta | manter ate a #190 entrar |
+| G090 | F2 | worktree `e406` | ramo `claude/fix-e406-dados-reais-261230-1621` (`6a2df42f`) | **C** | PR #193 aberta | manter ate a #193 entrar |
+| G091 | F2 | worktree `perf01` | ramo `claude/fix-perf01-stats-261229-1930` (`ed32155d`), 3 commits exclusivos | **B** | substituto e a PR #186, mergeada em `32b72d01`; commit preservado em `prhead/186` | pode ser removida (disco) |
+| G092 | F2 | clone nao raso | `git rev-list --is-shallow-repository` = `false` | **A** | o conferidor do garimpo exige clone nao raso e roda | manter |
+
+## F3 - Apagado na historia
+
+Arquivos que existiram, foram apagados e **nao estao na main hoje**. Medido com
+`git log origin/main --diff-filter=D --name-only --format= -- src supabase api server apps packages`
+cruzado com `git ls-tree -r origin/main` (mesmo criterio do `garimpo_confere.py`).
+Sao **exatamente 5**, e todos os 5 sao Bitrix24:
+
+| ID | Caminho apagado | O que fazia | Veredito | Evidencia |
+|---|---|---|---|---|
+| G051 | `src/components/dashboard/BitrixTab.tsx` | aba de configuracao do Bitrix24 na tela de integracoes | **E** | removido por ordem do dono (substituicao do Bitrix24); nada no sistema consome |
+| G052 | `src/features/crm/hooks/use-bitrix24.ts` | hooks de leitura/escrita nas tabelas `bitrix24_*` | **E** | idem; o CRM nativo (`use-crm.ts`) e o substituto |
+| G053 | `supabase/functions/bitrix24-sync/index.ts` | edge function de sincronizacao com o Bitrix24 | **E** | idem; `bitrix24_config` e `bitrix24_sync_logs` tinham 0 linhas - nada a migrar |
+| G054 | `supabase/functions/bitrix24-sync/index_test.ts` | teste da edge acima | **E** | idem, morre junto |
+| G055 | `supabase/functions/migrate-helper/index.ts` | helper de migracao de dados do Bitrix24 | **E** | idem; nunca rodou com dado real |
+
+**Nenhum** arquivo nao-Bitrix foi apagado e deixado fora da main. Zero trabalho de agente perdido nesta fonte.
