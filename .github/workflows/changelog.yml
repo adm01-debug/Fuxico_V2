@@ -50,12 +50,22 @@ jobs:
 
       - name: Commit Changelog
         if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add CHANGELOG.md
           git commit -m "docs: update changelog [skip ci]"
-          git push
+          # A main exige a checagem "Liberacao de banco": push direto e recusado
+          # pelas regras do repositorio. Publica por PR, que passa pela checagem.
+          git push origin HEAD:refs/heads/chore/changelog-automatico
+          gh pr create \
+            --title "docs: atualiza CHANGELOG" \
+            --body "Atualizacao automatica do CHANGELOG gerada pelo workflow Changelog." \
+            --base main \
+            --head chore/changelog-automatico \
+            || gh pr edit chore/changelog-automatico --body "Atualizacao automatica do CHANGELOG gerada pelo workflow Changelog."
 
       - name: Create Release Notes
         if: github.event_name == 'release'
