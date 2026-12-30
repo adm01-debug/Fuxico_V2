@@ -52,8 +52,25 @@ CREATE POLICY indicadores_360_chaves_leitura_admin
 
 REVOKE ALL ON TABLE public.indicadores_360_chaves FROM PUBLIC;
 REVOKE ALL ON TABLE public.indicadores_360_chaves FROM anon, authenticated;
-GRANT SELECT ON TABLE public.indicadores_360_chaves TO authenticated;
 GRANT ALL    ON TABLE public.indicadores_360_chaves TO service_role;
+
+-- A tabela fica ilegivel para quem entra pela aplicacao: o hash da chave nao
+-- sai de dentro do banco. O admin enxerga o cadastro por esta visao, que roda
+-- com o dono (security_invoker = false) e filtra por papel no WHERE. O hash
+-- nunca entra na lista de colunas.
+CREATE OR REPLACE VIEW public.indicadores_360_chaves_publicas
+WITH (security_invoker = false) AS
+SELECT id, nome, ativo, criado_em, revogado_em, ultimo_acesso_em
+  FROM public.indicadores_360_chaves
+ WHERE public.has_role(auth.uid(), 'admin'::app_role);
+
+COMMENT ON VIEW public.indicadores_360_chaves_publicas IS
+  'Cadastro de chaves da porta indicadores-360 sem o hash. Visivel apenas para admin.';
+
+REVOKE ALL ON TABLE public.indicadores_360_chaves_publicas FROM PUBLIC;
+REVOKE ALL ON TABLE public.indicadores_360_chaves_publicas FROM anon, authenticated;
+GRANT SELECT ON TABLE public.indicadores_360_chaves_publicas TO authenticated;
+GRANT ALL    ON TABLE public.indicadores_360_chaves_publicas TO service_role;
 
 -- ---------------------------------------------------------------------------
 -- 2. O calculo. Toda a montagem do envelope acontece aqui; a porta so confere
