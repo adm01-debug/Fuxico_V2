@@ -3,7 +3,7 @@
 Método: `~/projetos/_docs/ECOSSISTEMA-COORDENACAO/PLANO-MESTRE/GARIMPO.md`.
 Uma linha por item. Vereditos: **A** já está na main, igual ou melhor · **B** outra coisa faz tudo o que ele fazia ·
 **C** parcial/ausente e deveria existir: terminar · **D** planejado e nunca iniciado · **E** removido por ordem
-registrada do dono · **NÃO VERIFICADO** sem evidência.
+registrada do dono · **Nao verificado** (sem evidencia medida).
 
 Fonte **F1 — Entregas** (PRs fechadas sem juntar, inclusive com ramo apagado).
 
