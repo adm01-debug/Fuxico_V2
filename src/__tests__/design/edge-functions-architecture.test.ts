@@ -37,6 +37,7 @@ describe('Edge Functions - Existence', () => {
     'send-slack-notification',
     'suggest-subject',
     'totp',
+    'notify-recipient-events',
     'track-beacon',
     'track-document',
     'track-link',

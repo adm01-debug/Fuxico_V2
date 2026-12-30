@@ -68,7 +68,7 @@ export const CommonBounceSchema = z.object({
 
 export const CommonWebhookDispatchSchema = z.object({
   userId: z.string().uuid(),
-  eventType: z.enum(['email.opened', 'email.clicked', 'email.bounced', 'document.viewed', 'link.clicked']),
+  eventType: z.enum(['email.opened', 'email.clicked', 'email.replied', 'email.sent', 'email.bounced', 'document.viewed', 'link.clicked']),
   payload: SafeMetadataSchema,
 });
 
