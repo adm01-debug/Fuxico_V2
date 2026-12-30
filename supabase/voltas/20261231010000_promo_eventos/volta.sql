@@ -57,6 +57,7 @@ drop function if exists public.eventos_publicar_em(p_tipo text, p_origem text, p
 -- 4b) funcoes de gatilho, por ultimo
 drop function if exists public.evento_destino_ligou();
 drop function if exists public.evento_inbox_ao_receber();
+drop function if exists public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb);
 drop function if exists public.evento_inbox_processar(p_evento_id uuid, p_processar text);
 drop function if exists public.evento_corpo_esqueleto(p_prosrc text);
 drop function if exists public.evento_tratador_assinatura(p_fn text);
