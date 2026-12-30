@@ -113,6 +113,15 @@ $$;
 -- WITH CHECK (auth.uid() = changed_by OR changed_by IS NULL): um anonimo
 -- podia inserir linhas com changed_by NULL. Os triggers sao SECURITY DEFINER
 -- e rodam como owner, portanto nao dependem desta policy para gravar.
+DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
+
+CREATE POLICY "Authenticated users can view versions"
+  ON public.entity_versions FOR SELECT TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR changed_by = auth.uid()
+  );
+
 DROP POLICY IF EXISTS "Users can insert versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Users can create versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
@@ -158,15 +167,39 @@ BEGIN
   -- Cast explicito para jsonb: o operador ->> e ambiguo (json x jsonb).
   v_payload := to_jsonb(v_row.data) - 'id';
 
-  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key,
-                           key,
-                           CASE jsonb_typeof(value)
-                             WHEN 'number' THEN 'numeric'
-                             WHEN 'boolean' THEN 'boolean'
-                             ELSE 'text'
-                           END), ', ' ORDER BY key)
+  -- A chave primaria nunca e reescrita, e cada campo so entra no SET quando o
+  -- texto do snapshot e convertivel ao tipo real da coluna. Sem isso um numero
+  -- em coluna uuid (ou uma data ISO em timestamptz por outro caminho) derrubava
+  -- o UPDATE inteiro com cast invalido.
+  WITH campos AS (
+    SELECT key,
+           value,
+           att.atttypid::regtype::text AS tipo
+      FROM jsonb_each(v_payload)
+      JOIN pg_attribute att
+        ON att.attrelid = format('public.%I', v_row.entity_type)::regclass
+       AND att.attname   = key
+       AND att.attnum    > 0
+       AND NOT att.attisdropped
+      WHERE key <> 'id'
+  ), validos AS (
+    SELECT key,
+           CASE jsonb_typeof(value)
+             WHEN 'number'  THEN 'numeric'
+             WHEN 'boolean' THEN 'boolean'
+             ELSE tipo
+           END AS cast_tipo
+      FROM campos
+     WHERE CASE jsonb_typeof(value)
+             WHEN 'number'  THEN tipo IN ('smallint','integer','bigint','numeric','real','double precision','money')
+             WHEN 'boolean' THEN tipo = 'boolean'
+             WHEN 'null'    THEN TRUE
+             ELSE tipo NOT IN ('uuid','json','jsonb','smallint','integer','bigint','numeric','real','double precision','boolean')
+           END
+  )
+  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key, key, cast_tipo), ', ' ORDER BY key)
     INTO v_sets
-    FROM jsonb_each(v_payload);
+    FROM validos;
 
   IF v_sets IS NULL THEN
     RAISE EXCEPTION 'Snapshot sem campos restauraveis';
