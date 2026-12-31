@@ -3,7 +3,6 @@ import { useTrackedLinks, useLinkClickEvents } from '@/hooks/use-tracked-links';
 import { LinkCreateDialog } from './LinkCreateDialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -91,8 +90,10 @@ function LinksTabBase() {
               <TableRow>
                 <TableHead>Link</TableHead>
                 <TableHead>URL Original</TableHead>
-                <TableHead numeric>Cliques</TableHead>
-                <TableHead>Último Clique</TableHead>
+                <TableHead numeric className="text-right">
+                  Cliques
+                </TableHead>
+                <TableHead className="whitespace-nowrap">Último Clique</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
@@ -101,9 +102,17 @@ function LinksTabBase() {
                 <TableRow key={link.id} className="hover:bg-muted/50">
                   <TableCell>
                     <div>
-                      <p className="font-medium">{link.title || link.link_id}</p>
+                      <p
+                        className="max-w-xs truncate font-medium"
+                        title={link.title || link.link_id}
+                      >
+                        {link.title || link.link_id}
+                      </p>
                       {link.description && (
-                        <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                        <p
+                          className="max-w-xs truncate text-xs text-muted-foreground"
+                          title={link.description}
+                        >
                           {link.description}
                         </p>
                       )}
@@ -114,19 +123,21 @@ function LinksTabBase() {
                       href={link.original_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex max-w-[250px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary"
+                      className="flex max-w-xs items-center gap-1 text-sm text-muted-foreground hover:text-primary xl:max-w-md"
+                      title={link.original_url}
                     >
-                      {link.original_url}
-                      <ExternalLink className="h-4 w-4 flex-shrink-0" />
+                      <span className="truncate">{link.original_url}</span>
+                      <ExternalLink className="h-4 w-4 shrink-0" />
                     </a>
                   </TableCell>
-                  <TableCell numeric>
-                    <Badge variant={link.click_count > 0 ? 'default' : 'secondary'}>
-                      <MousePointerClick className="mr-1 h-4 w-4" />
-                      {link.click_count}
-                    </Badge>
+                  <TableCell numeric className="text-right tabular-nums">
+                    <span
+                      className={link.click_count > 0 ? 'font-medium' : 'text-muted-foreground'}
+                    >
+                      {link.click_count.toLocaleString('pt-BR')}
+                    </span>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="whitespace-nowrap">
                     {link.last_clicked ? (
                       <span className="text-sm text-muted-foreground">
                         {formatDistanceToNow(new Date(link.last_clicked), {
