@@ -1267,7 +1267,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Nenhuma aba passa de 5.000 px em 1366 com os dados de teste; recarregar a página mantém a aba; o score aparece em y ≤ 400.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E082
-- Status: [ ]
+- Status: [x]
 
 ### E086 — Compactar os relatórios agendados em linhas (Relatórios e Analytics Avançado)
 

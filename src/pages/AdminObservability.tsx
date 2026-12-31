@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { adminRpc } from '@/lib/admin-rpc';
@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Table,
   TableBody,
@@ -83,9 +84,26 @@ function bloatSeverity(pct: number): Severity {
   return pct >= 15 ? 'warning' : 'ok';
 }
 
+const SECOES = ['resumo', 'rotinas', 'webhooks', 'banco', 'indices', 'seguranca'] as const;
+type Secao = (typeof SECOES)[number];
+const TAB_TRIGGER = 'flex-1 sm:flex-none data-[state=inactive]:hover:text-foreground';
+
 export default function AdminObservability() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const secaoParam = searchParams.get('secao');
+  const secao = SECOES.includes((secaoParam ?? '') as Secao) ? (secaoParam as Secao) : 'resumo';
+  const setSecao = (next: string) => {
+    setSearchParams(
+      (prev) => {
+        const p = new URLSearchParams(prev);
+        p.set('secao', next);
+        return p;
+      },
+      { replace: true }
+    );
+  };
   const [refreshKey, setRefreshKey] = useState(0);
 
   const { data: isAdmin, isLoading: checkingAdmin } = useQuery({
@@ -265,397 +283,430 @@ export default function AdminObservability() {
           </Card>
         </div>
 
-        {/* Compliance LGPD */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5" /> DSAR fora do prazo (LGPD)
-              {!dsarSla.isLoading && sevBadge(dsarSla.data ? 'critical' : 'ok')}
-            </CardTitle>
-            <CardDescription>
-              Solicitações de exportação ou exclusão de dados pessoais cujo prazo legal de 15 dias
-              já venceu. Qualquer valor acima de zero exige tratativa imediata.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {dsarSla.isLoading ? (
-              <Skeleton className="h-9 w-24" />
-            ) : (
-              <p className="text-2xl font-semibold tabular-nums">{dsarSla.data ?? 0}</p>
-            )}
-          </CardContent>
-        </Card>
+        <Tabs value={secao} onValueChange={setSecao} className="space-y-4">
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 sm:w-auto">
+            <TabsTrigger value="resumo" className={TAB_TRIGGER}>
+              Resumo
+            </TabsTrigger>
+            <TabsTrigger value="rotinas" className={TAB_TRIGGER}>
+              Rotinas
+            </TabsTrigger>
+            <TabsTrigger value="webhooks" className={TAB_TRIGGER}>
+              Webhooks
+            </TabsTrigger>
+            <TabsTrigger value="banco" className={TAB_TRIGGER}>
+              Banco
+            </TabsTrigger>
+            <TabsTrigger value="indices" className={TAB_TRIGGER}>
+              Índices
+            </TabsTrigger>
+            <TabsTrigger value="seguranca" className={TAB_TRIGGER}>
+              Segurança
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="resumo" className="space-y-4">
+            {/* Health Score global */}
+            <SystemHealthScoreCard />
 
-        {/* Sanity Check */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5" /> Sanity Check (24h)
-            </CardTitle>
-            <CardDescription>
-              Saúde consolidada de alertas, fila DLQ e envios agendados travados.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {sanity.isLoading ? (
-              <Skeleton className="h-24 w-full" />
-            ) : (
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-                {[
-                  {
-                    label: 'Alertas enviados',
-                    value: sanity.data?.alerts_last_24h?.sent ?? 0,
-                    ok: 0,
-                  },
-                  {
-                    label: 'Alertas pulados',
-                    value: sanity.data?.alerts_last_24h?.skipped ?? 0,
-                    ok: 0,
-                  },
-                  {
-                    label: 'Alertas falharam',
-                    value: sanity.data?.alerts_last_24h?.failed ?? 0,
-                    ok: 0,
-                  },
-                  { label: 'DLQ pendente', value: sanity.data?.cron_dlq_pending ?? 0, ok: 0 },
-                  {
-                    label: 'Envios travados',
-                    value: sanity.data?.stuck_scheduled_emails ?? 0,
-                    ok: 0,
-                  },
-                ].map((m) => {
-                  const n = Number(m.value);
-                  const sev: Severity =
-                    m.label === 'Alertas enviados' ? 'ok' : severityFromCount(n);
-                  return (
-                    <div key={m.label} className="rounded-md border p-3">
-                      <div className="text-xs text-muted-foreground">{m.label}</div>
-                      <div className="mt-1 flex items-center justify-between">
-                        <span className="text-xl font-semibold">{n}</span>
-                        {sevBadge(sev)}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+            {/* Auditoria — snapshots do Health Score */}
+            <HealthScoreSnapshotHistory />
 
-        {/* Cron Jobs */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5" /> Cron Jobs
-            </CardTitle>
-            <CardDescription>Status consolidado de todos os jobs fuxico-*</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {cronStatus.isLoading ? (
-              <Skeleton className="h-40 w-full" />
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Job</TableHead>
-                      <TableHead>Schedule</TableHead>
-                      <TableHead>Ativo</TableHead>
-                      <TableHead>Último status</TableHead>
-                      <TableHead>Última execução</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {(cronStatus.data ?? []).map((job) => {
-                      const sev = cronSeverity(job);
+            {/* Compliance LGPD */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ShieldAlert className="h-5 w-5" /> DSAR fora do prazo (LGPD)
+                  {!dsarSla.isLoading && sevBadge(dsarSla.data ? 'critical' : 'ok')}
+                </CardTitle>
+                <CardDescription>
+                  Solicitações de exportação ou exclusão de dados pessoais cujo prazo legal de 15
+                  dias já venceu. Qualquer valor acima de zero exige tratativa imediata.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {dsarSla.isLoading ? (
+                  <Skeleton className="h-9 w-24" />
+                ) : (
+                  <p className="text-2xl font-semibold tabular-nums">{dsarSla.data ?? 0}</p>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Sanity Check */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ShieldAlert className="h-5 w-5" /> Sanity Check (24h)
+                </CardTitle>
+                <CardDescription>
+                  Saúde consolidada de alertas, fila DLQ e envios agendados travados.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {sanity.isLoading ? (
+                  <Skeleton className="h-24 w-full" />
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+                    {[
+                      {
+                        label: 'Alertas enviados',
+                        value: sanity.data?.alerts_last_24h?.sent ?? 0,
+                        ok: 0,
+                      },
+                      {
+                        label: 'Alertas pulados',
+                        value: sanity.data?.alerts_last_24h?.skipped ?? 0,
+                        ok: 0,
+                      },
+                      {
+                        label: 'Alertas falharam',
+                        value: sanity.data?.alerts_last_24h?.failed ?? 0,
+                        ok: 0,
+                      },
+                      { label: 'DLQ pendente', value: sanity.data?.cron_dlq_pending ?? 0, ok: 0 },
+                      {
+                        label: 'Envios travados',
+                        value: sanity.data?.stuck_scheduled_emails ?? 0,
+                        ok: 0,
+                      },
+                    ].map((m) => {
+                      const n = Number(m.value);
+                      const sev: Severity =
+                        m.label === 'Alertas enviados' ? 'ok' : severityFromCount(n);
                       return (
-                        <TableRow key={job.jobname}>
-                          <TableCell className="font-mono text-xs">{job.jobname}</TableCell>
-                          <TableCell className="font-mono text-xs">{job.schedule}</TableCell>
-                          <TableCell>{job.active ? '✅' : '❌'}</TableCell>
-                          <TableCell>{sevBadge(sev)}</TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {job.last_run_at
-                              ? new Date(job.last_run_at).toLocaleString('pt-BR')
-                              : '—'}
-                          </TableCell>
-                        </TableRow>
+                        <div key={m.label} className="rounded-md border p-3">
+                          <div className="text-xs text-muted-foreground">{m.label}</div>
+                          <div className="mt-1 flex items-center justify-between">
+                            <span className="text-xl font-semibold">{n}</span>
+                            {sevBadge(sev)}
+                          </div>
+                        </div>
                       );
                     })}
-                    {(cronStatus.data ?? []).length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground">
-                          Nenhum job encontrado
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
 
-        {/* Query Regressions */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingDown className="h-5 w-5" /> Regressões de Queries
-            </CardTitle>
-            <CardDescription>
-              Queries cujo tempo médio piorou ≥ 50% nas últimas 24h comparado à baseline.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {matchFirst(
-              [
-                [regressions.isLoading, () => <Skeleton className="h-40 w-full" />],
-                [
-                  (regressions.data ?? []).length === 0,
-                  () => (
-                    <p className="py-6 text-center text-sm text-muted-foreground">
-                      ✨ Nenhuma regressão detectada.
-                    </p>
-                  ),
-                ],
-              ],
-              () => (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Query</TableHead>
-                        <TableHead className="text-right">Atual (ms)</TableHead>
-                        <TableHead className="text-right">Baseline (ms)</TableHead>
-                        <TableHead className="text-right">Δ %</TableHead>
-                        <TableHead className="text-right">Chamadas</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(regressions.data ?? []).map((r) => (
-                        <TableRow key={r.queryid}>
-                          <TableCell className="max-w-md truncate font-mono text-xs">
-                            {r.query_text}
-                          </TableCell>
-                          <TableCell className="text-right">{r.current_mean_ms}</TableCell>
-                          <TableCell className="text-right text-muted-foreground">
-                            {r.baseline_mean_ms}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            {sevBadge(r.regression_pct >= 200 ? 'critical' : 'warning')}
-                            <span className="ml-2 font-semibold">+{r.regression_pct}%</span>
-                          </TableCell>
-                          <TableCell className="text-right">{r.current_calls}</TableCell>
+            {/* Alertas críticos consolidados */}
+            <CriticalAlertsPanel />
+          </TabsContent>
+          <TabsContent value="rotinas" className="space-y-4">
+            {/* Cron Jobs */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="h-5 w-5" /> Cron Jobs
+                </CardTitle>
+                <CardDescription>Status consolidado de todos os jobs fuxico-*</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {cronStatus.isLoading ? (
+                  <Skeleton className="h-40 w-full" />
+                ) : (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Job</TableHead>
+                          <TableHead>Schedule</TableHead>
+                          <TableHead>Ativo</TableHead>
+                          <TableHead>Último status</TableHead>
+                          <TableHead>Última execução</TableHead>
                         </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )
-            )}
-          </CardContent>
-        </Card>
+                      </TableHeader>
+                      <TableBody>
+                        {(cronStatus.data ?? []).map((job) => {
+                          const sev = cronSeverity(job);
+                          return (
+                            <TableRow key={job.jobname}>
+                              <TableCell className="font-mono text-xs">{job.jobname}</TableCell>
+                              <TableCell className="font-mono text-xs">{job.schedule}</TableCell>
+                              <TableCell>{job.active ? '✅' : '❌'}</TableCell>
+                              <TableCell>{sevBadge(sev)}</TableCell>
+                              <TableCell className="text-xs text-muted-foreground">
+                                {job.last_run_at
+                                  ? new Date(job.last_run_at).toLocaleString('pt-BR')
+                                  : '—'}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                        {(cronStatus.data ?? []).length === 0 && (
+                          <TableRow>
+                            <TableCell colSpan={5} className="text-center text-muted-foreground">
+                              Nenhum job encontrado
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
 
-        {/* Table Bloat */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Gauge className="h-5 w-5" /> Bloat de Tabelas
-            </CardTitle>
-            <CardDescription>Top 50 tabelas com maior número de dead tuples.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {bloat.isLoading ? (
-              <Skeleton className="h-40 w-full" />
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Tabela</TableHead>
-                      <TableHead className="text-right">Total</TableHead>
-                      <TableHead className="text-right">Bloat</TableHead>
-                      <TableHead className="text-right">Ratio</TableHead>
-                      <TableHead className="text-right">Live</TableHead>
-                      <TableHead className="text-right">Dead</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {(bloat.data ?? []).slice(0, 15).map((t) => (
-                      <TableRow key={t.table_name}>
-                        <TableCell className="font-mono text-xs">{t.table_name}</TableCell>
-                        <TableCell className="text-right">{t.total_size}</TableCell>
-                        <TableCell className="text-right">{t.bloat_size}</TableCell>
-                        <TableCell className="text-right">
-                          {sevBadge(bloatSeverity(t.bloat_ratio_pct))}
-                          <span className="ml-2">{t.bloat_ratio_pct}%</span>
-                        </TableCell>
-                        <TableCell className="text-right">{t.live_rows}</TableCell>
-                        <TableCell className="text-right">{t.dead_rows}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Partition Stragglers */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5" /> Partições Default (stragglers)
-            </CardTitle>
-            <CardDescription>
-              Linhas que caíram na partição default (deveriam ser 0).
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {strag &&
-                Object.entries(strag).map(([k, v]) => {
-                  const n = Number(v ?? 0);
-                  const sev: Severity = matchFirst(
+            {/* Dead Letter Queue — Falhas de cron */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <AlertTriangle className="h-5 w-5" /> Dead Letter Queue (cron)
+                </CardTitle>
+                <CardDescription>
+                  Falhas de execução HTTP dos cron jobs. Use "Reprocessar" para reenfileirar
+                  manualmente.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {matchFirst(
+                  [
+                    [dlq.isLoading, () => <Skeleton className="h-24 w-full" />],
                     [
-                      [n === 0, () => 'ok'],
-                      [n < 100, () => 'warning'],
+                      !dlq.data || dlq.data.length === 0,
+                      () => (
+                        <p className="text-sm text-muted-foreground">
+                          Nenhuma falha registrada. 🎉
+                        </p>
+                      ),
                     ],
-                    () => 'critical'
-                  );
-                  return (
-                    <div
-                      key={k}
-                      className="flex items-center justify-between rounded-md border p-3"
-                    >
-                      <span className="font-mono text-xs">{k}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold">{n}</span>
-                        {sevBadge(sev)}
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Dead Letter Queue — Falhas de cron */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5" /> Dead Letter Queue (cron)
-            </CardTitle>
-            <CardDescription>
-              Falhas de execução HTTP dos cron jobs. Use "Reprocessar" para reenfileirar
-              manualmente.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {matchFirst(
-              [
-                [dlq.isLoading, () => <Skeleton className="h-24 w-full" />],
-                [
-                  !dlq.data || dlq.data.length === 0,
+                  ],
                   () => (
-                    <p className="text-sm text-muted-foreground">Nenhuma falha registrada. 🎉</p>
-                  ),
-                ],
-              ],
-              () => (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Job</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Tentativas</TableHead>
-                        <TableHead>Erro</TableHead>
-                        <TableHead>Quando</TableHead>
-                        <TableHead>Ação</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(dlq.data ?? []).map((f) => (
-                        <TableRow key={f.id}>
-                          <TableCell className="font-mono text-xs">{f.job_name}</TableCell>
-                          <TableCell>
-                            <Badge
-                              variant={
-                                f.status_code && f.status_code < 500 ? 'secondary' : 'destructive'
-                              }
-                            >
-                              {f.status_code ?? 'ERR'}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right">{f.attempts}</TableCell>
-                          <TableCell
-                            className="max-w-md truncate text-xs"
-                            title={f.error_message ?? undefined}
-                          >
-                            {f.error_message ?? '—'}
-                          </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {new Date(f.created_at).toLocaleString('pt-BR')}
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={!!f.replayed_at}
-                              onClick={() => handleReplay(f.id)}
-                            >
-                              {f.replayed_at ? 'Reprocessado' : 'Reprocessar'}
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Job</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Tentativas</TableHead>
+                            <TableHead>Erro</TableHead>
+                            <TableHead>Quando</TableHead>
+                            <TableHead>Ação</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {(dlq.data ?? []).map((f) => (
+                            <TableRow key={f.id}>
+                              <TableCell className="font-mono text-xs">{f.job_name}</TableCell>
+                              <TableCell>
+                                <Badge
+                                  variant={
+                                    f.status_code && f.status_code < 500
+                                      ? 'secondary'
+                                      : 'destructive'
+                                  }
+                                >
+                                  {f.status_code ?? 'ERR'}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-right">{f.attempts}</TableCell>
+                              <TableCell
+                                className="max-w-md truncate text-xs"
+                                title={f.error_message ?? undefined}
+                              >
+                                {f.error_message ?? '—'}
+                              </TableCell>
+                              <TableCell className="text-xs text-muted-foreground">
+                                {new Date(f.created_at).toLocaleString('pt-BR')}
+                              </TableCell>
+                              <TableCell>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  disabled={!!f.replayed_at}
+                                  onClick={() => handleReplay(f.id)}
+                                >
+                                  {f.replayed_at ? 'Reprocessado' : 'Reprocessar'}
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="webhooks" className="space-y-4">
+            {/* Circuit breakers de webhooks */}
+            <WebhookCircuitDashboard />
+
+            {/* Taxa de falha por webhook */}
+            <WebhookFailureRatesTable />
+
+            {/* Histórico de reenvios */}
+            <WebhookRetryHistoryTable />
+          </TabsContent>
+          <TabsContent value="banco" className="space-y-4">
+            {/* Saúde do banco, integridade de dados e locks bloqueantes */}
+            <DatabaseMaintenancePanel />
+
+            {/* Partition Stragglers */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <AlertTriangle className="h-5 w-5" /> Partições Default (stragglers)
+                </CardTitle>
+                <CardDescription>
+                  Linhas que caíram na partição default (deveriam ser 0).
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                  {strag &&
+                    Object.entries(strag).map(([k, v]) => {
+                      const n = Number(v ?? 0);
+                      const sev: Severity = matchFirst(
+                        [
+                          [n === 0, () => 'ok'],
+                          [n < 100, () => 'warning'],
+                        ],
+                        () => 'critical'
+                      );
+                      return (
+                        <div
+                          key={k}
+                          className="flex items-center justify-between rounded-md border p-3"
+                        >
+                          <span className="font-mono text-xs">{k}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">{n}</span>
+                            {sevBadge(sev)}
+                          </div>
+                        </div>
+                      );
+                    })}
                 </div>
-              )
-            )}
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
 
-        {/* Saúde do banco, integridade de dados e locks bloqueantes */}
-        <DatabaseMaintenancePanel />
+            {/* Query Regressions */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingDown className="h-5 w-5" /> Regressões de Queries
+                </CardTitle>
+                <CardDescription>
+                  Queries cujo tempo médio piorou ≥ 50% nas últimas 24h comparado à baseline.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {matchFirst(
+                  [
+                    [regressions.isLoading, () => <Skeleton className="h-40 w-full" />],
+                    [
+                      (regressions.data ?? []).length === 0,
+                      () => (
+                        <p className="py-6 text-center text-sm text-muted-foreground">
+                          ✨ Nenhuma regressão detectada.
+                        </p>
+                      ),
+                    ],
+                  ],
+                  () => (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Query</TableHead>
+                            <TableHead className="text-right">Atual (ms)</TableHead>
+                            <TableHead className="text-right">Baseline (ms)</TableHead>
+                            <TableHead className="text-right">Δ %</TableHead>
+                            <TableHead className="text-right">Chamadas</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {(regressions.data ?? []).map((r) => (
+                            <TableRow key={r.queryid}>
+                              <TableCell className="max-w-md truncate font-mono text-xs">
+                                {r.query_text}
+                              </TableCell>
+                              <TableCell className="text-right">{r.current_mean_ms}</TableCell>
+                              <TableCell className="text-right text-muted-foreground">
+                                {r.baseline_mean_ms}
+                              </TableCell>
+                              <TableCell className="text-right">
+                                {sevBadge(r.regression_pct >= 200 ? 'critical' : 'warning')}
+                                <span className="ml-2 font-semibold">+{r.regression_pct}%</span>
+                              </TableCell>
+                              <TableCell className="text-right">{r.current_calls}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )
+                )}
+              </CardContent>
+            </Card>
 
-        {/* Health Score global */}
-        <SystemHealthScoreCard />
+            {/* Table Bloat */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Gauge className="h-5 w-5" /> Bloat de Tabelas
+                </CardTitle>
+                <CardDescription>Top 50 tabelas com maior número de dead tuples.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {bloat.isLoading ? (
+                  <Skeleton className="h-40 w-full" />
+                ) : (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Tabela</TableHead>
+                          <TableHead className="text-right">Total</TableHead>
+                          <TableHead className="text-right">Bloat</TableHead>
+                          <TableHead className="text-right">Ratio</TableHead>
+                          <TableHead className="text-right">Live</TableHead>
+                          <TableHead className="text-right">Dead</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {(bloat.data ?? []).slice(0, 15).map((t) => (
+                          <TableRow key={t.table_name}>
+                            <TableCell className="font-mono text-xs">{t.table_name}</TableCell>
+                            <TableCell className="text-right">{t.total_size}</TableCell>
+                            <TableCell className="text-right">{t.bloat_size}</TableCell>
+                            <TableCell className="text-right">
+                              {sevBadge(bloatSeverity(t.bloat_ratio_pct))}
+                              <span className="ml-2">{t.bloat_ratio_pct}%</span>
+                            </TableCell>
+                            <TableCell className="text-right">{t.live_rows}</TableCell>
+                            <TableCell className="text-right">{t.dead_rows}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="indices" className="space-y-4">
+            {/* Index Advisor */}
+            <IndexAdvisorPanel />
 
-        {/* Auditoria — snapshots do Health Score */}
-        <HealthScoreSnapshotHistory />
+            {/* Candidatos a drop */}
+            <IndexLifecyclePanel />
 
-        {/* Circuit breakers de webhooks */}
-        <WebhookCircuitDashboard />
+            {/* Restore */}
+            <IndexRestorePanel />
 
-        {/* Taxas de falha por webhook (24h/7d) */}
-        <WebhookFailureRatesTable />
+            {/* Uso de índices */}
+            <IndexUsageDashboard />
+          </TabsContent>
+          <TabsContent value="seguranca" className="space-y-4">
+            {/* Auditoria de RLS */}
+            <RlsCanaryPanel />
 
-        {/* Histórico de retries */}
-        <WebhookRetryHistoryTable />
-
-        {/* Alertas críticos consolidados */}
-        <CriticalAlertsPanel />
-
-        {/* Auditoria de RLS: leitura e escrita como usuário comum, com rollback */}
-        <RlsCanaryPanel />
-
-        {/* Postura de segurança e schema: PII órfã, drift, pool, JWKS, arquivamentos */}
-        <SecurityPosturePanel />
-
-        {/* Index Advisor */}
-        <IndexAdvisorPanel />
-
-        {/* Índices ociosos, candidatos a drop e análise de impacto */}
-        <IndexLifecyclePanel />
-
-        {/* Índices removidos com possibilidade de restore */}
-        <IndexRestorePanel />
-
-        {/* Dashboard de uso de índices */}
-        <IndexUsageDashboard />
+            {/* Postura de segurança */}
+            <SecurityPosturePanel />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
