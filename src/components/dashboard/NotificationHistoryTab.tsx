@@ -397,7 +397,12 @@ export default function NotificationHistoryTab() {
               ],
             ],
             () => (
-              <div className="max-h-[500px] overflow-y-auto pr-4" tabIndex={0} role="region" aria-label="Histórico de notificações">
+              <div
+                className="max-h-[500px] overflow-y-auto pr-4"
+                tabIndex={0}
+                role="region"
+                aria-label="Histórico de notificações"
+              >
                 <div className="space-y-3">
                   {filteredNotifications.map((notification) => (
                     <NotificationCard

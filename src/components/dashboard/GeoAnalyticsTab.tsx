@@ -88,15 +88,11 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 px-2 justify-start"
+            className="h-8 justify-start px-2"
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
           >
-            {isOpen ? (
-              <ChevronDown className="h-4 w-4" />
-            ) : (
-              <ChevronRight className="h-4 w-4" />
-            )}
+            {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
             <span className="flex items-center gap-2">
               <span>{getFlag(country.country)}</span>
               <span className="font-medium">{country.country}</span>
@@ -122,27 +118,27 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
 
       {isOpen &&
         country.cities.map((city, idx) => (
-            <TableRow key={`${country.country}-${city.city}-${idx}`} className="bg-muted/30">
-              <TableCell className="pl-12">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-3 w-3 text-muted-foreground" />
-                  <span className="text-sm">{city.city}</span>
-                </div>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                <span className="text-sm text-muted-foreground">{city.opens}</span>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                <span className="text-sm text-muted-foreground">{city.clicks}</span>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                <span className="text-sm">{city.total}</span>
-              </TableCell>
-              <TableCell>
-                <Progress value={(city.total / country.total) * 100} className="h-1.5" />
-              </TableCell>
-            </TableRow>
-          ))}
+          <TableRow key={`${country.country}-${city.city}-${idx}`} className="bg-muted/30">
+            <TableCell className="pl-12">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-3 w-3 text-muted-foreground" />
+                <span className="text-sm">{city.city}</span>
+              </div>
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              <span className="text-sm text-muted-foreground">{city.opens}</span>
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              <span className="text-sm text-muted-foreground">{city.clicks}</span>
+            </TableCell>
+            <TableCell className="text-right tabular-nums">
+              <span className="text-sm">{city.total}</span>
+            </TableCell>
+            <TableCell>
+              <Progress value={(city.total / country.total) * 100} className="h-1.5" />
+            </TableCell>
+          </TableRow>
+        ))}
     </>
   );
 }
@@ -219,8 +215,8 @@ function GeoAnalyticsTabBase() {
                 <p className="text-sm text-muted-foreground">Total de Aberturas</p>
                 <p className="text-3xl font-bold">{totalOpens}</p>
               </div>
-              <div className="bg-accent/10 rounded-lg p-3">
-                <Eye className="text-accent h-6 w-6" />
+              <div className="rounded-lg bg-accent/10 p-3">
+                <Eye className="h-6 w-6 text-accent" />
               </div>
             </div>
           </CardContent>
@@ -233,8 +229,8 @@ function GeoAnalyticsTabBase() {
                 <p className="text-sm text-muted-foreground">Total de Cliques</p>
                 <p className="text-3xl font-bold">{totalClicks}</p>
               </div>
-              <div className="bg-success/10 rounded-lg p-3">
-                <MousePointerClick className="text-success h-6 w-6" />
+              <div className="rounded-lg bg-success/10 p-3">
+                <MousePointerClick className="h-6 w-6 text-success" />
               </div>
             </div>
           </CardContent>

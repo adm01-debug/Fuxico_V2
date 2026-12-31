@@ -209,11 +209,7 @@ function ActionCard({
   );
 }
 
-export function QuickActions({
-  onNavigate,
-  onCreateTracking,
-  onOpenShortcuts,
-}: QuickActionsProps) {
+export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: QuickActionsProps) {
   const [hoveredAction, setHoveredAction] = useState<string | null>(null);
 
   const handleAction = useCallback(

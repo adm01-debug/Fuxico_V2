@@ -362,9 +362,7 @@ export default function SmartSegmentationTab() {
                       <span className="text-sm font-medium">{segment.name.split(' ')[0]}</span>
                     </div>
                     <div className="text-2xl font-bold">{segment.count}</div>
-                    <p className="text-xs text-muted-foreground">
-                      {segment.percentage}% do total
-                    </p>
+                    <p className="text-xs text-muted-foreground">{segment.percentage}% do total</p>
                     <div className="mt-3 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
