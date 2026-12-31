@@ -67,14 +67,12 @@ export function AlertRow({
       </TableCell>
       <TableCell>
         {alert.is_resolved ? (
-          <Badge variant="outline" className="text-green-600">
+          <Badge variant="success">
             <CheckCircle className="mr-1 h-4 w-4" />
             Resolvido
           </Badge>
         ) : (
-          <Badge variant="outline" className="text-orange-600">
-            Pendente
-          </Badge>
+          <Badge variant="warning">Pendente</Badge>
         )}
       </TableCell>
       <TableCell>
@@ -116,7 +114,7 @@ export function LogRow({ log }: { log: EmailAuditLog }) {
       <TableCell className="max-w-[200px] truncate">{log.subject || '-'}</TableCell>
       <TableCell>
         {log.is_external ? (
-          <Badge variant="outline" className="gap-1 text-orange-600">
+          <Badge variant="warning" className="gap-1">
             <Globe className="h-4 w-4" />
             {log.external_domain}
           </Badge>

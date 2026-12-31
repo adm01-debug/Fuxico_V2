@@ -751,7 +751,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A4 "<Badge" src --include=*.tsx | grep -cE "(green|emerald|red|amber|yellow|blue|orange|purple)-[0-9]"` = 0; "Ativa" tem o mesmo fundo calculado em Campanhas e em API & Zapier
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E026, E027
-- Status: [ ]
+- Status: [x]
 
 ### E050 — Ligar os gráficos às cores do sistema
 

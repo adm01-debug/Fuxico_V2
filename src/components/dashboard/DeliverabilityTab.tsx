@@ -89,11 +89,11 @@ function DeliverabilityTabBase() {
       case 'critical':
         return <Badge variant="destructive">Crítico</Badge>;
       case 'high':
-        return <Badge className="bg-orange-500">Alto</Badge>;
+        return <Badge variant="destructive">Alto</Badge>;
       case 'medium':
-        return <Badge className="bg-yellow-500">Médio</Badge>;
+        return <Badge variant="warning">Médio</Badge>;
       default:
-        return <Badge className="bg-green-500">Baixo</Badge>;
+        return <Badge variant="success">Baixo</Badge>;
     }
   };
 

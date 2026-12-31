@@ -122,7 +122,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
             {stats.significant ? 'Significativo (95%)' : 'Sem significância'}
           </Badge>
           {test.winner && (
-            <Badge className="bg-yellow-500/20 text-yellow-600">
+            <Badge variant="warning">
               <Trophy className="mr-1 h-4 w-4" /> Vencedor: {test.winner}
             </Badge>
           )}
