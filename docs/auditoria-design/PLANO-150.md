@@ -779,7 +779,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rn "<Legend />" src/components` = 0; em Tempo Real e Tendências a legenda lista todas as séries; Aberturas e Cliques têm matizes diferentes
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E041, E050
-- Status: [ ]
+- Status: [x]
 
 ### E052 — Unificar os avisos em uma única biblioteca
 

@@ -13,7 +13,7 @@ import {
 import { useSequenceStats } from '@/features/sequences/hooks/useSequenceStats';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
   const { data: stats, isLoading } = useSequenceStats(30);
@@ -82,7 +82,7 @@ export function SequenceStatsChart() {
                 }}
                 labelFormatter={(label) => `Data: ${label}`}
               />
-              <Legend />
+              <Legend {...CHART_LEGEND} />
               <Area
                 {...CHART_MOTION}
                 type="monotone"

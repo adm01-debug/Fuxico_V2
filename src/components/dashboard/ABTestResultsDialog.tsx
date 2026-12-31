@@ -18,7 +18,7 @@ import {
   Legend,
 } from 'recharts';
 import { Trophy, CheckCircle2, AlertTriangle } from 'lucide-react';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION } from '@/components/ui/chart';
 
 interface ABTest {
   id: string;
@@ -146,7 +146,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                 }}
                 formatter={(v) => `${Number(v).toFixed(2)}%`}
               />
-              <Legend />
+              <Legend {...CHART_LEGEND} />
               <Bar
                 dataKey="A"
                 fill="hsl(var(--primary))"
