@@ -68,19 +68,12 @@ function CreateTrackingDialogBase({
         });
       }
 
-      toast({
-        title: 'Rastreamento criado!',
-        description: preferences?.auto_reminder_enabled
+      toast.success('Rastreamento criado!', { description: preferences?.auto_reminder_enabled
           ? `Pixel gerado e lembrete de ${preferences.auto_reminder_days} dias criado.`
-          : 'O pixel de rastreamento foi gerado com sucesso.',
-      });
+          : 'O pixel de rastreamento foi gerado com sucesso.' });
     },
     onError: () => {
-      toast({
-        title: 'Erro',
-        description: 'Não foi possível criar o rastreamento.',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'Não foi possível criar o rastreamento.' });
     },
   });
 

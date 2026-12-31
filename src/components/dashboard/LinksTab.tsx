@@ -48,7 +48,7 @@ function LinksTabBase() {
     const url = getTrackingUrl(linkId);
     await navigator.clipboard.writeText(url);
     setCopiedId(linkId);
-    toast({ title: 'Link copiado!' });
+    toast.success('Link copiado!');
     setTimeout(() => setCopiedId(null), 2000);
   };
 

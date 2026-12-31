@@ -33,11 +33,7 @@ export function DocumentUploadDialog() {
     if (selectedFile && selectedFile.type === 'application/pdf') {
       setFile(selectedFile);
     } else {
-      toast({
-        title: 'Erro',
-        description: 'Por favor, selecione um arquivo PDF',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'Por favor, selecione um arquivo PDF' });
     }
   };
 
@@ -73,10 +69,7 @@ export function DocumentUploadDialog() {
 
       if (dbError) throw dbError;
 
-      toast({
-        title: 'Sucesso!',
-        description: 'Documento enviado com sucesso',
-      });
+      toast.success('Sucesso!', { description: 'Documento enviado com sucesso' });
 
       // Reset form
       setFile(null);
@@ -89,11 +82,7 @@ export function DocumentUploadDialog() {
       queryClient.invalidateQueries({ queryKey: ['tracked-documents'] });
     } catch (error) {
       log.error('Error uploading document:', error);
-      toast({
-        title: 'Erro',
-        description: 'Falha ao enviar documento',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'Falha ao enviar documento' });
     } finally {
       setIsUploading(false);
     }

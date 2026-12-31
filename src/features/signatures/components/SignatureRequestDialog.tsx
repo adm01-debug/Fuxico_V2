@@ -89,21 +89,13 @@ export function SignatureRequestDialog({
 
     const filled = signers.filter((signer) => signer.name.trim() && signer.email.trim());
     if (!filled.length) {
-      toast({
-        variant: 'destructive',
-        title: 'Informe ao menos um signatário',
-        description: 'Cada signatário precisa de nome e e-mail.',
-      });
+      toast.error('Informe ao menos um signatário', { description: 'Cada signatário precisa de nome e e-mail.' });
       return;
     }
 
     const invalidEmail = filled.find((signer) => !isValidEmail(signer.email.trim()));
     if (invalidEmail) {
-      toast({
-        variant: 'destructive',
-        title: 'E-mail inválido',
-        description: 'Revise o e-mail de ' + invalidEmail.name.trim() + '.',
-      });
+      toast.error('E-mail inválido', { description: 'Revise o e-mail de ' + invalidEmail.name.trim() + '.' });
       return;
     }
 
@@ -127,17 +119,10 @@ export function SignatureRequestDialog({
       {
         onSuccess: (created) => {
           setLinks(created);
-          toast({
-            title: 'Solicitação criada',
-            description: 'Envie o link de assinatura para cada signatário.',
-          });
+          toast.success('Solicitação criada', { description: 'Envie o link de assinatura para cada signatário.' });
         },
         onError: (error: Error) => {
-          toast({
-            variant: 'destructive',
-            title: 'Falha ao criar solicitação',
-            description: error.message,
-          });
+          toast.error('Falha ao criar solicitação', { description: error.message });
         },
       }
     );
@@ -148,7 +133,7 @@ export function SignatureRequestDialog({
     if (!url) return;
     await navigator.clipboard.writeText(url);
     setCopiedToken(link.token);
-    toast({ title: 'Link copiado!', description: 'Envie para ' + link.email });
+    toast.success('Link copiado!', { description: 'Envie para ' + link.email });
     setTimeout(() => setCopiedToken(null), 2000);
   };
 

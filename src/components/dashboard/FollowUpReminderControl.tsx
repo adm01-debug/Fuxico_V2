@@ -45,16 +45,9 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
   const handleCreate = async () => {
     try {
       await createReminder.mutateAsync({ trackingId, reminderDays: Number(days) });
-      toast({
-        title: 'Lembrete agendado',
-        description: `Voce sera avisado se nao houver abertura em ${days} dia(s).`,
-      });
+      toast.success('Lembrete agendado', { description: `Voce sera avisado se nao houver abertura em ${days} dia(s).` });
     } catch (error) {
-      toast({
-        title: 'Nao foi possivel agendar o lembrete',
-        description: error instanceof Error ? error.message : undefined,
-        variant: 'destructive',
-      });
+      toast.error('Nao foi possivel agendar o lembrete', { description: error instanceof Error ? error.message : undefined });
     }
   };
 

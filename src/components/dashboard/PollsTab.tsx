@@ -51,9 +51,9 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      toast({ title: 'Link copiado', description: url });
+      toast.success('Link copiado', { description: url });
     } catch {
-      toast({ title: 'Copie manualmente', description: url, variant: 'destructive' });
+      toast.error('Copie manualmente', { description: url });
     }
   }
 
@@ -63,13 +63,9 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
         pollId: poll.id,
         status: poll.status === 'active' ? 'closed' : 'active',
       });
-      toast({ title: poll.status === 'active' ? 'Enquete encerrada' : 'Enquete reaberta' });
+      toast.success(poll.status === 'active' ? 'Enquete encerrada' : 'Enquete reaberta');
     } catch (error) {
-      toast({
-        title: 'Não foi possível alterar o status',
-        description: error instanceof Error ? error.message : 'Tente novamente',
-        variant: 'destructive',
-      });
+      toast.error('Não foi possível alterar o status', { description: error instanceof Error ? error.message : 'Tente novamente' });
     }
   }
 
@@ -245,16 +241,9 @@ function PollsTabBase() {
     if (!pollToDelete) return;
     try {
       await deletePoll.mutateAsync(pollToDelete.id);
-      toast({
-        title: 'Enquete excluída',
-        description: 'Os votos vinculados também foram removidos.',
-      });
+      toast.success('Enquete excluída', { description: 'Os votos vinculados também foram removidos.' });
     } catch (deleteError) {
-      toast({
-        title: 'Não foi possível excluir',
-        description: deleteError instanceof Error ? deleteError.message : 'Tente novamente',
-        variant: 'destructive',
-      });
+      toast.error('Não foi possível excluir', { description: deleteError instanceof Error ? deleteError.message : 'Tente novamente' });
     } finally {
       setPollToDelete(null);
     }

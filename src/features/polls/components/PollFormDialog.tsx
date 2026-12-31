@@ -92,13 +92,9 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
         expiresAt: buildExpiresAt(),
       });
       setCreatedUrl(buildPollUrl(pollId));
-      toast({ title: 'Enquete criada', description: 'O link público já está pronto para envio.' });
+      toast.success('Enquete criada', { description: 'O link público já está pronto para envio.' });
     } catch (error) {
-      toast({
-        title: 'Não foi possível criar a enquete',
-        description: error instanceof Error ? error.message : 'Tente novamente',
-        variant: 'destructive',
-      });
+      toast.error('Não foi possível criar a enquete', { description: error instanceof Error ? error.message : 'Tente novamente' });
     }
   }
 
@@ -107,9 +103,9 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
     try {
       await navigator.clipboard.writeText(createdUrl);
       setCopied(true);
-      toast({ title: 'Link copiado' });
+      toast.success('Link copiado');
     } catch {
-      toast({ title: 'Copie manualmente', description: createdUrl, variant: 'destructive' });
+      toast.error('Copie manualmente', { description: createdUrl });
     }
   }
 

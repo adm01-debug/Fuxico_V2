@@ -49,21 +49,12 @@ export default function SlackTeamsTab() {
 
   const handleSave = async () => {
     if (!url.trim()) {
-      toast({
-        title: 'URL obrigatoria',
-        description: 'Cole a URL do Incoming Webhook do Slack ou do Teams.',
-        variant: 'destructive',
-      });
+      toast.error('URL obrigatoria', { description: 'Cole a URL do Incoming Webhook do Slack ou do Teams.' });
       return;
     }
 
     if (!platform) {
-      toast({
-        title: 'URL nao reconhecida',
-        description:
-          'Use a URL do Slack (https://hooks.slack.com/...) ou do Teams (https://*.webhook.office.com/...).',
-        variant: 'destructive',
-      });
+      toast.error('URL nao reconhecida', { description: 'Use a URL do Slack (https://hooks.slack.com/...) ou do Teams (https://*.webhook.office.com/...).' });
       return;
     }
 
@@ -74,27 +65,16 @@ export default function SlackTeamsTab() {
         events: config?.events?.length ? config.events : DEFAULT_EVENTS,
         is_active: true,
       });
-      toast({
-        title: 'Integracao salva',
-        description: `Webhook do ${PLATFORM_LABELS[platform]} conectado aos eventos de rastreamento.`,
-      });
+      toast.success('Integracao salva', { description: `Webhook do ${PLATFORM_LABELS[platform]} conectado aos eventos de rastreamento.` });
     } catch (error) {
       log.error('SlackTeamsTab: falha ao salvar integracao', error);
-      toast({
-        title: 'Erro ao salvar',
-        description: 'Nao foi possivel salvar a integracao.',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao salvar', { description: 'Nao foi possivel salvar a integracao.' });
     }
   };
 
   const handleTest = async () => {
     if (!platform) {
-      toast({
-        title: 'URL obrigatoria',
-        description: 'Informe uma URL valida do Slack ou do Teams antes de testar.',
-        variant: 'destructive',
-      });
+      toast.error('URL obrigatoria', { description: 'Informe uma URL valida do Slack ou do Teams antes de testar.' });
       return;
     }
 

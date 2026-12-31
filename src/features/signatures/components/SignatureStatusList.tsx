@@ -51,7 +51,7 @@ function RequestCard({ request }: { request: SignatureRequest }) {
   const copyLink = async (token: string) => {
     await navigator.clipboard.writeText(buildSignUrl(token));
     setCopiedToken(token);
-    toast({ title: 'Link copiado!' });
+    toast.success('Link copiado!');
     setTimeout(() => setCopiedToken(null), 2000);
   };
 
@@ -127,12 +127,9 @@ function RequestCard({ request }: { request: SignatureRequest }) {
               disabled={cancelRequest.isPending}
               onClick={() =>
                 cancelRequest.mutate(request.id, {
-                  onSuccess: () => toast({ title: 'Solicitação cancelada' }),
+                  onSuccess: () => toast.success('Solicitação cancelada'),
                   onError: () =>
-                    toast({
-                      variant: 'destructive',
-                      title: 'Não foi possível cancelar',
-                    }),
+                    toast.error('Não foi possível cancelar'),
                 })
               }
             >

@@ -40,11 +40,7 @@ export function LinkCreateDialog() {
     try {
       new URL(validUrl);
     } catch {
-      toast({
-        title: 'Erro',
-        description: 'URL inválida',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'URL inválida' });
       return;
     }
 
@@ -63,10 +59,7 @@ export function LinkCreateDialog() {
 
       if (error) throw error;
 
-      toast({
-        title: 'Sucesso!',
-        description: 'Link criado com sucesso',
-      });
+      toast.success('Sucesso!', { description: 'Link criado com sucesso' });
 
       setUrl('');
       setTitle('');
@@ -76,11 +69,7 @@ export function LinkCreateDialog() {
       queryClient.invalidateQueries({ queryKey: ['tracked-links'] });
     } catch (error) {
       log.error('Error creating link:', error);
-      toast({
-        title: 'Erro',
-        description: 'Falha ao criar link',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'Falha ao criar link' });
     } finally {
       setIsLoading(false);
     }

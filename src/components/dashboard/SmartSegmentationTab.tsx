@@ -234,16 +234,9 @@ export default function SmartSegmentationTab() {
   const handleRecalculate = useCallback(async () => {
     try {
       const processed = await recalculate.mutateAsync();
-      toast({
-        title: 'Segmentação recalculada',
-        description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
-      });
+      toast.success('Segmentação recalculada', { description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.` });
     } catch (error) {
-      toast({
-        title: 'Não foi possível recalcular',
-        description: error instanceof Error ? error.message : 'Tente novamente em instantes.',
-        variant: 'destructive',
-      });
+      toast.error('Não foi possível recalcular', { description: error instanceof Error ? error.message : 'Tente novamente em instantes.' });
     }
   }, [recalculate]);
 

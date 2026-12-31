@@ -53,7 +53,7 @@ function DocumentsTabBase() {
     const url = getTrackingUrl(documentId);
     await navigator.clipboard.writeText(url);
     setCopiedId(documentId);
-    toast({ title: 'Link copiado!' });
+    toast.success('Link copiado!');
     setTimeout(() => setCopiedId(null), 2000);
   };
 

@@ -82,10 +82,10 @@ export default function ApiKeysTab() {
       await navigator.clipboard.writeText(value);
       setCopiedValue(value);
       window.setTimeout(() => setCopiedValue(null), 2000);
-      toast({ title: `${label} copiado` });
+      toast.success(`${label} copiado`);
     } catch (error) {
       log.error('ApiKeysTab: falha ao copiar', error);
-      toast({ title: 'Nao foi possivel copiar', variant: 'destructive' });
+      toast.error('Nao foi possivel copiar');
     }
   };
 
@@ -94,46 +94,32 @@ export default function ApiKeysTab() {
       const created = await createApiKey.mutateAsync({ name: newKeyName });
       setCreatedKey(created);
       setNewKeyName('');
-      toast({
-        title: 'Chave criada',
-        description: 'Copie a chave agora e guarde em local seguro.',
-      });
+      toast.success('Chave criada', { description: 'Copie a chave agora e guarde em local seguro.' });
     } catch (error) {
       log.error('ApiKeysTab: falha ao criar chave', error);
-      toast({
-        title: 'Erro ao criar chave',
-        description: 'Verifique sua conexao e tente novamente.',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao criar chave', { description: 'Verifique sua conexao e tente novamente.' });
     }
   };
 
   const handleToggle = async (key: ApiKey, isActive: boolean) => {
     try {
       await setActive.mutateAsync({ id: key.id, isActive });
-      toast({
-        title: isActive ? 'Chave reativada' : 'Chave desativada',
-        description: isActive
+      toast.success(isActive ? 'Chave reativada' : 'Chave desativada', { description: isActive
           ? 'A chave volta a aceitar chamadas do Zapier.'
-          : 'Chamadas com esta chave serao recusadas.',
-      });
+          : 'Chamadas com esta chave serao recusadas.' });
     } catch (error) {
       log.error('ApiKeysTab: falha ao alterar chave', error);
-      toast({ title: 'Erro ao alterar a chave', variant: 'destructive' });
+      toast.error('Erro ao alterar a chave');
     }
   };
 
   const handleTest = async (key: ApiKey) => {
     const result = await testApiKey.mutateAsync(key.key);
     if (result.success) {
-      toast({ title: 'Chave valida', description: 'O webhook respondeu 200 OK.' });
+      toast.success('Chave valida', { description: 'O webhook respondeu 200 OK.' });
       queryClient.invalidateQueries({ queryKey: API_KEYS_QUERY_KEY });
     } else {
-      toast({
-        title: 'Chave recusada',
-        description: `O webhook respondeu HTTP ${result.status}.`,
-        variant: 'destructive',
-      });
+      toast.error('Chave recusada', { description: `O webhook respondeu HTTP ${result.status}.` });
     }
   };
 
