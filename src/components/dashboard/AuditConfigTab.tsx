@@ -14,6 +14,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { X, Plus, Clock, Globe, TrendingUp, Save, Loader2 } from 'lucide-react';
 import { useAuditConfig, useUpdateAuditConfig } from '@/features/security/hooks/use-audit-config';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 
@@ -32,7 +33,7 @@ const hours = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 function AuditConfigTabBase() {
-  const { data: config, isLoading } = useAuditConfig();
+  const { data: config, isLoading, isError, refetch } = useAuditConfig();
   const updateConfig = useUpdateAuditConfig();
 
   const [domains, setDomains] = useState<string[]>([]);
@@ -95,6 +96,16 @@ function AuditConfigTabBase() {
       >
         <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
       </div>
+    );
+  }
+
+  if (isError || !config) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a configuração"
+        onRetry={() => void refetch()}
+        isRetrying={isLoading}
+      />
     );
   }
 
@@ -262,7 +273,7 @@ function AuditConfigTabBase() {
           ) : (
             <Save className="mr-2 h-4 w-4" />
           )}
-          Salvar Configurações
+          {updateConfig.isPending ? 'Salvando…' : 'Salvar Configurações'}
         </Button>
       </div>
     </div>
