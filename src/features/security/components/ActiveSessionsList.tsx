@@ -17,6 +17,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,7 +40,12 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
   const { user, session } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: sessions, isLoading } = useQuery({
+  const {
+    data: sessions,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['activeSessions', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -131,6 +137,10 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
     if (userAgent.includes('Edge')) return 'Edge';
     return 'Navegador';
   };
+
+  if (isError) {
+    return <ErrorState title="Não foi possível carregar as sessões" onRetry={() => refetch()} />;
+  }
 
   if (isLoading) {
     return (

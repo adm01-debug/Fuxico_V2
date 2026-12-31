@@ -1436,7 +1436,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Não oferecer "Configurar MFA" quando o estado não carregou: Com mfa_settings em 500 o botão "Configurar" não aparece e "Tentar de novo" refaz a leitura.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E097 — Parar de mostrar zero e "tudo certo" quando Observabilidade falha
 

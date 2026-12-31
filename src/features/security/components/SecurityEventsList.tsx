@@ -16,6 +16,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { matchFirst } from '@/lib/variant';
 
 interface SecurityEventsListProps {
@@ -25,7 +26,12 @@ interface SecurityEventsListProps {
 export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
   const { user } = useAuth();
 
-  const { data: events, isLoading } = useQuery({
+  const {
+    data: events,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['securityEvents', 'all', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -107,6 +113,10 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
         return null;
     }
   };
+
+  if (isError) {
+    return <ErrorState title="Não foi possível carregar os eventos" onRetry={() => refetch()} />;
+  }
 
   if (isLoading) {
     return (

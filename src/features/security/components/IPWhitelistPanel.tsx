@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface WhitelistedIP {
   id: string;
@@ -36,7 +37,12 @@ export default function IPWhitelistPanel() {
   const [description, setDescription] = useState('');
 
   // Fetch whitelisted IPs
-  const { data: whitelistedIPs, isLoading } = useQuery({
+  const {
+    data: whitelistedIPs,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['whitelistedIPs'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -125,92 +131,105 @@ export default function IPWhitelistPanel() {
               </CardDescription>
             </div>
           </div>
-          <Button onClick={() => setShowAddDialog(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Adicionar IP
-          </Button>
+          {!isError && (
+            <Button onClick={() => setShowAddDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Adicionar IP
+            </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por IP ou descrição..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-8"
+        {isError ? (
+          <ErrorState
+            title="Não foi possível carregar os IPs permitidos"
+            onRetry={() => refetch()}
           />
-        </div>
-
-        {/* List */}
-        {matchFirst(
-          [
-            [
-              isLoading,
-              () => (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                </div>
-              ),
-            ],
-            [
-              filteredIPs?.length === 0,
-              () => (
-                <div className="py-8 text-center text-muted-foreground">Nenhum IP na whitelist</div>
-              ),
-            ],
-          ],
-          () => (
-            <div className="space-y-2">
-              {filteredIPs?.map((ip) => (
-                <div
-                  key={ip.id}
-                  className={`flex items-center justify-between rounded-lg border p-4 ${
-                    ip.is_active ? 'bg-muted/50' : 'bg-muted/30 opacity-60'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <Globe className="h-5 w-5 text-muted-foreground" />
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <p className="font-mono font-medium">{ip.ip_address}</p>
-                        <Badge variant={ip.is_active ? 'default' : 'secondary'}>
-                          {ip.is_active ? 'Ativo' : 'Inativo'}
-                        </Badge>
-                      </div>
-                      {ip.description && (
-                        <p className="text-sm text-muted-foreground">{ip.description}</p>
-                      )}
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Adicionado em {new Date(ip.created_at).toLocaleDateString()}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      checked={ip.is_active}
-                      onCheckedChange={(checked) =>
-                        toggleMutation.mutate({ id: ip.id, isActive: checked })
-                      }
-                    />
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive hover:text-destructive"
-                      onClick={() => {
-                        if (confirm('Deseja remover este IP da whitelist?')) {
-                          removeMutation.mutate(ip.id);
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
+        ) : (
+          <>
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por IP ou descrição..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-8"
+              />
             </div>
-          )
+
+            {/* List */}
+            {matchFirst(
+              [
+                [
+                  isLoading,
+                  () => (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                    </div>
+                  ),
+                ],
+                [
+                  filteredIPs?.length === 0,
+                  () => (
+                    <div className="py-8 text-center text-muted-foreground">
+                      Nenhum IP na whitelist
+                    </div>
+                  ),
+                ],
+              ],
+              () => (
+                <div className="space-y-2">
+                  {filteredIPs?.map((ip) => (
+                    <div
+                      key={ip.id}
+                      className={`flex items-center justify-between rounded-lg border p-4 ${
+                        ip.is_active ? 'bg-muted/50' : 'bg-muted/30 opacity-60'
+                      }`}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Globe className="h-5 w-5 text-muted-foreground" />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <p className="font-mono font-medium">{ip.ip_address}</p>
+                            <Badge variant={ip.is_active ? 'default' : 'secondary'}>
+                              {ip.is_active ? 'Ativo' : 'Inativo'}
+                            </Badge>
+                          </div>
+                          {ip.description && (
+                            <p className="text-sm text-muted-foreground">{ip.description}</p>
+                          )}
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Adicionado em {new Date(ip.created_at).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={ip.is_active}
+                          onCheckedChange={(checked) =>
+                            toggleMutation.mutate({ id: ip.id, isActive: checked })
+                          }
+                        />
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => {
+                            if (confirm('Deseja remover este IP da whitelist?')) {
+                              removeMutation.mutate(ip.id);
+                            }
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )
+            )}
+          </>
         )}
       </CardContent>
 

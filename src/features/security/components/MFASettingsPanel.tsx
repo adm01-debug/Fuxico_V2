@@ -19,6 +19,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -46,7 +47,12 @@ export function MFASettingsPanel() {
   const generatedCodes = generate.data ?? [];
   const remainingLabel = `${remaining} ${remaining === 1 ? 'código disponível' : 'códigos disponíveis'}`;
 
-  const { data: mfaSettings, isLoading } = useQuery({
+  const {
+    data: mfaSettings,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['mfaSettings', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -202,6 +208,15 @@ export function MFASettingsPanel() {
           </CardContent>
         </Card>
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar as configurações de MFA"
+        onRetry={() => refetch()}
+      />
     );
   }
 

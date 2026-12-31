@@ -1,5 +1,6 @@
 import { log } from '@/lib/logger';
-import { useState, useEffect } from 'react';
+import { ErrorState } from '@/components/ui/error-state';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -39,19 +40,10 @@ export default function TwoFactorAuth() {
   const [verifying, setVerifying] = useState(false);
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    if (!user) {
-      navigate('/auth');
-      return;
-    }
-    loadMFASettings();
-    // `loadMFASettings` é recriada a cada render e só deve rodar quando a
-    // sessão do usuário muda.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, navigate]);
-
-  const loadMFASettings = async () => {
+  const loadMFASettings = useCallback(async () => {
+    setLoadError(false);
     try {
       const { data, error } = await supabase
         .from('mfa_settings')
@@ -64,10 +56,20 @@ export default function TwoFactorAuth() {
       setMfaSettings(data);
     } catch (err) {
       log.error('Error loading MFA settings:', err);
+      setLoadError(true);
+      setMfaSettings(null);
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
+    loadMFASettings();
+  }, [user, navigate, loadMFASettings]);
 
   const startEnrollment = async () => {
     setLoading(true);
@@ -212,54 +214,64 @@ export default function TwoFactorAuth() {
           }}
         />
 
-        {step === 'overview' && (
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <Shield className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <CardTitle>Autenticação de Dois Fatores</CardTitle>
-                  <CardDescription>
-                    Adicione uma camada extra de segurança à sua conta
-                  </CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="rounded-lg bg-muted p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <KeyRound className="h-5 w-5 text-muted-foreground" />
-                    <div>
-                      <p className="font-medium">App Autenticador</p>
-                      <p className="text-sm text-muted-foreground">
-                        {mfaSettings?.is_enabled
-                          ? `Ativado em ${new Date(mfaSettings.enrolled_at ?? Date.now()).toLocaleDateString()}`
-                          : 'Use Google Authenticator, Authy ou similar'}
-                      </p>
-                    </div>
+        {step === 'overview' &&
+          (loadError ? (
+            <ErrorState
+              title="Não foi possível carregar as configurações de MFA"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => {
+                setLoading(true);
+                loadMFASettings();
+              }}
+            />
+          ) : (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                    <Shield className="h-6 w-6 text-primary" />
                   </div>
-                  {mfaSettings?.is_enabled ? (
-                    <CheckCircle className="h-5 w-5 text-success-strong" />
-                  ) : null}
+                  <div>
+                    <CardTitle>Autenticação de Dois Fatores</CardTitle>
+                    <CardDescription>
+                      Adicione uma camada extra de segurança à sua conta
+                    </CardDescription>
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter>
-              {mfaSettings?.is_enabled ? (
-                <Button variant="destructive" className="w-full" onClick={disableMFA}>
-                  Desativar MFA
-                </Button>
-              ) : (
-                <Button className="w-full" onClick={startEnrollment}>
-                  Configurar MFA
-                </Button>
-              )}
-            </CardFooter>
-          </Card>
-        )}
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="rounded-lg bg-muted p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <KeyRound className="h-5 w-5 text-muted-foreground" />
+                      <div>
+                        <p className="font-medium">App Autenticador</p>
+                        <p className="text-sm text-muted-foreground">
+                          {mfaSettings?.is_enabled
+                            ? `Ativado em ${new Date(mfaSettings.enrolled_at ?? Date.now()).toLocaleDateString()}`
+                            : 'Use Google Authenticator, Authy ou similar'}
+                        </p>
+                      </div>
+                    </div>
+                    {mfaSettings?.is_enabled ? (
+                      <CheckCircle className="h-5 w-5 text-success-strong" />
+                    ) : null}
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter>
+                {mfaSettings?.is_enabled ? (
+                  <Button variant="destructive" className="w-full" onClick={disableMFA}>
+                    Desativar MFA
+                  </Button>
+                ) : (
+                  <Button className="w-full" onClick={startEnrollment}>
+                    Configurar MFA
+                  </Button>
+                )}
+              </CardFooter>
+            </Card>
+          ))}
 
         {step === 'enroll' && (
           <Card>

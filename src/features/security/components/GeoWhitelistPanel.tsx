@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 import { Globe2, Plus, Trash2, Search, MapPin, Loader2, AlertTriangle } from 'lucide-react';
 import {
   Dialog,
@@ -72,7 +73,12 @@ export default function GeoWhitelistPanel() {
   const [selectedCountry, setSelectedCountry] = useState('');
 
   // Fetch geo whitelist
-  const { data: geoWhitelist, isLoading } = useQuery({
+  const {
+    data: geoWhitelist,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['geoWhitelist'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -169,112 +175,123 @@ export default function GeoWhitelistPanel() {
               </CardDescription>
             </div>
           </div>
-          <Button onClick={() => setShowAddDialog(true)} disabled={availableCountries.length === 0}>
-            <Plus className="mr-2 h-4 w-4" />
-            Adicionar País
-          </Button>
+          {!isError && (
+            <Button
+              onClick={() => setShowAddDialog(true)}
+              disabled={availableCountries.length === 0}
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Adicionar País
+            </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Info banner */}
-        {activeCount === 0 && (
-          <div className="flex items-center gap-3 rounded-lg border border-warning/20 bg-warning/10 p-4">
-            <AlertTriangle className="h-5 w-5 text-warning" />
-            <div>
-              <p className="font-medium text-warning">Bloqueio desativado</p>
-              <p className="text-sm text-muted-foreground">
-                Nenhum país na whitelist. Todos os países são permitidos.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {activeCount > 0 && (
-          <div className="flex items-center gap-3 rounded-lg border border-success/20 bg-success/10 p-4">
-            <MapPin className="h-5 w-5 text-success" />
-            <div>
-              <p className="font-medium text-success">Bloqueio ativo</p>
-              <p className="text-sm text-muted-foreground">
-                Apenas {activeCount} país(es) permitido(s). Acessos de outros países serão
-                bloqueados.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Buscar país..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-8"
-          />
-        </div>
-
-        {/* List */}
-        {matchFirst(
-          [
-            [
-              isLoading,
-              () => (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        {isError ? (
+          <ErrorState title="Não foi possível carregar os países" onRetry={() => refetch()} />
+        ) : (
+          <>
+            {/* Info banner */}
+            {activeCount === 0 && (
+              <div className="flex items-center gap-3 rounded-lg border border-warning/20 bg-warning/10 p-4">
+                <AlertTriangle className="h-5 w-5 text-warning" />
+                <div>
+                  <p className="font-medium text-warning">Bloqueio desativado</p>
+                  <p className="text-sm text-muted-foreground">
+                    Nenhum país na whitelist. Todos os países são permitidos.
+                  </p>
                 </div>
-              ),
-            ],
-            [
-              filteredCountries?.length === 0,
-              () => (
-                <div className="py-8 text-center text-muted-foreground">
-                  {geoWhitelist?.length === 0
-                    ? 'Nenhum país na whitelist. Adicione países para ativar o bloqueio.'
-                    : 'Nenhum país encontrado'}
+              </div>
+            )}
+
+            {activeCount > 0 && (
+              <div className="flex items-center gap-3 rounded-lg border border-success/20 bg-success/10 p-4">
+                <MapPin className="h-5 w-5 text-success" />
+                <div>
+                  <p className="font-medium text-success">Bloqueio ativo</p>
+                  <p className="text-sm text-muted-foreground">
+                    Apenas {activeCount} país(es) permitido(s). Acessos de outros países serão
+                    bloqueados.
+                  </p>
                 </div>
-              ),
-            ],
-          ],
-          () => (
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredCountries?.map((entry) => (
-                <div
-                  key={entry.id}
-                  className={`flex items-center justify-between rounded-lg border p-3 ${
-                    entry.is_active ? 'bg-muted/50' : 'bg-muted/30 opacity-60'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{getFlagEmoji(entry.country_code)}</span>
-                    <div>
-                      <p className="text-sm font-medium">{entry.country_name}</p>
-                      <p className="text-xs text-muted-foreground">{entry.country_code}</p>
+              </div>
+            )}
+
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Buscar país..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-8"
+              />
+            </div>
+
+            {/* List */}
+            {matchFirst(
+              [
+                [
+                  isLoading,
+                  () => (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      checked={entry.is_active}
-                      onCheckedChange={(checked) =>
-                        toggleMutation.mutate({ id: entry.id, isActive: checked })
-                      }
-                    />
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-destructive hover:text-destructive"
-                      onClick={() => {
-                        if (confirm(`Remover ${entry.country_name} da whitelist?`)) {
-                          removeMutation.mutate(entry.id);
-                        }
-                      }}
+                  ),
+                ],
+                [
+                  filteredCountries?.length === 0,
+                  () => (
+                    <div className="py-8 text-center text-muted-foreground">
+                      {geoWhitelist?.length === 0
+                        ? 'Nenhum país na whitelist. Adicione países para ativar o bloqueio.'
+                        : 'Nenhum país encontrado'}
+                    </div>
+                  ),
+                ],
+              ],
+              () => (
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredCountries?.map((entry) => (
+                    <div
+                      key={entry.id}
+                      className={`flex items-center justify-between rounded-lg border p-3 ${
+                        entry.is_active ? 'bg-muted/50' : 'bg-muted/30 opacity-60'
+                      }`}
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{getFlagEmoji(entry.country_code)}</span>
+                        <div>
+                          <p className="text-sm font-medium">{entry.country_name}</p>
+                          <p className="text-xs text-muted-foreground">{entry.country_code}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={entry.is_active}
+                          onCheckedChange={(checked) =>
+                            toggleMutation.mutate({ id: entry.id, isActive: checked })
+                          }
+                        />
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-destructive hover:text-destructive"
+                          onClick={() => {
+                            if (confirm(`Remover ${entry.country_name} da whitelist?`)) {
+                              removeMutation.mutate(entry.id);
+                            }
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )
+              )
+            )}
+          </>
         )}
       </CardContent>
 

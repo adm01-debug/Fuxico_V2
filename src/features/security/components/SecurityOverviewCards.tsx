@@ -8,7 +8,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function SecurityOverviewCards() {
   const { user } = useAuth();
 
-  const { data: sessionsCount, isLoading: loadingSessions } = useQuery({
+  const {
+    data: sessionsCount,
+    isLoading: loadingSessions,
+    isError: errorSessions,
+  } = useQuery({
     queryKey: ['activeSessions', 'count', user?.id],
     queryFn: async () => {
       if (!user?.id) return 0;
@@ -23,7 +27,11 @@ export function SecurityOverviewCards() {
     enabled: !!user?.id,
   });
 
-  const { data: mfaSettings, isLoading: loadingMFA } = useQuery({
+  const {
+    data: mfaSettings,
+    isLoading: loadingMFA,
+    isError: errorMFA,
+  } = useQuery({
     queryKey: ['mfaSettings', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -38,7 +46,11 @@ export function SecurityOverviewCards() {
     enabled: !!user?.id,
   });
 
-  const { data: alertsCount, isLoading: loadingAlerts } = useQuery({
+  const {
+    data: alertsCount,
+    isLoading: loadingAlerts,
+    isError: errorAlerts,
+  } = useQuery({
     queryKey: ['securityAlerts', 'count', user?.id],
     queryFn: async () => {
       if (!user?.id) return 0;
@@ -54,7 +66,11 @@ export function SecurityOverviewCards() {
     enabled: !!user?.id,
   });
 
-  const { data: loginAttempts, isLoading: loadingAttempts } = useQuery({
+  const {
+    data: loginAttempts,
+    isLoading: loadingAttempts,
+    isError: errorAttempts,
+  } = useQuery({
     queryKey: ['loginAttempts', 'recent', user?.id],
     queryFn: async () => {
       if (!user?.email) return { success: 0, failed: 0 };
@@ -73,6 +89,14 @@ export function SecurityOverviewCards() {
 
   const mfaLastUseLabel = `Último uso: ${mfaSettings?.last_verified_at ? 'Recente' : 'N/A'}`;
 
+  const errorCard = {
+    value: '—',
+    description: 'Não foi possível carregar',
+    color: 'text-muted-foreground',
+    bgColor: 'bg-muted',
+  };
+  const alertsFailed = errorAlerts || errorAttempts;
+
   const cards = [
     {
       title: 'Status de Segurança',
@@ -82,6 +106,7 @@ export function SecurityOverviewCards() {
       color: mfaSettings?.is_enabled ? 'text-success-strong' : 'text-warning-strong',
       bgColor: mfaSettings?.is_enabled ? 'bg-success/10' : 'bg-warning/10',
       loading: loadingMFA,
+      ...(errorMFA ? errorCard : {}),
     },
     {
       title: 'Sessões Ativas',
@@ -91,16 +116,17 @@ export function SecurityOverviewCards() {
       color: 'text-info-strong',
       bgColor: 'bg-info/10/10',
       loading: loadingSessions,
+      ...(errorSessions ? errorCard : {}),
     },
     {
       title: 'Autenticação MFA',
       value: mfaSettings?.is_enabled ? 'Ativo' : 'Inativo',
       description: mfaSettings?.is_enabled ? mfaLastUseLabel : 'Configure para maior segurança',
-
       icon: Key,
       color: mfaSettings?.is_enabled ? 'text-success-strong' : 'text-muted-foreground',
       bgColor: mfaSettings?.is_enabled ? 'bg-success/10' : 'bg-muted/50',
       loading: loadingMFA,
+      ...(errorMFA ? errorCard : {}),
     },
     {
       title: 'Alertas (7 dias)',
@@ -112,6 +138,7 @@ export function SecurityOverviewCards() {
       color: alertsCount && alertsCount > 0 ? 'text-warning-strong' : 'text-success-strong',
       bgColor: alertsCount && alertsCount > 0 ? 'bg-warning/10' : 'bg-success/10',
       loading: loadingAlerts || loadingAttempts,
+      ...(alertsFailed ? errorCard : {}),
     },
   ];
 

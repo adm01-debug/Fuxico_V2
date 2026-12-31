@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface SecurityAlertsListProps {
   limit?: number;
@@ -17,7 +18,12 @@ interface SecurityAlertsListProps {
 export function SecurityAlertsList({ limit, compact = false, onViewAll }: SecurityAlertsListProps) {
   const { user } = useAuth();
 
-  const { data: alerts, isLoading } = useQuery({
+  const {
+    data: alerts,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['securityEvents', 'warnings', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -78,6 +84,10 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
     };
     return labels[eventType] || eventType;
   };
+
+  if (isError) {
+    return <ErrorState title="Não foi possível carregar os alertas" onRetry={() => refetch()} />;
+  }
 
   if (isLoading) {
     return (

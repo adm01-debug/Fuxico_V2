@@ -26,6 +26,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface BlockedIP {
   id: string;
@@ -47,7 +48,12 @@ export default function BlockedIPsPanel() {
   const [isPermanent, setIsPermanent] = useState(false);
 
   // Fetch blocked IPs
-  const { data: blockedIPs, isLoading } = useQuery({
+  const {
+    data: blockedIPs,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['blockedIPs'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -132,100 +138,113 @@ export default function BlockedIPsPanel() {
               </CardDescription>
             </div>
           </div>
-          <Button onClick={() => setShowAddDialog(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Bloquear IP
-          </Button>
+          {!isError && (
+            <Button onClick={() => setShowAddDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Bloquear IP
+            </Button>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por IP ou motivo..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-8"
+        {isError ? (
+          <ErrorState
+            title="Não foi possível carregar os IPs bloqueados"
+            onRetry={() => refetch()}
           />
-        </div>
-
-        {/* List */}
-        {matchFirst(
-          [
-            [
-              isLoading,
-              () => (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                </div>
-              ),
-            ],
-            [
-              filteredIPs?.length === 0,
-              () => (
-                <div className="py-8 text-center text-muted-foreground">Nenhum IP bloqueado</div>
-              ),
-            ],
-          ],
-          () => (
-            <div className="space-y-2">
-              {filteredIPs?.map((ip) => (
-                <div
-                  key={ip.id}
-                  className={`flex items-center justify-between rounded-lg border p-4 ${
-                    isExpired(ip.expires_at) ? 'bg-muted/30 opacity-60' : 'bg-muted/50'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <Globe className="h-5 w-5 text-muted-foreground" />
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <p className="font-mono font-medium">{ip.ip_address}</p>
-                        {matchFirst(
-                          [
-                            [
-                              ip.is_permanent,
-                              () => <Badge variant="destructive">Permanente</Badge>,
-                            ],
-                            [
-                              isExpired(ip.expires_at),
-                              () => <Badge variant="outline">Expirado</Badge>,
-                            ],
-                          ],
-                          () => (
-                            <Badge variant="secondary">Temporário</Badge>
-                          )
-                        )}
-                      </div>
-                      <p className="text-sm text-muted-foreground">{ip.reason}</p>
-                      <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          Bloqueado em {new Date(ip.blocked_at).toLocaleDateString()}
-                        </span>
-                        {ip.expires_at && !ip.is_permanent && (
-                          <span>Expira em {new Date(ip.expires_at).toLocaleDateString()}</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-destructive hover:text-destructive"
-                    onClick={() => {
-                      if (confirm('Deseja desbloquear este IP?')) {
-                        removeMutation.mutate(ip.id);
-                      }
-                    }}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
+        ) : (
+          <>
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por IP ou motivo..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-8"
+              />
             </div>
-          )
+
+            {/* List */}
+            {matchFirst(
+              [
+                [
+                  isLoading,
+                  () => (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                    </div>
+                  ),
+                ],
+                [
+                  filteredIPs?.length === 0,
+                  () => (
+                    <div className="py-8 text-center text-muted-foreground">
+                      Nenhum IP bloqueado
+                    </div>
+                  ),
+                ],
+              ],
+              () => (
+                <div className="space-y-2">
+                  {filteredIPs?.map((ip) => (
+                    <div
+                      key={ip.id}
+                      className={`flex items-center justify-between rounded-lg border p-4 ${
+                        isExpired(ip.expires_at) ? 'bg-muted/30 opacity-60' : 'bg-muted/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Globe className="h-5 w-5 text-muted-foreground" />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <p className="font-mono font-medium">{ip.ip_address}</p>
+                            {matchFirst(
+                              [
+                                [
+                                  ip.is_permanent,
+                                  () => <Badge variant="destructive">Permanente</Badge>,
+                                ],
+                                [
+                                  isExpired(ip.expires_at),
+                                  () => <Badge variant="outline">Expirado</Badge>,
+                                ],
+                              ],
+                              () => (
+                                <Badge variant="secondary">Temporário</Badge>
+                              )
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground">{ip.reason}</p>
+                          <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              Bloqueado em {new Date(ip.blocked_at).toLocaleDateString()}
+                            </span>
+                            {ip.expires_at && !ip.is_permanent && (
+                              <span>Expira em {new Date(ip.expires_at).toLocaleDateString()}</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => {
+                          if (confirm('Deseja desbloquear este IP?')) {
+                            removeMutation.mutate(ip.id);
+                          }
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )
+            )}
+          </>
         )}
       </CardContent>
 

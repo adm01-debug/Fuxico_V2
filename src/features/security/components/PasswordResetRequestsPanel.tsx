@@ -20,6 +20,7 @@ import { Label } from '@/components/ui/label';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface PasswordResetRequest {
   id: string;
@@ -53,7 +54,12 @@ export default function PasswordResetRequestsPanel() {
   const [rejectionReason, setRejectionReason] = useState('');
 
   // Fetch requests
-  const { data: requests, isLoading } = useQuery({
+  const {
+    data: requests,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['passwordResetRequests'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -139,7 +145,7 @@ export default function PasswordResetRequestsPanel() {
             <div>
               <CardTitle className="flex items-center gap-2">
                 Solicitações de Reset de Senha
-                {pendingCount > 0 && (
+                {!isError && pendingCount > 0 && (
                   <Badge variant="destructive">{pendingCount} pendente(s)</Badge>
                 )}
               </CardTitle>
@@ -151,108 +157,114 @@ export default function PasswordResetRequestsPanel() {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Search */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por email..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-8"
-          />
-        </div>
-
-        {/* List */}
-        {matchFirst(
-          [
-            [
-              isLoading,
-              () => (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                </div>
-              ),
-            ],
-            [
-              filteredRequests?.length === 0,
-              () => (
-                <div className="py-8 text-center text-muted-foreground">
-                  Nenhuma solicitação encontrada
-                </div>
-              ),
-            ],
-          ],
-          () => (
-            <div className="space-y-3">
-              {filteredRequests?.map((request) => {
-                const isExpired = new Date(request.expires_at) < new Date();
-                const status =
-                  isExpired && request.status === 'pending' ? 'expired' : request.status;
-                const config = statusConfig[status];
-
-                return (
-                  <div
-                    key={request.id}
-                    className={`rounded-lg border p-4 ${
-                      status === 'pending' ? 'border-warning/20 bg-warning/5' : 'bg-muted/50'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Mail className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-                          <span className="truncate font-medium">{request.email}</span>
-                          <Badge variant={config.variant}>{config.label}</Badge>
-                        </div>
-                        <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Clock className="h-4 w-4" />
-                            {formatDistanceToNow(new Date(request.requested_at), {
-                              addSuffix: true,
-                              locale: ptBR,
-                            })}
-                          </span>
-                          {request.ip_address && <span>IP: {request.ip_address}</span>}
-                        </div>
-                        {request.rejection_reason && (
-                          <div className="mt-2 flex items-start gap-2 text-sm text-destructive">
-                            <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
-                            <span>{request.rejection_reason}</span>
-                          </div>
-                        )}
-                      </div>
-                      {status === 'pending' && (
-                        <div className="flex flex-shrink-0 items-center gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="border-success/50 text-success hover:bg-success/10"
-                            onClick={() => approveMutation.mutate(request)}
-                            disabled={approveMutation.isPending}
-                          >
-                            <Check className="mr-1 h-4 w-4" />
-                            Aprovar
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="border-destructive/50 text-destructive hover:bg-destructive/10"
-                            onClick={() => {
-                              setSelectedRequest(request);
-                              setRejectDialogOpen(true);
-                            }}
-                          >
-                            <X className="mr-1 h-4 w-4" />
-                            Rejeitar
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+        {isError ? (
+          <ErrorState title="Não foi possível carregar as solicitações" onRetry={() => refetch()} />
+        ) : (
+          <>
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por email..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-8"
+              />
             </div>
-          )
+
+            {/* List */}
+            {matchFirst(
+              [
+                [
+                  isLoading,
+                  () => (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                    </div>
+                  ),
+                ],
+                [
+                  filteredRequests?.length === 0,
+                  () => (
+                    <div className="py-8 text-center text-muted-foreground">
+                      Nenhuma solicitação encontrada
+                    </div>
+                  ),
+                ],
+              ],
+              () => (
+                <div className="space-y-3">
+                  {filteredRequests?.map((request) => {
+                    const isExpired = new Date(request.expires_at) < new Date();
+                    const status =
+                      isExpired && request.status === 'pending' ? 'expired' : request.status;
+                    const config = statusConfig[status];
+
+                    return (
+                      <div
+                        key={request.id}
+                        className={`rounded-lg border p-4 ${
+                          status === 'pending' ? 'border-warning/20 bg-warning/5' : 'bg-muted/50'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Mail className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+                              <span className="truncate font-medium">{request.email}</span>
+                              <Badge variant={config.variant}>{config.label}</Badge>
+                            </div>
+                            <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <Clock className="h-4 w-4" />
+                                {formatDistanceToNow(new Date(request.requested_at), {
+                                  addSuffix: true,
+                                  locale: ptBR,
+                                })}
+                              </span>
+                              {request.ip_address && <span>IP: {request.ip_address}</span>}
+                            </div>
+                            {request.rejection_reason && (
+                              <div className="mt-2 flex items-start gap-2 text-sm text-destructive">
+                                <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
+                                <span>{request.rejection_reason}</span>
+                              </div>
+                            )}
+                          </div>
+                          {status === 'pending' && (
+                            <div className="flex flex-shrink-0 items-center gap-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="border-success/50 text-success hover:bg-success/10"
+                                onClick={() => approveMutation.mutate(request)}
+                                disabled={approveMutation.isPending}
+                              >
+                                <Check className="mr-1 h-4 w-4" />
+                                Aprovar
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="border-destructive/50 text-destructive hover:bg-destructive/10"
+                                onClick={() => {
+                                  setSelectedRequest(request);
+                                  setRejectDialogOpen(true);
+                                }}
+                              >
+                                <X className="mr-1 h-4 w-4" />
+                                Rejeitar
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )
+            )}
+          </>
         )}
       </CardContent>
 
