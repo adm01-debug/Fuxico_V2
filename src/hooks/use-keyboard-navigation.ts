@@ -3,6 +3,15 @@ import { useCallback, useEffect } from 'react';
 
 type KeyHandler = (event: KeyboardEvent) => void;
 
+/** Camadas que o Radix desenha por cima do painel e que fecham sozinhas com Esc. */
+export const OPEN_LAYER_SELECTOR = [
+  '[role="dialog"][data-state="open"]',
+  '[role="alertdialog"][data-state="open"]',
+  '[role="menu"][data-state="open"]',
+  '[data-radix-popper-content-wrapper]',
+  '[data-state="open"][data-radix-menu-content]',
+].join(',');
+
 interface KeyBindings {
   [key: string]: KeyHandler;
 }
@@ -14,10 +23,17 @@ export function useKeyboardNavigation(bindings: KeyBindings, enabled = true) {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (!enabled) return;
+      if (event.defaultPrevented) return;
 
       // Ignore if typing in an input
       const target = event.target as HTMLElement;
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) {
+        return;
+      }
+
+      // Quando há uma camada aberta (diálogo, menu, popover, sino), quem
+      // fecha é ela: o atalho global não deve voltar de aba por baixo.
+      if (event.key === 'Escape' && document.querySelector(OPEN_LAYER_SELECTOR)) {
         return;
       }
 
@@ -41,8 +57,8 @@ export function useKeyboardNavigation(bindings: KeyBindings, enabled = true) {
   );
 
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [handleKeyDown]);
 }
 
