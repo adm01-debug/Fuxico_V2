@@ -938,7 +938,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 sem filtro ativo a barra mede até 72 px; com filtro ativo, até 112 px
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E063 — Recolher o cartão "Lembretes vencidos" para a lista de e-mails aparecer
 

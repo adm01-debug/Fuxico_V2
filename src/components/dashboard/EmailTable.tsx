@@ -236,7 +236,7 @@ export function EmailTable({
     <TooltipProvider>
       <div className="flex h-full flex-col">
         {showFilters && (
-          <div className="border-b bg-muted/30 p-4">
+          <div className="border-b bg-muted/30 px-4 py-3">
             <EmailFiltersComponent
               filters={filters}
               onFiltersChange={setFilters}
