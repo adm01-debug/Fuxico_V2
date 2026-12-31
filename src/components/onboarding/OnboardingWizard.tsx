@@ -139,7 +139,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
       >
         <Card className="overflow-hidden border-primary/20 shadow-lg">
           <div
-            className="h-1 bg-gradient-to-r from-primary via-purple-500 to-primary"
+            className="h-1 bg-gradient-to-r from-primary via-accent to-primary"
             style={{ width: `${progress}%` }}
           />
           <CardHeader className="pb-2 text-center">
@@ -214,7 +214,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
                   className={cn(
                     'min-w-[120px] gap-2',
                     isLastStep &&
-                      'bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90'
+                      'bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90'
                   )}
                 >
                   {isLastStep ? (

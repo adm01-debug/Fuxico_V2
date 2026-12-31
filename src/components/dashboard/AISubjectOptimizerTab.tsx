@@ -153,8 +153,8 @@ export default function AISubjectOptimizerTab() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="rounded-lg bg-gradient-to-br from-violet-500/20 to-purple-500/20 p-2">
-          <Brain className="h-6 w-6 text-violet-500" />
+        <div className="rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 p-2">
+          <Brain className="h-6 w-6 text-accent-strong" />
         </div>
         <div>
           <h2 className="text-lg font-semibold">Otimizador de Assuntos com IA</h2>

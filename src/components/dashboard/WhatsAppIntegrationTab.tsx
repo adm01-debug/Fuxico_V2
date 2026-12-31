@@ -86,7 +86,7 @@ export default function WhatsAppIntegrationTab() {
       label: 'Lidas',
       value: formatStat(stats?.read),
       icon: MessageCircle,
-      color: 'text-violet-500',
+      color: 'text-accent-strong',
     },
     {
       label: 'Respondidas',

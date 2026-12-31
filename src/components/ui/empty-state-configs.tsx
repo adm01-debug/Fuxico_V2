@@ -106,17 +106,14 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum documento rastreado',
     description: 'Faça upload de PDFs e documentos para rastrear quem visualiza seus arquivos.',
     actionLabel: 'Fazer Upload',
-    gradient: 'from-purple-500 to-violet-400',
+    gradient: 'from-accent to-accent-strong',
     illustration: (
       <div className="relative">
-        <IllustrationBox
-          gradient="from-purple-500/20 to-violet-400/20"
-          animate={{ rotate: [0, 3, -3, 0] }}
-        >
-          <FileText className="h-12 w-12 text-purple-500" />
+        <IllustrationBox gradient="from-accent/20 to-accent/5" animate={{ rotate: [0, 3, -3, 0] }}>
+          <FileText className="h-12 w-12 text-accent-strong" />
         </IllustrationBox>
         <motion.div
-          className="absolute right-0 top-0 h-4 w-4 rounded-full bg-purple-400"
+          className="absolute right-0 top-0 h-4 w-4 rounded-full bg-accent/60"
           animate={{ scale: [0, 1, 0] }}
           transition={{ duration: 2, repeat: Infinity, delay: 1 }}
         />
@@ -178,14 +175,11 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum resultado encontrado',
     description: 'Tente ajustar os termos de busca ou remova alguns filtros.',
     actionLabel: 'Limpar Busca',
-    gradient: 'from-slate-500 to-gray-400',
+    gradient: 'from-muted to-muted/60',
     illustration: (
       <div className="relative">
-        <IllustrationBox
-          gradient="from-slate-500/20 to-gray-400/20"
-          animate={{ rotate: [0, 10, -10, 0] }}
-        >
-          <Search className="h-12 w-12 text-slate-500" />
+        <IllustrationBox gradient="from-muted/20 to-muted/5" animate={{ rotate: [0, 10, -10, 0] }}>
+          <Search className="h-12 w-12 text-muted-foreground" />
         </IllustrationBox>
         <motion.div
           className="absolute -bottom-1 left-1/2 -translate-x-1/2 transform text-2xl"
@@ -202,11 +196,11 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum item corresponde aos filtros',
     description: 'Ajuste os filtros selecionados para ver mais resultados.',
     actionLabel: 'Limpar Filtros',
-    gradient: 'from-indigo-500 to-info',
+    gradient: 'from-accent to-info',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-indigo-500/20 to-info/20">
-          <Filter className="h-12 w-12 text-indigo-500" />
+        <IllustrationBox gradient="from-accent/20 to-info/20">
+          <Filter className="h-12 w-12 text-accent-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute right-2 top-2 h-4 w-4 rounded-full bg-destructive/50"
@@ -312,18 +306,18 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum template criado',
     description: 'Crie templates prontos com pixel de tracking para enviar emails profissionais.',
     actionLabel: 'Criar Template',
-    gradient: 'from-violet-500 to-purple-400',
+    gradient: 'from-accent to-accent-strong',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-violet-500/20 to-purple-400/20" animate={{ y: [0, -5, 0] }}>
-          <FileText className="h-12 w-12 text-violet-500" />
+        <IllustrationBox gradient="from-accent/20 to-accent/5" animate={{ y: [0, -5, 0] }}>
+          <FileText className="h-12 w-12 text-accent-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-1 -top-1"
           animate={{ scale: [1, 1.2, 1], rotate: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <Sparkles className="h-5 w-5 text-purple-400" />
+          <Sparkles className="h-5 w-5 text-accent/60" />
         </motion.div>
       </div>
     ),
@@ -337,7 +331,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     illustration: (
       <div className="relative">
         <IllustrationBox gradient="from-accent/20 to-accent/10">
-          <FlaskConical className="h-12 w-12 text-fuchsia-500" />
+          <FlaskConical className="h-12 w-12 text-accent-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -top-2 left-2 text-lg"
@@ -437,11 +431,11 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Lista de exclusão vazia',
     description: 'Adicione emails que não devem receber comunicações.',
     actionLabel: 'Adicionar Email',
-    gradient: 'from-slate-500 to-gray-400',
+    gradient: 'from-muted to-muted/60',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-slate-500/20 to-gray-400/20">
-          <Users className="h-12 w-12 text-slate-500" />
+        <IllustrationBox gradient="from-muted/20 to-muted/5">
+          <Users className="h-12 w-12 text-muted-foreground" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-destructive/20"
@@ -458,11 +452,11 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum webhook configurado',
     description: 'Configure endpoints para receber notificações em tempo real.',
     actionLabel: 'Configurar Webhook',
-    gradient: 'from-indigo-500 to-purple-400',
+    gradient: 'from-accent to-accent-strong',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-indigo-500/20 to-purple-400/20">
-          <Globe className="h-12 w-12 text-indigo-500" />
+        <IllustrationBox gradient="from-accent/20 to-accent/5">
+          <Globe className="h-12 w-12 text-accent-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-2 top-1/2 -translate-y-1/2"
@@ -473,7 +467,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                className="h-2 w-2 rounded-full bg-indigo-400"
+                className="h-2 w-2 rounded-full bg-accent/60"
                 animate={{ opacity: [0.3, 1, 0.3] }}
                 transition={{ duration: 0.5, delay: i * 0.15, repeat: Infinity }}
               />

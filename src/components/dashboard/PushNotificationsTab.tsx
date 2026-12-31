@@ -76,7 +76,7 @@ const NOTIFICATION_TYPES: {
     label: 'Documento visualizado',
     description: 'Quando alguém abre um documento compartilhado',
     icon: FileText,
-    color: 'text-violet-500',
+    color: 'text-accent-strong',
   },
   {
     key: 'notify_on_document_download',
@@ -266,8 +266,8 @@ export default function PushNotificationsTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
-            <BellRing className="h-6 w-6 text-indigo-500" />
+          <div className="rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 p-2">
+            <BellRing className="h-6 w-6 text-accent-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Push Notifications</h2>

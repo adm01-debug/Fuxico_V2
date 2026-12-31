@@ -85,9 +85,9 @@ const notificationTypeConfig = {
   },
   document: {
     icon: FileText,
-    color: 'text-violet-500',
-    bgColor: 'bg-violet-500/10',
-    borderColor: 'border-violet-500/20',
+    color: 'text-accent-strong',
+    bgColor: 'bg-accent/10',
+    borderColor: 'border-accent/20',
     label: 'Documento',
   },
   system: {
