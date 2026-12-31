@@ -161,7 +161,7 @@ function EmailFiltersBaseComponent({
 
   const statusOptions = [
     { value: 'all', label: 'Todos', icon: null },
-    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-green-500" /> },
+    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-success-strong" /> },
     {
       value: 'not-opened',
       label: 'Não abertos',

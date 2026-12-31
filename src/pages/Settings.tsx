@@ -460,7 +460,7 @@ export default function Settings() {
                   </Button>
                 )}
                 {typeof Notification !== 'undefined' && Notification.permission === 'granted' && (
-                  <span className="hidden text-xs text-green-600 xs:inline">Ativo</span>
+                  <span className="hidden text-xs text-success-strong xs:inline">Ativo</span>
                 )}
                 <Switch
                   id="desktop"

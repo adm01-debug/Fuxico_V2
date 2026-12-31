@@ -68,7 +68,7 @@ const SEVERITY_STYLES: Record<string, string> = {
 };
 
 const DISPATCH_STYLES: Record<string, string> = {
-  sent: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+  sent: 'bg-success/15 text-success-strong border-success/30',
   failed: 'bg-destructive/15 text-destructive border-destructive/30',
   pending: 'bg-warning/15 text-warning-strong border-warning/30',
   skipped: 'bg-muted text-muted-foreground border-border',
@@ -440,9 +440,11 @@ export function CriticalAlertsPanel() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right font-semibold">{r.total}</TableCell>
-                        <TableCell className="text-right text-emerald-500">{r.sent}</TableCell>
+                        <TableCell className="text-right text-success-strong">{r.sent}</TableCell>
                         <TableCell className="text-right text-destructive">{r.failed}</TableCell>
-                        <TableCell className="text-right text-warning-strong">{r.pending}</TableCell>
+                        <TableCell className="text-right text-warning-strong">
+                          {r.pending}
+                        </TableCell>
                         <TableCell className="text-xs text-muted-foreground">
                           {new Date(r.last_seen).toLocaleString('pt-BR')}
                         </TableCell>

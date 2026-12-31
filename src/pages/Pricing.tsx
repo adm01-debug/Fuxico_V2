@@ -234,7 +234,7 @@ const Pricing = () => {
                         }`}
                       >
                         {feature.included ? (
-                          <Check className="h-4 w-4 flex-shrink-0 text-green-500" />
+                          <Check className="h-4 w-4 flex-shrink-0 text-success-strong" />
                         ) : (
                           <X className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                         )}

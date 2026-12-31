@@ -63,8 +63,8 @@ const severityConfig = {
   },
   success: {
     icon: CheckCircle,
-    color: 'text-green-500',
-    bg: 'bg-green-500/10',
+    color: 'text-success-strong',
+    bg: 'bg-success/10',
     badge: 'default' as const,
   },
 };

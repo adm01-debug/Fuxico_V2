@@ -79,8 +79,8 @@ export function SecurityOverviewCards() {
       value: mfaSettings?.is_enabled ? 'Protegido' : 'Básico',
       description: mfaSettings?.is_enabled ? 'MFA ativo' : 'Ative o MFA para maior proteção',
       icon: Shield,
-      color: mfaSettings?.is_enabled ? 'text-green-500' : 'text-warning-strong',
-      bgColor: mfaSettings?.is_enabled ? 'bg-green-500/10' : 'bg-warning/10',
+      color: mfaSettings?.is_enabled ? 'text-success-strong' : 'text-warning-strong',
+      bgColor: mfaSettings?.is_enabled ? 'bg-success/10' : 'bg-warning/10',
       loading: loadingMFA,
     },
     {
@@ -98,8 +98,8 @@ export function SecurityOverviewCards() {
       description: mfaSettings?.is_enabled ? mfaLastUseLabel : 'Configure para maior segurança',
 
       icon: Key,
-      color: mfaSettings?.is_enabled ? 'text-green-500' : 'text-muted-foreground',
-      bgColor: mfaSettings?.is_enabled ? 'bg-green-500/10' : 'bg-muted/50',
+      color: mfaSettings?.is_enabled ? 'text-success-strong' : 'text-muted-foreground',
+      bgColor: mfaSettings?.is_enabled ? 'bg-success/10' : 'bg-muted/50',
       loading: loadingMFA,
     },
     {
@@ -109,8 +109,8 @@ export function SecurityOverviewCards() {
         ? `${loginAttempts.failed} tentativas falhas (24h)`
         : 'Nenhuma tentativa falha',
       icon: AlertTriangle,
-      color: alertsCount && alertsCount > 0 ? 'text-warning-strong' : 'text-green-500',
-      bgColor: alertsCount && alertsCount > 0 ? 'bg-warning/10' : 'bg-green-500/10',
+      color: alertsCount && alertsCount > 0 ? 'text-warning-strong' : 'text-success-strong',
+      bgColor: alertsCount && alertsCount > 0 ? 'bg-warning/10' : 'bg-success/10',
       loading: loadingAlerts || loadingAttempts,
     },
   ];

@@ -92,11 +92,11 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Eye className="h-4 w-4 text-primary" />
         </motion.div>
         <motion.div
-          className="absolute -bottom-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-green-500/20"
+          className="absolute -bottom-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-success/20"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <div className="h-2 w-2 rounded-full bg-green-500" />
+          <div className="h-2 w-2 rounded-full bg-success text-success-foreground" />
         </motion.div>
       </div>
     ),
@@ -128,21 +128,18 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum link rastreado',
     description: 'Crie links rastreáveis para monitorar cliques e engajamento.',
     actionLabel: 'Criar Link',
-    gradient: 'from-green-500 to-emerald-400',
+    gradient: 'from-success to-success',
     illustration: (
       <div className="relative">
-        <IllustrationBox
-          gradient="from-green-500/20 to-emerald-400/20"
-          animate={{ scale: [1, 1.05, 1] }}
-        >
-          <Link2 className="h-12 w-12 text-green-500" />
+        <IllustrationBox gradient="from-success to-success" animate={{ scale: [1, 1.05, 1] }}>
+          <Link2 className="h-12 w-12 text-success-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-3 top-1/2 -translate-y-1/2 transform"
           animate={{ x: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
-          <MousePointerClick className="h-6 w-6 text-emerald-500" />
+          <MousePointerClick className="h-6 w-6 text-success-strong" />
         </motion.div>
       </div>
     ),
@@ -272,17 +269,17 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhuma campanha ativa',
     description: 'Crie campanhas para organizar seus emails e acompanhar resultados.',
     actionLabel: 'Criar Campanha',
-    gradient: 'from-teal-500 to-cyan-400',
+    gradient: 'from-success to-cyan-400',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-teal-500/20 to-cyan-400/20">
-          <Calendar className="h-12 w-12 text-teal-500" />
+        <IllustrationBox gradient="from-success to-cyan-400/20">
+          <Calendar className="h-12 w-12 text-success-strong" />
         </IllustrationBox>
         <motion.div className="absolute -right-2 -top-2 flex -space-x-2">
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
-              className="h-6 w-6 rounded-full border-2 border-background bg-gradient-to-br from-teal-400 to-cyan-400"
+              className="h-6 w-6 rounded-full border-2 border-background bg-gradient-to-br from-success to-cyan-400"
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
             />
@@ -388,18 +385,18 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum relatório agendado',
     description: 'Configure relatórios automáticos para receber métricas importantes.',
     actionLabel: 'Agendar Relatório',
-    gradient: 'from-emerald-500 to-teal-400',
+    gradient: 'from-success to-success',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-emerald-500/20 to-teal-400/20">
-          <ClipboardList className="h-12 w-12 text-emerald-500" />
+        <IllustrationBox gradient="from-success to-success">
+          <ClipboardList className="h-12 w-12 text-success-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -bottom-1 -left-1"
           animate={{ rotate: 360 }}
           transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
         >
-          <Calendar className="h-5 w-5 text-teal-500" />
+          <Calendar className="h-5 w-5 text-success-strong" />
         </motion.div>
       </div>
     ),

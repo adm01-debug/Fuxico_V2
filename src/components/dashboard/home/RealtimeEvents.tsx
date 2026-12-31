@@ -12,7 +12,7 @@ interface RealtimeEventsProps {
 
 const EVENT_CONFIG = {
   open: { icon: Eye, color: 'text-blue-500', label: 'Abertura' },
-  click: { icon: MousePointerClick, color: 'text-green-500', label: 'Clique' },
+  click: { icon: MousePointerClick, color: 'text-success-strong', label: 'Clique' },
   bounce: { icon: AlertTriangle, color: 'text-red-500', label: 'Bounce' },
   document_view: { icon: FileText, color: 'text-purple-500', label: 'Documento' },
 } as const;

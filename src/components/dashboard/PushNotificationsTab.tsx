@@ -62,7 +62,7 @@ const NOTIFICATION_TYPES: {
     label: 'Email aberto',
     description: 'Quando um destinatário abre seu email',
     icon: Eye,
-    color: 'text-emerald-500',
+    color: 'text-success-strong',
   },
   {
     key: 'notify_on_click',
@@ -336,7 +336,7 @@ export default function PushNotificationsTab() {
                 [
                   permission === 'granted',
                   () => (
-                    <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 p-4 text-sm text-emerald-500">
+                    <div className="flex items-center gap-2 rounded-lg bg-success/10 p-4 text-sm text-success-strong">
                       <CheckCircle2 className="h-4 w-4" />
                       Notificações do navegador permitidas
                     </div>

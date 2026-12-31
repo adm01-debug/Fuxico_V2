@@ -193,7 +193,7 @@ function AuditTabBase() {
                     filteredAlerts.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
-                        <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-500" />
+                        <CheckCircle className="mx-auto mb-4 h-12 w-12 text-success-strong" />
                         <p>
                           Nenhum alerta {showResolved ? '' : 'pendente'}{' '}
                           {severityFilter !== 'all' || typeFilter !== 'all'

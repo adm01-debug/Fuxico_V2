@@ -238,7 +238,7 @@ export default function TwoFactorAuth() {
                     </div>
                   </div>
                   {mfaSettings?.is_enabled ? (
-                    <CheckCircle className="h-5 w-5 text-green-500" />
+                    <CheckCircle className="h-5 w-5 text-success-strong" />
                   ) : null}
                 </div>
               </div>
@@ -341,7 +341,7 @@ export default function TwoFactorAuth() {
                   >
                     <span>{code}</span>
                     {copiedIndex === index ? (
-                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <CheckCircle className="h-4 w-4 text-success-strong" />
                     ) : (
                       <Copy className="h-4 w-4 text-muted-foreground" />
                     )}
@@ -355,7 +355,7 @@ export default function TwoFactorAuth() {
               </Button>
 
               <div className="rounded-lg border border-warning/20 bg-warning/10 p-4">
-                <p className="text-sm text-warning-strong ">
+                <p className="text-sm text-warning-strong">
                   <strong>Importante:</strong> Cada código só pode ser usado uma vez. Guarde-os em
                   um local seguro e não compartilhe com ninguém.
                 </p>

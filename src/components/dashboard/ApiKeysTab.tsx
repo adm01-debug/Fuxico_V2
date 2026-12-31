@@ -171,9 +171,9 @@ export default function ApiKeysTab() {
           </div>
 
           {createdKey ? (
-            <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-4">
+            <div className="rounded-lg border border-success/30 bg-success/10 p-4">
               <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-green-600" />
+                <Check className="h-4 w-4 text-success-strong" />
                 <p className="text-sm font-medium">Chave criada com sucesso</p>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">

@@ -91,7 +91,7 @@ export function createWizardSteps(
               icon={MousePointerClick}
               title="Cliques"
               description="Monitore links"
-              color="from-green-500/10 to-green-500/5"
+              color="from-success to-success"
               delay={0.6}
             />
             <FeatureCard
@@ -126,7 +126,7 @@ export function createWizardSteps(
               title: 'Adicione ao seu email',
               description: 'Insira o pixel ou use nossa extensão',
               icon: <Globe className="h-5 w-5" />,
-              color: 'from-green-500 to-green-600',
+              color: 'from-success to-success',
             },
             {
               step: 3,
@@ -256,7 +256,7 @@ export function createWizardSteps(
       title: 'Extensão do Chrome',
       description: 'Rastreie emails automaticamente no Gmail',
       icon: <Globe className="h-8 w-8" />,
-      color: 'from-green-500/20 to-green-500/5',
+      color: 'from-success to-success',
       content: (
         <div className="space-y-6 text-center">
           <motion.div
@@ -266,8 +266,8 @@ export function createWizardSteps(
             transition={{ type: 'spring', stiffness: 200 }}
           >
             <div className="relative">
-              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-green-400/20 to-blue-500/20 blur-2xl" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-green-400 to-blue-500 shadow-lg">
+              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-success to-blue-500/20 blur-2xl" />
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-success to-blue-500 shadow-lg">
                 <Globe className="h-12 w-12 text-white" />
               </div>
             </div>
@@ -285,7 +285,7 @@ export function createWizardSteps(
             </p>
           </motion.div>
           <motion.div
-            className="flex items-center justify-center gap-2 rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-green-600"
+            className="flex items-center justify-center gap-2 rounded-lg border border-success/20 bg-success/10 p-3 text-success-strong"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -398,7 +398,7 @@ export function createWizardSteps(
                 icon: Shield,
                 label: 'Dados seguros',
                 value: '🔒',
-                color: 'from-green-500/10 to-green-500/5',
+                color: 'from-success to-success',
               },
               {
                 icon: BarChart3,

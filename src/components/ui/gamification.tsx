@@ -24,7 +24,9 @@ export const StreakIndicator = ({ count, label = 'dias seguidos' }: StreakProps)
         animate={isActive ? { scale: [1, 1.2, 1] } : {}}
         transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
       >
-        <Flame className={`h-4 w-4 ${isActive ? 'text-warning-strong' : 'text-muted-foreground'}`} />
+        <Flame
+          className={`h-4 w-4 ${isActive ? 'text-warning-strong' : 'text-muted-foreground'}`}
+        />
       </motion.div>
       <span
         className={`text-sm font-medium ${isActive ? 'text-warning-strong' : 'text-muted-foreground'}`}
@@ -187,7 +189,7 @@ export const QuickStat = ({ value, label, icon, trend, trendValue }: QuickStatPr
           <span
             className={`text-xs font-medium ${matchFirst(
               [
-                [trend === 'up', () => 'text-green-500'],
+                [trend === 'up', () => 'text-success-strong'],
                 [trend === 'down', () => 'text-red-500'],
               ],
               () => 'text-muted-foreground'

@@ -810,7 +810,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(green|emerald|teal|lime)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E054 — Trocar o amarelo e laranja solto pelos tokens `warning`
 
@@ -824,7 +824,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(amber|yellow|orange)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E055 — Retirar as alturas escritas à mão nos botões
 

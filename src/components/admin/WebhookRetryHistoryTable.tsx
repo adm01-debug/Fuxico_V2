@@ -53,7 +53,7 @@ function statusBadge(status: string) {
       ],
       [
         s === 'delivered' || s === 'success',
-        () => 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+        () => 'bg-success/15 text-success-strong text-success-strong border-success/30',
       ],
     ],
     () => 'bg-muted text-muted-foreground border-border'
@@ -104,7 +104,7 @@ function WebhookRetryHistoryTableBase() {
               rows.length === 0,
               () => (
                 <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-8 text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                  <CheckCircle2 className="h-8 w-8 text-success-strong" />
                   Nenhum retry na fila. Todos os webhooks foram entregues no primeiro envio.
                 </div>
               ),

@@ -56,12 +56,12 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
     severity: string
   ): { icon: EventConfigIcon; color: string; label: string } => {
     const configs: Record<string, { icon: EventConfigIcon; color: string; label: string }> = {
-      login: { icon: LogIn, color: 'text-green-500', label: 'Login realizado' },
+      login: { icon: LogIn, color: 'text-success-strong', label: 'Login realizado' },
       logout: { icon: LogOut, color: 'text-blue-500', label: 'Logout realizado' },
       failed_login: { icon: AlertTriangle, color: 'text-warning-strong', label: 'Login falhou' },
-      mfa_enabled: { icon: Shield, color: 'text-green-500', label: 'MFA ativado' },
+      mfa_enabled: { icon: Shield, color: 'text-success-strong', label: 'MFA ativado' },
       mfa_disabled: { icon: Shield, color: 'text-warning-strong', label: 'MFA desativado' },
-      mfa_verified: { icon: Key, color: 'text-green-500', label: 'MFA verificado' },
+      mfa_verified: { icon: Key, color: 'text-success-strong', label: 'MFA verificado' },
       password_change: { icon: Key, color: 'text-blue-500', label: 'Senha alterada' },
       email_change: { icon: Settings, color: 'text-blue-500', label: 'Email alterado' },
       new_device: { icon: Monitor, color: 'text-warning-strong', label: 'Novo dispositivo' },

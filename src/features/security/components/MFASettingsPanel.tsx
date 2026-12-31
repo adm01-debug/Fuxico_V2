@@ -221,10 +221,10 @@ export function MFASettingsPanel() {
           <div className="flex items-center justify-between gap-2 rounded-lg border p-3 sm:p-4">
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <div
-                className={`shrink-0 rounded-full p-2 sm:p-2 ${mfaSettings?.is_enabled ? 'bg-green-500/10' : 'bg-muted'}`}
+                className={`shrink-0 rounded-full p-2 sm:p-2 ${mfaSettings?.is_enabled ? 'bg-success/10' : 'bg-muted'}`}
               >
                 {mfaSettings?.is_enabled ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-500 sm:h-5 sm:w-5" />
+                  <CheckCircle2 className="h-4 w-4 text-success-strong sm:h-5 sm:w-5" />
                 ) : (
                   <XCircle className="h-4 w-4 text-muted-foreground sm:h-5 sm:w-5" />
                 )}

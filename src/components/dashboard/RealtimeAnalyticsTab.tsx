@@ -174,7 +174,7 @@ export default function RealtimeAnalyticsTab() {
       value: liveOpens,
       change: 12,
       icon: Eye,
-      color: 'text-emerald-500',
+      color: 'text-success-strong',
     },
     {
       label: 'Cliques ao Vivo',
@@ -194,7 +194,7 @@ export default function RealtimeAnalyticsTab() {
   ];
 
   const eventTypeConfig = {
-    open: { icon: Eye, color: 'bg-emerald-500/10 text-emerald-500', label: 'Abertura' },
+    open: { icon: Eye, color: 'bg-success/10 text-success-strong', label: 'Abertura' },
     click: { icon: MousePointerClick, color: 'bg-blue-500/10 text-blue-500', label: 'Clique' },
     bounce: { icon: Mail, color: 'bg-destructive/10 text-destructive', label: 'Bounce' },
     delivered: { icon: Mail, color: 'bg-primary/10 text-primary', label: 'Entregue' },
@@ -209,7 +209,7 @@ export default function RealtimeAnalyticsTab() {
             <Activity className="h-6 w-6 text-primary" />
             {isLive && (
               <motion.span
-                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-500"
+                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-success text-success-foreground"
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
@@ -251,7 +251,7 @@ export default function RealtimeAnalyticsTab() {
                   <div
                     className={cn(
                       'flex items-center gap-0.5 text-xs font-medium',
-                      metric.change > 0 ? 'text-emerald-500' : 'text-destructive'
+                      metric.change > 0 ? 'text-success-strong' : 'text-destructive'
                     )}
                   >
                     {metric.change > 0 ? (
@@ -287,7 +287,7 @@ export default function RealtimeAnalyticsTab() {
             {isLive && (
               <Badge variant="outline" className="gap-1 text-xs">
                 <motion.span
-                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                  className="h-1.5 w-1.5 rounded-full bg-success text-success-foreground"
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 1, repeat: Infinity }}
                 />

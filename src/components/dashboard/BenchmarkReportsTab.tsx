@@ -199,7 +199,10 @@ export default function BenchmarkReportsTab() {
                 {matchFirst(
                   [
                     [overallScore >= 80, () => <Award className="h-5 w-5 text-warning-strong" />],
-                    [overallScore >= 60, () => <TrendingUp className="h-5 w-5 text-emerald-500" />],
+                    [
+                      overallScore >= 60,
+                      () => <TrendingUp className="h-5 w-5 text-success-strong" />,
+                    ],
                   ],
                   () => (
                     <Target className="h-5 w-5 text-warning-strong" />

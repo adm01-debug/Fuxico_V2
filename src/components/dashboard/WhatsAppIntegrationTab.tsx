@@ -80,7 +80,7 @@ export default function WhatsAppIntegrationTab() {
       label: 'Entregues',
       value: formatStat(stats?.delivered),
       icon: CheckCircle2,
-      color: 'text-emerald-500',
+      color: 'text-success-strong',
     },
     {
       label: 'Lidas',
@@ -132,8 +132,8 @@ export default function WhatsAppIntegrationTab() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 p-2">
-            <MessageCircle className="h-6 w-6 text-green-500" />
+          <div className="rounded-lg bg-gradient-to-br from-success to-success p-2">
+            <MessageCircle className="h-6 w-6 text-success-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Integração WhatsApp Business</h2>

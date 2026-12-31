@@ -64,7 +64,7 @@ function UnsubscribeTabBase() {
 
   const sourceLabels: Record<string, { label: string; color: string }> = {
     manual: { label: 'Manual', color: 'bg-blue-500/10 text-blue-600' },
-    link: { label: 'Link', color: 'bg-green-500/10 text-green-600' },
+    link: { label: 'Link', color: 'bg-success/10 text-success-strong' },
     bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
     complaint: { label: 'Reclamação', color: 'bg-red-500/10 text-red-600' },
   };
@@ -124,7 +124,7 @@ function UnsubscribeTabBase() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <UserX className="mx-auto mb-2 h-8 w-8 text-green-500" />
+            <UserX className="mx-auto mb-2 h-8 w-8 text-success-strong" />
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'link').length}
             </p>
