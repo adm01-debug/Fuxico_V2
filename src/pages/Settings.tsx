@@ -33,8 +33,7 @@ import {
   RefreshCw,
   Unlink,
 } from 'lucide-react';
-import { BackButton } from '@/components/ui/back-button';
-import { useNavigate } from 'react-router-dom';
+import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   playNotificationSound,
@@ -66,7 +65,6 @@ import {
 export default function Settings() {
   const { preferences, isLoading, updatePreferences, isUpdating } = useUserPreferences();
   const { user, signOut } = useAuth();
-  const navigate = useNavigate();
   const { data: dsarRequests = [], isLoading: isDsarLoading } = useDsarRequests();
   const requestExport = useRequestDsarExport();
   const refreshExport = useRefreshDsarExport();
@@ -255,8 +253,8 @@ export default function Settings() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background p-4 sm:p-6">
-        <div className="mx-auto max-w-2xl space-y-4 sm:space-y-6">
+      <div className="min-h-screen bg-background">
+        <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-64 w-full" />
           <Skeleton className="h-64 w-full" />
@@ -267,15 +265,12 @@ export default function Settings() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-2xl space-y-4 p-4 sm:space-y-6 sm:p-6">
-        {/* Header */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          <BackButton onClick={() => navigate(-1)} />
-          <div className="min-w-0">
-            <h1 className="truncate text-xl font-bold sm:text-2xl">Configurações</h1>
-            <p className="truncate text-xs text-muted-foreground sm:text-sm">{user?.email}</p>
-          </div>
-        </div>
+      <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
+        <NavigationHeader
+          title="Configurações"
+          description={user?.email ?? undefined}
+          fallbackPath="/dashboard"
+        />
 
         {/* Notification Channels */}
         <Card>

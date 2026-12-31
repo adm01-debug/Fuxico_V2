@@ -66,7 +66,7 @@ export function NavigationHeader({
         )}
         {(title || description) && (
           <div className="flex flex-col">
-            {title && <h1 className="text-lg font-semibold leading-tight sm:text-xl">{title}</h1>}
+            {title && <h1 className="text-xl font-semibold leading-tight md:text-2xl">{title}</h1>}
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
         )}

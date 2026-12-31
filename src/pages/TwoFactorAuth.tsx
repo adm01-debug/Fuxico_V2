@@ -14,7 +14,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { Shield, Loader2, ArrowLeft, KeyRound, Copy, CheckCircle } from 'lucide-react';
+import { Shield, Loader2, KeyRound, Copy, CheckCircle } from 'lucide-react';
+import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { useMfaBackupCodes } from '@/hooks/use-mfa-backup-codes';
 
@@ -197,16 +198,19 @@ export default function TwoFactorAuth() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="mx-auto max-w-2xl">
-        <Button
-          variant="ghost"
-          className="mb-4"
-          onClick={() => (step === 'overview' ? navigate(-1) : setStep('overview'))}
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Voltar
-        </Button>
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
+        <NavigationHeader
+          title="Autenticação de Dois Fatores"
+          description="Adicione uma camada extra de segurança à sua conta"
+          fallbackPath="/dashboard"
+          onBack={() => {
+            if (step !== 'overview') {
+              setStep('overview');
+              return false;
+            }
+          }}
+        />
 
         {step === 'overview' && (
           <Card>
