@@ -1720,7 +1720,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a RPC em 500 as 3 rotas mostram "Tentar de novo" e não mudam de endereço; com a RPC atrasada em 3 s, "Acesso negado" nunca aparece para administrador.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E116 — Acertar os sinais de conexão do Tempo Real
 
