@@ -145,7 +145,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
           <CardHeader className="pb-2 text-center">
             <div className="mb-4 flex items-center justify-between">
               <Badge variant="secondary" className="gap-1 text-xs">
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-4 w-4" />
                 Passo {currentStep + 1} de {steps.length}
               </Badge>
               <Button

@@ -133,8 +133,7 @@ function SequencesTabBase() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h2 className="text-2xl font-bold">Sequências de Email</h2>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Crie fluxos de follow-up automatizados baseados em comportamento
           </p>
         </div>

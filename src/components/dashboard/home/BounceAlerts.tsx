@@ -24,7 +24,7 @@ export function BounceAlerts({ alerts, isLoading }: BounceAlertsProps) {
               <Skeleton className="h-5 w-5" />
               <div className="flex-1 space-y-1">
                 <Skeleton className="h-4 w-40" />
-                <Skeleton className="h-3 w-32" />
+                <Skeleton className="h-4 w-42" />
               </div>
             </div>
           </div>

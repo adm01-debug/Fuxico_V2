@@ -121,7 +121,7 @@ function NotificationCard({
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <TypeIcon className="h-3 w-3" />
+              <TypeIcon className="h-4 w-4" />
               <span>{type.label}</span>
               <span>•</span>
               <span>

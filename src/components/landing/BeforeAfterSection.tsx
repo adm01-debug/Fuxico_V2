@@ -31,7 +31,7 @@ export const BeforeAfterSection = () => {
         variants={fadeInUp}
       >
         <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">
-          <Sparkles className="mr-1 h-3 w-3 text-primary" />
+          <Sparkles className="mr-1 h-4 w-4 text-primary" />
           Transformação
         </Badge>
         <h2 className="mb-4 font-display text-2xl font-bold tracking-tight sm:text-4xl md:text-5xl">

@@ -531,7 +531,7 @@ function GlobalSearchDialogBase({
               >
                 <item.icon className="h-4 w-4 text-muted-foreground" />
                 <span>{item.label}</span>
-                <ArrowRight className="ml-auto h-3 w-3 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100" />
+                <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100" />
               </CommandItem>
             ))}
           </CommandGroup>

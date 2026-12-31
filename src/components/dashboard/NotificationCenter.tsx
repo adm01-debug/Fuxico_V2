@@ -457,7 +457,7 @@ function NotificationCenterBase() {
                                   className="-mr-1 h-5 w-5 opacity-0 transition-opacity group-hover:opacity-100"
                                   onClick={(e) => removeNotification(notification.id, e)}
                                 >
-                                  <X className="h-3 w-3" />
+                                  <X className="h-4 w-4" />
                                 </Button>
                               </div>
                               <p className="mt-0.5 truncate text-xs text-muted-foreground">

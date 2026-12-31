@@ -97,7 +97,7 @@ export function EmailStatusBadge({
       )}
       {...props}
     >
-      {showIcon && <Icon className="h-3 w-3" />}
+      {showIcon && <Icon className="h-4 w-4" />}
       {showLabel && <span>{label}</span>}
     </span>
   );

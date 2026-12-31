@@ -309,9 +309,9 @@ export default function SmartSegmentationTab() {
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="gap-1">
             {recalculate.isPending ? (
-              <Loader2 className="h-3 w-3 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw className="h-4 w-4" />
             )}
             {totalContacts} contato(s)
           </Badge>
@@ -367,13 +367,13 @@ export default function SmartSegmentationTab() {
                     <div className="mt-3 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
-                          <Eye className="h-3 w-3" /> Abertura
+                          <Eye className="h-4 w-4" /> Abertura
                         </span>
                         <span className="font-medium">{formatRate(segment.avgOpenRate)}</span>
                       </div>
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
-                          <MousePointerClick className="h-3 w-3" /> Cliques
+                          <MousePointerClick className="h-4 w-4" /> Cliques
                         </span>
                         <span className="font-medium">{formatRate(segment.avgClickRate)}</span>
                       </div>

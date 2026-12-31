@@ -194,7 +194,7 @@ const Pricing = () => {
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
                     <Badge className="gradient-primary border-0 text-white shadow-lg">
-                      <Star className="mr-1 h-3 w-3 fill-current" />
+                      <Star className="mr-1 h-4 w-4 fill-current" />
                       Mais Popular
                     </Badge>
                   </div>

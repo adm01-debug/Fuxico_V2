@@ -118,12 +118,12 @@ function LinksTabBase() {
                       className="flex max-w-[250px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary"
                     >
                       {link.original_url}
-                      <ExternalLink className="h-3 w-3 flex-shrink-0" />
+                      <ExternalLink className="h-4 w-4 flex-shrink-0" />
                     </a>
                   </TableCell>
                   <TableCell className="text-center">
                     <Badge variant={link.click_count > 0 ? 'default' : 'secondary'}>
-                      <MousePointerClick className="mr-1 h-3 w-3" />
+                      <MousePointerClick className="mr-1 h-4 w-4" />
                       {link.click_count}
                     </Badge>
                   </TableCell>
@@ -233,7 +233,7 @@ function LinkEventsDialog({ linkId, onClose }: { linkId: string | null; onClose:
                             <div className="mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground">
                               {event.country && (
                                 <span className="flex items-center gap-1">
-                                  <Globe className="h-3 w-3" />
+                                  <Globe className="h-4 w-4" />
                                   {event.city ? `${event.city}, ` : ''}
                                   {event.country}
                                 </span>
@@ -255,7 +255,7 @@ function LinkEventsDialog({ linkId, onClose }: { linkId: string | null; onClose:
                           </div>
                         </div>
                         <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-4 w-4" />
                           {formatDistanceToNow(new Date(event.created_at), {
                             addSuffix: true,
                             locale: ptBR,

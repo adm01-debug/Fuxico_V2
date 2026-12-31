@@ -259,7 +259,7 @@ export default function DashboardHome({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <div>
-            <h2 className="flex items-center gap-2 text-2xl font-bold">
+            <h2 className="flex items-center gap-2 text-xl font-bold md:text-2xl">
               Visão Geral
               {streak >= 3 && (
                 <motion.span

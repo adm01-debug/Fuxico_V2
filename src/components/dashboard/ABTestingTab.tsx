@@ -430,7 +430,7 @@ function ABTestingTabBase() {
                           </Badge>
                           {test.winner && (
                             <Badge className="bg-yellow-500/20 text-yellow-600">
-                              <Trophy className="mr-1 h-3 w-3" />
+                              <Trophy className="mr-1 h-4 w-4" />
                               Vencedor: {test.winner}
                             </Badge>
                           )}

@@ -297,7 +297,7 @@ export default function SignDocument() {
         {!result && !reason && (
           <CardFooter className="flex flex-col gap-2 sm:flex-row sm:justify-between">
             <Badge variant="outline">
-              <PenLine className="mr-1 h-3 w-3" />
+              <PenLine className="mr-1 h-4 w-4" />
               Assinatura eletrônica
             </Badge>
             <Button onClick={handleSign} disabled={submitting}>

@@ -186,9 +186,9 @@ export function PasswordStrengthIndicator({
                   )}
                 >
                   {passed ? (
-                    <Check className="h-3 w-3 flex-shrink-0" />
+                    <Check className="h-4 w-4 flex-shrink-0" />
                   ) : (
-                    <X className="h-3 w-3 flex-shrink-0" />
+                    <X className="h-4 w-4 flex-shrink-0" />
                   )}
                   <span>{req.label}</span>
                 </div>
@@ -216,7 +216,7 @@ export function PasswordStrengthIndicator({
                   isCheckingBreach,
                   () => (
                     <>
-                      <Loader2 className="h-3 w-3 flex-shrink-0 animate-spin" />
+                      <Loader2 className="h-4 w-4 flex-shrink-0 animate-spin" />
                       <span>Verificando vazamentos...</span>
                     </>
                   ),
@@ -225,7 +225,7 @@ export function PasswordStrengthIndicator({
                   isBreached === false,
                   () => (
                     <>
-                      <Check className="h-3 w-3 flex-shrink-0" />
+                      <Check className="h-4 w-4 flex-shrink-0" />
                       <span>Senha não encontrada em vazamentos</span>
                     </>
                   ),
@@ -234,7 +234,7 @@ export function PasswordStrengthIndicator({
                   isBreached === true,
                   () => (
                     <>
-                      <AlertTriangle className="h-3 w-3 flex-shrink-0" />
+                      <AlertTriangle className="h-4 w-4 flex-shrink-0" />
                       <span>Senha encontrada em vazamentos</span>
                     </>
                   ),
@@ -243,7 +243,7 @@ export function PasswordStrengthIndicator({
                   password.length >= PASSWORD_MIN_LENGTH,
                   () => (
                     <>
-                      <Loader2 className="h-3 w-3 flex-shrink-0" />
+                      <Loader2 className="h-4 w-4 flex-shrink-0" />
                       <span>Aguardando verificação...</span>
                     </>
                   ),
@@ -251,7 +251,7 @@ export function PasswordStrengthIndicator({
               ],
               () => (
                 <>
-                  <X className="h-3 w-3 flex-shrink-0" />
+                  <X className="h-4 w-4 flex-shrink-0" />
                   <span>Verificação de vazamentos (mín. 8 caracteres)</span>
                 </>
               )

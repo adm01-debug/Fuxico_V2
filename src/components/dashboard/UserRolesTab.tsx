@@ -97,7 +97,7 @@ export function UserRolesTab() {
     if (role === 'admin') {
       return (
         <Badge className="gap-1 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400">
-          <ShieldCheck className="h-3 w-3" />
+          <ShieldCheck className="h-4 w-4" />
           Admin
         </Badge>
       );
@@ -105,14 +105,14 @@ export function UserRolesTab() {
     if (role === 'user') {
       return (
         <Badge className="gap-1 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
-          <User className="h-3 w-3" />
+          <User className="h-4 w-4" />
           Usuário
         </Badge>
       );
     }
     return (
       <Badge variant="outline" className="gap-1 text-muted-foreground">
-        <User className="h-3 w-3" />
+        <User className="h-4 w-4" />
         Sem role
       </Badge>
     );

@@ -161,7 +161,7 @@ export function DashboardBreadcrumbs({
 
           return (
             <li key={index} className="flex items-center gap-1">
-              {index === 0 && <Home className="h-3 w-3 text-muted-foreground" />}
+              {index === 0 && <Home className="h-4 w-4 text-muted-foreground" />}
 
               {isClickable ? (
                 <button
@@ -176,7 +176,7 @@ export function DashboardBreadcrumbs({
                 </span>
               )}
 
-              {!isLast && <ChevronRight className="h-3 w-3 flex-shrink-0 text-muted-foreground" />}
+              {!isLast && <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />}
             </li>
           );
         })}

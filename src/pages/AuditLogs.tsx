@@ -65,25 +65,25 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
       case 'critical':
         return (
           <Badge variant="destructive" className="gap-1">
-            <AlertCircle className="h-3 w-3" /> Erro
+            <AlertCircle className="h-4 w-4" /> Erro
           </Badge>
         );
       case 'warning':
         return (
           <Badge variant="outline" className="gap-1 border-yellow-600 text-yellow-600">
-            <AlertCircle className="h-3 w-3" /> Aviso
+            <AlertCircle className="h-4 w-4" /> Aviso
           </Badge>
         );
       case 'info':
         return (
           <Badge variant="secondary" className="gap-1">
-            <Info className="h-3 w-3" /> Info
+            <Info className="h-4 w-4" /> Info
           </Badge>
         );
       case 'success':
         return (
           <Badge variant="outline" className="gap-1 border-green-600 text-green-600">
-            <CheckCircle2 className="h-3 w-3" /> Sucesso
+            <CheckCircle2 className="h-4 w-4" /> Sucesso
           </Badge>
         );
       default:

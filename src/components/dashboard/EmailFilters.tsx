@@ -161,16 +161,16 @@ function EmailFiltersBaseComponent({
 
   const statusOptions = [
     { value: 'all', label: 'Todos', icon: null },
-    { value: 'opened', label: 'Abertos', icon: <Eye className="h-3 w-3 text-green-500" /> },
+    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-green-500" /> },
     {
       value: 'not-opened',
       label: 'Não abertos',
-      icon: <Eye className="h-3 w-3 text-muted-foreground" />,
+      icon: <Eye className="h-4 w-4 text-muted-foreground" />,
     },
     {
       value: 'clicked',
       label: 'Com cliques',
-      icon: <MousePointerClick className="h-3 w-3 text-primary" />,
+      icon: <MousePointerClick className="h-4 w-4 text-primary" />,
     },
   ];
 
@@ -444,7 +444,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de busca"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -457,7 +457,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de status"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -476,7 +476,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de período"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -489,7 +489,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de aberturas mínimas"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}

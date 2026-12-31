@@ -162,7 +162,7 @@ function ContactHistoryDialogBase({ email, open, onOpenChange }: ContactHistoryD
                               rel="noopener noreferrer"
                               className="mt-1 flex items-center gap-1 text-xs text-primary hover:underline"
                             >
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-4 w-4" />
                               {item.link_url.length > 50
                                 ? item.link_url.slice(0, 50) + '...'
                                 : item.link_url}

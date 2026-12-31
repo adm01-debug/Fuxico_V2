@@ -171,7 +171,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
 
         {canVote && (
           <p className="flex items-center gap-2 break-all font-mono text-xs text-muted-foreground">
-            <Link2 className="h-3 w-3 shrink-0" />
+            <Link2 className="h-4 w-4 shrink-0" />
             {buildPollUrl(poll.id)}
           </p>
         )}

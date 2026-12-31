@@ -137,7 +137,7 @@ function FollowUpTabBase() {
     if (isDue) {
       return (
         <Badge variant="destructive" className="gap-1">
-          <AlertTriangle className="h-3 w-3" /> Vencido
+          <AlertTriangle className="h-4 w-4" /> Vencido
         </Badge>
       );
     }
@@ -146,25 +146,25 @@ function FollowUpTabBase() {
       case 'pending':
         return (
           <Badge variant="secondary" className="gap-1">
-            <Clock className="h-3 w-3" /> Pendente
+            <Clock className="h-4 w-4" /> Pendente
           </Badge>
         );
       case 'sent':
         return (
           <Badge className="gap-1 bg-green-500">
-            <CheckCircle className="h-3 w-3" /> Enviado
+            <CheckCircle className="h-4 w-4" /> Enviado
           </Badge>
         );
       case 'cancelled':
         return (
           <Badge variant="outline" className="gap-1">
-            <XCircle className="h-3 w-3" /> Cancelado
+            <XCircle className="h-4 w-4" /> Cancelado
           </Badge>
         );
       case 'opened':
         return (
           <Badge className="gap-1 bg-blue-500">
-            <Mail className="h-3 w-3" /> Aberto
+            <Mail className="h-4 w-4" /> Aberto
           </Badge>
         );
       default:
@@ -259,7 +259,7 @@ function FollowUpTabBase() {
                         setAiDialogOpen(true);
                       }}
                     >
-                      <Sparkles className="h-3 w-3" />
+                      <Sparkles className="h-4 w-4" />
                       IA
                     </Button>
                     <Button size="sm" onClick={() => handleMarkAsSent(reminder.id)}>

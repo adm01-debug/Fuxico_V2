@@ -333,9 +333,9 @@ export default function CustomDomainsTab() {
                           className={domain ? statusClasses(domain.status) : undefined}
                         >
                           {domain?.verified ? (
-                            <Check className="mr-1 h-3 w-3" />
+                            <Check className="mr-1 h-4 w-4" />
                           ) : (
-                            <XCircle className="mr-1 h-3 w-3" />
+                            <XCircle className="mr-1 h-4 w-4" />
                           )}
                           {domain ? DOMAIN_STATUS_LABELS[domain.status] : ''}
                         </Badge>

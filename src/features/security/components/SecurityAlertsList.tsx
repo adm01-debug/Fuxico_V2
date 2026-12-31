@@ -87,7 +87,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
             <Skeleton className="h-8 w-8 rounded-full" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-3 w-32" />
+              <Skeleton className="h-4 w-42" />
             </div>
           </div>
         ))}
@@ -138,7 +138,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
               {!compact && (
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-xs">
                   <span className="flex items-center gap-1">
-                    <Clock className="h-3 w-3 shrink-0" />
+                    <Clock className="h-4 w-4 shrink-0" />
                     {formatDistanceToNow(new Date(alert.created_at), {
                       addSuffix: true,
                       locale: ptBR,
@@ -146,13 +146,13 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
                   </span>
                   {alert.ip_address && (
                     <span className="flex hidden items-center gap-1 xs:flex">
-                      <MapPin className="h-3 w-3 shrink-0" />
+                      <MapPin className="h-4 w-4 shrink-0" />
                       <span className="max-w-[100px] truncate">{alert.ip_address}</span>
                     </span>
                   )}
                   {metadata?.device && (
                     <span className="flex hidden items-center gap-1 sm:flex">
-                      <Monitor className="h-3 w-3 shrink-0" />
+                      <Monitor className="h-4 w-4 shrink-0" />
                       <span className="max-w-[120px] truncate">{metadata.device}</span>
                     </span>
                   )}

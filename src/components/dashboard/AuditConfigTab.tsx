@@ -122,7 +122,7 @@ function AuditConfigTabBase() {
                   onClick={() => handleRemoveDomain(domain)}
                   className="ml-1 rounded-full p-0.5 hover:bg-muted-foreground/20"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="h-4 w-4" />
                 </button>
               </Badge>
             ))}

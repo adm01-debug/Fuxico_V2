@@ -57,7 +57,7 @@ export const AuthHeader = () => (
           transition={{ delay: 0.5 + i * 0.1 }}
           whileHover={{ scale: 1.05, backgroundColor: 'hsl(var(--primary) / 0.15)' }}
         >
-          <feature.icon className="h-3 w-3" />
+          <feature.icon className="h-4 w-4" />
           {feature.text}
         </motion.div>
       ))}

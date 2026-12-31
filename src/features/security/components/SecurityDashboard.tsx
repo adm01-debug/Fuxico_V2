@@ -28,7 +28,7 @@ export function SecurityDashboard() {
           </p>
         </div>
         <Badge variant="outline" className="flex w-fit shrink-0 items-center gap-1">
-          <Shield className="h-3 w-3" />
+          <Shield className="h-4 w-4" />
           <span className="text-xs sm:text-sm">Proteção Ativa</span>
         </Badge>
       </div>

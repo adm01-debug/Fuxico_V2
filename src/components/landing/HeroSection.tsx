@@ -32,7 +32,7 @@ const HeroMockup = () => {
           </div>
           <div className="mx-4 flex-1">
             <div className="flex items-center gap-2 rounded-md bg-background/60 px-3 py-1.5 text-xs text-muted-foreground">
-              <Lock className="h-3 w-3" />
+              <Lock className="h-4 w-4" />
               app.fuxico.com.br/dashboard
             </div>
           </div>
