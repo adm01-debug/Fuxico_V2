@@ -188,7 +188,7 @@ function CampaignsTabBase() {
                 <p className="text-sm text-muted-foreground">Total Campanhas</p>
                 <p className="text-2xl font-bold">{campaigns?.length || 0}</p>
               </div>
-              <div className="rounded-full bg-blue-500/10 p-3 text-blue-500">
+              <div className="bg-info/10/10 rounded-full p-3 text-info-strong">
                 <FolderOpen className="h-5 w-5" />
               </div>
             </div>

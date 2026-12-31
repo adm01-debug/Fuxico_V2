@@ -29,7 +29,7 @@ function getEventIcon(type: ContactHistoryItem['type']) {
 function getEventColor(type: ContactHistoryItem['type']) {
   switch (type) {
     case 'email_sent':
-      return 'bg-blue-500';
+      return 'bg-info/10';
     case 'email_open':
       return 'bg-success text-success-foreground';
     case 'link_click':

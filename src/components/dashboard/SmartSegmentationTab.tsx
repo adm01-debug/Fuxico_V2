@@ -164,8 +164,8 @@ export default function SmartSegmentationTab() {
         name: 'Frios (Cool)',
         description: 'Contatos com baixo engajamento, precisam de reengajamento',
         icon: Snowflake,
-        color: 'text-blue-500',
-        bgColor: 'bg-blue-500/10',
+        color: 'text-info-strong',
+        bgColor: 'bg-info/10/10',
         criteria: ['Score "cool"', 'Engajamento baixo', 'Poucas interações'],
       }),
       build({
@@ -248,8 +248,8 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
@@ -265,8 +265,8 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
@@ -293,8 +293,8 @@ export default function SmartSegmentationTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>

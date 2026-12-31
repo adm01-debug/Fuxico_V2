@@ -53,16 +53,16 @@ const SCORE_CONFIG = {
   },
   cool: {
     icon: ThermometerSun,
-    color: 'text-blue-400',
-    bg: 'bg-blue-400/10',
-    border: 'border-blue-400/20',
+    color: 'text-info-strong',
+    bg: 'bg-info/10/10',
+    border: 'border-info/30/20',
     label: 'Frio',
   },
   cold: {
     icon: Snowflake,
-    color: 'text-blue-600',
-    bg: 'bg-blue-600/10',
-    border: 'border-blue-600/20',
+    color: 'text-info-strong',
+    bg: 'bg-info/10/10',
+    border: 'border-info/30/20',
     label: 'Gelado',
   },
 };
@@ -190,13 +190,13 @@ export default function LeadScoringTab() {
           icon={ThermometerSun}
           label="Frios"
           value={stats.cool}
-          color="bg-blue-400/10 text-blue-400"
+          color="bg-info/10/10 text-info-strong"
         />
         <StatCard
           icon={Snowflake}
           label="Gelados"
           value={stats.cold}
-          color="bg-blue-600/10 text-blue-600"
+          color="bg-info/10/10 text-info-strong"
         />
       </div>
 

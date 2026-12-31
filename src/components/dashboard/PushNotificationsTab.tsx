@@ -69,7 +69,7 @@ const NOTIFICATION_TYPES: {
     label: 'Link clicado',
     description: 'Quando um link rastreado é clicado',
     icon: MousePointerClick,
-    color: 'text-blue-500',
+    color: 'text-info-strong',
   },
   {
     key: 'notify_on_document_view',

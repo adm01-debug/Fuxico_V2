@@ -48,8 +48,8 @@ describe('Sonner Component', () => {
     expect(sonnerContent).toContain('bg-warning/10');
   });
 
-  it('should style info toasts with blue', () => {
-    expect(sonnerContent).toContain('blue-500');
+  it('should style info toasts with the info token', () => {
+    expect(sonnerContent).toContain('border-info/30');
   });
 
   it('should use rounded-lg for toast shape', () => {

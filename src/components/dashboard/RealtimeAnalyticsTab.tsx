@@ -181,7 +181,7 @@ export default function RealtimeAnalyticsTab() {
       value: liveClicks,
       change: 8,
       icon: MousePointerClick,
-      color: 'text-blue-500',
+      color: 'text-info-strong',
     },
     { label: 'Bounces', value: liveBounces, change: -3, icon: Mail, color: 'text-destructive' },
     {
@@ -195,7 +195,7 @@ export default function RealtimeAnalyticsTab() {
 
   const eventTypeConfig = {
     open: { icon: Eye, color: 'bg-success/10 text-success-strong', label: 'Abertura' },
-    click: { icon: MousePointerClick, color: 'bg-blue-500/10 text-blue-500', label: 'Clique' },
+    click: { icon: MousePointerClick, color: 'bg-info/10/10 text-info-strong', label: 'Clique' },
     bounce: { icon: Mail, color: 'bg-destructive/10 text-destructive', label: 'Bounce' },
     delivered: { icon: Mail, color: 'bg-primary/10 text-primary', label: 'Entregue' },
   };

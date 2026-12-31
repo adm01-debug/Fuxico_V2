@@ -43,7 +43,8 @@ const LABELS: Record<string, string> = {
 function gradeCls(grade: string) {
   if (grade.startsWith('A'))
     return 'bg-success/15 text-success-strong text-success-strong border-success/30';
-  if (grade === 'B') return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30';
+  if (grade === 'B')
+    return 'bg-info/10/15 text-info-strong dark:text-info-strong border-info/30/30';
   if (grade === 'C') return 'bg-warning/15 text-warning-strong  border-warning/30';
   return 'bg-destructive/15 text-destructive border-destructive/30';
 }

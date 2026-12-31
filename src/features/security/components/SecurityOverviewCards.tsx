@@ -88,8 +88,8 @@ export function SecurityOverviewCards() {
       value: sessionsCount?.toString() || '0',
       description: 'Dispositivos conectados',
       icon: Monitor,
-      color: 'text-blue-500',
-      bgColor: 'bg-blue-500/10',
+      color: 'text-info-strong',
+      bgColor: 'bg-info/10/10',
       loading: loadingSessions,
     },
     {

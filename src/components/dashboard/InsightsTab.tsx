@@ -33,11 +33,11 @@ const TYPE_STYLES: Record<
     badge: 'border-warning/40 text-warning-strong',
   },
   info: {
-    card: 'border-sky-500/40 bg-sky-500/5',
+    card: 'border-info/30/40 bg-info/10/5',
     icon: Info,
-    iconClass: 'text-sky-600',
+    iconClass: 'text-info-strong',
     label: 'Observação',
-    badge: 'border-sky-500/40 text-sky-700',
+    badge: 'border-info/30/40 text-info-strong',
   },
   success: {
     card: 'border-success/40 bg-success/5',

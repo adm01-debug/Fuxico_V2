@@ -71,7 +71,7 @@ function classificationBadge(c: RankingRow['classification']) {
   const map: Record<RankingRow['classification'], string> = {
     hot: 'bg-destructive/15 text-destructive-strong border-destructive/30',
     warm: 'bg-warning/15 text-warning-strong border-warning/30',
-    cool: 'bg-sky-500/15 text-sky-500 border-sky-500/30',
+    cool: 'bg-info/10/15 text-info-strong border-info/30/30',
     cold: 'bg-slate-500/15 text-slate-500 border-slate-500/30',
   };
   return (
@@ -276,7 +276,7 @@ export function IndexUsageDashboard() {
           {/* Menos utilizados */}
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <Snowflake className="h-4 w-4 text-sky-500" />
+              <Snowflake className="h-4 w-4 text-info-strong" />
               <h3 className="text-sm font-semibold">Menos utilizados (candidatos a drop)</h3>
             </div>
             {ranking.isLoading ? (
