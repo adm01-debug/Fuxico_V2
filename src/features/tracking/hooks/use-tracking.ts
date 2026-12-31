@@ -85,7 +85,12 @@ export function useTrackedEmails(filters: TrackingFilters = {}) {
         return await fallbackGetEmails(user.id, filters);
       }
 
-      return (data || []) as TrackedEmailWithStats[];
+      // A RPC devolve open_count/click_count; a lista, os filtros e a ordenação leem opens/clicks.
+      return ((data || []) as TrackedEmailWithStats[]).map((row) => ({
+        ...row,
+        opens: row.open_count,
+        clicks: row.click_count,
+      }));
     },
     placeholderData: keepPreviousData,
     staleTime: 60 * 1000,
