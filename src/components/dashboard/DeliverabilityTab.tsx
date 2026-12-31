@@ -29,6 +29,40 @@ import { toast } from 'sonner';
 
 const BLACKLIST_COUNT = 8;
 
+interface DeliverabilityActionsProps {
+  isSavingSnapshot: boolean;
+  canSave: boolean;
+  isFetching: boolean;
+  onSave: () => void;
+  onRefresh: () => void;
+}
+
+function DeliverabilityActions({
+  isSavingSnapshot,
+  canSave,
+  isFetching,
+  onSave,
+  onRefresh,
+}: DeliverabilityActionsProps) {
+  return (
+    <div className="flex items-center gap-2">
+      <Button
+        onClick={onSave}
+        variant="outline"
+        size="sm"
+        disabled={isSavingSnapshot || !canSave}
+        title="Grava as métricas atuais de cada domínio no histórico"
+      >
+        <Save className="mr-2 h-4 w-4" />
+        {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
+      </Button>
+      <Button onClick={onRefresh} variant="outline" size="sm" disabled={isFetching}>
+        <RefreshCw className={`mr-2 h-4 w-4${isFetching ? 'animate-spin' : ''}`} />
+        {isFetching ? 'Atualizando…' : 'Atualizar'}
+      </Button>
+    </div>
+  );
+}
 interface DeliverabilityTabProps {
   onCreateTracking?: () => void;
 }
@@ -39,6 +73,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
     isLoading,
     error,
     refetch,
+    isFetching,
     checkDNS,
     isCheckingDNS,
     dnsResult,
@@ -311,22 +346,13 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
             Acompanhe a reputação dos seus domínios e taxa de entrega
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            onClick={() => saveSnapshot(domains)}
-            variant="outline"
-            size="sm"
-            disabled={isSavingSnapshot || domains.length === 0}
-            title="Grava as métricas atuais de cada domínio no histórico"
-          >
-            <Save className="mr-2 h-4 w-4" />
-            {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
-          </Button>
-          <Button onClick={() => refetch()} variant="outline" size="sm">
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Atualizar
-          </Button>
-        </div>
+        <DeliverabilityActions
+          isSavingSnapshot={isSavingSnapshot}
+          canSave={domains.length > 0}
+          isFetching={isFetching}
+          onSave={() => saveSnapshot(domains)}
+          onRefresh={() => refetch()}
+        />
       </div>
 
       {!hasDomains ? (

@@ -79,7 +79,7 @@ export interface DeliverabilitySnapshot {
 export function useDeliverability() {
   const queryClient = useQueryClient();
 
-  const { data, isLoading, error, refetch } = useQuery<DeliverabilityData>({
+  const { data, isLoading, error, refetch, isFetching } = useQuery<DeliverabilityData>({
     queryKey: ['deliverability-stats'],
     queryFn: async () => {
       const {
@@ -142,13 +142,17 @@ export function useDeliverability() {
       );
 
       if (!response.ok) {
-        throw new Error('Failed to check DNS');
+        throw new Error('Não foi possível verificar o DNS');
       }
 
       return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['deliverability-stats'] });
+      toast.success('Verificação de DNS concluída');
+    },
+    onError: (err: Error) => {
+      toast.error(err?.message || 'Não foi possível verificar o DNS');
     },
   });
 
@@ -167,10 +171,16 @@ export function useDeliverability() {
       );
 
       if (!response.ok) {
-        throw new Error('Failed to check blacklist');
+        throw new Error('Não foi possível verificar a lista de bloqueio');
       }
 
       return response.json();
+    },
+    onSuccess: () => {
+      toast.success('Verificação de lista de bloqueio concluída');
+    },
+    onError: (err: Error) => {
+      toast.error(err?.message || 'Não foi possível verificar a lista de bloqueio');
     },
   });
 
@@ -251,6 +261,7 @@ export function useDeliverability() {
     isLoading,
     error,
     refetch,
+    isFetching,
     checkDNS: checkDNSMutation.mutate,
     isCheckingDNS: checkDNSMutation.isPending,
     dnsResult: checkDNSMutation.data,
