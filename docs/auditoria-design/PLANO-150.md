@@ -1169,7 +1169,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768 cada item tem <= 76 px e pelo menos 6 aparecem; nenhum título de item acima de 14 px; `grep -c "h-\[500px\]" src/components/dashboard/NotificationHistoryTab.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E079 — Ajustar a abertura da página inicial à primeira tela
 
