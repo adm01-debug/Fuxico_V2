@@ -500,7 +500,7 @@ function ABTestingTabBase() {
                             [test.winner === 'A', 'border-success bg-success/5'],
                             [
                               suggestedWinner === 'A' && !test.winner,
-                              'border-blue-500/50 bg-blue-500/5',
+                              'border-info/30/50 bg-info/10/5',
                             ],
                           ],
                           'border-border bg-muted/30'

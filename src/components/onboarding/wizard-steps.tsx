@@ -84,7 +84,7 @@ export function createWizardSteps(
               icon={Eye}
               title="Aberturas"
               description="Saiba quando leem"
-              color="from-blue-500/10 to-blue-500/5"
+              color="from-info/10 to-info/5"
               delay={0.5}
             />
             <FeatureCard
@@ -119,7 +119,7 @@ export function createWizardSteps(
               title: 'Crie um rastreamento',
               description: 'Gere um pixel único para cada email',
               icon: <Mail className="h-5 w-5" />,
-              color: 'from-blue-500 to-blue-600',
+              color: 'from-info to-info',
             },
             {
               step: 2,
@@ -171,7 +171,7 @@ export function createWizardSteps(
       title: 'Preferências de Notificação',
       description: 'Configure como deseja ser notificado',
       icon: <Bell className="h-8 w-8" />,
-      color: 'from-blue-500/20 to-blue-500/5',
+      color: 'from-info/20 to-info/5',
       content: (
         <div className="space-y-3">
           {[
@@ -266,8 +266,8 @@ export function createWizardSteps(
             transition={{ type: 'spring', stiffness: 200 }}
           >
             <div className="relative">
-              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-success to-blue-500/20 blur-2xl" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-success to-blue-500 shadow-lg">
+              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-success to-info/20 blur-2xl" />
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-success to-info shadow-lg">
                 <Globe className="h-12 w-12 text-white" />
               </div>
             </div>
@@ -386,7 +386,7 @@ export function createWizardSteps(
                 icon: Mail,
                 label: 'Emails ilimitados',
                 value: '∞',
-                color: 'from-blue-500/10 to-blue-500/5',
+                color: 'from-info/10 to-info/5',
               },
               {
                 icon: Zap,

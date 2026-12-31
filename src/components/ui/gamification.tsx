@@ -190,7 +190,7 @@ export const QuickStat = ({ value, label, icon, trend, trendValue }: QuickStatPr
             className={`text-xs font-medium ${matchFirst(
               [
                 [trend === 'up', () => 'text-success-strong'],
-                [trend === 'down', () => 'text-red-500'],
+                [trend === 'down', () => 'text-destructive-strong'],
               ],
               () => 'text-muted-foreground'
             )}`}

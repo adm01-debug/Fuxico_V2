@@ -53,7 +53,7 @@ const themeConfig: {
     label: 'Sistema',
     shortLabel: 'Auto',
     icon: <Monitor className="h-4 w-4" />,
-    gradient: 'from-cyan-400 to-blue-500',
+    gradient: 'from-info to-info',
   },
 ];
 

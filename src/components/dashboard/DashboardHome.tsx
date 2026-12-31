@@ -316,7 +316,7 @@ export default function DashboardHome({
           value={metrics.totalOpens.toLocaleString('pt-BR')}
           change={metrics.openRate}
           changeLabel="taxa"
-          icon={<Eye className="h-5 w-5 text-blue-500 sm:h-6 sm:w-6" />}
+          icon={<Eye className="h-5 w-5 text-info-strong sm:h-6 sm:w-6" />}
           trend={matchFirst(
             [
               [metrics.openRate > 20, () => 'up'],
@@ -420,7 +420,7 @@ export default function DashboardHome({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-blue-500" />
+              <Mail className="h-4 w-4 text-info-strong" />
               Estatísticas de Entrega
             </CardTitle>
             <CardDescription>Resumo de deliverability</CardDescription>
@@ -428,7 +428,7 @@ export default function DashboardHome({
           <CardContent>
             <div className="grid grid-cols-2 gap-4 py-2">
               <div className="text-center">
-                <p className="text-2xl font-bold text-blue-500">
+                <p className="text-2xl font-bold text-info-strong">
                   {trendsSummary?.totalOpens?.toLocaleString('pt-BR') || '-'}
                 </p>
                 <p className="text-xs text-muted-foreground">Aberturas (7d)</p>

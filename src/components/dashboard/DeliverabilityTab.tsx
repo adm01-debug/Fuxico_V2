@@ -176,12 +176,12 @@ function DeliverabilityTabBase() {
           <CardContent>
             <div className="flex items-baseline gap-2">
               <span
-                className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-red-600' : 'text-success-strong'}`}
+                className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
               >
                 {totals?.bounceRate.toFixed(1) || 0}%
               </span>
               {(totals?.bounceRate || 0) > 5 ? (
-                <TrendingUp className="h-4 w-4 text-red-600" />
+                <TrendingUp className="h-4 w-4 text-destructive-strong" />
               ) : (
                 <TrendingDown className="h-4 w-4 text-success-strong" />
               )}
@@ -257,7 +257,7 @@ function DeliverabilityTabBase() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {blacklistResult.listed ? (
-                    <ShieldAlert className="h-6 w-6 text-red-600" />
+                    <ShieldAlert className="h-6 w-6 text-destructive-strong" />
                   ) : (
                     <ShieldCheck className="h-6 w-6 text-success-strong" />
                   )}
@@ -283,12 +283,12 @@ function DeliverabilityTabBase() {
                     key={result.host}
                     className={`flex items-center gap-2 rounded-lg border p-3 ${
                       result.listed
-                        ? 'border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950'
+                        ? 'border-destructive/30 bg-destructive/10'
                         : 'border-success bg-success text-success-foreground'
                     }`}
                   >
                     {result.listed ? (
-                      <XCircle className="h-4 w-4 shrink-0 text-red-600" />
+                      <XCircle className="h-4 w-4 shrink-0 text-destructive-strong" />
                     ) : (
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-success-strong" />
                     )}
@@ -354,7 +354,7 @@ function DeliverabilityTabBase() {
                   {dnsResult.dns.spf ? (
                     <CheckCircle2 className="h-5 w-5 text-success-strong" />
                   ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
+                    <XCircle className="h-5 w-5 text-destructive-strong" />
                   )}
                   <span>SPF</span>
                 </div>
@@ -362,7 +362,7 @@ function DeliverabilityTabBase() {
                   {dnsResult.dns.dkim ? (
                     <CheckCircle2 className="h-5 w-5 text-success-strong" />
                   ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
+                    <XCircle className="h-5 w-5 text-destructive-strong" />
                   )}
                   <span>DKIM</span>
                 </div>
@@ -370,7 +370,7 @@ function DeliverabilityTabBase() {
                   {dnsResult.dns.dmarc ? (
                     <CheckCircle2 className="h-5 w-5 text-success-strong" />
                   ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
+                    <XCircle className="h-5 w-5 text-destructive-strong" />
                   )}
                   <span>DMARC</span>
                 </div>
@@ -446,7 +446,9 @@ function DeliverabilityTabBase() {
                         <td className="px-2 py-3 text-right">
                           <span
                             className={
-                              domain.bounce_rate <= 2 ? 'text-success-strong' : 'text-red-600'
+                              domain.bounce_rate <= 2
+                                ? 'text-success-strong'
+                                : 'text-destructive-strong'
                             }
                           >
                             {Number(domain.bounce_rate).toFixed(1)}%

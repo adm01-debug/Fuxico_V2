@@ -74,7 +74,7 @@ export default function WhatsAppIntegrationTab() {
       label: 'Mensagens Enviadas',
       value: formatStat(stats?.messagesSent),
       icon: Send,
-      color: 'text-blue-500',
+      color: 'text-info-strong',
     },
     {
       label: 'Entregues',

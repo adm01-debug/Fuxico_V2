@@ -98,14 +98,14 @@ export function MetricCard({
   const trendColor = matchFirst(
     [
       [trend === 'up', () => 'text-success-strong'],
-      [trend === 'down', () => 'text-red-500'],
+      [trend === 'down', () => 'text-destructive-strong'],
     ],
     () => 'text-muted-foreground'
   );
   const trendBg = matchFirst(
     [
       [trend === 'up', () => 'bg-success/10'],
-      [trend === 'down', () => 'bg-red-500/10'],
+      [trend === 'down', () => 'bg-destructive/10'],
     ],
     () => 'bg-muted'
   );

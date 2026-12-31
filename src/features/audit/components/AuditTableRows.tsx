@@ -22,9 +22,9 @@ const alertTypeLabels: Record<string, { label: string; icon: React.ReactNode }> 
 };
 
 const severityColors: Record<string, string> = {
-  low: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
+  low: 'bg-info/20 text-info-strong dark:bg-info/10/30 dark:text-info-strong',
   medium: 'bg-warning text-warning-foreground text-warning-strong  ',
-  high: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+  high: 'bg-destructive/10 text-destructive-strong',
 };
 
 export function AlertRow({

@@ -58,8 +58,8 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
       default:
         return {
           icon: Info,
-          color: 'text-blue-500',
-          bgColor: 'bg-blue-500/10',
+          color: 'text-info-strong',
+          bgColor: 'bg-info/10/10',
           badge: 'outline' as const,
         };
     }

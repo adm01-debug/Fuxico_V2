@@ -880,7 +880,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(red|rose)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E059 — Trocar o azul solto pelos tokens `info`
 
@@ -894,7 +894,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(blue|sky|cyan)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E060 — Trocar o roxo, rosa e cinza solto pelos tokens `accent` e `muted`
 

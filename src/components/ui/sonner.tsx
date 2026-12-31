@@ -26,7 +26,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           success: 'group-[.toaster]:border-success/30 group-[.toaster]:bg-success/10',
           error: 'group-[.toaster]:border-destructive/30 group-[.toaster]:bg-destructive/10',
           warning: 'group-[.toaster]:border-warning/30 group-[.toaster]:bg-warning/10',
-          info: 'group-[.toaster]:border-blue-500/30 group-[.toaster]:bg-blue-500/10',
+          info: 'group-[.toaster]:border-info/30/30 group-[.toaster]:bg-info/10/10',
         },
       }}
       {...props}

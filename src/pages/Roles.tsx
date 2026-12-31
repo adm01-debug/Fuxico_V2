@@ -181,8 +181,8 @@ export default function Roles() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-red-500/10 p-2">
-                  <Shield className="h-5 w-5 text-red-500" />
+                <div className="rounded-lg bg-destructive/10 p-2">
+                  <Shield className="h-5 w-5 text-destructive-strong" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">
@@ -199,8 +199,8 @@ export default function Roles() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-blue-500/10 p-2">
-                  <Users className="h-5 w-5 text-blue-500" />
+                <div className="bg-info/10/10 rounded-lg p-2">
+                  <Users className="h-5 w-5 text-info-strong" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">
@@ -258,7 +258,7 @@ export default function Roles() {
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         <div
                           className={`h-2 w-2 rounded-full ${
-                            userRole.role === 'admin' ? 'bg-red-500' : 'bg-blue-500'
+                            userRole.role === 'admin' ? 'bg-destructive' : 'bg-info/10'
                           }`}
                         />
                         <div className="min-w-0">
