@@ -136,7 +136,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     <>
       {parts.map((part, i) =>
         valid.some((t) => part.toLowerCase() === t.toLowerCase()) ? (
-          <mark key={`${part}-${i}`} className="rounded-sm bg-amber-500/30 px-0.5 text-foreground">
+          <mark key={`${part}-${i}`} className="rounded bg-amber-500/30 px-0.5 text-foreground">
             {part}
           </mark>
         ) : (

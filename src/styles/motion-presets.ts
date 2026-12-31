@@ -16,16 +16,16 @@ export const VARIANTS = {
   fadeIn: {
     initial: { opacity: 0 },
     animate: { opacity: 1, transition: TRANSITIONS.default },
-    exit: { opacity: 0, transition: TRANSITIONS.fast },
+    exit: { opacity: 0, transition: TRANSITIONS.default },
   },
   fadeInUp: {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0, transition: TRANSITIONS.default },
-    exit: { opacity: 0, y: -20, transition: TRANSITIONS.fast },
+    exit: { opacity: 0, y: -20, transition: TRANSITIONS.default },
   },
   scaleUp: {
     initial: { opacity: 0, scale: 0.95 },
     animate: { opacity: 1, scale: 1, transition: TRANSITIONS.default },
-    exit: { opacity: 0, scale: 0.95, transition: TRANSITIONS.fast },
+    exit: { opacity: 0, scale: 0.95, transition: TRANSITIONS.default },
   },
 };

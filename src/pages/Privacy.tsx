@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <div className="min-h-screen bg-background">
       <HeaderSection onNavigateAuth={onNavigateAuth} />
-      <main className="container mx-auto max-w-4xl px-4 py-20">
+      <main className="container mx-auto max-w-4xl px-4 py-16">
         <h1 className="mb-8 text-4xl font-bold">Política de Privacidade (LGPD)</h1>
         <section className="prose dark:prose-invert max-w-none space-y-6">
           <p>

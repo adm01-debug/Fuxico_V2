@@ -63,7 +63,7 @@ export const Confetti = ({
   return (
     <AnimatePresence>
       {isActive && (
-        <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
+        <div className="pointer-events-none fixed inset-0 z-toast overflow-hidden">
           {pieces.map((piece) => (
             <motion.div
               key={piece.id}

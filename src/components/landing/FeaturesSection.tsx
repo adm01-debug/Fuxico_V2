@@ -71,13 +71,13 @@ export const FeaturesSection = () => (
     >
       {features.map((feature, index) => (
         <motion.div key={index} variants={fadeInUp}>
-          <Card className="group h-full overflow-hidden border border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-500 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
+          <Card className="group h-full overflow-hidden border border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-200 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
             <CardContent className="relative p-6 sm:p-8">
               <div
-                className={`absolute -right-20 -top-20 h-40 w-40 rounded-full ${feature.bgGlow} opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100`}
+                className={`absolute -right-20 -top-20 h-40 w-40 rounded-full ${feature.bgGlow} opacity-0 blur-3xl transition-opacity duration-200 group-hover:opacity-100`}
               />
               <div
-                className={`relative inline-flex rounded-xl bg-gradient-to-br p-3 ${feature.gradient} mb-4 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl`}
+                className={`relative inline-flex rounded-lg bg-gradient-to-br p-3 ${feature.gradient} mb-4 shadow-lg transition-all duration-200 group-hover:scale-110 group-hover:shadow-lg`}
               >
                 <feature.icon className="h-5 w-5 text-white sm:h-6 sm:w-6" />
               </div>

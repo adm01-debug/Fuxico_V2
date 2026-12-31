@@ -126,6 +126,7 @@ export default {
       },
       borderRadius: {
         none: "0",
+        DEFAULT: "var(--radius)",
         sm: "8px",
         md: "10px",
         lg: "12px",

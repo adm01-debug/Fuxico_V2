@@ -10,7 +10,7 @@ interface CTASectionProps {
 export const CTASection = ({ onNavigateAuth }: CTASectionProps) => (
   <section className="container mx-auto px-4 py-16 sm:px-6 sm:py-24">
     <motion.div
-      className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl"
+      className="relative mx-auto max-w-5xl overflow-hidden rounded-lg"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
@@ -34,7 +34,7 @@ export const CTASection = ({ onNavigateAuth }: CTASectionProps) => (
           initial={{ scale: 0, rotate: -180 }}
           whileInView={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', delay: 0.2 }}
-          className="mb-6 inline-flex rounded-2xl bg-white/10 p-4 shadow-xl backdrop-blur-sm"
+          className="mb-6 inline-flex rounded-lg bg-white/10 p-4 shadow-lg backdrop-blur-sm"
         >
           <Mail className="h-8 w-8 text-white sm:h-10 sm:w-10" />
         </motion.div>
@@ -49,7 +49,7 @@ export const CTASection = ({ onNavigateAuth }: CTASectionProps) => (
           size="lg"
           variant="secondary"
           onClick={onNavigateAuth}
-          className="hover:shadow-3xl hover-lift press-effect h-12 rounded-xl px-8 text-base shadow-2xl transition-all duration-300 sm:h-14 sm:px-10 sm:text-lg"
+          className="hover:shadow-3xl hover-lift press-effect h-12 rounded-lg px-8 text-base shadow-lg transition-all duration-200 sm:h-14 sm:px-10 sm:text-lg"
         >
           Criar Conta Grátis
           <ArrowRight className="ml-2 h-5 w-5" />

@@ -158,7 +158,7 @@ export default function PasswordResetRequestsPanel() {
             placeholder="Buscar por email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 

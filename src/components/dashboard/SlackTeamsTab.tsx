@@ -140,7 +140,7 @@ export default function SlackTeamsTab() {
             Incoming Webhook abaixo — o formato da mensagem e montado no servidor.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <Label htmlFor="slack-webhook-url">URL do Incoming Webhook</Label>
@@ -186,7 +186,7 @@ export default function SlackTeamsTab() {
             Usa o mesmo webhook salvo acima para postar uma mensagem de exemplo no canal.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="slack-event-type">Evento</Label>

@@ -76,7 +76,7 @@ export function PermissionListView({
                     </div>
                   </TableCell>
                   <TableCell>
-                    <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+                    <code className="rounded bg-muted px-2 py-0.5 text-xs">
                       {perm.permission_key}
                     </code>
                   </TableCell>

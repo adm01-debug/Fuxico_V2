@@ -272,7 +272,7 @@ const Auth = () => {
       <FloatingOrbs />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10" />
 
-      <div className="relative z-10 w-full max-w-md px-4 sm:px-0">
+      <div className="relative z-sticky w-full max-w-md px-4 sm:px-0">
         <AuthHeader />
 
         <motion.div
@@ -290,7 +290,7 @@ const Auth = () => {
               <AlertDescription>{authReason}</AlertDescription>
             </Alert>
           )}
-          <Card className="border-border/50 bg-card/80 shadow-2xl backdrop-blur-xl">
+          <Card className="border-border/50 bg-card/80 shadow-lg backdrop-blur-xl">
             <CardHeader className="pb-2 text-center">
               <CardTitle className="font-display text-xl">Bem-vindo</CardTitle>
               <CardDescription>Entre para acessar o dashboard</CardDescription>

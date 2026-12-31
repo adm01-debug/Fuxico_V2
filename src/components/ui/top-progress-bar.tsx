@@ -19,7 +19,7 @@ export function TopProgressBar() {
           animate={{ width: '100%', opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="fixed left-0 top-0 z-[100] h-1 bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]"
+          className="fixed left-0 top-0 z-toast h-1 bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]"
         />
       )}
     </AnimatePresence>

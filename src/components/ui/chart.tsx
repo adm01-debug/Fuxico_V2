@@ -20,7 +20,7 @@ const THEMES = { light: '', dark: '.dark' } as const;
 export const CHART_MOTION = {
   animationBegin: 0,
   animationDuration: 200,
-  animationEasing: "ease-out",
+  animationEasing: 'ease-out',
 } as const;
 
 export const CHART_MOTION_OFF = {
@@ -182,7 +182,7 @@ const ChartTooltipContent = forwardRef<
       <div
         ref={ref}
         className={cn(
-          'grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl',
+          'grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-lg',
           className
         )}
       >

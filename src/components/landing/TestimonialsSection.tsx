@@ -60,7 +60,7 @@ export const TestimonialsSection = () => (
     >
       {testimonials.map((testimonial, index) => (
         <motion.div key={index} variants={fadeInUp}>
-          <Card className="group h-full border bg-card/60 p-6 backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
+          <Card className="group h-full border bg-card/60 p-6 backdrop-blur-sm transition-all duration-200 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
             <div className="mb-4 flex items-center gap-0.5">
               {[...Array(testimonial.rating)].map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />

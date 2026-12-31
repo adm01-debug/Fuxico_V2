@@ -138,7 +138,7 @@ export function UserRolesTab() {
                 placeholder="Buscar por email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9"
+                className="pl-8"
               />
             </div>
             <Select value={roleFilter} onValueChange={setRoleFilter}>

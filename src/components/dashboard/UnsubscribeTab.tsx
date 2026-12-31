@@ -245,7 +245,7 @@ function UnsubscribeTabBase() {
               placeholder="Buscar email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
+              className="pl-8"
             />
           </div>
 

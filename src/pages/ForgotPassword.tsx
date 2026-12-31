@@ -136,7 +136,7 @@ export default function ForgotPassword() {
                   placeholder="seu@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="pl-10"
+                  className="pl-8"
                   required
                   disabled={loading}
                 />

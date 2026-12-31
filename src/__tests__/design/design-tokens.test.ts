@@ -88,9 +88,7 @@ describe('Design Tokens - Dark Mode', () => {
   });
 });
 
-describe('Design Tokens - Elevation System', () => {
-
-});
+describe('Design Tokens - Elevation System', () => {});
 
 describe('Design Tokens - Spacing Scale', () => {
   const spacingTokens = [

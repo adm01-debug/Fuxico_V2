@@ -121,13 +121,13 @@ export function DashboardBreadcrumbs({
   return (
     <nav aria-label="Breadcrumb" className={cn('flex items-center', className)}>
       {/* Desktop: Full breadcrumb */}
-      <ol className="hidden items-center gap-1.5 sm:flex">
+      <ol className="hidden items-center gap-2 sm:flex">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           const isClickable = item.tabId && !isLast && onNavigate;
 
           return (
-            <li key={index} className="flex items-center gap-1.5">
+            <li key={index} className="flex items-center gap-2">
               {index === 0 && <Home className="mr-0.5 h-3.5 w-3.5 text-muted-foreground" />}
 
               {isClickable ? (

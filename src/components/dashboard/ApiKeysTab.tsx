@@ -156,7 +156,7 @@ export default function ApiKeysTab() {
             enviar eventos ao FUXICO.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex-1 space-y-2">
               <Label htmlFor="api-key-name">Nome da chave</Label>
