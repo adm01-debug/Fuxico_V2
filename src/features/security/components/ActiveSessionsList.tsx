@@ -213,12 +213,12 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2">
                   <p className="truncate text-sm font-medium sm:text-base">
                     {getDeviceName(deviceInfo, s.user_agent)}
                   </p>
                   {isCurrentSession && (
-                    <Badge variant="default" className="px-1.5 py-0.5 text-[10px] sm:text-xs">
+                    <Badge variant="default" className="px-2 py-0.5 text-xs sm:text-xs">
                       <CheckCircle2 className="mr-0.5 h-2.5 w-2.5 sm:mr-1 sm:h-3 sm:w-3" />
                       Atual
                     </Badge>
@@ -226,21 +226,21 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 </div>
 
                 {!compact && (
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground sm:gap-3 sm:text-xs">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-xs">
                     <span className="flex items-center gap-1">
-                      <Globe className="h-3 w-3 shrink-0" />
+                      <Globe className="h-4 w-4 shrink-0" />
                       <span className="max-w-[80px] truncate sm:max-w-none">
                         {getBrowserName(s.user_agent)}
                       </span>
                     </span>
                     {s.ip_address && (
                       <span className="flex hidden items-center gap-1 xs:flex">
-                        <MapPin className="h-3 w-3 shrink-0" />
+                        <MapPin className="h-4 w-4 shrink-0" />
                         <span className="max-w-[100px] truncate">{s.ip_address}</span>
                       </span>
                     )}
                     <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3 shrink-0" />
+                      <Clock className="h-4 w-4 shrink-0" />
                       {formatDistanceToNow(new Date(s.last_activity_at), {
                         addSuffix: true,
                         locale: ptBR,
@@ -250,7 +250,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 )}
 
                 {compact && (
-                  <p className="text-[10px] text-muted-foreground sm:text-xs">
+                  <p className="text-xs text-muted-foreground sm:text-xs">
                     {formatDistanceToNow(new Date(s.last_activity_at), {
                       addSuffix: true,
                       locale: ptBR,

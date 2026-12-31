@@ -59,8 +59,9 @@ function BounceAlertsTabBase() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold">Alertas de Bounce</h2>
-          <p className="text-muted-foreground">Monitore taxas de bounce altas automaticamente</p>
+          <p className="text-sm text-muted-foreground">
+            Monitore taxas de bounce altas automaticamente
+          </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => setShowSettings(!showSettings)}>
@@ -82,7 +83,7 @@ function BounceAlertsTabBase() {
       {showSettings && (
         <Card role="article">
           <CardHeader>
-            <CardTitle className="text-lg">Configuração de Limites</CardTitle>
+            <CardTitle>Configuração de Limites</CardTitle>
             <CardDescription>
               Defina os limites de taxa de bounce para gerar alertas
             </CardDescription>

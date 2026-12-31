@@ -16,7 +16,7 @@ export const FeatureCard = ({ icon: Icon, title, description, color, delay }: Fe
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay }}
     className={cn(
-      'flex cursor-default flex-col items-center gap-2 rounded-xl border p-4 transition-all duration-300 hover:scale-105 hover:shadow-lg',
+      'flex cursor-default flex-col items-center gap-2 rounded-lg border p-4 transition-all duration-200 hover:scale-105 hover:shadow-lg',
       `bg-gradient-to-br ${color}`
     )}
   >

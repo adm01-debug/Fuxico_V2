@@ -137,7 +137,7 @@ function FollowUpTabBase() {
     if (isDue) {
       return (
         <Badge variant="destructive" className="gap-1">
-          <AlertTriangle className="h-3 w-3" /> Vencido
+          <AlertTriangle className="h-4 w-4" /> Vencido
         </Badge>
       );
     }
@@ -146,25 +146,25 @@ function FollowUpTabBase() {
       case 'pending':
         return (
           <Badge variant="secondary" className="gap-1">
-            <Clock className="h-3 w-3" /> Pendente
+            <Clock className="h-4 w-4" /> Pendente
           </Badge>
         );
       case 'sent':
         return (
           <Badge className="gap-1 bg-green-500">
-            <CheckCircle className="h-3 w-3" /> Enviado
+            <CheckCircle className="h-4 w-4" /> Enviado
           </Badge>
         );
       case 'cancelled':
         return (
           <Badge variant="outline" className="gap-1">
-            <XCircle className="h-3 w-3" /> Cancelado
+            <XCircle className="h-4 w-4" /> Cancelado
           </Badge>
         );
       case 'opened':
         return (
           <Badge className="gap-1 bg-blue-500">
-            <Mail className="h-3 w-3" /> Aberto
+            <Mail className="h-4 w-4" /> Aberto
           </Badge>
         );
       default:
@@ -183,7 +183,7 @@ function FollowUpTabBase() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card role="article">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Pendentes</CardTitle>
+            <CardTitle className="font-medium">Pendentes</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -194,7 +194,7 @@ function FollowUpTabBase() {
 
         <Card className={stats.due > 0 ? 'border-destructive' : ''}>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Vencidos</CardTitle>
+            <CardTitle className="font-medium">Vencidos</CardTitle>
             <BellRing
               className={`h-4 w-4 ${stats.due > 0 ? 'animate-pulse text-destructive' : 'text-muted-foreground'}`}
             />
@@ -209,7 +209,7 @@ function FollowUpTabBase() {
 
         <Card role="article">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Enviados</CardTitle>
+            <CardTitle className="font-medium">Enviados</CardTitle>
             <CheckCircle className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
@@ -223,7 +223,7 @@ function FollowUpTabBase() {
       {stats.due > 0 && (
         <Card className="border-destructive bg-destructive/10">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
+            <CardTitle className="flex items-center gap-2 font-medium">
               <BellRing className="h-4 w-4 text-destructive" />
               {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
             </CardTitle>
@@ -259,7 +259,7 @@ function FollowUpTabBase() {
                         setAiDialogOpen(true);
                       }}
                     >
-                      <Sparkles className="h-3 w-3" />
+                      <Sparkles className="h-4 w-4" />
                       IA
                     </Button>
                     <Button size="sm" onClick={() => handleMarkAsSent(reminder.id)}>

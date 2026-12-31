@@ -31,6 +31,7 @@ import {
   useRecalculateScores,
   type ContactScore,
 } from '@/hooks/use-lead-scoring';
+import { CHART_LEGEND, CHART_MOTION, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface Segment {
   id: string;
@@ -250,7 +251,7 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -267,7 +268,7 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -295,7 +296,7 @@ export default function SmartSegmentationTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -308,9 +309,9 @@ export default function SmartSegmentationTab() {
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="gap-1">
             {recalculate.isPending ? (
-              <Loader2 className="h-3 w-3 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw className="h-4 w-4" />
             )}
             {totalContacts} contato(s)
           </Badge>
@@ -318,7 +319,7 @@ export default function SmartSegmentationTab() {
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5"
+              className="gap-2"
               onClick={handleRecalculate}
               disabled={recalculate.isPending}
             >
@@ -356,7 +357,7 @@ export default function SmartSegmentationTab() {
                 <Card className="cursor-pointer transition-shadow hover:shadow-md">
                   <CardContent className="p-4">
                     <div className="mb-3 flex items-center gap-2">
-                      <div className={cn('rounded-lg p-1.5', segment.bgColor)}>
+                      <div className={cn('rounded-lg p-2', segment.bgColor)}>
                         <segment.icon className={cn('h-4 w-4', segment.color)} />
                       </div>
                       <span className="text-sm font-medium">{segment.name.split(' ')[0]}</span>
@@ -366,13 +367,13 @@ export default function SmartSegmentationTab() {
                     <div className="mt-3 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
-                          <Eye className="h-3 w-3" /> Abertura
+                          <Eye className="h-4 w-4" /> Abertura
                         </span>
                         <span className="font-medium">{formatRate(segment.avgOpenRate)}</span>
                       </div>
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
-                          <MousePointerClick className="h-3 w-3" /> Cliques
+                          <MousePointerClick className="h-4 w-4" /> Cliques
                         </span>
                         <span className="font-medium">{formatRate(segment.avgClickRate)}</span>
                       </div>
@@ -387,12 +388,13 @@ export default function SmartSegmentationTab() {
             {/* Pie Chart */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Distribuição dos Segmentos</CardTitle>
+                <CardTitle>Distribuição dos Segmentos</CardTitle>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={250}>
                   <PieChart>
                     <Pie
+                      {...CHART_MOTION}
                       data={pieData}
                       cx="50%"
                       cy="50%"
@@ -405,15 +407,8 @@ export default function SmartSegmentationTab() {
                         <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: 'hsl(var(--card))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px',
-                        fontSize: '12px',
-                      }}
-                    />
-                    <Legend />
+                    <Tooltip contentStyle={CHART_TOOLTIP} />
+                    <Legend wrapperStyle={CHART_LEGEND} />
                   </PieChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -422,7 +417,7 @@ export default function SmartSegmentationTab() {
             {/* Recommendations */}
             <Card className="lg:col-span-2">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4" />
                   Recomendações por Segmento
                 </CardTitle>
@@ -466,7 +461,7 @@ export default function SmartSegmentationTab() {
           {/* Segment Criteria Details */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Critérios de Segmentação</CardTitle>
+              <CardTitle>Critérios de Segmentação</CardTitle>
               <CardDescription>
                 Como os contatos são automaticamente classificados pelo nível do score
               </CardDescription>
@@ -483,7 +478,7 @@ export default function SmartSegmentationTab() {
                       {segment.criteria.map((c, i) => (
                         <li
                           key={i}
-                          className="flex items-center gap-1.5 text-xs text-muted-foreground"
+                          className="flex items-center gap-2 text-xs text-muted-foreground"
                         >
                           <span className="h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                           {c}

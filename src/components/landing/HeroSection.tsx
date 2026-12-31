@@ -21,18 +21,18 @@ const HeroMockup = () => {
     >
       <motion.div
         style={{ rotateX: rotate }}
-        className="relative overflow-hidden rounded-2xl border border-border/50 bg-card/80 shadow-2xl backdrop-blur-xl"
+        className="relative overflow-hidden rounded-lg border border-border/50 bg-card/80 shadow-lg backdrop-blur-xl"
       >
         {/* Browser chrome */}
         <div className="flex items-center gap-2 border-b border-border/50 bg-muted/50 px-4 py-3">
           <div className="flex gap-1.5">
-            <div className="h-3 w-3 rounded-full bg-red-400" />
-            <div className="h-3 w-3 rounded-full bg-yellow-400" />
-            <div className="h-3 w-3 rounded-full bg-green-400" />
+            <div className="h-4 w-4 rounded-full bg-red-400" />
+            <div className="h-4 w-4 rounded-full bg-yellow-400" />
+            <div className="h-4 w-4 rounded-full bg-green-400" />
           </div>
           <div className="mx-4 flex-1">
             <div className="flex items-center gap-2 rounded-md bg-background/60 px-3 py-1.5 text-xs text-muted-foreground">
-              <Lock className="h-3 w-3" />
+              <Lock className="h-4 w-4" />
               app.fuxico.com.br/dashboard
             </div>
           </div>
@@ -65,7 +65,7 @@ const HeroMockup = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 + i * 0.15 }}
-                className="rounded-xl border border-border/50 bg-card p-3 sm:p-4"
+                className="rounded-lg border border-border/50 bg-card p-3 sm:p-4"
               >
                 <div
                   className={`h-8 w-8 rounded-lg bg-gradient-to-br ${m.color} mb-2 flex items-center justify-center`}
@@ -73,12 +73,12 @@ const HeroMockup = () => {
                   <m.icon className="h-4 w-4 text-white" />
                 </div>
                 <div className="text-lg font-bold sm:text-xl">{m.val}</div>
-                <div className="text-[10px] text-muted-foreground sm:text-xs">{m.label}</div>
+                <div className="text-xs text-muted-foreground sm:text-xs">{m.label}</div>
               </motion.div>
             ))}
           </div>
           {/* Chart placeholder */}
-          <div className="flex h-32 items-end gap-1 rounded-xl border border-border/30 bg-muted/30 p-4">
+          <div className="flex h-32 items-end gap-1 rounded-lg border border-border/30 bg-muted/30 p-4">
             {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
               <motion.div
                 key={i}
@@ -115,13 +115,13 @@ const HeroMockup = () => {
                 className="flex items-center gap-3 rounded-lg border border-border/30 bg-muted/30 p-2.5"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-background">
-                  <item.icon className={`h-3.5 w-3.5 ${item.color}`} />
+                  <item.icon className={`h-4 w-4 ${item.color}`} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="text-xs font-medium">{item.email}</span>
                   <span className="ml-1 text-xs text-muted-foreground">{item.action}</span>
                 </div>
-                <span className="text-[10px] text-muted-foreground">{item.time}</span>
+                <span className="text-xs text-muted-foreground">{item.time}</span>
               </motion.div>
             ))}
           </div>
@@ -152,9 +152,9 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           variant="secondary"
           className="group mb-6 cursor-pointer border border-primary/20 bg-primary/5 px-4 py-2 text-sm transition-colors hover:bg-primary/10"
         >
-          <Sparkles className="mr-2 h-3.5 w-3.5 text-primary" />
+          <Sparkles className="mr-2 h-4 w-4 text-primary" />
           <span className="gradient-text font-medium">Novo: IA para Otimização de Assuntos</span>
-          <ArrowRight className="ml-2 h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="ml-2 h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
         </Badge>
       </motion.div>
 
@@ -190,7 +190,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
         <Button
           size="lg"
           onClick={onNavigateAuth}
-          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-xl border-0 px-8 text-base text-white shadow-glow transition-all duration-300 hover:shadow-glow-lg sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Mail className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
           Começar Agora — É Grátis
@@ -199,7 +199,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           size="lg"
           variant="outline"
           onClick={onOpenDemo}
-          className="hover-lift h-12 w-full gap-2 rounded-xl border-2 px-8 text-base transition-all duration-300 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="hover-lift h-12 w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
           Ver Demo
@@ -219,7 +219,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 + i * 0.1, type: 'spring' }}
-                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-primary to-accent text-[10px] font-bold text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-primary to-accent text-xs font-bold text-white"
               >
                 {initials}
               </motion.div>

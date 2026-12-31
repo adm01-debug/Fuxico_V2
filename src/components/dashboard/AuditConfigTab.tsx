@@ -116,13 +116,13 @@ function AuditConfigTabBase() {
         <CardContent className="space-y-4">
           <div className="flex flex-wrap gap-2">
             {domains.map((domain) => (
-              <Badge key={domain} variant="secondary" className="gap-1 px-3 py-1.5">
+              <Badge key={domain} variant="secondary" className="gap-1 px-3 py-2">
                 @{domain}
                 <button
                   onClick={() => handleRemoveDomain(domain)}
                   className="ml-1 rounded-full p-0.5 hover:bg-muted-foreground/20"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="h-4 w-4" />
                 </button>
               </Badge>
             ))}

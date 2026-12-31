@@ -69,7 +69,7 @@ function SegmentPreviewLine({
       className="flex items-start gap-2 text-xs text-muted-foreground"
       data-testid="ab-segment-preview"
     >
-      <Users className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
+      <Users className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </p>
   );
@@ -430,7 +430,7 @@ function ABTestingTabBase() {
                           </Badge>
                           {test.winner && (
                             <Badge className="bg-yellow-500/20 text-yellow-600">
-                              <Trophy className="mr-1 h-3 w-3" />
+                              <Trophy className="mr-1 h-4 w-4" />
                               Vencedor: {test.winner}
                             </Badge>
                           )}
@@ -605,7 +605,7 @@ function ABTestingTabBase() {
       {/* How it works */}
       <Card role="article">
         <CardHeader>
-          <CardTitle className="text-base">Como funciona o Teste A/B</CardTitle>
+          <CardTitle>Como funciona o Teste A/B</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 text-sm md:grid-cols-4">

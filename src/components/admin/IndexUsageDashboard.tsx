@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 type TrendRow = {
   bucket_date: string;
@@ -195,19 +196,13 @@ export function IndexUsageDashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData.data}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                    <XAxis dataKey="bucket_date" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'hsl(var(--card))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: 8,
-                        fontSize: 12,
-                      }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <XAxis dataKey="bucket_date" tick={CHART_TICK} />
+                    <YAxis tick={CHART_TICK} />
+                    <Tooltip contentStyle={CHART_TOOLTIP} />
+                    <Legend wrapperStyle={CHART_LEGEND} />
                     {chartData.indexes.map((idx, i) => (
                       <Line
+                        {...CHART_MOTION}
                         key={idx}
                         type="monotone"
                         dataKey={idx}
@@ -252,7 +247,7 @@ export function IndexUsageDashboard() {
                         </TableCell>
                         <TableCell className="font-mono text-xs">
                           <div>{r.index_name}</div>
-                          <div className="text-[10px] text-muted-foreground">{r.table_name}</div>
+                          <div className="text-xs text-muted-foreground">{r.table_name}</div>
                         </TableCell>
                         <TableCell className="text-right text-xs">
                           {r.period_scans.toLocaleString('pt-BR')}
@@ -302,7 +297,7 @@ export function IndexUsageDashboard() {
                       <TableRow key={`cold-${r.index_name}`}>
                         <TableCell className="font-mono text-xs">
                           <div>{r.index_name}</div>
-                          <div className="text-[10px] text-muted-foreground">{r.table_name}</div>
+                          <div className="text-xs text-muted-foreground">{r.table_name}</div>
                         </TableCell>
                         <TableCell>{classificationBadge(r.classification)}</TableCell>
                         <TableCell className="text-right text-xs">

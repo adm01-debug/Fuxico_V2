@@ -121,14 +121,14 @@ export function DashboardBreadcrumbs({
   return (
     <nav aria-label="Breadcrumb" className={cn('flex items-center', className)}>
       {/* Desktop: Full breadcrumb */}
-      <ol className="hidden items-center gap-1.5 sm:flex">
+      <ol className="hidden items-center gap-2 sm:flex">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           const isClickable = item.tabId && !isLast && onNavigate;
 
           return (
-            <li key={index} className="flex items-center gap-1.5">
-              {index === 0 && <Home className="mr-0.5 h-3.5 w-3.5 text-muted-foreground" />}
+            <li key={index} className="flex items-center gap-2">
+              {index === 0 && <Home className="mr-0.5 h-4 w-4 text-muted-foreground" />}
 
               {isClickable ? (
                 <button
@@ -145,9 +145,7 @@ export function DashboardBreadcrumbs({
                 </span>
               )}
 
-              {!isLast && (
-                <ChevronRight className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
-              )}
+              {!isLast && <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />}
             </li>
           );
         })}
@@ -161,7 +159,7 @@ export function DashboardBreadcrumbs({
 
           return (
             <li key={index} className="flex items-center gap-1">
-              {index === 0 && <Home className="h-3 w-3 text-muted-foreground" />}
+              {index === 0 && <Home className="h-4 w-4 text-muted-foreground" />}
 
               {isClickable ? (
                 <button
@@ -176,7 +174,7 @@ export function DashboardBreadcrumbs({
                 </span>
               )}
 
-              {!isLast && <ChevronRight className="h-3 w-3 flex-shrink-0 text-muted-foreground" />}
+              {!isLast && <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />}
             </li>
           );
         })}

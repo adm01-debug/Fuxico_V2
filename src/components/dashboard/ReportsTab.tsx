@@ -252,7 +252,7 @@ function ReportsTabBase() {
       {/* Quick Stats */}
       <Card role="article">
         <CardHeader>
-          <CardTitle className="text-base">Estatísticas Rápidas</CardTitle>
+          <CardTitle>Estatísticas Rápidas</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

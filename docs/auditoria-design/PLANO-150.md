@@ -475,7 +475,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: axe `color-contrast` sem ocorrência em botão primário nas 55 rotas do tema escuro
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E031 — Dar contorno visível a campos e caixas de seleção
 
@@ -489,7 +489,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Contraste `--input` × `--card` ≥ 3:1 nos dois temas (script)
 - Impacto: M · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E032 — Reduzir para 4 raios e 3 sombras nomeados
 
@@ -503,7 +503,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "rounded-(xl|2xl|3xl)|shadow-(xl|2xl)" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E033 — Unificar duração e curva das animações das telas de trabalho e dos gráficos
 
@@ -520,7 +520,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Encurtar a animação de entrada dos gráficos: Todo `<Area|Bar|Line|Pie|Radar ` em `src/components` recebe `CHART_MOTION`; 300 ms após os dados chegarem o gráfico está completo
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E034 — Fixar a grade de 4 px no Tailwind e limpar os passos soltos
 
@@ -534,7 +534,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: O mesmo grep nas pastas de trabalho = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E035 — Nomear as camadas de sobreposição
 
@@ -548,7 +548,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "\bz-(\[|[1-9])" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 
@@ -564,7 +564,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "<CardTitle[^>]*text-(xs|sm|base|lg|xl|2xl)" src --include=*.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E037 — Deixar um único título de página por tela
 
@@ -578,7 +578,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em cada uma das 36 abas, `document.querySelectorAll("h1").length` = 1 e nenhum `h2` repete o texto do H1
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E038 — Limitar os números de destaque a 24 px nas grades de KPI
 
@@ -592,7 +592,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 px, nenhum texto acima de 32 px nas rotas de trabalho e no máximo 1 acima de 24 px por tela
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E039 — Trocar os textos de 9, 10 e 11 px por 12 px
 
@@ -606,7 +606,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "text-\[[0-9.]+(px|rem)\]" src --include=*.tsx` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E040 — Levar os ícones ao lado de texto para 16 px
 
@@ -620,7 +620,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "h-3(\.5)? w-3(\.5)?" src --include=*.tsx` só devolve elementos que não são ícone lucide
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E041 — Padronizar a letra dos gráficos em 12 px
 
@@ -634,7 +634,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "fontSize: ?.?1[01]|fontSize: ?.?12px" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ## Onda 4 — Componentes base
 
@@ -650,7 +650,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "hover:bg-accent" src/components/ui/button.tsx` dá 0; ao passar o mouse em "Atualizar" o fundo é igual a hsl(var(--muted)).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E043 — Dar ao botão pequeno a altura de 32 px
 
@@ -664,7 +664,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: No navegador, `getBoundingClientRect().height` = 32 em botão size="sm" e 40 no padrão; `grep -nE "sm: .h-10|h-9 w-9" src/components/ui/button.tsx` dá 0.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E016
-- Status: [ ]
+- Status: [x]
 
 ### E044 — Reduzir a altura das linhas de tabela
 
@@ -678,7 +678,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em `/dashboard?tab=api-keys` a 1366×768 a linha de 1 linha mede ≤ 48 px e aparecem ao menos 8 linhas.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E045 — Dar ao botão um estado de carregamento próprio
 

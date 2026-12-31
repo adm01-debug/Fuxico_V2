@@ -177,7 +177,7 @@ export default function ResetPassword() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10"
+                  className="pl-8 pr-8"
                   required
                   disabled={loading}
                 />
@@ -222,7 +222,7 @@ export default function ResetPassword() {
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="pl-10 pr-10"
+                  className="pl-8 pr-8"
                   required
                   disabled={loading}
                 />

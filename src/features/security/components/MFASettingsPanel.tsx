@@ -209,7 +209,7 @@ export function MFASettingsPanel() {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <Card>
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="sm: flex items-center gap-2">
             <Key className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             <span className="truncate">Autenticação em Duas Etapas</span>
           </CardTitle>
@@ -221,7 +221,7 @@ export function MFASettingsPanel() {
           <div className="flex items-center justify-between gap-2 rounded-lg border p-3 sm:p-4">
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <div
-                className={`shrink-0 rounded-full p-1.5 sm:p-2 ${mfaSettings?.is_enabled ? 'bg-green-500/10' : 'bg-muted'}`}
+                className={`shrink-0 rounded-full p-2 sm:p-2 ${mfaSettings?.is_enabled ? 'bg-green-500/10' : 'bg-muted'}`}
               >
                 {mfaSettings?.is_enabled ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 sm:h-5 sm:w-5" />
@@ -400,7 +400,7 @@ export function MFASettingsPanel() {
 
       <Card>
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="sm: flex items-center gap-2">
             <Mail className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             Códigos de Backup
           </CardTitle>
@@ -413,11 +413,11 @@ export function MFASettingsPanel() {
             <>
               <div className="rounded-lg border bg-muted/50 p-3 sm:p-4">
                 {generatedCodes.length > 0 ? (
-                  <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-2">
                     {generatedCodes.map((code) => (
                       <code
                         key={code}
-                        className="truncate rounded bg-background p-1 text-center font-mono text-[10px] sm:p-1.5 sm:text-sm"
+                        className="truncate rounded bg-background p-1 text-center font-mono text-xs sm:p-2 sm:text-sm"
                       >
                         {code}
                       </code>
@@ -464,7 +464,7 @@ export function MFASettingsPanel() {
                 </div>
               )}
 
-              <p className="text-[10px] text-muted-foreground sm:text-xs">
+              <p className="text-xs text-muted-foreground sm:text-xs">
                 ⚠️ Guarde estes códigos em local seguro. Cada código só pode ser usado uma vez e é
                 exibido apenas no momento em que é gerado.
               </p>
@@ -480,7 +480,7 @@ export function MFASettingsPanel() {
 
       <Card className="md:col-span-2">
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="sm: flex items-center gap-2">
             <Smartphone className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             Métodos de Verificação
           </CardTitle>
@@ -500,7 +500,7 @@ export function MFASettingsPanel() {
                   </p>
                 </div>
               </div>
-              <Badge variant="outline" className="shrink-0 text-[10px] sm:text-xs">
+              <Badge variant="outline" className="shrink-0 text-xs sm:text-xs">
                 Recomendado
               </Badge>
             </div>
@@ -515,7 +515,7 @@ export function MFASettingsPanel() {
                   </p>
                 </div>
               </div>
-              <Badge variant="secondary" className="shrink-0 text-[10px] sm:text-xs">
+              <Badge variant="secondary" className="shrink-0 text-xs sm:text-xs">
                 Configurado
               </Badge>
             </div>

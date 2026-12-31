@@ -296,7 +296,7 @@ export default function CustomDomainsTab() {
             conta; links com dominio proprio tem mais confianca e menos chance de cair em spam.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
           {matchFirst(
             [
               [
@@ -333,9 +333,9 @@ export default function CustomDomainsTab() {
                           className={domain ? statusClasses(domain.status) : undefined}
                         >
                           {domain?.verified ? (
-                            <Check className="mr-1 h-3 w-3" />
+                            <Check className="mr-1 h-4 w-4" />
                           ) : (
-                            <XCircle className="mr-1 h-3 w-3" />
+                            <XCircle className="mr-1 h-4 w-4" />
                           )}
                           {domain ? DOMAIN_STATUS_LABELS[domain.status] : ''}
                         </Badge>

@@ -208,13 +208,13 @@ export function RlsCanaryPanel() {
               <div className="flex flex-wrap items-center gap-2">
                 <OverallBadge ok={okCount} failed={failedCount} skipped={skippedCount} />
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-500" /> {okCount} testados
+                  <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {okCount} testados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <MinusCircle className="h-3 w-3 text-amber-500" /> {skippedCount} não executados
+                  <MinusCircle className="h-4 w-4 text-amber-500" /> {skippedCount} não executados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <XCircle className="h-3 w-3 text-destructive" /> {failedCount} falhas
+                  <XCircle className="h-4 w-4 text-destructive" /> {failedCount} falhas
                 </span>
               </div>
               {skippedCount > 0 && (

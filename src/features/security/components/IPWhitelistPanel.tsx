@@ -139,7 +139,7 @@ export default function IPWhitelistPanel() {
             placeholder="Buscar por IP ou descrição..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 

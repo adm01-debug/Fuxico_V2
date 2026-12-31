@@ -114,7 +114,7 @@ const Pricing = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-overlay border-b border-border/50 bg-background/80 backdrop-blur-xl">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -131,7 +131,7 @@ const Pricing = () => {
                 <img
                   src={logoImg}
                   alt="FUXICO"
-                  className="h-10 w-10 rounded-xl object-cover shadow-lg"
+                  className="h-10 w-10 rounded-lg object-cover shadow-lg"
                 />
                 <div>
                   <h1 className="font-display text-2xl font-bold tracking-tight">FUXICO</h1>
@@ -145,7 +145,7 @@ const Pricing = () => {
       </header>
 
       {/* Hero */}
-      <section className="container mx-auto px-4 py-12 text-center sm:px-6 sm:py-20">
+      <section className="container mx-auto px-4 py-12 text-center sm:px-6 sm:py-16">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -154,7 +154,7 @@ const Pricing = () => {
         >
           <motion.div variants={fadeInUp}>
             <Badge variant="secondary" className="mb-4">
-              <Sparkles className="mr-2 h-3.5 w-3.5" />
+              <Sparkles className="mr-2 h-4 w-4" />
               Preços Simples e Transparentes
             </Badge>
           </motion.div>
@@ -174,7 +174,7 @@ const Pricing = () => {
       </section>
 
       {/* Pricing Cards */}
-      <section className="container mx-auto px-4 pb-20 sm:px-6">
+      <section className="container mx-auto px-4 pb-16 sm:px-6">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -185,7 +185,7 @@ const Pricing = () => {
           {plans.map((plan) => (
             <motion.div key={plan.id} variants={fadeInUp}>
               <Card
-                className={`hover-lift relative h-full transition-all duration-300 ${
+                className={`hover-lift relative h-full transition-all duration-200 ${
                   plan.popular
                     ? 'border-primary shadow-glow'
                     : 'border-border/50 hover:border-primary/30'
@@ -194,7 +194,7 @@ const Pricing = () => {
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
                     <Badge className="gradient-primary border-0 text-white shadow-lg">
-                      <Star className="mr-1 h-3 w-3 fill-current" />
+                      <Star className="mr-1 h-4 w-4 fill-current" />
                       Mais Popular
                     </Badge>
                   </div>
@@ -202,11 +202,11 @@ const Pricing = () => {
 
                 <CardHeader className="pb-4 text-center">
                   <div
-                    className={`mx-auto inline-flex rounded-xl bg-gradient-to-br p-3 ${plan.gradient} mb-4`}
+                    className={`mx-auto inline-flex rounded-lg bg-gradient-to-br p-3 ${plan.gradient} mb-4`}
                   >
                     <plan.icon className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="font-display text-2xl">{plan.name}</CardTitle>
+                  <CardTitle className="font-display">{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
                   <div className="mt-4">
                     <span className="font-display text-4xl font-bold">{plan.price}</span>
@@ -262,7 +262,7 @@ const Pricing = () => {
         >
           {trustSignals.map((signal, index) => (
             <motion.div key={index} variants={fadeInUp} className="p-4 text-center">
-              <div className="mb-3 inline-flex rounded-xl bg-muted/50 p-3">
+              <div className="mb-3 inline-flex rounded-lg bg-muted/50 p-3">
                 <signal.icon className="h-6 w-6 text-primary" />
               </div>
               <div className="text-sm font-semibold">{signal.text}</div>
@@ -273,7 +273,7 @@ const Pricing = () => {
       </section>
 
       {/* FAQ Preview */}
-      <section className="container mx-auto px-4 py-12 pb-20 sm:px-6">
+      <section className="container mx-auto px-4 py-12 pb-16 sm:px-6">
         <motion.div
           initial="hidden"
           whileInView="visible"

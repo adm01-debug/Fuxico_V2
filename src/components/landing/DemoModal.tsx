@@ -37,7 +37,7 @@ const demoSteps = [
       'Ao compor seu email no Gmail, o FUXICO automaticamente adiciona um pixel de rastreamento invisível. O destinatário não percebe nada!',
     icon: Mail,
     visual: (
-      <div className="relative rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-cyan-400/10 p-6">
+      <div className="relative rounded-lg border border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-cyan-400/10 p-6">
         <div className="mb-4 flex items-center gap-3">
           <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-lg">
             <Mail className="h-5 w-5 text-white" />
@@ -70,14 +70,14 @@ const demoSteps = [
       'Quando o destinatário abre seu email, o FUXICO registra instantaneamente a abertura com data, hora, localização e dispositivo.',
     icon: Eye,
     visual: (
-      <div className="relative rounded-2xl border border-green-500/20 bg-gradient-to-br from-green-500/10 to-emerald-400/10 p-6">
+      <div className="relative rounded-lg border border-green-500/20 bg-gradient-to-br from-green-500/10 to-emerald-400/10 p-6">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.3, type: 'spring' }}
           className="mb-4 flex items-center justify-center"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-green-500/20">
+          <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-green-500/20">
             <Eye className="h-8 w-8 text-green-500" />
           </div>
         </motion.div>
@@ -109,12 +109,12 @@ const demoSteps = [
       'Você recebe uma notificação em tempo real no seu navegador e/ou aplicativo. Perfeito para saber a hora certa de fazer follow-up!',
     icon: Bell,
     visual: (
-      <div className="relative rounded-2xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-orange-400/10 p-6">
+      <div className="relative rounded-lg border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-orange-400/10 p-6">
         <motion.div
           initial={{ x: 100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.3, type: 'spring' }}
-          className="rounded-xl border border-border bg-card p-4 shadow-lg"
+          className="rounded-lg border border-border bg-card p-4 shadow-lg"
         >
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-green-500/20">
@@ -146,7 +146,7 @@ const demoSteps = [
       'Saiba exatamente quais links o destinatário clicou, quantas vezes e quando. Identifique o interesse real do cliente!',
     icon: MousePointerClick,
     visual: (
-      <div className="relative rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-violet-400/10 p-6">
+      <div className="relative rounded-lg border border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-violet-400/10 p-6">
         <div className="space-y-3">
           {[
             { url: 'proposta.pdf', clicks: 3, icon: FileText },
@@ -180,7 +180,7 @@ const demoSteps = [
       'Visualize todas as métricas em um dashboard intuitivo. Exporte relatórios, configure alertas e integre com seu CRM.',
     icon: BarChart3,
     visual: (
-      <div className="relative rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-6">
+      <div className="relative rounded-lg border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-6">
         <div className="mb-4 grid grid-cols-3 gap-3">
           {[
             { label: 'Enviados', value: '127' },
@@ -245,7 +245,7 @@ export const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
         <DialogHeader>
           <div className="mb-2 flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
-              <Play className="mr-1 h-3 w-3" />
+              <Play className="mr-1 h-4 w-4" />
               Demo Interativo
             </Badge>
             <Badge variant="secondary" className="text-xs">
@@ -281,7 +281,7 @@ export const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
             <button
               key={index}
               onClick={() => setCurrentStep(index)}
-              className={`h-2 w-2 rounded-full transition-all duration-300 ${matchFirst(
+              className={`h-2 w-2 rounded-full transition-all duration-200 ${matchFirst(
                 [
                   [index === currentStep, () => 'w-6 bg-primary'],
                   [index < currentStep, () => 'bg-primary/50'],

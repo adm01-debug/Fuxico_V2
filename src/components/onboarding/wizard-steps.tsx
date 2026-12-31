@@ -61,7 +61,7 @@ export function createWizardSteps(
             <div className="relative">
               <PulseRing show={true} color="primary" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/60 shadow-2xl">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/60 shadow-lg">
                   <Mail className="h-12 w-12 text-primary-foreground" />
                 </div>
               </div>
@@ -138,7 +138,7 @@ export function createWizardSteps(
           ].map((item, index) => (
             <motion.div
               key={item.step}
-              className="flex items-start gap-4 rounded-xl border border-border/50 bg-muted/30 p-4 transition-all hover:border-primary/30"
+              className="flex items-start gap-4 rounded-lg border border-border/50 bg-muted/30 p-4 transition-all hover:border-primary/30"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 + index * 0.1 }}
@@ -146,7 +146,7 @@ export function createWizardSteps(
             >
               <motion.div
                 className={cn(
-                  'flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br font-bold text-white shadow-lg',
+                  'flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br font-bold text-white shadow-lg',
                   item.color
                 )}
                 whileHover={{ scale: 1.1, rotate: 5 }}
@@ -210,7 +210,7 @@ export function createWizardSteps(
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.05 }}
               className={cn(
-                'flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all',
+                'flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-all',
                 pref.checked
                   ? 'border-primary/30 bg-primary/5'
                   : 'border-border/50 bg-muted/30 hover:border-primary/20'
@@ -224,7 +224,7 @@ export function createWizardSteps(
             >
               <div
                 className={cn(
-                  'flex h-10 w-10 items-center justify-center rounded-xl transition-colors',
+                  'flex h-10 w-10 items-center justify-center rounded-lg transition-colors',
                   pref.checked ? 'bg-primary/10' : 'bg-muted'
                 )}
               >
@@ -266,8 +266,8 @@ export function createWizardSteps(
             transition={{ type: 'spring', stiffness: 200 }}
           >
             <div className="relative">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-green-400/20 to-blue-500/20 blur-2xl" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-blue-500 shadow-2xl">
+              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-green-400/20 to-blue-500/20 blur-2xl" />
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-green-400 to-blue-500 shadow-lg">
                 <Globe className="h-12 w-12 text-white" />
               </div>
             </div>
@@ -285,7 +285,7 @@ export function createWizardSteps(
             </p>
           </motion.div>
           <motion.div
-            className="flex items-center justify-center gap-2 rounded-xl border border-green-500/20 bg-green-500/10 p-3 text-green-600"
+            className="flex items-center justify-center gap-2 rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-green-600"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -298,7 +298,7 @@ export function createWizardSteps(
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-all',
+              'flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-all',
               preferences.installExtension
                 ? 'border-primary/30 bg-primary/5'
                 : 'border-border/50 bg-muted/30 hover:border-primary/20'
@@ -342,7 +342,7 @@ export function createWizardSteps(
             <div className="relative">
               <CelebrationBurst trigger={true} />
               <motion.div
-                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-purple-600 shadow-2xl"
+                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-purple-600 shadow-lg"
                 animate={{
                   boxShadow: [
                     '0 0 0 0 rgba(var(--primary), 0.4)',
@@ -409,7 +409,7 @@ export function createWizardSteps(
             ].map((item, index) => (
               <motion.div
                 key={item.label}
-                className={cn('rounded-xl bg-gradient-to-br p-3', item.color)}
+                className={cn('rounded-lg bg-gradient-to-br p-3', item.color)}
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 + index * 0.1 }}

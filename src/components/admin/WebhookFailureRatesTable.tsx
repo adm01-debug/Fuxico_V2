@@ -161,7 +161,7 @@ function WebhookFailureRatesTableBase() {
                           {r.webhook_url ?? r.webhook_id.slice(0, 8)}
                         </p>
                         {r.is_active === false && (
-                          <Badge variant="outline" className="mt-1 text-[10px]">
+                          <Badge variant="outline" className="mt-1 text-xs">
                             inativo
                           </Badge>
                         )}

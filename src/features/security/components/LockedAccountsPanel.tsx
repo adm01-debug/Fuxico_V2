@@ -127,7 +127,7 @@ export function LockedAccountsPanel() {
             placeholder="Buscar por email ou IP..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9"
+            className="pl-8"
           />
         </div>
 
@@ -177,7 +177,7 @@ export function LockedAccountsPanel() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1 text-sm">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-4 w-4" />
                           {getTimeRemaining(lockout.lockout_until ?? '')}
                         </div>
                       </TableCell>

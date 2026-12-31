@@ -87,8 +87,7 @@ function InsightsTabBase() {
     <div role="region" aria-label="InsightsTab" className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Insights IA</h2>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Análise automática do desempenho dos seus e-mails rastreados
             {updatedLabel ? ` · ${updatedLabel}` : ''}
           </p>
@@ -133,7 +132,7 @@ function InsightsTabBase() {
       ) : isError ? (
         <Card className="border-destructive/40">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-destructive" />
               Não foi possível gerar a análise
             </CardTitle>
@@ -193,7 +192,7 @@ function InsightsTabBase() {
                 <Card key={`${insight.title}-${index}`} className={style.card}>
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="flex items-start gap-2 text-base">
+                      <CardTitle className="flex items-start gap-2">
                         <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconClass}`} />
                         <span>{insight.title}</span>
                       </CardTitle>

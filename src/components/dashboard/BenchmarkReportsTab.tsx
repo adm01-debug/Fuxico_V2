@@ -31,6 +31,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface BenchmarkMetric {
   name: string;
@@ -138,7 +139,7 @@ export default function BenchmarkReportsTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
             <Award className="h-6 w-6 text-amber-500" />
           </div>
           <div>
@@ -251,9 +252,9 @@ export default function BenchmarkReportsTab() {
                       )}
                     >
                       {isGood ? (
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="h-4 w-4" />
                       ) : (
-                        <ArrowDownRight className="h-3 w-3" />
+                        <ArrowDownRight className="h-4 w-4" />
                       )}
                       {diff > 0 ? '+' : ''}
                       {diff}%
@@ -300,22 +301,17 @@ export default function BenchmarkReportsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Radar de Performance</CardTitle>
+            <CardTitle>Radar de Performance</CardTitle>
             <CardDescription>Comparação visual com a média do setor</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <RadarChart data={radarData}>
                 <PolarGrid className="stroke-border" />
-                <PolarAngleAxis
-                  dataKey="metric"
-                  tick={{
-                    fontSize: 11,
-                    fill: 'hsl(var(--muted-foreground))',
-                  }}
-                />
+                <PolarAngleAxis dataKey="metric" tick={CHART_TICK} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                 <Radar
+                  {...CHART_MOTION}
                   name="Você"
                   dataKey="you"
                   stroke="hsl(var(--primary))"
@@ -324,6 +320,7 @@ export default function BenchmarkReportsTab() {
                   strokeWidth={2}
                 />
                 <Radar
+                  {...CHART_MOTION}
                   name="Média do Setor"
                   dataKey="industry"
                   stroke="hsl(var(--muted-foreground))"
@@ -332,7 +329,7 @@ export default function BenchmarkReportsTab() {
                   strokeWidth={1}
                   strokeDasharray="4 4"
                 />
-                <Legend />
+                <Legend wrapperStyle={CHART_LEGEND} />
               </RadarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -340,36 +337,32 @@ export default function BenchmarkReportsTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Comparativo por Métrica</CardTitle>
+            <CardTitle>Comparativo por Métrica</CardTitle>
             <CardDescription>Suas métricas vs. mercado</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={barData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis
-                  dataKey="name"
-                  className="fill-muted-foreground text-xs"
-                  tick={{ fontSize: 11 }}
-                />
-                <YAxis className="fill-muted-foreground text-xs" tick={{ fontSize: 11 }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                  }}
-                />
-                <Legend />
-                <Bar dataKey="Você" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                <XAxis dataKey="name" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+                <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+                <Tooltip contentStyle={CHART_TOOLTIP} />
+                <Legend wrapperStyle={CHART_LEGEND} />
                 <Bar
+                  dataKey="Você"
+                  fill="hsl(var(--primary))"
+                  radius={[4, 4, 0, 0]}
+                  {...CHART_MOTION}
+                />
+                <Bar
+                  {...CHART_MOTION}
                   dataKey="Média do Setor"
                   fill="hsl(var(--muted-foreground))"
                   opacity={0.5}
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
+                  {...CHART_MOTION}
                   dataKey="Top Performers"
                   fill="hsl(45, 100%, 50%)"
                   opacity={0.7}

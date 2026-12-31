@@ -333,13 +333,13 @@ function AuditTabBase() {
                         <td className="p-4 font-medium">{user.user_email}</td>
                         <td className="p-4 text-center">
                           <Badge variant="outline" className="gap-1">
-                            <ArrowUpRight className="h-3 w-3" />
+                            <ArrowUpRight className="h-4 w-4" />
                             {user.sent}
                           </Badge>
                         </td>
                         <td className="p-4 text-center">
                           <Badge variant="outline" className="gap-1">
-                            <ArrowDownLeft className="h-3 w-3" />
+                            <ArrowDownLeft className="h-4 w-4" />
                             {user.received}
                           </Badge>
                         </td>

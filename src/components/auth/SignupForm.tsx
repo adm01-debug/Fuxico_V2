@@ -83,7 +83,7 @@ export const SignupForm = ({
     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
       <Button
         type="submit"
-        className="h-11 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
+        className="h-11 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
         disabled={isLoading || !isValid}
       >
         {isLoading ? (

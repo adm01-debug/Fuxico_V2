@@ -158,7 +158,7 @@ export default function PasswordResetRequestsPanel() {
             placeholder="Buscar por email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 
@@ -206,7 +206,7 @@ export default function PasswordResetRequestsPanel() {
                         </div>
                         <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
                           <span className="flex items-center gap-1">
-                            <Clock className="h-3 w-3" />
+                            <Clock className="h-4 w-4" />
                             {formatDistanceToNow(new Date(request.requested_at), {
                               addSuffix: true,
                               locale: ptBR,

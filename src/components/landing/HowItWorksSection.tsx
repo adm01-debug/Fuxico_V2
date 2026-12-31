@@ -65,17 +65,17 @@ export const HowItWorksSection = () => (
       </div>
 
       {steps.map((step, index) => (
-        <motion.div key={index} variants={scaleIn} className="relative z-10 text-center">
+        <motion.div key={index} variants={scaleIn} className="relative z-sticky text-center">
           <motion.div
             className="relative mb-5 inline-block"
             whileHover={{ y: -4, scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 300 }}
           >
-            <div className="gradient-primary flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-glow sm:h-16 sm:w-16 sm:text-2xl">
+            <div className="gradient-primary flex h-14 w-14 items-center justify-center rounded-lg text-xl font-bold text-white shadow-glow sm:h-16 sm:w-16 sm:text-2xl">
               {step.number}
             </div>
             <div className="absolute -bottom-2 -right-2 flex h-7 w-7 items-center justify-center rounded-lg border-2 border-border bg-card shadow-md sm:h-8 sm:w-8">
-              <step.icon className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
+              <step.icon className="h-4 w-4 text-primary sm:h-4 sm:w-4" />
             </div>
           </motion.div>
           <h3 className="mb-1 font-display text-sm font-semibold sm:text-lg">{step.title}</h3>

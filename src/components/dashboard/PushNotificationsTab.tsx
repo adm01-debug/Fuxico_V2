@@ -122,28 +122,26 @@ function NotificationRow({
           <p className={cn('text-sm', unread ? 'font-semibold' : 'font-medium')}>
             {notification.title}
           </p>
-          {unread && <Badge className="shrink-0 text-[10px]">Nova</Badge>}
+          {unread && <Badge className="shrink-0 text-xs">Nova</Badge>}
         </div>
         <p className="text-xs text-muted-foreground">{notification.body}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] text-muted-foreground">
-            {timeAgo(notification.created_at)}
-          </span>
+          <span className="text-xs text-muted-foreground">{timeAgo(notification.created_at)}</span>
           {notification.url && (
             <a
               href={notification.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
             >
-              Abrir <ExternalLink className="h-3 w-3" />
+              Abrir <ExternalLink className="h-4 w-4" />
             </a>
           )}
           {unread && (
             <Button
               variant="ghost"
               size="sm"
-              className="h-6 px-2 text-[11px]"
+              className="h-6 px-2 text-xs"
               disabled={marking}
               onClick={() => onMarkRead(notification.id)}
             >
@@ -268,7 +266,7 @@ export default function PushNotificationsTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
             <BellRing className="h-6 w-6 text-indigo-500" />
           </div>
           <div>
@@ -279,7 +277,7 @@ export default function PushNotificationsTab() {
           </div>
         </div>
         <Badge variant={isActive ? 'default' : 'secondary'} className="gap-1">
-          {isActive ? <CheckCircle2 className="h-3 w-3" /> : <BellOff className="h-3 w-3" />}
+          {isActive ? <CheckCircle2 className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
           {isActive ? 'Ativo' : 'Inativo'}
         </Badge>
       </div>
@@ -306,7 +304,7 @@ export default function PushNotificationsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Smartphone className="h-4 w-4" />
               Configuração do dispositivo
             </CardTitle>
@@ -396,7 +394,7 @@ export default function PushNotificationsTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               Tipos de notificação
             </CardTitle>
@@ -438,7 +436,7 @@ export default function PushNotificationsTab() {
         <Card className="lg:col-span-3">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="flex items-center gap-2">
                 <Bell className="h-4 w-4" />
                 Notificações recebidas
               </CardTitle>
@@ -493,7 +491,7 @@ export default function PushNotificationsTab() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Send className="h-4 w-4" />
               Enviar notificação
             </CardTitle>

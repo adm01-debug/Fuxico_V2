@@ -64,7 +64,7 @@ const IllustrationBox = ({
   animate?: Record<string, number[] | string[] | number>;
 }) => (
   <motion.div
-    className={`h-24 w-24 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center`}
+    className={`h-24 w-24 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center`}
     animate={animate as TargetAndTransition}
     transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
   >
@@ -155,7 +155,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     gradient: 'from-orange-500 to-amber-400',
     illustration: (
       <div className="relative">
-        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-400/20 p-4">
+        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-400/20 p-4">
           {[40, 60, 35, 75, 50].map((height, i) => (
             <motion.div
               key={i}
@@ -303,7 +303,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Globe className="h-12 w-12 text-sky-500" />
         </IllustrationBox>
         <motion.div
-          className="absolute right-1 top-1 h-3 w-3 rounded-full bg-red-500"
+          className="absolute right-1 top-1 h-4 w-4 rounded-full bg-red-500"
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         />
@@ -419,7 +419,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
-              className="h-3 w-3 rounded-full bg-blue-400"
+              className="h-4 w-4 rounded-full bg-blue-400"
               animate={{ x: [0, 10, 0], opacity: [0, 1, 0] }}
               transition={{ duration: 1.5, delay: i * 0.3, repeat: Infinity }}
             />

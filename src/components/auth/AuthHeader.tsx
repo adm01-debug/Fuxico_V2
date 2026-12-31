@@ -20,8 +20,8 @@ export const AuthHeader = () => (
       whileHover={{ scale: 1.05 }}
       transition={{ type: 'spring', stiffness: 400 }}
     >
-      <div className="absolute -inset-2 rounded-3xl bg-gradient-to-r from-primary/50 to-primary/30 opacity-50 blur-xl" />
-      <img src={logoImg} alt="FUXICO" className="relative h-20 w-20 rounded-2xl shadow-2xl" />
+      <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-primary/50 to-primary/30 opacity-50 blur-xl" />
+      <img src={logoImg} alt="FUXICO" className="relative h-20 w-20 rounded-lg shadow-lg" />
     </motion.div>
 
     <motion.h1
@@ -57,7 +57,7 @@ export const AuthHeader = () => (
           transition={{ delay: 0.5 + i * 0.1 }}
           whileHover={{ scale: 1.05, backgroundColor: 'hsl(var(--primary) / 0.15)' }}
         >
-          <feature.icon className="h-3 w-3" />
+          <feature.icon className="h-4 w-4" />
           {feature.text}
         </motion.div>
       ))}

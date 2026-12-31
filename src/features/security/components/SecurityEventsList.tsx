@@ -112,7 +112,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
             <Skeleton className="h-8 w-8 rounded-full" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-3 w-32" />
+              <Skeleton className="w-42 h-4" />
             </div>
             <Skeleton className="h-4 w-24" />
           </div>
@@ -142,7 +142,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
           const metadata = event.metadata as Record<string, string | undefined> | null;
 
           return (
-            <div key={event.id} className="relative flex items-start gap-4 pl-10">
+            <div key={event.id} className="relative flex items-start gap-4 pl-8">
               {/* Timeline dot */}
               <div
                 className={`absolute left-0 rounded-full border-2 bg-background p-2 ${matchFirst(
@@ -166,18 +166,18 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
 
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-4 w-4" />
                     {format(new Date(event.created_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
                   </span>
                   {event.ip_address && (
                     <span className="flex items-center gap-1">
-                      <MapPin className="h-3 w-3" />
+                      <MapPin className="h-4 w-4" />
                       {event.ip_address}
                     </span>
                   )}
                   {metadata?.browser && (
                     <span className="flex items-center gap-1">
-                      <Monitor className="h-3 w-3" />
+                      <Monitor className="h-4 w-4" />
                       {metadata.browser}
                     </span>
                   )}

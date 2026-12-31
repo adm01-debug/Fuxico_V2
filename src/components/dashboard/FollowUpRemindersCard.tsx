@@ -68,7 +68,7 @@ export function FollowUpRemindersCard() {
   return (
     <Card className="m-4 border-primary/30 bg-primary/5" data-testid="follow-up-reminders">
       <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-sm font-semibold">
+        <CardTitle className="flex items-center gap-2 font-semibold">
           <BellRing className="h-4 w-4 text-primary" aria-hidden="true" />
           Lembretes vencidos ({reminders.length})
         </CardTitle>

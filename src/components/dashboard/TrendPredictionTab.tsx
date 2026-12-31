@@ -16,6 +16,7 @@ import {
   CartesianGrid,
   ReferenceLine,
 } from 'recharts';
+import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
   if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
@@ -158,23 +159,17 @@ function TrendPredictionTabBase() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis dataKey="date" className="text-xs" tick={{ fontSize: 10 }} />
-                <YAxis className="text-xs" tick={{ fontSize: 10 }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                  }}
-                />
+                <XAxis dataKey="date" className="text-xs" tick={CHART_TICK} />
+                <YAxis className="text-xs" tick={CHART_TICK} />
+                <Tooltip contentStyle={CHART_TOOLTIP} />
                 <ReferenceLine
                   x={chartData[todayIdx]?.date}
                   stroke="hsl(var(--muted-foreground))"
                   strokeDasharray="5 5"
-                  label={{ value: 'Hoje', fontSize: 10 }}
+                  label={{ value: 'Hoje', ...CHART_TICK }}
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="emails"
                   stroke="hsl(var(--primary))"
@@ -182,6 +177,7 @@ function TrendPredictionTabBase() {
                   name="Emails"
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="opens"
                   stroke="#22c55e"
@@ -189,6 +185,7 @@ function TrendPredictionTabBase() {
                   name="Aberturas"
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="clicks"
                   stroke="#3b82f6"
@@ -218,7 +215,7 @@ function TrendPredictionTabBase() {
             <div className="mb-3 flex items-center gap-2">
               <h4 className="text-sm font-medium">Previsões para os Próximos 7 Dias</h4>
               <TooltipWrapper content="Previsões geradas via regressão linear baseada nos últimos 30 dias de interações.">
-                <Info className="h-3.5 w-3.5 cursor-help text-muted-foreground" />
+                <Info className="h-4 w-4 cursor-help text-muted-foreground" />
               </TooltipWrapper>
             </div>
             <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-7">
@@ -234,7 +231,7 @@ function TrendPredictionTabBase() {
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
                   <p className="text-xs text-green-600">{p.predictedOpens} abr</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>
-                    <Badge variant="outline" className="mt-1 cursor-help text-[10px]">
+                    <Badge variant="outline" className="mt-1 cursor-help text-xs">
                       {p.confidence}%
                     </Badge>
                   </TooltipWrapper>

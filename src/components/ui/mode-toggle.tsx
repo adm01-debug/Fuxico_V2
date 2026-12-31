@@ -177,7 +177,7 @@ export function ModeToggle({
               sizeClasses[size],
               'relative overflow-hidden rounded-full border-2',
               'bg-gradient-to-br from-background to-muted',
-              'transition-all duration-300 hover:border-primary/50'
+              'transition-all duration-200 hover:border-primary/50'
             )}
             aria-label="Alternar tema"
           >
@@ -219,9 +219,9 @@ export function ModeToggle({
               size="icon"
               className={cn(
                 sizeClasses[size],
-                'group relative overflow-hidden rounded-xl border-2',
+                'group relative overflow-hidden rounded-lg border-2',
                 'bg-gradient-to-br from-background via-background to-muted',
-                'transition-all duration-300 hover:border-primary/50'
+                'transition-all duration-200 hover:border-primary/50'
               )}
               aria-label="Alternar tema"
             >
@@ -341,7 +341,7 @@ export function ModeToggle({
   // Variante com grupo de botões
   if (variant === 'button-group') {
     return (
-      <div className={cn('flex items-center gap-1 rounded-xl border bg-muted/50 p-1', className)}>
+      <div className={cn('flex items-center gap-1 rounded-lg border bg-muted/50 p-1', className)}>
         {themeConfig.map(({ value, shortLabel, icon }) => (
           <motion.div key={value} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Button
@@ -361,7 +361,7 @@ export function ModeToggle({
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                 />
               )}
-              <span className="relative z-10 flex items-center gap-1.5">
+              <span className="relative z-sticky flex items-center gap-1.5">
                 {icon}
                 {showLabel && <span className="text-xs">{shortLabel}</span>}
               </span>

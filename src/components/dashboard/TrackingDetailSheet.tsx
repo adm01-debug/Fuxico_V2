@@ -64,7 +64,7 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint?:
     <div className="rounded-lg border border-border/60 bg-muted/30 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-lg font-semibold tabular-nums">{value}</p>
-      {hint ? <p className="text-[11px] text-muted-foreground">{hint}</p> : null}
+      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
@@ -80,13 +80,13 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
         className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-muted"
         aria-hidden="true"
       >
-        <Icon className="h-3.5 w-3.5" />
+        <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium">{isClick ? 'Clique' : 'Abertura'}</span>
           {entry.isSelfOpen ? (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               abertura própria
             </Badge>
           ) : null}
@@ -96,7 +96,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
         </p>
         {place ? (
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="h-3 w-3" aria-hidden="true" />
+            <MapPin className="h-4 w-4" aria-hidden="true" />
             {place}
           </p>
         ) : null}
@@ -107,7 +107,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
             rel="noopener noreferrer"
             className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-xs text-primary underline underline-offset-2"
           >
-            <ExternalLink className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
+            <ExternalLink className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
             <span className="truncate">{entry.linkUrl}</span>
           </a>
         ) : null}
@@ -145,14 +145,14 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         </SheetHeader>
 
         {isLoading ? (
-          <div className="flex flex-1 items-center justify-center gap-2 py-10 text-muted-foreground">
+          <div className="flex flex-1 items-center justify-center gap-2 py-8 text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             <span className="text-sm">Carregando interações...</span>
           </div>
         ) : null}
 
         {isError ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-8 text-center">
             <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
             <p className="text-sm text-muted-foreground">
               Não foi possível carregar o detalhe deste e-mail.
@@ -212,7 +212,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
                     {links.map((link) => (
                       <li
                         key={link.linkId}
-                        className="flex items-center justify-between gap-2 rounded border border-border/60 px-2 py-1.5"
+                        className="flex items-center justify-between gap-2 rounded border border-border/60 px-2 py-2"
                       >
                         <span className="truncate text-xs" title={link.url}>
                           {link.url}

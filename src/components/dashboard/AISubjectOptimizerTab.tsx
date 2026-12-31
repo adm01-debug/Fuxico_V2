@@ -153,7 +153,7 @@ export default function AISubjectOptimizerTab() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 p-2">
+        <div className="rounded-lg bg-gradient-to-br from-violet-500/20 to-purple-500/20 p-2">
           <Brain className="h-6 w-6 text-violet-500" />
         </div>
         <div>
@@ -168,7 +168,7 @@ export default function AISubjectOptimizerTab() {
         {/* Input Form */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Wand2 className="h-4 w-4" />
               Configuração
             </CardTitle>
@@ -283,13 +283,13 @@ export default function AISubjectOptimizerTab() {
                             </p>
                             <div className="flex items-center gap-4 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
-                                <Lightbulb className="h-3 w-3" />
+                                <Lightbulb className="h-4 w-4" />
                                 {suggestion.reason}
                               </span>
                             </div>
                             {suggestion.bestTime && (
                               <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                                <Clock className="h-3 w-3" />
+                                <Clock className="h-4 w-4" />
                                 Melhor horário: {suggestion.bestTime}
                               </div>
                             )}
@@ -346,7 +346,7 @@ export default function AISubjectOptimizerTab() {
           {bestTimes.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex items-center gap-2">
                   <Clock className="h-4 w-4" />
                   Melhores Horários para Envio
                 </CardTitle>

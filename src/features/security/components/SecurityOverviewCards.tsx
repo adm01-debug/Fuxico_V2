@@ -129,16 +129,16 @@ export function SecurityOverviewCards() {
             ) : (
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                  <p className="truncate text-[10px] font-medium text-muted-foreground sm:text-xs lg:text-sm">
+                  <p className="truncate text-xs font-medium text-muted-foreground sm:text-xs lg:text-sm">
                     {card.title}
                   </p>
                   <p className="truncate text-lg font-bold sm:text-xl lg:text-2xl">{card.value}</p>
-                  <p className="line-clamp-2 text-[9px] text-muted-foreground sm:text-[10px] lg:text-xs">
+                  <p className="line-clamp-2 text-xs text-muted-foreground sm:text-xs lg:text-xs">
                     {card.description}
                   </p>
                 </div>
-                <div className={`shrink-0 rounded-lg p-1.5 sm:p-2 ${card.bgColor}`}>
-                  <card.icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-5 lg:w-5 ${card.color}`} />
+                <div className={`shrink-0 rounded-lg p-2 sm:p-2 ${card.bgColor}`}>
+                  <card.icon className={`h-4 w-4 sm:h-4 sm:w-4 lg:h-5 lg:w-5 ${card.color}`} />
                 </div>
               </div>
             )}

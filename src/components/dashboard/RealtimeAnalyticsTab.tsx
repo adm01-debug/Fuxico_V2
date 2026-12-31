@@ -34,6 +34,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface RealtimeEvent {
   id: string;
@@ -207,7 +208,7 @@ export default function RealtimeAnalyticsTab() {
             <Activity className="h-6 w-6 text-primary" />
             {isLive && (
               <motion.span
-                className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-emerald-500"
+                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-500"
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
@@ -223,15 +224,10 @@ export default function RealtimeAnalyticsTab() {
 
         <div className="flex items-center gap-2">
           <Badge variant={connected ? 'default' : 'secondary'} className="gap-1">
-            {connected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
+            {connected ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
             {connected ? 'Conectado' : 'Desconectado'}
           </Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsLive(!isLive)}
-            className="gap-1.5"
-          >
+          <Button variant="outline" size="sm" onClick={() => setIsLive(!isLive)} className="gap-2">
             {isLive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {isLive ? 'Pausar' : 'Ao Vivo'}
           </Button>
@@ -258,9 +254,9 @@ export default function RealtimeAnalyticsTab() {
                     )}
                   >
                     {metric.change > 0 ? (
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRight className="h-4 w-4" />
                     ) : (
-                      <ArrowDownRight className="h-3 w-3" />
+                      <ArrowDownRight className="h-4 w-4" />
                     )}
                     {Math.abs(metric.change)}%
                   </div>
@@ -285,7 +281,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Chart */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             Atividade nas Últimas 24h
             {isLive && (
               <Badge variant="outline" className="gap-1 text-xs">
@@ -313,21 +309,11 @@ export default function RealtimeAnalyticsTab() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-              <XAxis
-                dataKey="time"
-                className="fill-muted-foreground text-xs"
-                tick={{ fontSize: 11 }}
-              />
-              <YAxis className="fill-muted-foreground text-xs" tick={{ fontSize: 11 }} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: 'hsl(var(--card))',
-                  border: '1px solid hsl(var(--border))',
-                  borderRadius: '8px',
-                  fontSize: '12px',
-                }}
-              />
+              <XAxis dataKey="time" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+              <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+              <Tooltip contentStyle={CHART_TOOLTIP} />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="opens"
                 stroke="hsl(var(--primary))"
@@ -336,6 +322,7 @@ export default function RealtimeAnalyticsTab() {
                 name="Aberturas"
               />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="clicks"
                 stroke="hsl(210, 100%, 50%)"
@@ -351,7 +338,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Event Feed */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Feed de Eventos ao Vivo</CardTitle>
+          <CardTitle>Feed de Eventos ao Vivo</CardTitle>
           <CardDescription>{events.length} eventos capturados nesta sessão</CardDescription>
         </CardHeader>
         <CardContent>
@@ -381,7 +368,7 @@ export default function RealtimeAnalyticsTab() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="shrink-0 text-[10px]">
+                          <Badge variant="outline" className="shrink-0 text-xs">
                             {config.label}
                           </Badge>
                           <span className="truncate text-sm font-medium">{event.email}</span>
@@ -394,17 +381,17 @@ export default function RealtimeAnalyticsTab() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         {event.country && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-xs">
                             {event.country}
                           </Badge>
                         )}
                         {event.device && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-xs">
                             {event.device}
                           </Badge>
                         )}
                         <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-4 w-4" />
                           {event.timestamp.toLocaleTimeString('pt-BR', {
                             hour: '2-digit',
                             minute: '2-digit',

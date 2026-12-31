@@ -75,7 +75,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
 
   return (
     <Card>
-      <CardContent className="space-y-4 p-5">
+      <CardContent className="space-y-4 p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h3 className="font-display text-base font-semibold">{poll.question}</h3>
@@ -171,7 +171,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
 
         {canVote && (
           <p className="flex items-center gap-2 break-all font-mono text-xs text-muted-foreground">
-            <Link2 className="h-3 w-3 shrink-0" />
+            <Link2 className="h-4 w-4 shrink-0" />
             {buildPollUrl(poll.id)}
           </p>
         )}

@@ -21,7 +21,11 @@ import { useTrackingMonthlyStats } from '@/hooks/use-tracking-monthly-stats';
 import { useUrlFilters } from '@/hooks/use-url-filters';
 import { TrackingMonthlyChart } from '@/components/dashboard/TrackingMonthlyChart';
 
-export default function TrackingAnalytics() {
+interface TrackingAnalyticsProps {
+  hideTitle?: boolean;
+}
+
+export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyticsProps) {
   const [filters, setFilters] = useUrlFilters({ q: '' });
   const searchTerm = filters.q;
   const navigate = useNavigate();
@@ -75,10 +79,14 @@ export default function TrackingAnalytics() {
           <div className="flex items-center gap-4">
             <BackButton onClick={() => navigate('/dashboard')} />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                Analytics de Tracking
-              </h1>
-              <p className="text-muted-foreground">Monitore aberturas e cliques em tempo real.</p>
+              {!hideTitle && (
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  Analytics de Tracking
+                </h1>
+              )}
+              <p className="text-sm text-muted-foreground">
+                Monitore aberturas e cliques em tempo real.
+              </p>
             </div>
           </div>
         </div>
@@ -86,7 +94,7 @@ export default function TrackingAnalytics() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Enviado</CardTitle>
+              <CardTitle className="font-medium">Total Enviado</CardTitle>
               <Mail className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -95,7 +103,7 @@ export default function TrackingAnalytics() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Taxa de Abertura</CardTitle>
+              <CardTitle className="font-medium">Taxa de Abertura</CardTitle>
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -111,7 +119,7 @@ export default function TrackingAnalytics() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Aberturas</CardTitle>
+              <CardTitle className="font-medium">Total Aberturas</CardTitle>
               <div className="h-4 w-4 rounded-full bg-green-500/20" />
             </CardHeader>
             <CardContent>
@@ -122,7 +130,7 @@ export default function TrackingAnalytics() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Cliques</CardTitle>
+              <CardTitle className="font-medium">Total Cliques</CardTitle>
               <ExternalLink className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -169,7 +177,7 @@ export default function TrackingAnalytics() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex items-center justify-center py-10">
+              <div className="flex items-center justify-center py-8">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
             ) : (

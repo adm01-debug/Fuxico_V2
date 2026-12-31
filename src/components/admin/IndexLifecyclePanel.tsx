@@ -355,7 +355,7 @@ function IndexLifecyclePanelBase() {
                               disabled={preview.isPending || baseline.isPending}
                               onClick={() => preview.mutate(r.index_name)}
                             >
-                              <Search className="mr-1 h-3 w-3" />
+                              <Search className="mr-1 h-4 w-4" />
                               Analisar
                             </Button>
                             <Button
@@ -364,7 +364,7 @@ function IndexLifecyclePanelBase() {
                               disabled={baseline.isPending || !canAct}
                               onClick={() => baseline.mutate(r.index_name)}
                             >
-                              <BarChart3 className="mr-1 h-3 w-3" />
+                              <BarChart3 className="mr-1 h-4 w-4" />
                               Baseline
                             </Button>
                           </div>
@@ -491,7 +491,7 @@ function IndexLifecyclePanelBase() {
       {lastAction && (
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-primary" /> Resultado da última ação
             </CardTitle>
             <CardDescription>

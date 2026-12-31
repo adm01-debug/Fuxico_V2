@@ -37,16 +37,16 @@ const StepIndicator = ({
         key={step.id}
         onClick={() => index <= currentStep && onStepClick(index)}
         className={cn(
-          'relative rounded-full transition-all duration-300',
+          'relative rounded-full transition-all duration-200',
           matchFirst(
             [
               [index === currentStep, () => 'h-3 w-10 bg-primary'],
               [
                 index < currentStep,
-                () => 'h-3 w-3 cursor-pointer bg-primary/60 hover:bg-primary/80',
+                () => 'h-4 w-4 cursor-pointer bg-primary/60 hover:bg-primary/80',
               ],
             ],
-            () => 'h-3 w-3 bg-muted-foreground/20'
+            () => 'h-4 w-4 bg-muted-foreground/20'
           )
         )}
         whileHover={index < currentStep ? { scale: 1.2 } : {}}
@@ -128,7 +128,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
   };
 
   const wizardContent = (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-toast flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
       {showCelebration && <Confetti trigger={showCelebration} duration={1500} />}
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -137,7 +137,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className="w-full max-w-lg"
       >
-        <Card className="overflow-hidden border-primary/20 shadow-2xl">
+        <Card className="overflow-hidden border-primary/20 shadow-lg">
           <div
             className="h-1 bg-gradient-to-r from-primary via-purple-500 to-primary"
             style={{ width: `${progress}%` }}
@@ -145,7 +145,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
           <CardHeader className="pb-2 text-center">
             <div className="mb-4 flex items-center justify-between">
               <Badge variant="secondary" className="gap-1 text-xs">
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-4 w-4" />
                 Passo {currentStep + 1} de {steps.length}
               </Badge>
               <Button
@@ -165,7 +165,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             >
-              <div className={cn('rounded-2xl bg-gradient-to-br p-4', currentStepData.color)}>
+              <div className={cn('rounded-lg bg-gradient-to-br p-4', currentStepData.color)}>
                 {currentStepData.icon}
               </div>
             </motion.div>
@@ -174,7 +174,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <CardTitle className="text-xl">{currentStepData.title}</CardTitle>
+              <CardTitle>{currentStepData.title}</CardTitle>
               <CardDescription className="mt-1">{currentStepData.description}</CardDescription>
             </motion.div>
           </CardHeader>

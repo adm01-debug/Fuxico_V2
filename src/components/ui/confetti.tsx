@@ -63,11 +63,11 @@ export const Confetti = ({
   return (
     <AnimatePresence>
       {isActive && (
-        <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
+        <div className="pointer-events-none fixed inset-0 z-toast overflow-hidden">
           {pieces.map((piece) => (
             <motion.div
               key={piece.id}
-              className="absolute h-3 w-3"
+              className="absolute h-4 w-4"
               style={{
                 left: `${piece.x}%`,
                 top: -20,

@@ -13,6 +13,7 @@ import {
 import { useSequenceStats } from '@/features/sequences/hooks/useSequenceStats';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
   const { data: stats, isLoading } = useSequenceStats(30);
@@ -39,7 +40,7 @@ export function SequenceStatsChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">
+        <CardTitle className="font-medium">
           Evolução de Inscrições e Respostas (últimos 30 dias)
         </CardTitle>
       </CardHeader>
@@ -60,13 +61,13 @@ export function SequenceStatsChart() {
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="displayDate"
-                tick={{ fontSize: 12 }}
+                tick={CHART_TICK}
                 tickLine={false}
                 axisLine={false}
                 className="text-muted-foreground"
               />
               <YAxis
-                tick={{ fontSize: 12 }}
+                tick={CHART_TICK}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}
@@ -83,6 +84,7 @@ export function SequenceStatsChart() {
               />
               <Legend />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="enrollments"
                 name="Inscrições"
@@ -92,6 +94,7 @@ export function SequenceStatsChart() {
                 strokeWidth={2}
               />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="replies"
                 name="Respostas"

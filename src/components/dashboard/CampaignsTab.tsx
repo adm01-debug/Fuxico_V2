@@ -122,8 +122,7 @@ function CampaignsTabBase() {
             <FolderOpen className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold">Campanhas</h2>
-            <p className="text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Organize e compare performance de suas campanhas
             </p>
           </div>
@@ -277,11 +276,11 @@ function CampaignsTabBase() {
                       <Badge variant={campaign.status === 'active' ? 'default' : 'secondary'}>
                         {campaign.status === 'active' ? (
                           <>
-                            <CheckCircle className="mr-1 h-3 w-3" /> Ativa
+                            <CheckCircle className="mr-1 h-4 w-4" /> Ativa
                           </>
                         ) : (
                           <>
-                            <Archive className="mr-1 h-3 w-3" /> Arquivada
+                            <Archive className="mr-1 h-4 w-4" /> Arquivada
                           </>
                         )}
                       </Badge>

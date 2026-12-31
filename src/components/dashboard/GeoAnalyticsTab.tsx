@@ -36,6 +36,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
+import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -121,7 +122,7 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
           <TableRow key={`${country.country}-${city.city}-${idx}`} className="bg-muted/30">
             <TableCell className="pl-12">
               <div className="flex items-center gap-2">
-                <MapPin className="h-3 w-3 text-muted-foreground" />
+                <MapPin className="h-4 w-4 text-muted-foreground" />
                 <span className="text-sm">{city.city}</span>
               </div>
             </TableCell>
@@ -199,7 +200,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Países</p>
-                <p className="text-3xl font-bold">{geoStats.length}</p>
+                <p className="text-2xl font-bold tabular-nums">{geoStats.length}</p>
               </div>
               <div className="rounded-lg bg-primary/10 p-3">
                 <Globe className="h-6 w-6 text-primary" />
@@ -213,7 +214,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Aberturas</p>
-                <p className="text-3xl font-bold">{totalOpens}</p>
+                <p className="text-2xl font-bold tabular-nums">{totalOpens}</p>
               </div>
               <div className="rounded-lg bg-accent/10 p-3">
                 <Eye className="h-6 w-6 text-accent" />
@@ -227,7 +228,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Cliques</p>
-                <p className="text-3xl font-bold">{totalClicks}</p>
+                <p className="text-2xl font-bold tabular-nums">{totalClicks}</p>
               </div>
               <div className="rounded-lg bg-success/10 p-3">
                 <MousePointerClick className="h-6 w-6 text-success" />
@@ -260,7 +261,7 @@ function GeoAnalyticsTabBase() {
                   <BarChart data={barData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis type="number" />
-                    <YAxis type="category" dataKey="country" width={100} tick={{ fontSize: 12 }} />
+                    <YAxis type="category" dataKey="country" width={100} tick={CHART_TICK} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',
@@ -270,12 +271,14 @@ function GeoAnalyticsTabBase() {
                     />
                     <Legend />
                     <Bar
+                      {...CHART_MOTION}
                       dataKey="opens"
                       name="Aberturas"
                       fill="hsl(var(--primary))"
                       radius={[0, 4, 4, 0]}
                     />
                     <Bar
+                      {...CHART_MOTION}
                       dataKey="clicks"
                       name="Cliques"
                       fill="hsl(var(--chart-3))"
@@ -298,6 +301,7 @@ function GeoAnalyticsTabBase() {
                 <ResponsiveContainer width="100%" height={280}>
                   <PieChart>
                     <Pie
+                      {...CHART_MOTION}
                       data={pieData}
                       cx="50%"
                       cy="50%"

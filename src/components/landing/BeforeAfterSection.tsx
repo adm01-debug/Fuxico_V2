@@ -31,7 +31,7 @@ export const BeforeAfterSection = () => {
         variants={fadeInUp}
       >
         <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5">
-          <Sparkles className="mr-1 h-3 w-3 text-primary" />
+          <Sparkles className="mr-1 h-4 w-4 text-primary" />
           Transformação
         </Badge>
         <h2 className="mb-4 font-display text-2xl font-bold tracking-tight sm:text-4xl md:text-5xl">
@@ -53,7 +53,7 @@ export const BeforeAfterSection = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-destructive/5 to-transparent" />
             <CardContent className="relative p-6 sm:p-8">
               <div className="mb-6 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10">
                   <EyeOff className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
@@ -104,7 +104,7 @@ export const BeforeAfterSection = () => {
             </div>
             <CardContent className="relative p-6 sm:p-8">
               <div className="mb-6 flex items-center gap-3">
-                <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-xl shadow-lg">
+                <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-lg shadow-lg">
                   <Eye className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -124,7 +124,7 @@ export const BeforeAfterSection = () => {
                     className="flex items-center gap-3 rounded-lg border border-primary/15 bg-primary/5 p-3"
                   >
                     <div className="gradient-primary flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg">
-                      <item.icon className="h-3.5 w-3.5 text-white" />
+                      <item.icon className="h-4 w-4 text-white" />
                     </div>
                     <span className="text-sm font-medium">{item.text}</span>
                   </motion.div>

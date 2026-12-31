@@ -28,7 +28,7 @@ export function SecurityDashboard() {
           </p>
         </div>
         <Badge variant="outline" className="flex w-fit shrink-0 items-center gap-1">
-          <Shield className="h-3 w-3" />
+          <Shield className="h-4 w-4" />
           <span className="text-xs sm:text-sm">Proteção Ativa</span>
         </Badge>
       </div>
@@ -41,42 +41,42 @@ export function SecurityDashboard() {
           <TabsList className="inline-flex h-auto w-max min-w-full p-1 sm:grid sm:w-full sm:grid-cols-6">
             <TabsTrigger
               value="overview"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <Shield className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">Visão Geral</span>
             </TabsTrigger>
             <TabsTrigger
               value="sessions"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <Monitor className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">Sessões</span>
             </TabsTrigger>
             <TabsTrigger
               value="mfa"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <Key className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">MFA</span>
             </TabsTrigger>
             <TabsTrigger
               value="ip"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <Globe className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">IPs</span>
             </TabsTrigger>
             <TabsTrigger
               value="geo"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <Globe2 className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">Geo</span>
             </TabsTrigger>
             <TabsTrigger
               value="alerts"
-              className="flex min-h-[44px] items-center gap-1.5 whitespace-nowrap px-3 py-2 sm:gap-2"
+              className="flex min-h-[44px] items-center gap-2 whitespace-nowrap px-3 py-2 sm:gap-2"
             >
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span className="text-xs sm:text-sm">Alertas</span>
@@ -88,7 +88,7 @@ export function SecurityDashboard() {
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2">
                   <Monitor className="h-5 w-5" />
                   Sessões Recentes
                 </CardTitle>
@@ -101,7 +101,7 @@ export function SecurityDashboard() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2">
                   <AlertTriangle className="h-5 w-5" />
                   Alertas Recentes
                 </CardTitle>
@@ -115,7 +115,7 @@ export function SecurityDashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5" />
                 Eventos de Segurança
               </CardTitle>

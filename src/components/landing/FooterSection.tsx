@@ -16,11 +16,11 @@ export const FooterSection = ({ onNavigatePricing, onOpenDemo }: FooterSectionPr
             <img
               src={logoImg}
               alt="FUXICO"
-              className="h-10 w-10 rounded-xl object-cover shadow-lg"
+              className="h-10 w-10 rounded-lg object-cover shadow-lg"
             />
             <div>
               <span className="font-display text-lg font-bold">FUXICO</span>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
                 Email Tracking Profissional
               </p>
             </div>
@@ -57,7 +57,7 @@ export const FooterSection = ({ onNavigatePricing, onOpenDemo }: FooterSectionPr
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 transition-colors hover:text-primary"
               >
-                Extensão Chrome <ExternalLink className="h-3 w-3" />
+                Extensão Chrome <ExternalLink className="h-4 w-4" />
               </a>
             </li>
           </ul>

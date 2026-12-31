@@ -18,6 +18,7 @@ import {
   Legend,
 } from 'recharts';
 import { Trophy, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface ABTest {
   id: string;
@@ -113,16 +114,16 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={stats.significant ? 'default' : 'secondary'} className="gap-1">
             {stats.significant ? (
-              <CheckCircle2 className="h-3 w-3" />
+              <CheckCircle2 className="h-4 w-4" />
             ) : (
-              <AlertTriangle className="h-3 w-3" />
+              <AlertTriangle className="h-4 w-4" />
             )}
             Z = {stats.z.toFixed(2)} ·{' '}
             {stats.significant ? 'Significativo (95%)' : 'Sem significância'}
           </Badge>
           {test.winner && (
             <Badge className="bg-yellow-500/20 text-yellow-600">
-              <Trophy className="mr-1 h-3 w-3" /> Vencedor: {test.winner}
+              <Trophy className="mr-1 h-4 w-4" /> Vencedor: {test.winner}
             </Badge>
           )}
           {test.winner_promoted_at && (
@@ -146,8 +147,15 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                 formatter={(v) => `${Number(v).toFixed(2)}%`}
               />
               <Legend />
-              <Bar dataKey="A" fill="hsl(var(--primary))" name="Variante A" radius={[4, 4, 0, 0]} />
               <Bar
+                dataKey="A"
+                fill="hsl(var(--primary))"
+                name="Variante A"
+                radius={[4, 4, 0, 0]}
+                {...CHART_MOTION}
+              />
+              <Bar
+                {...CHART_MOTION}
                 dataKey="B"
                 fill="hsl(var(--chart-2, 217 91% 60%))"
                 name="Variante B"

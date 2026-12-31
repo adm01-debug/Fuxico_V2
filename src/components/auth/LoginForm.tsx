@@ -120,7 +120,7 @@ export const LoginForm = ({
           exit={{ opacity: 0, height: 0 }}
           className="flex items-center gap-2 rounded-lg border border-warning/20 bg-warning/10 p-2 text-xs text-warning"
         >
-          <AlertTriangle className="h-3 w-3 flex-shrink-0" />
+          <AlertTriangle className="h-4 w-4 flex-shrink-0" />
           <span>{5 - failedAttempts} tentativa(s) restante(s) antes do bloqueio</span>
         </motion.div>
       )}
@@ -129,7 +129,7 @@ export const LoginForm = ({
     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
       <Button
         type="submit"
-        className="h-11 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
+        className="h-11 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
         disabled={isLoading || isLockedOut}
       >
         {matchFirst(

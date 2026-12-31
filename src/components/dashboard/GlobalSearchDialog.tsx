@@ -531,7 +531,7 @@ function GlobalSearchDialogBase({
               >
                 <item.icon className="h-4 w-4 text-muted-foreground" />
                 <span>{item.label}</span>
-                <ArrowRight className="ml-auto h-3 w-3 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100" />
+                <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100" />
               </CommandItem>
             ))}
           </CommandGroup>
@@ -542,7 +542,7 @@ function GlobalSearchDialogBase({
             role="status"
             className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground"
           >
-            <Search className="h-3.5 w-3.5 animate-pulse" />
+            <Search className="h-4 w-4 animate-pulse" />
             Buscando nos seus dados...
           </div>
         )}
@@ -584,11 +584,11 @@ function GlobalSearchDialogBase({
       {/* Footer with hint */}
       <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-muted-foreground">
         <span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">↵</kbd> selecionar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-xs">↵</kbd> selecionar
           <span className="mx-2">•</span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">↑↓</kbd> navegar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-xs">↑↓</kbd> navegar
           <span className="mx-2">•</span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">esc</kbd> fechar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-xs">esc</kbd> fechar
         </span>
       </div>
     </CommandDialog>

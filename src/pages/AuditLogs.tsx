@@ -28,7 +28,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
 
-export default function AuditLogs() {
+interface AuditLogsProps {
+  hideTitle?: boolean;
+}
+
+export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -61,25 +65,25 @@ export default function AuditLogs() {
       case 'critical':
         return (
           <Badge variant="destructive" className="gap-1">
-            <AlertCircle className="h-3 w-3" /> Erro
+            <AlertCircle className="h-4 w-4" /> Erro
           </Badge>
         );
       case 'warning':
         return (
           <Badge variant="outline" className="gap-1 border-yellow-600 text-yellow-600">
-            <AlertCircle className="h-3 w-3" /> Aviso
+            <AlertCircle className="h-4 w-4" /> Aviso
           </Badge>
         );
       case 'info':
         return (
           <Badge variant="secondary" className="gap-1">
-            <Info className="h-3 w-3" /> Info
+            <Info className="h-4 w-4" /> Info
           </Badge>
         );
       case 'success':
         return (
           <Badge variant="outline" className="gap-1 border-green-600 text-green-600">
-            <CheckCircle2 className="h-3 w-3" /> Sucesso
+            <CheckCircle2 className="h-4 w-4" /> Sucesso
           </Badge>
         );
       default:
@@ -101,10 +105,12 @@ export default function AuditLogs() {
   return (
     <div className="container mx-auto space-y-6">
       <div className="flex flex-col gap-2">
-        <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
-          <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
-        </h1>
-        <p className="text-muted-foreground">
+        {!hideTitle && (
+          <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+            <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
+          </h1>
+        )}
+        <p className="text-sm text-muted-foreground">
           Acompanhe tentativas de autenticação, erros de sistema e eventos de segurança.
         </p>
       </div>
@@ -162,7 +168,7 @@ export default function AuditLogs() {
                 [
                   [
                     isLoading,
-                    () => <div className="flex justify-center py-10">Carregando auditoria...</div>,
+                    () => <div className="flex justify-center py-8">Carregando auditoria...</div>,
                   ],
                   [
                     filteredLogs && filteredLogs.length > 0,

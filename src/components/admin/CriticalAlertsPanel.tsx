@@ -136,7 +136,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     <>
       {parts.map((part, i) =>
         valid.some((t) => part.toLowerCase() === t.toLowerCase()) ? (
-          <mark key={`${part}-${i}`} className="rounded-sm bg-amber-500/30 px-0.5 text-foreground">
+          <mark key={`${part}-${i}`} className="rounded bg-amber-500/30 px-0.5 text-foreground">
             {part}
           </mark>
         ) : (
@@ -308,7 +308,7 @@ export function CriticalAlertsPanel() {
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           <div>
             <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
-              <Filter className="h-3 w-3" /> Janela (h)
+              <Filter className="h-4 w-4" /> Janela (h)
             </label>
             <Input
               type="number"
@@ -379,7 +379,7 @@ export function CriticalAlertsPanel() {
         {/* Busca textual avançada */}
         <div>
           <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
-            <Search className="h-3 w-3" /> Busca avançada (metadata, descrição, erro)
+            <Search className="h-4 w-4" /> Busca avançada (metadata, descrição, erro)
           </label>
           <div className="flex gap-2">
             <Input
@@ -393,7 +393,7 @@ export function CriticalAlertsPanel() {
               </Button>
             )}
           </div>
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             Suporta termos livres, "frases exatas", <code>campo:valor</code> (id, event_type,
             severity, description, dispatch_status, error_message, metadata, channels) e exclusão
             com <code>-termo</code>. Executada no servidor (índices GIN/trigram), varrendo todos os
@@ -518,7 +518,7 @@ export function CriticalAlertsPanel() {
                               <Highlight text={a.description} terms={highlightTerms} />
                             </div>
                             {snippet && (
-                              <div className="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                              <div className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                 <Highlight text={snippet} terms={highlightTerms} />
                               </div>
                             )}
@@ -533,7 +533,7 @@ export function CriticalAlertsPanel() {
                           </TableCell>
                           <TableCell className="text-right">{a.admin_count}</TableCell>
                           <TableCell className="text-right">
-                            <Search className="h-3.5 w-3.5 text-muted-foreground" />
+                            <Search className="h-4 w-4 text-muted-foreground" />
                           </TableCell>
                         </TableRow>
                       );
