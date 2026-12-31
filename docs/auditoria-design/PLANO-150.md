@@ -1211,7 +1211,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768 na aba: 1 só h1 no documento, 1ª linha com topo <= 360 px e >= 8 linhas de 44 px; em 1920 a tabela vai até a mesma margem direita da aba Usuários; em /audit o título tem pelo menos 16 px acima.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E082 — Usar o mesmo cabeçalho e a mesma largura nas 6 páginas avulsas
 
