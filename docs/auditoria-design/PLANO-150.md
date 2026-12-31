@@ -578,7 +578,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em cada uma das 36 abas, `document.querySelectorAll("h1").length` = 1 e nenhum `h2` repete o texto do H1
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E038 — Limitar os números de destaque a 24 px nas grades de KPI
 

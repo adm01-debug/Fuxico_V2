@@ -27,7 +27,6 @@ import {
   ThermometerSun,
   Snowflake,
   Search,
-  TrendingUp,
   Mail,
   MousePointerClick,
   Eye,
@@ -154,11 +153,9 @@ export default function LeadScoringTab() {
         className="flex flex-col justify-between gap-4 sm:flex-row"
       >
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <TrendingUp className="h-6 w-6 text-primary" />
-            Lead Scoring
-          </h2>
-          <p className="text-muted-foreground">Pontuação de contatos baseada em engajamento</p>
+          <p className="text-sm text-muted-foreground">
+            Pontuação de contatos baseada em engajamento
+          </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => refetch()}>

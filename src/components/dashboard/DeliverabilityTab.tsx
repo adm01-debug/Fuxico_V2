@@ -102,8 +102,7 @@ function DeliverabilityTabBase() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Monitoramento de Deliverability</h2>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Acompanhe a reputação dos seus domínios e taxa de entrega
           </p>
         </div>

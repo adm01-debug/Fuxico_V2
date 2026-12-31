@@ -325,9 +325,7 @@ export default function DashboardLayout() {
               {activeTab !== 'home' && <BackButton onClick={handleBack} />}
 
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-base font-semibold sm:text-lg lg:text-xl">
-                  {TAB_LABELS[activeTab]}
-                </h1>
+                <h1 className="truncate text-xl font-bold md:text-2xl">{TAB_LABELS[activeTab]}</h1>
               </div>
 
               <div className="flex items-center gap-1 sm:gap-2">
@@ -434,6 +432,8 @@ export default function DashboardLayout() {
                       onCreateTracking={handleCreateTracking}
                       onOpenShortcuts={() => setShortcutsOpen(true)}
                     />
+                  ) : activeTab === 'audit' || activeTab === 'tracking_history' ? (
+                    <ActiveComponent hideTitle />
                   ) : (
                     <ActiveComponent />
                   )}

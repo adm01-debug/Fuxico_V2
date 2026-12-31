@@ -21,7 +21,11 @@ import { useTrackingMonthlyStats } from '@/hooks/use-tracking-monthly-stats';
 import { useUrlFilters } from '@/hooks/use-url-filters';
 import { TrackingMonthlyChart } from '@/components/dashboard/TrackingMonthlyChart';
 
-export default function TrackingAnalytics() {
+interface TrackingAnalyticsProps {
+  hideTitle?: boolean;
+}
+
+export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyticsProps) {
   const [filters, setFilters] = useUrlFilters({ q: '' });
   const searchTerm = filters.q;
   const navigate = useNavigate();
@@ -75,10 +79,14 @@ export default function TrackingAnalytics() {
           <div className="flex items-center gap-4">
             <BackButton onClick={() => navigate('/dashboard')} />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                Analytics de Tracking
-              </h1>
-              <p className="text-muted-foreground">Monitore aberturas e cliques em tempo real.</p>
+              {!hideTitle && (
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  Analytics de Tracking
+                </h1>
+              )}
+              <p className="text-sm text-muted-foreground">
+                Monitore aberturas e cliques em tempo real.
+              </p>
             </div>
           </div>
         </div>

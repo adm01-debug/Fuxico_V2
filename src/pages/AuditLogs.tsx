@@ -28,7 +28,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
 
-export default function AuditLogs() {
+interface AuditLogsProps {
+  hideTitle?: boolean;
+}
+
+export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -101,10 +105,12 @@ export default function AuditLogs() {
   return (
     <div className="container mx-auto space-y-6">
       <div className="flex flex-col gap-2">
-        <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
-          <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
-        </h1>
-        <p className="text-muted-foreground">
+        {!hideTitle && (
+          <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+            <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
+          </h1>
+        )}
+        <p className="text-sm text-muted-foreground">
           Acompanhe tentativas de autenticação, erros de sistema e eventos de segurança.
         </p>
       </div>

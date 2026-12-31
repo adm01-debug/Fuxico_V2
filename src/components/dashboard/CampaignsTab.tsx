@@ -122,8 +122,7 @@ function CampaignsTabBase() {
             <FolderOpen className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold">Campanhas</h2>
-            <p className="text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Organize e compare performance de suas campanhas
             </p>
           </div>

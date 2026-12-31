@@ -287,11 +287,7 @@ function EmailSchedulingTabBase() {
         className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
       >
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <Clock className="h-6 w-6" />
-            Emails Agendados
-          </h2>
-          <p className="mt-1 text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Agende emails para serem enviados em datas futuras
           </p>
         </div>
