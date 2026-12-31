@@ -100,8 +100,8 @@ estiver ativa. Não bloqueia nenhuma entrega.
 
 - **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
 - **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
-- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`).
-- Total **92** itens: **A** 35 · **E** 38 · **C** 9 · **D** 6 · **B** 4 - soma 92. **0 sem veredito**.
+- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`); F4 **12** (`5 A · 5 B · 2 C · 0 D · 0 E`).
+- Total **104** itens: **A** 40 · **E** 38 · **C** 11 · **D** 6 · **B** 9 - soma 104. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
 
@@ -198,3 +198,31 @@ Sao **exatamente 5**, e todos os 5 sao Bitrix24:
 | G055 | `supabase/functions/migrate-helper/index.ts` | helper de migracao de dados do Bitrix24 | **E** | idem; nunca rodou com dado real |
 
 **Nenhum** arquivo nao-Bitrix foi apagado e deixado fora da main. Zero trabalho de agente perdido nesta fonte.
+
+## F4 - Codigo morto e ponta solta no front (medida em `src/` e `supabase/functions/`)
+
+Medicao: `grep -rnE 'TODO|FIXME|HACK|XXX' src/` -> **3 hits, todos falso positivo** (mascara de MFA `XXXX-XXXX` em
+`src/features/security/`). `\.skip(`, `.only(`, `xit(` nos testes -> **0**. TODO em `supabase/functions/` -> **0**.
+
+Rotas declaradas em `src/App.tsx:86-169`: **10 publicas + 10 privadas + fallback `*` -> `NotFound`**. Nenhuma rota
+declarada e nunca usada.
+
+Botoes sem acao: nenhum contador automatico foi confiavel (as tentativas deram 43, ~39, 58 e todas listas sujas).
+A inspecao manual dos 58 suspeitos achou **3 botoes mortos reais**, todos corrigidos no commit `571a6e4d`. Os outros
+**55 sao falso positivo** (tem `asChild`, `{objeto.onClick}`, `mutation.mutate()`, mock em `motion.div`, ou o
+`onClick` esta na linha anterior).
+
+| # | origem | o que faz | veredito | evidencia | destino |
+|---|---|---|---|---|---|
+| G093 | `src/features/security/components/SecurityAlertsList.tsx` | botao "Ver todos" sem handler | **A** | era morto; ganhou `onViewAll` em `571a6e4d`, ligado em `DashboardHome.tsx:384-387` | na main junto com a #193 |
+| G094 | `src/features/security/components/ActiveSessionsList.tsx` | botao "Ver todos" sem handler | **A** | idem, `onViewAll` em `571a6e4d` | idem |
+| G095 | `src/components/dashboard/QuickActions.tsx` | card "Atalhos de teclado" sem `onClick` e sem nome acessivel | **A** | ganhou `onOpenShortcuts` + `aria-label` em `571a6e4d`; wiring em `DashboardLayout.tsx:422-426` e dialogo em `:448` | idem |
+| G096 | `src/components/ui/` (11 arquivos) | componentes shadcn sem nenhum uso | **B** | `aspect-ratio`, `carousel`, `context-menu`, `drawer`, `hover-card`, `menubar`, `navigation-menu`, `resizable`, `stepper`, `toggle-group` e `virtual-table` importados em lugar nenhum. Nao e funcionalidade: sao pecas de biblioteca, e o `ui/` inteiro e gerado | fica no repo |
+| G097 | `src/components/NavigationHeader.tsx` | cabecalho alternativo nunca montado | **B** | `DashboardLayout.tsx` faz o papel dele (l.336-352 tem a busca mobile viva) | fica no repo |
+| G098 | `src/hooks/use-global-keyboard-shortcuts.ts` + `src/components/ui/keyboard-shortcuts.ts` | atalhos globais declarados e nao instalados | **B** | a tela de atalhos existe e abre pelo G095; o hook nao esta instalado. Nao ha funcionalidade prometida ao usuario aqui | fica no repo |
+| G099 | `KeyboardShortcutsPanel` em `tooltip-wrapper.tsx:110-145` e `getKeyboardShortcutsHelp()` em `use-keyboard-navigation.ts:65` | painel e ajuda de atalhos nunca renderizados | **B** | `KeyboardShortcutsDialog` (`DashboardLayout.tsx:448`) entrega o mesmo conteudo ao usuario | idem |
+| G100 | `src/components/dashboard/ExportDialog.tsx:111-116` | botao "Exportar Dados" que gera CSV | **C** | viola a regra do dono "NENHUMA informacao sai do sistema" (l.7829): o botao e o codigo de geracao tem de ser tirados. Fica fora da #193 | tarefa propria |
+| G101 | `src/components/dashboard/ReportsTab.tsx:131-137` | segundo "Exportar Dados" | **C** | idem G100 | mesma tarefa |
+| G102 | `src/App.tsx:86-169` | as 20 rotas | **A** | todas apontam para componente montado; fallback cobre rota desconhecida | nada a fazer |
+| G103 | `src/**` TODO/FIXME/HACK/XXX | 3 ocorrencias | **B** | falso positivo: mascara de MFA `XXXX-XXXX` | nada a fazer |
+| G104 | `supabase/functions/**` TODO | 0 ocorrencias | **A** | nada pendente marcado no back end | nada a fazer |
