@@ -304,10 +304,7 @@ export default function DashboardHome({
       </motion.div>
 
       {/* Metrics */}
-      <section
-        className="grid grid-cols-2 gap-4 lg:grid-cols-4"
-        data-tour="stats-cards"
-      >
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-tour="stats-cards">
         <MetricCard
           title="Total de Emails"
           value={metrics.totalEmails.toLocaleString('pt-BR')}

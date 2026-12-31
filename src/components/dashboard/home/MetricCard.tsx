@@ -136,7 +136,7 @@ export function MetricCard({
         <div className="mt-2 flex flex-wrap items-baseline gap-2">
           <AnimatedNumber
             value={value}
-            className="min-w-0 text-xl font-bold tracking-tight tabular-nums md:text-2xl"
+            className="min-w-0 text-xl font-bold tabular-nums tracking-tight md:text-2xl"
           />
           {change !== undefined && (
             <span
