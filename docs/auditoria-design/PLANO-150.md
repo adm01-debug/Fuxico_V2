@@ -1253,7 +1253,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Digitar parte de um e-mail filtra a lista; nenhum elemento vermelho na lista em repouso; ≥ 8 linhas em 1366×768.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E085 — Dividir Observabilidade em abas por assunto
 

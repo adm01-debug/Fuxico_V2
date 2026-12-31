@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useUsersWithRoles } from '@/features/security/hooks/use-user-roles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -130,9 +131,16 @@ export default function Roles() {
     },
   });
 
-  const filteredRoles = (userRoles as UserRole[] | undefined)?.filter((role: UserRole) =>
-    role.user_id.toLowerCase().includes(search.toLowerCase())
+  const { data: usersWithRoles } = useUsersWithRoles();
+  const emailByUserId = new Map<string, string>(
+    (usersWithRoles ?? []).map((u) => [u.user_id, u.email])
   );
+  const query = search.trim().toLowerCase();
+  const filteredRoles = (userRoles as UserRole[] | undefined)?.filter((role: UserRole) => {
+    if (!query) return true;
+    const email = emailByUserId.get(role.user_id)?.toLowerCase() ?? '';
+    return email.includes(query) || role.user_id.toLowerCase().includes(query);
+  });
 
   if (!isAdmin) {
     return (
@@ -216,7 +224,7 @@ export default function Roles() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Buscar por ID do usuário..."
+            placeholder="Buscar por e-mail ou ID…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-8"
@@ -246,31 +254,29 @@ export default function Roles() {
                 ],
               ],
               () => (
-                <div className="space-y-2">
+                <ul className="divide-y rounded-lg border">
                   {filteredRoles?.map((userRole: UserRole) => (
-                    <div
+                    <li
                       key={userRole.id}
-                      className="flex flex-col gap-3 rounded-lg bg-muted/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex items-center justify-between gap-3 px-3 py-2"
                     >
-                      <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <div
-                          className={`h-2 w-2 rounded-full ${
-                            userRole.role === 'admin' ? 'bg-destructive' : 'bg-info/10'
-                          }`}
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate font-mono text-sm" title={userRole.user_id}>
-                            {userRole.user_id}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Adicionado em {new Date(userRole.created_at).toLocaleDateString()}
-                          </p>
-                        </div>
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className="truncate text-sm font-medium"
+                          title={emailByUserId.get(userRole.user_id) ?? userRole.user_id}
+                        >
+                          {emailByUserId.get(userRole.user_id) ??
+                            `Usuário ${userRole.user_id.slice(0, 8)}`}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          ID {userRole.user_id.slice(0, 8)}… · desde{' '}
+                          {new Date(userRole.created_at).toLocaleDateString('pt-BR')}
+                        </p>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">
-                        <Badge variant={userRole.role === 'admin' ? 'destructive' : 'secondary'}>
-                          {userRole.role}
+                        <Badge variant={userRole.role === 'admin' ? 'default' : 'secondary'}>
+                          {userRole.role === 'admin' ? 'Administrador' : 'Usuário'}
                         </Badge>
 
                         <DropdownMenu>
@@ -305,9 +311,9 @@ export default function Roles() {
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )
             )}
           </CardContent>
