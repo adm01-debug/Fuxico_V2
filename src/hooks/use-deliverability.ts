@@ -27,7 +27,7 @@ export interface DeliverabilityTotals {
   deliveryRate: number;
   bounceRate: number;
   openRate: number;
-  reputationScore: number;
+  reputationScore: number | null;
 }
 
 export interface DNSCheckResult {
@@ -118,7 +118,7 @@ export function useDeliverability() {
             ? Math.round(
                 domains.reduce((sum, d) => sum + Number(d.reputation_score), 0) / domains.length
               )
-            : 50,
+            : null,
       };
 
       return { domains, totals };
@@ -259,6 +259,8 @@ export function useDeliverability() {
     blacklistResult: checkBlacklistMutation.data,
     snapshots: snapshotsQuery.data ?? [],
     isLoadingSnapshots: snapshotsQuery.isLoading,
+    snapshotsError: snapshotsQuery.error,
+    refetchSnapshots: snapshotsQuery.refetch,
     saveSnapshot: saveSnapshotMutation.mutate,
     isSavingSnapshot: saveSnapshotMutation.isPending,
     getReputationLevel,

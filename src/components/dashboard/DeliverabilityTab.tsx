@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
+import { EmptyState } from '@/components/ui/empty-state';
 import {
   RefreshCw,
   Shield,
@@ -25,10 +27,17 @@ import {
 import { useDeliverability, DomainStats } from '@/hooks/use-deliverability';
 import { toast } from 'sonner';
 
-function DeliverabilityTabBase() {
+const BLACKLIST_COUNT = 8;
+
+interface DeliverabilityTabProps {
+  onCreateTracking?: () => void;
+}
+
+function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
   const {
     data,
     isLoading,
+    error,
     refetch,
     checkDNS,
     isCheckingDNS,
@@ -40,6 +49,8 @@ function DeliverabilityTabBase() {
     getDeliveryHealthStatus,
     snapshots,
     isLoadingSnapshots,
+    snapshotsError,
+    refetchSnapshots,
     saveSnapshot,
     isSavingSnapshot,
   } = useDeliverability();
@@ -77,9 +88,11 @@ function DeliverabilityTabBase() {
 
   const totals = data?.totals;
   const domains = data?.domains || [];
-  const reputationInfo = totals
-    ? getReputationLevel(totals.reputationScore)
-    : { level: 'N/A', color: 'text-muted-foreground' };
+  const hasDomains = domains.length > 0;
+  const reputationInfo =
+    totals?.reputationScore !== null && totals?.reputationScore !== undefined
+      ? getReputationLevel(totals.reputationScore)
+      : { level: 'N/A', color: 'text-muted-foreground' };
   const healthStatus = totals
     ? getDeliveryHealthStatus(totals.deliveryRate)
     : { status: 'N/A', color: 'bg-muted' };
@@ -97,121 +110,18 @@ function DeliverabilityTabBase() {
     }
   };
 
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-muted-foreground">
-            Acompanhe a reputação dos seus domínios e taxa de entrega
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            onClick={() => saveSnapshot(domains)}
-            variant="outline"
-            size="sm"
-            disabled={isSavingSnapshot || domains.length === 0}
-            title="Grava as métricas atuais de cada domínio no histórico"
-          >
-            <Save className="mr-2 h-4 w-4" />
-            {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
-          </Button>
-          <Button onClick={() => refetch()} variant="outline" size="sm">
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Atualizar
-          </Button>
-        </div>
-      </div>
+  if (error) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a entregabilidade"
+        description="Verifique sua conexão e tente de novo."
+        onRetry={() => void refetch()}
+      />
+    );
+  }
 
-      {/* Métricas Gerais */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-        <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Shield className="h-4 w-4" />
-              Score de Reputação
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className={`text-3xl font-bold ${reputationInfo.color}`}>
-                {totals?.reputationScore || 0}
-              </span>
-              <span className="text-muted-foreground">/100</span>
-            </div>
-            <p className={`text-sm ${reputationInfo.color}`}>{reputationInfo.level}</p>
-            <Progress value={totals?.reputationScore || 0} className="mt-2 h-2" />
-          </CardContent>
-        </Card>
-
-        <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Mail className="h-4 w-4" />
-              Taxa de Entrega
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold tabular-nums">
-                {totals?.deliveryRate.toFixed(1) || 0}%
-              </span>
-              <Badge className={healthStatus.color}>{healthStatus.status}</Badge>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {totals?.totalDelivered.toLocaleString() || 0} de{' '}
-              {totals?.totalSent.toLocaleString() || 0} entregues
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4" />
-              Taxa de Bounce
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span
-                className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
-              >
-                {totals?.bounceRate.toFixed(1) || 0}%
-              </span>
-              {(totals?.bounceRate || 0) > 5 ? (
-                <TrendingUp className="h-4 w-4 text-destructive-strong" />
-              ) : (
-                <TrendingDown className="h-4 w-4 text-success-strong" />
-              )}
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {totals?.totalBounced.toLocaleString() || 0} bounces
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Activity className="h-4 w-4" />
-              Taxa de Abertura
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold tabular-nums">
-                {totals?.openRate.toFixed(1) || 0}%
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {totals?.totalOpened.toLocaleString() || 0} aberturas
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
+  const domainTools = (
+    <>
       {/* Blacklist Detection - NEW */}
       <Card>
         <CardHeader>
@@ -389,21 +299,149 @@ function DeliverabilityTabBase() {
           )}
         </CardContent>
       </Card>
+    </>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm text-muted-foreground">
+            Acompanhe a reputação dos seus domínios e taxa de entrega
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            onClick={() => saveSnapshot(domains)}
+            variant="outline"
+            size="sm"
+            disabled={isSavingSnapshot || domains.length === 0}
+            title="Grava as métricas atuais de cada domínio no histórico"
+          >
+            <Save className="mr-2 h-4 w-4" />
+            {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
+          </Button>
+          <Button onClick={() => refetch()} variant="outline" size="sm">
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Atualizar
+          </Button>
+        </div>
+      </div>
+
+      {!hasDomains ? (
+        <EmptyState
+          type="analytics"
+          title="Ainda não há envios para medir"
+          description="Os números aparecem depois do primeiro e-mail rastreado."
+          action={
+            onCreateTracking
+              ? { label: 'Criar e-mail rastreado', onClick: onCreateTracking }
+              : undefined
+          }
+        />
+      ) : (
+        <>
+          {/* Métricas Gerais */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <Card role="article">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <Shield className="h-4 w-4" />
+                  Score de Reputação
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-baseline gap-2">
+                  <span className={`text-3xl font-bold ${reputationInfo.color}`}>
+                    {totals?.reputationScore ?? 0}
+                  </span>
+                  <span className="text-muted-foreground">/100</span>
+                </div>
+                <p className={`text-sm ${reputationInfo.color}`}>{reputationInfo.level}</p>
+                <Progress value={totals?.reputationScore ?? 0} className="mt-2 h-2" />
+              </CardContent>
+            </Card>
+
+            <Card role="article">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  Taxa de Entrega
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-bold tabular-nums">
+                    {totals?.deliveryRate.toFixed(1) || 0}%
+                  </span>
+                  <Badge className={healthStatus.color}>{healthStatus.status}</Badge>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {totals?.totalDelivered.toLocaleString() || 0} de{' '}
+                  {totals?.totalSent.toLocaleString() || 0} entregues
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card role="article">
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <AlertTriangle className="h-4 w-4" />
+                  Taxa de Bounce
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-baseline gap-2">
+                  <span
+                    className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
+                  >
+                    {totals?.bounceRate.toFixed(1) || 0}%
+                  </span>
+                  {(totals?.bounceRate || 0) > 5 ? (
+                    <TrendingUp className="h-4 w-4 text-destructive-strong" />
+                  ) : (
+                    <TrendingDown className="h-4 w-4 text-success-strong" />
+                  )}
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {totals?.totalBounced.toLocaleString() || 0} bounces
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="pb-2">
+                <CardDescription className="flex items-center gap-2">
+                  <Activity className="h-4 w-4" />
+                  Taxa de Abertura
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl font-bold tabular-nums">
+                    {totals?.openRate.toFixed(1) || 0}%
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {totals?.totalOpened.toLocaleString() || 0} aberturas
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </>
+      )}
+
+      {domainTools}
 
       {/* Tabela de Domínios */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Reputação por Domínio</CardTitle>
-          <CardDescription>Métricas detalhadas de cada domínio de envio</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {domains.length === 0 ? (
-            <div className="py-8 text-center text-muted-foreground">
-              <Mail className="mx-auto mb-4 h-12 w-12 opacity-50" />
-              <p>Nenhum domínio de envio encontrado</p>
-              <p className="text-sm">Envie emails rastreados para ver as métricas</p>
-            </div>
-          ) : (
+      {hasDomains && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Reputação por Domínio</CardTitle>
+            <CardDescription>Métricas detalhadas de cada domínio de envio</CardDescription>
+          </CardHeader>
+          <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -465,9 +503,9 @@ function DeliverabilityTabBase() {
                 </tbody>
               </table>
             </div>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Histórico gravado em deliverability_logs */}
       <Card>
@@ -484,6 +522,12 @@ function DeliverabilityTabBase() {
         <CardContent>
           {isLoadingSnapshots ? (
             <Skeleton className="h-24 w-full" />
+          ) : snapshotsError ? (
+            <ErrorState
+              title="Não foi possível carregar o histórico de snapshots"
+              description="Verifique sua conexão e tente de novo."
+              onRetry={() => void refetchSnapshots()}
+            />
           ) : snapshots.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Nenhum snapshot gravado ainda. Clique em “Salvar snapshot” para começar a acompanhar a
@@ -505,7 +549,10 @@ function DeliverabilityTabBase() {
                 </thead>
                 <tbody>
                   {snapshots.map((snap) => {
-                    const rep = getReputationLevel(snap.reputation_score ?? 0);
+                    const rep =
+                      snap.reputation_score !== null && snap.reputation_score !== undefined
+                        ? getReputationLevel(snap.reputation_score)
+                        : { level: 'N/A', color: 'text-muted-foreground' };
                     return (
                       <tr key={snap.id} className="border-b hover:bg-muted/50">
                         <td className="px-2 py-3 font-medium">{snap.domain}</td>
@@ -526,7 +573,7 @@ function DeliverabilityTabBase() {
                         </td>
                         <td className="px-2 py-3 text-right">
                           <Badge variant="outline" className={rep.color}>
-                            {snap.reputation_score ?? 0}
+                            {snap.reputation_score ?? '—'}
                           </Badge>
                         </td>
                       </tr>
@@ -541,8 +588,6 @@ function DeliverabilityTabBase() {
     </div>
   );
 }
-
-const BLACKLIST_COUNT = 8;
 
 export const DeliverabilityTab = memo(DeliverabilityTabBase);
 export default DeliverabilityTab;

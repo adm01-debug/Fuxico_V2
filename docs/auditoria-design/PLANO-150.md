@@ -1415,7 +1415,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Não inventar nota de reputação para conta sem envio: Com lista vazia, a tela não contém "Regular", "Crítico", "50" nem "%"; `grep -c ": 50," src/hooks/use-deliverability.ts` = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E096 — Parar de dizer "Sua conta está segura" quando os dados de segurança falham
 

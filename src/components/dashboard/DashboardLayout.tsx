@@ -436,6 +436,8 @@ export default function DashboardLayout() {
                     <ActiveComponent embedded />
                   ) : activeTab === 'audit' ? (
                     <ActiveComponent hideTitle />
+                  ) : activeTab === 'deliverability' ? (
+                    <ActiveComponent onCreateTracking={handleCreateTracking} />
                   ) : (
                     <ActiveComponent />
                   )}
