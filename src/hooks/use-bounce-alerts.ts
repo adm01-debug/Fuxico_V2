@@ -220,7 +220,12 @@ export function useBounceAlerts() {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
       if (count > 0) {
         toast.warning(`${count} novo(s) alerta(s) de bounce detectado(s)`);
+      } else {
+        toast.success('Nenhum novo alerta de bounce detectado');
       }
+    },
+    onError: (err: Error) => {
+      toast.error(err?.message || 'Não foi possível verificar as devoluções');
     },
   });
 

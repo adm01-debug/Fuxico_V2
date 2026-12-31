@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Select,
   SelectContent,
@@ -90,109 +90,103 @@ export default function AISubjectOptimizerTab() {
   if (suggestions.length > 0) {
     panel = (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-              {suggestions.map((suggestion, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Card className="transition-shadow hover:shadow-md">
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-3">
-                        <div className="shrink-0 text-2xl">{suggestion.emoji}</div>
-                        <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex items-center gap-2">
-                            <span className="text-sm font-semibold">Sugestão {i + 1}</span>
-                            <Badge
-                              variant={thresholdVariant(
-                                suggestion.score,
-                                [
-                                  [85, 'default' as const],
-                                  [75, 'secondary' as const],
-                                ],
-                                'outline' as const
-                              )}
-                              className="text-xs"
-                            >
-                              Score: {suggestion.score}/100
-                            </Badge>
-                          </div>
-                          <p className="mb-2 break-words text-base font-medium">
-                            {suggestion.subject}
-                          </p>
-                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <Lightbulb className="h-4 w-4" />
-                              {suggestion.reason}
-                            </span>
-                          </div>
-                          {suggestion.bestTime && (
-                            <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                              <Clock className="h-4 w-4" />
-                              Melhor horário: {suggestion.bestTime}
-                            </div>
-                          )}
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => copyToClipboard(suggestion.subject)}
-                          className="shrink-0"
-                        >
-                          <Copy className="h-4 w-4" />
-                        </Button>
+        {suggestions.map((suggestion, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+          >
+            <Card className="transition-shadow hover:shadow-md">
+              <CardContent className="p-4">
+                <div className="flex items-start gap-3">
+                  <div className="shrink-0 text-2xl">{suggestion.emoji}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1 flex items-center gap-2">
+                      <span className="text-sm font-semibold">Sugestão {i + 1}</span>
+                      <Badge
+                        variant={thresholdVariant(
+                          suggestion.score,
+                          [
+                            [85, 'default' as const],
+                            [75, 'secondary' as const],
+                          ],
+                          'outline' as const
+                        )}
+                        className="text-xs"
+                      >
+                        Score: {suggestion.score}/100
+                      </Badge>
+                    </div>
+                    <p className="mb-2 break-words text-base font-medium">{suggestion.subject}</p>
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Lightbulb className="h-4 w-4" />
+                        {suggestion.reason}
+                      </span>
+                    </div>
+                    {suggestion.bestTime && (
+                      <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                        <Clock className="h-4 w-4" />
+                        Melhor horário: {suggestion.bestTime}
                       </div>
-
-                      {/* Score Bar */}
-                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
-                        <motion.div
-                          className={cn(
-                            'h-full rounded-full',
-                            thresholdVariant(
-                              suggestion.score,
-                              [
-                                [85, 'bg-success text-success-foreground'],
-                                [75, 'bg-warning text-warning-foreground'],
-                              ],
-                              'bg-warning text-warning-foreground'
-                            )
-                          )}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${suggestion.score}%` }}
-                          transition={{ delay: i * 0.1 + 0.3, duration: 0.5 }}
-                        />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
-
-  } else if (failed) {
-              <EmptyState
-                type="analytics"
-                size="sm"
-                title="A IA não respondeu"
-                description="Não foi possível gerar as sugestões. Tente de novo em instantes."
-                action={
-                  <Button variant="outline" onClick={() => generateSuggestions()}>
-                    Tentar de novo
+                    )}
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => copyToClipboard(suggestion.subject)}
+                    className="shrink-0"
+                  >
+                    <Copy className="h-4 w-4" />
                   </Button>
-                }
+                </div>
+
+                {/* Score Bar */}
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+                  <motion.div
+                    className={cn(
+                      'h-full rounded-full',
+                      thresholdVariant(
+                        suggestion.score,
+                        [
+                          [85, 'bg-success text-success-foreground'],
+                          [75, 'bg-warning text-warning-foreground'],
+                        ],
+                        'bg-warning text-warning-foreground'
+                      )
+                    )}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${suggestion.score}%` }}
+                    transition={{ delay: i * 0.1 + 0.3, duration: 0.5 }}
+                  />
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </motion.div>
+    );
+  } else if (failed) {
+    panel = (
+      <ErrorState
+        title="A IA não respondeu"
+        description="Não foi possível gerar as sugestões. Tente de novo em instantes."
+        onRetry={() => generateSuggestions()}
+        isRetrying={loading}
       />
     );
   } else {
     panel = (
       <Card className="border-dashed">
-          <CardContent className="p-8 text-center">
-            <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
-            <h3 className="mb-1 font-semibold">Otimize seus assuntos</h3>
-            <p className="text-sm text-muted-foreground">
-              Digite um assunto e clique em "Gerar Sugestões" para receber recomendações
-              baseadas em IA
-            </p>
-          </CardContent>
+        <CardContent className="p-8 text-center">
+          <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
+          <h3 className="mb-1 font-semibold">Otimize seus assuntos</h3>
+          <p className="text-sm text-muted-foreground">
+            Digite um assunto e clique em "Gerar Sugestões" para receber recomendações baseadas em
+            IA
+          </p>
+        </CardContent>
       </Card>
     );
   }
@@ -295,33 +289,7 @@ export default function AISubjectOptimizerTab() {
 
         {/* Suggestions */}
         <div className="space-y-4 lg:col-span-3">
-          <AnimatePresence mode="wait">
-            {panel}
-            ) : failed ? (
-              <EmptyState
-                type="analytics"
-                size="sm"
-                title="A IA não respondeu"
-                description="Não foi possível gerar as sugestões. Tente de novo em instantes."
-                action={
-                  <Button variant="outline" onClick={() => generateSuggestions()}>
-                    Tentar de novo
-                  </Button>
-                }
-              />
-            ) : (
-              <Card className="border-dashed">
-                <CardContent className="p-8 text-center">
-                  <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
-                  <h3 className="mb-1 font-semibold">Otimize seus assuntos</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Digite um assunto e clique em "Gerar Sugestões" para receber recomendações
-                    baseadas em IA
-                  </p>
-                </CardContent>
-              </Card>
-            )}
-          </AnimatePresence>
+          <AnimatePresence mode="wait">{panel}</AnimatePresence>
 
           {/* Best Send Times */}
           {bestTimes.length > 0 && (

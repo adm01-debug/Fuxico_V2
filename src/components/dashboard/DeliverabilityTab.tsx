@@ -39,6 +39,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
     isLoading,
     error,
     refetch,
+    isFetching,
     checkDNS,
     isCheckingDNS,
     dnsResult,
@@ -322,9 +323,14 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
             <Save className="mr-2 h-4 w-4" />
             {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
           </Button>
-          <Button onClick={() => refetch()} variant="outline" size="sm">
+          <Button
+            onClick={() => refetch()}
+            variant="outline"
+            size="sm"
+            disabled={isFetching}
+          >
             <RefreshCw className="mr-2 h-4 w-4" />
-            Atualizar
+            {isFetching ? 'Atualizando...' : 'Atualizar'}
           </Button>
         </div>
       </div>
