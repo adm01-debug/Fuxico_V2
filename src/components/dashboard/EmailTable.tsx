@@ -264,7 +264,10 @@ export function EmailTable({
                   key={email.tracking_id || email.id}
                   email={email}
                   isSelected={selectedId === email.tracking_id}
-                  onSelect={() => onSelect(email.tracking_id)}
+                  onSelect={() => {
+                    onSelect(email.tracking_id);
+                    setDetailId(email.tracking_id);
+                  }}
                 />
               ))}
             </div>
