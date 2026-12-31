@@ -101,7 +101,8 @@ estiver ativa. Não bloqueia nenhuma entrega.
 - **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
 - **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
 - Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`); F4 **12** (`5 A · 5 B · 2 C · 0 D · 0 E`); F5 **8** (`7 A · 1 C · 0 D · 0 E · 0 B`).
-- Total **112** itens: **A** 47 · **E** 38 · **C** 12 · **D** 6 · **B** 9 - soma 112. **0 sem veredito**.
+- F6 **8** (`4 A · 1 B · 3 C · 0 D · 0 E`).
+- Total **120** itens: **A** 51 · **E** 38 · **C** 15 · **D** 6 · **B** 10 - soma 120. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
 
@@ -243,3 +244,20 @@ Medicao por leitura (`/database/query/read-only`) e, na G112, por sonda real de 
 | G110 | funcoes `SECURITY DEFINER` sem `search_path` | 0 funcoes | **A** | `prosecdef AND proconfig NOT LIKE 'search_path=%'` devolveu lista vazia | nada a fazer |
 | G111 | funcoes `SECURITY DEFINER` executaveis por `anon` | 16 funcoes | **A** | as 16 checam `auth.uid()` e levantam `42501` quando nulo; `has_role(NULL,'admin')` medido em `false` | nada a fazer |
 | G112 | view `public.indicadores_360_chaves_publicas` | lista chaves publicas sem expor o hash | **A** | `security_invoker=false`, dono `postgres`, mas o corpo filtra `has_role(auth.uid(),'admin')` e `anon` nao tem SELECT. Prova com dado real (sonda inserida e depois apagada): sem claims `M1::0`, sub inventado `M2::0`, admin real `M3::1`. Sonda removida, `CONF::0` | fica como esta; ressalva: convem `security_invoker=true` numa proxima janela |
+
+---
+
+## F6 - Planejado (planos em `docs/` e fila do projeto)
+
+Fonte: os 38 arquivos `docs/*.md` e as issues do GitHub. Medicao em 30/12, na worktree `e406`.
+
+| # | fonte | o que pede | veredito | evidencia | destino |
+|---|---|---|---|---|---|
+| G113 | `docs/auditoria-design/PLANO-150.md` | 150 etapas de refinamento de design | **C** | parser por `^### E\\d{3} — `: 150 etapas; 11 aplicadas nesta entrega (E001, E002, E003, E006, E008, E009, E011, E012, E013, E014, E015) com `Status: [x]`; restam 139 | continuar por ondas, uma etapa por PR |
+| G114 | `docs/auditoria-design/PLANO-150.md` onda 1 (E001-E024) | 13 etapas da onda 1 ainda abertas (E004, E005, E007, E010, E016-E024) | **C** | `grep 'Status: \\[ \\]'` conta 139 abertas; nenhuma delas tem `Depende de:` bloqueante | proxima onda |
+| G115 | `docs/FUXICO-MELHORIAS-PENDENTES-PLANO-v5.md` | 5 pendencias declaradas (ip-whitelist, Zod, testes de contagem, APM, Sentry) | **A** | as 5 medidas como falsas hoje: whitelist usada por 35 de 52 funcoes; 37 de 52 validam Zod; 21 tem `index_test.ts`; APM em `App.tsx:19,65` e `main.tsx:5,50`; Sentry em `App.tsx:16,63` e `main.tsx:6,10`. Cabecalho virou `(HISTORICO — SUPERADO)` | nada a fazer |
+| G116 | `docs/ROADMAP-EXCELLENCE.md` | roadmap de excelencia | **A** | 81 linhas; a linha 16 e inventario do que ja foi entregue, nao pendencia; 0 itens no formato `- [ ]` | nada a fazer |
+| G117 | `docs/WAVE3-SCENARIO-SIMULATIONS.md` | simulacoes de cenario da onda 3 | **A** | 148 linhas, 0 marcadores de pendencia; documento de simulacao concluida | nada a fazer |
+| G118 | `docs/CRUD-IMPROVEMENTS.md` | acoes em massa, import CSV/Excel, versionamento, scroll infinito | **B** | versionamento entregue (triggers em 20 tabelas + `VersionHistoryPanel`); import CSV/Excel e proibido pela regra do dono (nenhuma informacao entra ou sai do sistema sem caminho aprovado); acoes em massa e scroll infinito nao tem consumidor pedido | so o versionamento, ja entregue |
+| G119 | issues do GitHub (`adm01-debug/Fuxico_V2`) | trabalho planejado em issue | **A** | `gh issue list --state all` devolve lista vazia: 0 issues abertas e 0 fechadas no repositorio | nada a fazer |
+| G120 | `docs/FLUXO-MIGRATION.md` + `docs/CONTRATO-*.md` | fluxo de migration com aprovacao | **A** | entregue na PR #194: `conferir-reconciliacao.mjs`, workflow `migrations-producao.yml`, `actionlint` rc=0, reconciliacao de producao `ALINHADA 5/5`, `3/3`, `promo_eventos AUSENTE 0/42` | nada a fazer |
