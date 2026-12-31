@@ -1748,7 +1748,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a função respondendo 500: toast de erro, 0 sugestões na tela e botão "Tentar de novo"; `grep -n "geradas localmente" src/components/dashboard/AISubjectOptimizerTab.tsx` = 0
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E118 — Dar resposta às verificações de DNS, de lista de bloqueio e de devolução
 
@@ -1765,7 +1765,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Dar resposta em "Verificar agora", "Marcar como lido" e "Resolver": Clicar em "Verificar agora" sem alerta novo gera exatamente 1 aviso; com resposta 500, 1 aviso de erro em cada uma das 3 ações; `grep -c "(s)" src/hooks/use-bounce-alerts.ts` = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E052
-- Status: [ ]
+- Status: [x]
 
 ### E119 — Pedir confirmação antes das exclusões de um clique só
 

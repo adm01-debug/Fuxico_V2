@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Select,
   SelectContent,
@@ -169,16 +169,11 @@ export default function AISubjectOptimizerTab() {
     );
   } else if (failed) {
     panel = (
-      <EmptyState
-        type="analytics"
-        size="sm"
+      <ErrorState
         title="A IA não respondeu"
         description="Não foi possível gerar as sugestões. Tente de novo em instantes."
-        action={
-          <Button variant="outline" onClick={() => generateSuggestions()}>
-            Tentar de novo
-          </Button>
-        }
+        onRetry={() => generateSuggestions()}
+        isRetrying={loading}
       />
     );
   } else {
