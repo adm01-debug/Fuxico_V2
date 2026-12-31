@@ -58,18 +58,14 @@ export function useWhatsAppStats() {
       }>;
 
       const delivered = rows.filter(
-        (r) => (r.delivery_status ?? '').trim().toLowerCase() === 'delivered',
+        (r) => (r.delivery_status ?? '').trim().toLowerCase() === 'delivered'
       ).length;
       const read = rows.filter(
-        (r) => (r.delivery_status ?? '').trim().toLowerCase() === 'read',
+        (r) => (r.delivery_status ?? '').trim().toLowerCase() === 'read'
       ).length;
       const replied = rows.filter((r) => {
         const m = r.metadata ?? {};
-        return (
-          m.replied === true ||
-          m.reply_count !== undefined ||
-          m.replied_at !== undefined
-        );
+        return m.replied === true || m.reply_count !== undefined || m.replied_at !== undefined;
       }).length;
 
       return {

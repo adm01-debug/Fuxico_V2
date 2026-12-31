@@ -27,7 +27,9 @@ export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary to-accent opacity-30 blur transition-opacity duration-300 group-hover:opacity-60" />
           </div>
           <div>
-            <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">FUXICO</span>
+            <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+              FUXICO
+            </span>
             <p className="hidden text-xs uppercase tracking-widest text-muted-foreground sm:block">
               Email Tracking Pro
             </p>
