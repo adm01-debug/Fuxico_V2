@@ -30,9 +30,17 @@ import {
   Loader2,
 } from 'lucide-react';
 import { useWhatsAppConfig, type WhatsAppConfig } from '@/hooks/use-whatsapp-config';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export default function WhatsAppIntegrationTab() {
-  const { config: remoteConfig, isLoading, updateConfig, isUpdating } = useWhatsAppConfig();
+  const {
+    config: remoteConfig,
+    isLoading,
+    error,
+    refetch,
+    updateConfig,
+    isUpdating,
+  } = useWhatsAppConfig();
   const [localConfig, setLocalConfig] = useState<WhatsAppConfig | null>(null);
 
   // Sync local state with remote config when it loads
@@ -66,7 +74,32 @@ export default function WhatsAppIntegrationTab() {
     );
   }
 
-  if (!config) return null;
+  if (error) {
+    return (
+      <EmptyState
+        type="analytics"
+        size="sm"
+        title="Não foi possível carregar a integração do WhatsApp"
+        description="Verifique a conexão e tente de novo."
+        action={
+          <Button variant="outline" onClick={() => refetch()}>
+            Tentar de novo
+          </Button>
+        }
+      />
+    );
+  }
+
+  if (!config) {
+    return (
+      <EmptyState
+        type="analytics"
+        size="sm"
+        title="Configuração do WhatsApp indisponível"
+        description="Entre na sua conta para configurar a integração."
+      />
+    );
+  }
 
   const automationRules = [
     {

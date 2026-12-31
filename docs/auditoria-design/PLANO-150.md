@@ -1537,7 +1537,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a consulta em 500, a aba mostra título, texto e "Tentar de novo"; grep "return null" no componente = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E104 — Diferenciar "falhou" de "nenhum" em API & Zapier e em Domínio próprio
 
