@@ -16,7 +16,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -74,7 +74,6 @@ const Auth = () => {
   }, [signupPassword, isBreached]);
 
   const { signInWithGoogle, signInWithEmail, signUpWithEmail, user } = useAuth();
-  const { toast } = useToast();
   const navigate = useNavigate();
 
   // Countdown timer
@@ -133,7 +132,9 @@ const Auth = () => {
     try {
       await signInWithGoogle();
     } catch (error) {
-      toast.error('Erro ao entrar com Google', { description: error instanceof Error ? error.message : 'Tente novamente mais tarde' });
+      toast.error('Erro ao entrar com Google', {
+        description: error instanceof Error ? error.message : 'Tente novamente mais tarde',
+      });
     } finally {
       setIsGoogleLoading(false);
     }
@@ -158,7 +159,9 @@ const Auth = () => {
       return;
     }
     if (isLockedOut) {
-      toast.error('Conta bloqueada', { description: `Aguarde ${formatLockoutTime(lockoutSeconds)} para tentar novamente` });
+      toast.error('Conta bloqueada', {
+        description: `Aguarde ${formatLockoutTime(lockoutSeconds)} para tentar novamente`,
+      });
       return;
     }
     setIsLoading(true);
@@ -173,19 +176,27 @@ const Auth = () => {
           if (result.is_now_locked) {
             setIsLockedOut(true);
             setLockoutSeconds(result.lockout_seconds);
-            toast.success('Conta bloqueada temporariamente', { description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.` });
+            toast.error('Conta bloqueada temporariamente', {
+              description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.`,
+            });
           } else {
             const remaining = 5 - result.total_attempts;
-            toast.success('Erro ao entrar', { description: remaining > 0
+            toast.error('Erro ao entrar', {
+              description:
+                remaining > 0
                   ? `Email ou senha incorretos. ${remaining} tentativa(s) restante(s).`
-                  : 'Email ou senha incorretos.' });
+                  : 'Email ou senha incorretos.',
+            });
           }
         }
       } catch (err) {
         log.warn('Error recording failed login', err);
-        toast.success('Erro ao entrar', { description: error.message === 'Invalid login credentials'
+        toast.error('Erro ao entrar', {
+          description:
+            error.message === 'Invalid login credentials'
               ? 'Email ou senha incorretos'
-              : error.message });
+              : error.message,
+        });
       }
     } else {
       try {
@@ -206,19 +217,30 @@ const Auth = () => {
       return;
     }
     if (!passwordStrength.isValid) {
-      toast.error((passwordStrength.isBreached ? 'Senha comprometida' : 'Senha muito fraca'), { description: passwordStrength.isBreached
+      toast.error(passwordStrength.isBreached ? 'Senha comprometida' : 'Senha muito fraca', {
+        description: passwordStrength.isBreached
           ? 'Esta senha foi encontrada em vazamentos de dados. Escolha outra.'
-          : 'A senha deve atender pelo menos 4 requisitos de segurança' });
+          : 'A senha deve atender pelo menos 4 requisitos de segurança',
+      });
       return;
     }
     setIsLoading(true);
     const { error } = await signUpWithEmail(email, signupPassword);
     if (error) {
-      toast.error((error.message.includes('already registered') ? 'Email já cadastrado' : 'Erro ao criar conta'), { description: error.message.includes('already registered')
-          ? 'Este email já possui uma conta. Tente fazer login.'
-          : error.message });
+      toast.error(
+        error.message.includes('already registered')
+          ? 'Email já cadastrado'
+          : 'Erro ao criar conta',
+        {
+          description: error.message.includes('already registered')
+            ? 'Este email já possui uma conta. Tente fazer login.'
+            : error.message,
+        }
+      );
     } else {
-      toast.success('Conta criada!', { description: 'Verifique seu email para confirmar o cadastro.' });
+      toast.success('Conta criada!', {
+        description: 'Verifique seu email para confirmar o cadastro.',
+      });
     }
     setIsLoading(false);
   };

@@ -30,7 +30,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { EmptyState } from '@/components/ui/empty-state';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
@@ -94,19 +94,25 @@ export default function ApiKeysTab() {
       const created = await createApiKey.mutateAsync({ name: newKeyName });
       setCreatedKey(created);
       setNewKeyName('');
-      toast.success('Chave criada', { description: 'Copie a chave agora e guarde em local seguro.' });
+      toast.success('Chave criada', {
+        description: 'Copie a chave agora e guarde em local seguro.',
+      });
     } catch (error) {
       log.error('ApiKeysTab: falha ao criar chave', error);
-      toast.error('Erro ao criar chave', { description: 'Verifique sua conexao e tente novamente.' });
+      toast.error('Erro ao criar chave', {
+        description: 'Verifique sua conexao e tente novamente.',
+      });
     }
   };
 
   const handleToggle = async (key: ApiKey, isActive: boolean) => {
     try {
       await setActive.mutateAsync({ id: key.id, isActive });
-      toast.success(isActive ? 'Chave reativada' : 'Chave desativada', { description: isActive
+      toast.success(isActive ? 'Chave reativada' : 'Chave desativada', {
+        description: isActive
           ? 'A chave volta a aceitar chamadas do Zapier.'
-          : 'Chamadas com esta chave serao recusadas.' });
+          : 'Chamadas com esta chave serao recusadas.',
+      });
     } catch (error) {
       log.error('ApiKeysTab: falha ao alterar chave', error);
       toast.error('Erro ao alterar a chave');

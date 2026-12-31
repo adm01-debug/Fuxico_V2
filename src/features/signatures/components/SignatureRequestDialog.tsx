@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Check, Copy, Loader2, Plus, Trash2 } from 'lucide-react';
 import {
   buildSignUrl,
@@ -45,7 +45,6 @@ export function SignatureRequestDialog({
   onOpenChange,
   document,
 }: SignatureRequestDialogProps) {
-  const { toast } = useToast();
   const createRequest = useCreateSignatureRequest();
   const [signers, setSigners] = useState<SignerField[]>([emptySigner()]);
   const [message, setMessage] = useState('');
@@ -89,13 +88,17 @@ export function SignatureRequestDialog({
 
     const filled = signers.filter((signer) => signer.name.trim() && signer.email.trim());
     if (!filled.length) {
-      toast.error('Informe ao menos um signatário', { description: 'Cada signatário precisa de nome e e-mail.' });
+      toast.error('Informe ao menos um signatário', {
+        description: 'Cada signatário precisa de nome e e-mail.',
+      });
       return;
     }
 
     const invalidEmail = filled.find((signer) => !isValidEmail(signer.email.trim()));
     if (invalidEmail) {
-      toast.error('E-mail inválido', { description: 'Revise o e-mail de ' + invalidEmail.name.trim() + '.' });
+      toast.error('E-mail inválido', {
+        description: 'Revise o e-mail de ' + invalidEmail.name.trim() + '.',
+      });
       return;
     }
 
@@ -119,7 +122,9 @@ export function SignatureRequestDialog({
       {
         onSuccess: (created) => {
           setLinks(created);
-          toast.success('Solicitação criada', { description: 'Envie o link de assinatura para cada signatário.' });
+          toast.success('Solicitação criada', {
+            description: 'Envie o link de assinatura para cada signatário.',
+          });
         },
         onError: (error: Error) => {
           toast.error('Falha ao criar solicitação', { description: error.message });

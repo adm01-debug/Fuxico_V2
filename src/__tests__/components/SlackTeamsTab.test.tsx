@@ -14,7 +14,14 @@ vi.mock('@/integrations/supabase/client', () => ({
     functions: { invoke: vi.fn() },
   },
 }));
-vi.mock('@/hooks/use-toast', () => ({ toast: (...args: unknown[]) => toastMock(...args) }));
+vi.mock('sonner', () => ({
+  toast: Object.assign(vi.fn(), {
+    success: vi.fn(),
+    info: vi.fn(),
+    warning: vi.fn(),
+    error: (...args: unknown[]) => toastMock(...args),
+  }),
+}));
 
 vi.mock('@/hooks/use-webhook', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/hooks/use-webhook')>();
@@ -81,7 +88,8 @@ describe('SlackTeamsTab', () => {
     expect(sendMock).not.toHaveBeenCalled();
     expect(saveMock).not.toHaveBeenCalled();
     expect(toastMock).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'URL nao reconhecida', variant: 'destructive' })
+      'URL nao reconhecida',
+      expect.objectContaining({ description: expect.stringContaining('hooks.slack.com') })
     );
   });
 

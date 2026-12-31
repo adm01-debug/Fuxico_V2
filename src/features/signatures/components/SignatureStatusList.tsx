@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Check, Copy, FileSignature, Loader2, XCircle } from 'lucide-react';
@@ -41,7 +41,6 @@ const SIGNER_BADGE_VARIANT: Record<
 };
 
 function RequestCard({ request }: { request: SignatureRequest }) {
-  const { toast } = useToast();
   const cancelRequest = useCancelSignatureRequest();
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
@@ -128,8 +127,7 @@ function RequestCard({ request }: { request: SignatureRequest }) {
               onClick={() =>
                 cancelRequest.mutate(request.id, {
                   onSuccess: () => toast.success('Solicitação cancelada'),
-                  onError: () =>
-                    toast.error('Não foi possível cancelar'),
+                  onError: () => toast.error('Não foi possível cancelar'),
                 })
               }
             >

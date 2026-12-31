@@ -24,7 +24,7 @@ import { matchFirst } from '@/lib/variant';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TableSkeleton } from '@/components/ui/skeletons';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useIsAdmin } from '@/hooks';
 import {
   useContactScores,
@@ -234,9 +234,13 @@ export default function SmartSegmentationTab() {
   const handleRecalculate = useCallback(async () => {
     try {
       const processed = await recalculate.mutateAsync();
-      toast.success('Segmentação recalculada', { description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.` });
+      toast.success('Segmentação recalculada', {
+        description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
+      });
     } catch (error) {
-      toast.error('Não foi possível recalcular', { description: error instanceof Error ? error.message : 'Tente novamente em instantes.' });
+      toast.error('Não foi possível recalcular', {
+        description: error instanceof Error ? error.message : 'Tente novamente em instantes.',
+      });
     }
   }, [recalculate]);
 

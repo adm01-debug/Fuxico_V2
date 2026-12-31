@@ -25,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { Loader2, Plug, Send, CheckCircle2, XCircle } from 'lucide-react';
 
@@ -49,12 +49,17 @@ export default function SlackTeamsTab() {
 
   const handleSave = async () => {
     if (!url.trim()) {
-      toast.error('URL obrigatoria', { description: 'Cole a URL do Incoming Webhook do Slack ou do Teams.' });
+      toast.error('URL obrigatoria', {
+        description: 'Cole a URL do Incoming Webhook do Slack ou do Teams.',
+      });
       return;
     }
 
     if (!platform) {
-      toast.error('URL nao reconhecida', { description: 'Use a URL do Slack (https://hooks.slack.com/...) ou do Teams (https://*.webhook.office.com/...).' });
+      toast.error('URL nao reconhecida', {
+        description:
+          'Use a URL do Slack (https://hooks.slack.com/...) ou do Teams (https://*.webhook.office.com/...).',
+      });
       return;
     }
 
@@ -65,7 +70,9 @@ export default function SlackTeamsTab() {
         events: config?.events?.length ? config.events : DEFAULT_EVENTS,
         is_active: true,
       });
-      toast.success('Integracao salva', { description: `Webhook do ${PLATFORM_LABELS[platform]} conectado aos eventos de rastreamento.` });
+      toast.success('Integracao salva', {
+        description: `Webhook do ${PLATFORM_LABELS[platform]} conectado aos eventos de rastreamento.`,
+      });
     } catch (error) {
       log.error('SlackTeamsTab: falha ao salvar integracao', error);
       toast.error('Erro ao salvar', { description: 'Nao foi possivel salvar a integracao.' });
@@ -74,7 +81,9 @@ export default function SlackTeamsTab() {
 
   const handleTest = async () => {
     if (!platform) {
-      toast.error('URL obrigatoria', { description: 'Informe uma URL valida do Slack ou do Teams antes de testar.' });
+      toast.error('URL obrigatoria', {
+        description: 'Informe uma URL valida do Slack ou do Teams antes de testar.',
+      });
       return;
     }
 

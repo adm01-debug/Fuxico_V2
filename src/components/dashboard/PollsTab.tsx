@@ -26,7 +26,7 @@ import {
   useUpdatePollStatus,
   type Poll,
 } from '@/features/polls/hooks/use-polls';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BarChart3, Check, Copy, Link2, Lock, Play, Trash2, Vote } from 'lucide-react';
@@ -38,7 +38,6 @@ interface PollCardProps {
 }
 
 function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
-  const { toast } = useToast();
   const updateStatus = useUpdatePollStatus();
   const [copied, setCopied] = useState(false);
 
@@ -65,7 +64,9 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
       });
       toast.success(poll.status === 'active' ? 'Enquete encerrada' : 'Enquete reaberta');
     } catch (error) {
-      toast.error('Não foi possível alterar o status', { description: error instanceof Error ? error.message : 'Tente novamente' });
+      toast.error('Não foi possível alterar o status', {
+        description: error instanceof Error ? error.message : 'Tente novamente',
+      });
     }
   }
 
@@ -230,7 +231,6 @@ function VotesDialog({ poll, onOpenChange }: VotesDialogProps) {
 }
 
 function PollsTabBase() {
-  const { toast } = useToast();
   const { data: polls, isLoading, error } = usePolls();
   const deletePoll = useDeletePoll();
   const [formOpen, setFormOpen] = useState(false);
@@ -241,9 +241,13 @@ function PollsTabBase() {
     if (!pollToDelete) return;
     try {
       await deletePoll.mutateAsync(pollToDelete.id);
-      toast.success('Enquete excluída', { description: 'Os votos vinculados também foram removidos.' });
+      toast.success('Enquete excluída', {
+        description: 'Os votos vinculados também foram removidos.',
+      });
     } catch (deleteError) {
-      toast.error('Não foi possível excluir', { description: deleteError instanceof Error ? deleteError.message : 'Tente novamente' });
+      toast.error('Não foi possível excluir', {
+        description: deleteError instanceof Error ? deleteError.message : 'Tente novamente',
+      });
     } finally {
       setPollToDelete(null);
     }

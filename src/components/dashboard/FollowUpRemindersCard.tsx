@@ -8,7 +8,7 @@
 import { BellRing, Check, Loader2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import {
   useDueReminders,
   useUpdateReminderStatus,
@@ -44,7 +44,9 @@ export function FollowUpRemindersCard() {
       await updateStatus.mutateAsync({ id, status: 'sent' });
       toast.success('Lembrete marcado como visto');
     } catch (error) {
-      toast.error('Nao foi possivel atualizar o lembrete', { description: error instanceof Error ? error.message : undefined });
+      toast.error('Nao foi possivel atualizar o lembrete', {
+        description: error instanceof Error ? error.message : undefined,
+      });
     }
   };
 
@@ -53,7 +55,9 @@ export function FollowUpRemindersCard() {
       await deleteReminder.mutateAsync(id);
       toast.success('Lembrete removido');
     } catch (error) {
-      toast.error('Nao foi possivel remover o lembrete', { description: error instanceof Error ? error.message : undefined });
+      toast.error('Nao foi possivel remover o lembrete', {
+        description: error instanceof Error ? error.message : undefined,
+      });
     }
   };
 

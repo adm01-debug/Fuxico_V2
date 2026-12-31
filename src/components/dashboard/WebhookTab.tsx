@@ -26,7 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Loader2, Send, CheckCircle, XCircle, Webhook, Clock, RefreshCw } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { format } from 'date-fns';
@@ -121,21 +121,29 @@ export default function WebhookTab() {
 
   const handleReplay = async () => {
     if (!config?.id) {
-      toast.error('Webhook não configurado', { description: 'Salve a configuração antes de reenviar falhas' });
+      toast.error('Webhook não configurado', {
+        description: 'Salve a configuração antes de reenviar falhas',
+      });
       return;
     }
 
     try {
       const result = await replayFailed.mutateAsync({ webhookId: config.id });
-      toast.success(result.enqueued > 0 ? 'Falhas reenfileiradas' : 'Nada para reenviar', { description: result.enqueued > 0
+      toast.success(result.enqueued > 0 ? 'Falhas reenfileiradas' : 'Nada para reenviar', {
+        description:
+          result.enqueued > 0
             ? `${result.enqueued} envio(s) na fila. O reenvio roda a cada 2 minutos.`
-            : 'Nenhuma falha nas últimas 24h para reenviar.' });
+            : 'Nenhuma falha nas últimas 24h para reenviar.',
+      });
       refetchLogs();
     } catch (error) {
       log.error('WebhookTab: falha ao reenfileirar webhooks', error);
-      toast.error('Erro ao reenviar', { description: error instanceof Error
+      toast.error('Erro ao reenviar', {
+        description:
+          error instanceof Error
             ? error.message
-            : 'N\u00e3o foi poss\u00edvel reenfileirar as falhas' });
+            : 'N\u00e3o foi poss\u00edvel reenfileirar as falhas',
+      });
     }
   };
 

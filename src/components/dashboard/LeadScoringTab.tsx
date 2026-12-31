@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { ContactHistoryDialog } from './ContactHistoryDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import {
@@ -111,7 +111,9 @@ export default function LeadScoringTab() {
   const handleRecalculate = async () => {
     try {
       const count = await recalculate.mutateAsync();
-      toast.success('Scores recalculados', { description: `${count} contatos atualizados com sucesso` });
+      toast.success('Scores recalculados', {
+        description: `${count} contatos atualizados com sucesso`,
+      });
     } catch (error) {
       log.error('LeadScoringTab: falha ao recalcular scores', error);
       toast.error('Erro ao recalcular', { description: 'Não foi possível recalcular os scores' });

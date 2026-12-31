@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useCreateReminder, usePendingReminders } from '@/hooks/use-follow-up-reminders';
 
 const REMINDER_DAY_OPTIONS = [1, 3, 7, 14];
@@ -45,9 +45,13 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
   const handleCreate = async () => {
     try {
       await createReminder.mutateAsync({ trackingId, reminderDays: Number(days) });
-      toast.success('Lembrete agendado', { description: `Voce sera avisado se nao houver abertura em ${days} dia(s).` });
+      toast.success('Lembrete agendado', {
+        description: `Voce sera avisado se nao houver abertura em ${days} dia(s).`,
+      });
     } catch (error) {
-      toast.error('Nao foi possivel agendar o lembrete', { description: error instanceof Error ? error.message : undefined });
+      toast.error('Nao foi possivel agendar o lembrete', {
+        description: error instanceof Error ? error.message : undefined,
+      });
     }
   };
 

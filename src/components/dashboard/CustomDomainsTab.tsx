@@ -44,7 +44,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { EmptyState } from '@/components/ui/empty-state';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
@@ -225,17 +225,23 @@ export default function CustomDomainsTab() {
   const handleRegister = async () => {
     const value = domainInput.trim().toLowerCase();
     if (!isValidDomain(value)) {
-      toast.error('Dominio invalido', { description: 'Use o formato exemplo.com.br, sem http:// e sem caminho.' });
+      toast.error('Dominio invalido', {
+        description: 'Use o formato exemplo.com.br, sem http:// e sem caminho.',
+      });
       return;
     }
 
     try {
       await registerDomain.mutateAsync({ domain: value, verificationType });
       setDomainInput('');
-      toast.success('Dominio registrado', { description: 'Siga as instrucoes e clique em Verificar agora.' });
+      toast.success('Dominio registrado', {
+        description: 'Siga as instrucoes e clique em Verificar agora.',
+      });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao registrar dominio', error);
-      toast.error('Erro ao registrar dominio', { description: 'Verifique o dominio e tente novamente.' });
+      toast.error('Erro ao registrar dominio', {
+        description: 'Verifique o dominio e tente novamente.',
+      });
     }
   };
 
@@ -247,10 +253,14 @@ export default function CustomDomainsTab() {
         domain: domain.domain,
         verificationType: domain.verification_type,
       });
-      toast.error(result.verified ? 'Dominio verificado' : 'Verificacao pendente', { description: result.message });
+      toast.error(result.verified ? 'Dominio verificado' : 'Verificacao pendente', {
+        description: result.message,
+      });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao verificar dominio', error);
-      toast.error('Erro ao verificar', { description: 'Nao foi possivel consultar a prova publica agora.' });
+      toast.error('Erro ao verificar', {
+        description: 'Nao foi possivel consultar a prova publica agora.',
+      });
     }
   };
 

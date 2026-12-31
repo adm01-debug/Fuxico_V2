@@ -11,7 +11,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { buildPollUrl, useCreatePoll } from '@/features/polls/hooks/use-polls';
 import { Check, Copy, Plus, Trash2, Vote } from 'lucide-react';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
@@ -25,7 +25,6 @@ interface PollFormDialogProps {
 const MAX_OPTIONS = 10;
 
 export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
-  const { toast } = useToast();
   const createPoll = useCreatePoll();
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState<string[]>(['', '']);
@@ -94,7 +93,9 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
       setCreatedUrl(buildPollUrl(pollId));
       toast.success('Enquete criada', { description: 'O link público já está pronto para envio.' });
     } catch (error) {
-      toast.error('Não foi possível criar a enquete', { description: error instanceof Error ? error.message : 'Tente novamente' });
+      toast.error('Não foi possível criar a enquete', {
+        description: error instanceof Error ? error.message : 'Tente novamente',
+      });
     }
   }
 

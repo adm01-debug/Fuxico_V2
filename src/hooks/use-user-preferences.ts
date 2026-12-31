@@ -2,7 +2,7 @@ import { log } from '@/lib/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 
 export interface UserPreferences {
   id: string;
@@ -46,7 +46,6 @@ const defaultPreferences: Omit<UserPreferences, 'id' | 'user_id' | 'created_at' 
 
 export function useUserPreferences() {
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const {
@@ -99,7 +98,9 @@ export function useUserPreferences() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-preferences', user?.id] });
-      toast.success('Preferências salvas', { description: 'Suas configurações foram atualizadas com sucesso.' });
+      toast.success('Preferências salvas', {
+        description: 'Suas configurações foram atualizadas com sucesso.',
+      });
     },
     onError: (error) => {
       toast.error('Erro ao salvar', { description: 'Não foi possível salvar suas preferências.' });

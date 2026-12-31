@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient } from '@tanstack/react-query';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,6 @@ export function LinkCreateDialog() {
   const [description, setDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -59,7 +58,7 @@ export function LinkCreateDialog() {
 
       if (error) throw error;
 
-      toast.success('Sucesso!', { description: 'Link criado com sucesso' });
+      toast.success('Link criado com sucesso');
 
       setUrl('');
       setTitle('');
