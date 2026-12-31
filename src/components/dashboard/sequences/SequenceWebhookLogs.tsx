@@ -4,7 +4,7 @@
 
 import { memo } from 'react';
 import { useSequenceWebhookLogs } from '@/features/sequences/hooks/useSequenceWebhookLogs';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Loader2, CheckCircle, XCircle, Clock, AlertTriangle, RefreshCw, Zap } from 'lucide-react';
+import { Loader2, CheckCircle, XCircle, Clock, RefreshCw, Zap } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -25,15 +25,15 @@ function SequenceWebhookLogsBase() {
   if (isLoading) {
     return (
       <Card>
-        <CardHeader>
+        <CardHeader className="px-4 pb-2 pt-4">
           <div className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-primary" />
-            <CardTitle>Execuções Automáticas</CardTitle>
+            <Zap className="h-4 w-4 text-primary" />
+            <CardTitle className="text-base">Execuções Automáticas</CardTitle>
           </div>
         </CardHeader>
-        <CardContent>
-          <div className="flex h-32 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <CardContent className="px-4 pb-4 pt-0">
+          <div className="flex items-center justify-center py-4">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         </CardContent>
       </Card>
@@ -42,14 +42,11 @@ function SequenceWebhookLogsBase() {
 
   return (
     <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
+      <CardHeader className="px-4 pb-2 pt-4">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-primary" />
-            <div>
-              <CardTitle>Execuções Automáticas</CardTitle>
-              <CardDescription>Histórico de processamento automático via webhook</CardDescription>
-            </div>
+            <Zap className="h-4 w-4 text-primary" />
+            <CardTitle className="text-base">Execuções Automáticas</CardTitle>
           </div>
           <Button variant="ghost" size="sm" onClick={() => refetch()} disabled={isFetching}>
             <RefreshCw className={`mr-1 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
@@ -57,13 +54,12 @@ function SequenceWebhookLogsBase() {
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-4 pb-4 pt-0">
         {!logs || logs.length === 0 ? (
-          <div className="flex h-32 flex-col items-center justify-center text-muted-foreground">
-            <AlertTriangle className="mb-2 h-8 w-8 opacity-50" />
-            <p className="text-sm">Nenhuma execução registrada ainda</p>
-            <p className="mt-1 text-xs">Configure o webhook no Pipedream, Make ou Zapier</p>
-          </div>
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Nenhuma execução registrada ainda
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <Table>

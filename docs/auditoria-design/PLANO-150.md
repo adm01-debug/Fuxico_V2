@@ -1036,7 +1036,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 sem execuções registradas, o primeiro card de sequência começa em y ≤ 640
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E070 — Fazer o login caber na tela sem rolar
 
