@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from './ConfirmDialog';
 import {
   Dialog,
   DialogContent,
@@ -62,6 +63,7 @@ function CampaignsTabBase() {
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<CampaignWithStats | null>(null);
+  const [campaignToDelete, setCampaignToDelete] = useState<CampaignWithStats | null>(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
 
   const handleCreate = async () => {
@@ -82,9 +84,13 @@ function CampaignsTabBase() {
     setFormData({ name: '', description: '' });
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Tem certeza que deseja excluir esta campanha?')) {
-      await deleteCampaign.mutateAsync(id);
+  const handleDelete = async () => {
+    if (!campaignToDelete) return;
+    try {
+      await deleteCampaign.mutateAsync(campaignToDelete.id);
+      setCampaignToDelete(null);
+    } catch {
+      // O hook já mostra a mensagem de erro; a janela fica aberta para tentar de novo.
     }
   };
 
@@ -334,7 +340,7 @@ function CampaignsTabBase() {
                             {campaign.status === 'active' ? 'Arquivar' : 'Reativar'}
                           </DropdownMenuItem>
                           <DropdownMenuItem
-                            onClick={() => handleDelete(campaign.id)}
+                            onClick={() => setCampaignToDelete(campaign)}
                             className="text-destructive"
                           >
                             <Trash2 className="mr-2 h-4 w-4" />
@@ -402,6 +408,17 @@ function CampaignsTabBase() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!campaignToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteCampaign.isPending) setCampaignToDelete(null);
+        }}
+        title="Excluir campanha"
+        description={`Excluir a campanha ${campaignToDelete?.name ?? ''}?`}
+        confirmLabel="Excluir campanha"
+        onConfirm={handleDelete}
+        isLoading={deleteCampaign.isPending}
+      />
     </div>
   );
 }

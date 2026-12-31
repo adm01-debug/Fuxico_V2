@@ -21,12 +21,16 @@ interface ConfirmDialogProps {
   description: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  onConfirm: () => void;
-  variant?: DialogVariant;
+  onConfirm: () => void | Promise<unknown>;
+  variant?: DialogVariant | 'default';
   isLoading?: boolean;
 }
 
-const variantConfig: Record<DialogVariant, { icon: typeof AlertTriangle; color: string }> = {
+const variantConfig: Record<
+  DialogVariant | 'default',
+  { icon: typeof AlertTriangle; color: string }
+> = {
+  default: { icon: Info, color: 'text-muted-foreground' },
   danger: { icon: Trash2, color: 'text-destructive' },
   warning: { icon: AlertTriangle, color: 'text-warning-strong' },
   info: { icon: Info, color: 'text-info-strong' },
@@ -46,8 +50,13 @@ export function ConfirmDialog({
   const config = variantConfig[variant];
   const Icon = config.icon;
 
-  const handleConfirm = () => {
-    onConfirm();
+  const handleConfirm = async () => {
+    try {
+      await onConfirm();
+    } catch {
+      // Quem chamou já notificou o erro; mantém a janela aberta para tentar de novo.
+      return;
+    }
     if (!isLoading) {
       onOpenChange(false);
     }

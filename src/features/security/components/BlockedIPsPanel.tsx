@@ -27,6 +27,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 
 interface BlockedIP {
   id: string;
@@ -46,6 +47,7 @@ export default function BlockedIPsPanel() {
   const [reason, setReason] = useState('');
   const [duration, setDuration] = useState('24h');
   const [isPermanent, setIsPermanent] = useState(false);
+  const [ipToUnblock, setIpToUnblock] = useState<BlockedIP | null>(null);
 
   // Fetch blocked IPs
   const {
@@ -113,6 +115,16 @@ export default function BlockedIPsPanel() {
       toast.error(err.message || 'Erro ao desbloquear IP');
     },
   });
+
+  const confirmUnblock = async () => {
+    if (!ipToUnblock) return;
+    try {
+      await removeMutation.mutateAsync(ipToUnblock.id);
+      setIpToUnblock(null);
+    } catch {
+      // O erro já é mostrado pelo onError da mutation; a janela fica aberta.
+    }
+  };
 
   const filteredIPs = blockedIPs?.filter(
     (ip) => ip.ip_address.includes(search) || ip.reason.toLowerCase().includes(search.toLowerCase())
@@ -231,11 +243,7 @@ export default function BlockedIPsPanel() {
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"
-                        onClick={() => {
-                          if (confirm('Deseja desbloquear este IP?')) {
-                            removeMutation.mutate(ip.id);
-                          }
-                        }}
+                        onClick={() => setIpToUnblock(ip)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -313,6 +321,18 @@ export default function BlockedIPsPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!ipToUnblock}
+        onOpenChange={(open) => {
+          if (!open && !removeMutation.isPending) setIpToUnblock(null);
+        }}
+        title="Desbloquear IP"
+        description={`Desbloquear o IP ${ipToUnblock?.ip_address ?? ''}?`}
+        confirmLabel="Desbloquear IP"
+        onConfirm={confirmUnblock}
+        variant="default"
+        isLoading={removeMutation.isPending}
+      />
     </Card>
   );
 }

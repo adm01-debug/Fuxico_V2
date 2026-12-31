@@ -20,6 +20,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 
 interface WhitelistedIP {
   id: string;
@@ -35,6 +36,7 @@ export default function IPWhitelistPanel() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newIP, setNewIP] = useState('');
   const [description, setDescription] = useState('');
+  const [ipToRemove, setIpToRemove] = useState<WhitelistedIP | null>(null);
 
   // Fetch whitelisted IPs
   const {
@@ -110,6 +112,16 @@ export default function IPWhitelistPanel() {
       toast.error(err.message || 'Erro ao remover IP');
     },
   });
+
+  const confirmRemove = async () => {
+    if (!ipToRemove) return;
+    try {
+      await removeMutation.mutateAsync(ipToRemove.id);
+      setIpToRemove(null);
+    } catch {
+      // O erro já é mostrado pelo onError da mutation; a janela fica aberta.
+    }
+  };
 
   const filteredIPs = whitelistedIPs?.filter(
     (ip) =>
@@ -215,11 +227,7 @@ export default function IPWhitelistPanel() {
                           variant="ghost"
                           size="icon"
                           className="text-destructive hover:text-destructive"
-                          onClick={() => {
-                            if (confirm('Deseja remover este IP da whitelist?')) {
-                              removeMutation.mutate(ip.id);
-                            }
-                          }}
+                          onClick={() => setIpToRemove(ip)}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -270,6 +278,17 @@ export default function IPWhitelistPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!ipToRemove}
+        onOpenChange={(open) => {
+          if (!open && !removeMutation.isPending) setIpToRemove(null);
+        }}
+        title="Remover IP"
+        description={`Remover o IP ${ipToRemove?.ip_address ?? ''} da lista de permissão?`}
+        confirmLabel="Remover"
+        onConfirm={confirmRemove}
+        isLoading={removeMutation.isPending}
+      />
     </Card>
   );
 }
