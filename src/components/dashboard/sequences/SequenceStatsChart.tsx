@@ -13,7 +13,7 @@ import {
 import { useSequenceStats } from '@/features/sequences/hooks/useSequenceStats';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
+import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
   const { data: stats, isLoading } = useSequenceStats(30);
@@ -25,7 +25,7 @@ export function SequenceStatsChart() {
           <CardTitle>Evolução de Inscrições e Respostas</CardTitle>
         </CardHeader>
         <CardContent>
-          <Skeleton className="h-[250px] w-full" />
+          <Skeleton className="h-40 w-full" />
         </CardContent>
       </Card>
     );
@@ -45,7 +45,7 @@ export function SequenceStatsChart() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="h-[250px]">
+        <div className="h-40">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <defs>
@@ -82,7 +82,7 @@ export function SequenceStatsChart() {
                 }}
                 labelFormatter={(label) => `Data: ${label}`}
               />
-              <Legend {...CHART_LEGEND} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
               <Area
                 {...CHART_MOTION}
                 type="monotone"
