@@ -34,7 +34,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface RealtimeEvent {
   id: string;
@@ -300,23 +300,24 @@ export default function RealtimeAnalyticsTab() {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="openGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="clickGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
                   <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="clickGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
               <XAxis dataKey="time" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
               <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
               <Tooltip contentStyle={CHART_TOOLTIP} />
+              <Legend {...CHART_LEGEND} />
               <Area
                 {...CHART_MOTION}
                 type="monotone"
                 dataKey="opens"
-                stroke="hsl(var(--primary))"
+                stroke="hsl(var(--chart-1))"
                 fill="url(#openGradient)"
                 strokeWidth={2}
                 name="Aberturas"
@@ -325,7 +326,7 @@ export default function RealtimeAnalyticsTab() {
                 {...CHART_MOTION}
                 type="monotone"
                 dataKey="clicks"
-                stroke="hsl(var(--chart-1))"
+                stroke="hsl(var(--chart-2))"
                 fill="url(#clickGradient)"
                 strokeWidth={2}
                 name="Cliques"

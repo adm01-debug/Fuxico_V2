@@ -765,7 +765,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "#[0-9a-fA-F]{6}|hsl\([0-9]" src/components/dashboard src/components/admin src/features` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E051 — Colocar a legenda dos gráficos em um único formato e nomear todas as séries
 
