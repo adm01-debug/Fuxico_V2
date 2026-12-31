@@ -1,25 +1,14 @@
-// =============================================================================
-// FUXICO - Quick Actions Premium Component
-// Ações rápidas redesenhadas com animações e visual premium
-// Versão: 2.0 - Premium Design
-// =============================================================================
-
-import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useCallback } from 'react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { TooltipWrapper, ShortcutBadge } from '@/components/ui/tooltip-wrapper';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import {
   Mail,
   Plus,
   FileText,
   Link as LinkIcon,
   Download,
-  Settings,
   BarChart3,
-  Zap,
-  ArrowRight,
   Keyboard,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -30,13 +19,9 @@ interface QuickAction {
   label: string;
   description: string;
   icon: React.ReactNode;
-  gradient: string;
-  iconBg: string;
   tabId?: TabId;
   shortcut?: string;
   onClick?: () => void;
-  badge?: string;
-  isNew?: boolean;
   isPrimary?: boolean;
 }
 
@@ -46,172 +31,39 @@ interface QuickActionsProps {
   onOpenShortcuts?: () => void;
 }
 
-// Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05,
-    },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      type: 'spring' as const,
-      stiffness: 300,
-      damping: 24,
-    },
-  },
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
 
-// Premium Action Card Component
-function ActionCard({
-  action,
-  onAction,
-  isHovered,
-  onHover,
-}: {
-  action: QuickAction;
-  onAction: () => void;
-  isHovered: boolean;
-  onHover: (id: string | null) => void;
-}) {
+function ActionCard({ action, onAction }: { action: QuickAction; onAction: () => void }) {
   return (
-    <motion.div
-      variants={itemVariants}
-      whileHover={{ scale: 1.02, y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      onMouseEnter={() => onHover(action.id)}
-      onMouseLeave={() => onHover(null)}
-    >
+    <motion.div variants={itemVariants}>
       <TooltipWrapper content={action.description} shortcut={action.shortcut} side="bottom">
-        <button
+        <Button
+          variant="outline"
           onClick={onAction}
           className={cn(
-            'relative flex w-full flex-col items-center gap-3 rounded-2xl p-4',
-            'border border-border/50 backdrop-blur-sm',
-            'transition-all duration-300 ease-out',
-            'hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5',
-            'focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-2',
-            'group overflow-hidden',
-            action.isPrimary && 'border-primary/30 bg-primary/5'
+            'h-10 w-full justify-start gap-2 px-3',
+            action.isPrimary && 'border-primary/40 bg-primary/5'
           )}
         >
-          {/* Background gradient on hover */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: isHovered ? 0.1 : 0 }}
-            className={cn('absolute inset-0 bg-gradient-to-br', action.gradient)}
-          />
-
-          {/* Shimmer effect */}
-          <AnimatePresence>
-            {isHovered && (
-              <motion.div
-                initial={{ x: '-100%', opacity: 0 }}
-                animate={{ x: '100%', opacity: 0.3 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: 'easeInOut' }}
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent"
-              />
-            )}
-          </AnimatePresence>
-
-          {/* Icon container */}
-          <div className="relative">
-            <motion.div
-              animate={{
-                rotate: isHovered ? [0, -10, 10, 0] : 0,
-                scale: isHovered ? 1.1 : 1,
-              }}
-              transition={{ duration: 0.4 }}
-              className={cn(
-                'flex h-12 w-12 items-center justify-center rounded-xl',
-                'bg-gradient-to-br shadow-lg',
-                action.gradient,
-                'text-white'
-              )}
-            >
-              {action.icon}
-            </motion.div>
-
-            {/* Badges */}
-            {action.isNew && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="absolute -right-1 -top-1"
-              >
-                <Badge
-                  variant="default"
-                  className="h-4 bg-gradient-to-r from-green-500 to-emerald-500 px-1 text-[10px]"
-                >
-                  NEW
-                </Badge>
-              </motion.div>
-            )}
-
-            {action.badge && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="absolute -right-1 -top-1"
-              >
-                <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
-                  {action.badge}
-                </Badge>
-              </motion.div>
-            )}
-          </div>
-
-          {/* Label & Description */}
-          <div className="relative z-10 text-center">
-            <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
-              {action.label}
-            </p>
-            <p className="mt-0.5 line-clamp-1 hidden text-xs text-muted-foreground sm:block">
-              {action.description}
-            </p>
-          </div>
-
-          {/* Arrow indicator */}
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{
-              opacity: isHovered ? 1 : 0,
-              x: isHovered ? 0 : -10,
-            }}
-            className="absolute bottom-3 right-3"
-          >
-            <ArrowRight className="h-4 w-4 text-primary" />
-          </motion.div>
-
-          {/* Shortcut badge */}
-          {action.shortcut && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isHovered ? 1 : 0.5 }}
-              className="absolute right-2 top-2"
-            >
-              <ShortcutBadge shortcut={action.shortcut} className="text-[10px] opacity-60" />
-            </motion.div>
-          )}
-        </button>
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center [&>svg]:h-4 [&>svg]:w-4">
+            {action.icon}
+          </span>
+          <span className="truncate text-sm">{action.label}</span>
+        </Button>
       </TooltipWrapper>
     </motion.div>
   );
 }
 
 export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: QuickActionsProps) {
-  const [hoveredAction, setHoveredAction] = useState<string | null>(null);
-
   const handleAction = useCallback(
     (action: QuickAction) => {
       if (action.onClick) {
@@ -227,10 +79,8 @@ export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: 
     {
       id: 'create-tracking',
       label: 'Novo Rastreamento',
-      description: 'Criar pixel de rastreamento',
-      icon: <Plus className="h-5 w-5" />,
-      gradient: 'from-violet-500 to-purple-600',
-      iconBg: 'bg-violet-500',
+      description: 'Criar pixel de rastreamento (Alt+N)',
+      icon: <Plus />,
       shortcut: 'Alt+N',
       onClick: onCreateTracking,
       isPrimary: true,
@@ -238,250 +88,60 @@ export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: 
     {
       id: 'view-emails',
       label: 'Ver Emails',
-      description: 'Lista de emails rastreados',
-      icon: <Mail className="h-5 w-5" />,
-      gradient: 'from-blue-500 to-cyan-500',
-      iconBg: 'bg-blue-500',
+      description: 'Lista de emails rastreados (Alt+E)',
+      icon: <Mail />,
       tabId: 'emails',
       shortcut: 'Alt+E',
     },
     {
       id: 'analytics',
       label: 'Analytics',
-      description: 'Métricas avançadas',
-      icon: <BarChart3 className="h-5 w-5" />,
-      gradient: 'from-emerald-500 to-teal-500',
-      iconBg: 'bg-emerald-500',
+      description: 'Métricas avançadas (Alt+A)',
+      icon: <BarChart3 />,
       tabId: 'analytics',
       shortcut: 'Alt+A',
-      isNew: true,
     },
     {
       id: 'documents',
       label: 'Documentos',
       description: 'PDFs e arquivos rastreados',
-      icon: <FileText className="h-5 w-5" />,
-      gradient: 'from-orange-500 to-amber-500',
-      iconBg: 'bg-orange-500',
+      icon: <FileText />,
       tabId: 'documents',
     },
     {
       id: 'links',
       label: 'Links',
       description: 'Links rastreáveis',
-      icon: <LinkIcon className="h-5 w-5" />,
-      gradient: 'from-pink-500 to-rose-500',
-      iconBg: 'bg-pink-500',
+      icon: <LinkIcon />,
       tabId: 'links',
     },
     {
       id: 'reports',
       label: 'Relatórios',
       description: 'Exportar e agendar',
-      icon: <Download className="h-5 w-5" />,
-      gradient: 'from-indigo-500 to-blue-600',
-      iconBg: 'bg-indigo-500',
+      icon: <Download />,
       tabId: 'reports',
     },
-  ];
-
-  return (
-    <Card className="overflow-hidden border-border/50 bg-gradient-to-br from-background to-muted/20">
-      <CardHeader className="pb-4">
-        <CardTitle className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <motion.div
-              animate={{ rotate: [0, 10, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 shadow-lg shadow-primary/20"
-            >
-              <Zap className="h-5 w-5 text-primary-foreground" />
-            </motion.div>
-            <div>
-              <h3 className="text-lg font-semibold">Ações Rápidas</h3>
-              <p className="text-xs text-muted-foreground">Acesso direto às principais funções</p>
-            </div>
-          </div>
-          <TooltipWrapper content="Ver todos os atalhos" shortcut="?">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-9 w-9 rounded-lg"
-              onClick={onOpenShortcuts}
-              aria-label="Ver todos os atalhos de teclado"
-            >
-              <Keyboard className="h-4 w-4 text-muted-foreground" />
-            </Button>
-          </TooltipWrapper>
-        </CardTitle>
-      </CardHeader>
-
-      <CardContent>
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6"
-        >
-          {actions.map((action) => (
-            <ActionCard
-              key={action.id}
-              action={action}
-              onAction={() => handleAction(action)}
-              isHovered={hoveredAction === action.id}
-              onHover={setHoveredAction}
-            />
-          ))}
-        </motion.div>
-      </CardContent>
-    </Card>
-  );
-}
-
-// Compact version for sidebar or mobile - Premium version
-export function QuickActionsCompact({ onNavigate, onCreateTracking }: QuickActionsProps) {
-  const mainActions: Array<{
-    id: string;
-    icon: React.ReactNode;
-    label: string;
-    tabId?: TabId;
-    onClick?: () => void;
-    gradient: string;
-  }> = [
     {
-      id: 'create',
-      icon: <Plus className="h-4 w-4" />,
-      label: 'Novo',
-      onClick: () => onCreateTracking?.(),
-      gradient: 'from-violet-500 to-purple-600',
-    },
-    {
-      id: 'emails',
-      icon: <Mail className="h-4 w-4" />,
-      label: 'Emails',
-      tabId: 'emails',
-      gradient: 'from-blue-500 to-cyan-500',
-    },
-    {
-      id: 'analytics',
-      icon: <BarChart3 className="h-4 w-4" />,
-      label: 'Analytics',
-      tabId: 'analytics',
-      gradient: 'from-emerald-500 to-teal-500',
-    },
-    {
-      id: 'settings',
-      icon: <Settings className="h-4 w-4" />,
-      label: 'Config',
-      tabId: 'config',
-      gradient: 'from-slate-500 to-gray-600',
+      id: 'shortcuts',
+      label: 'Atalhos',
+      description: 'Ver todos os atalhos de teclado (?)',
+      icon: <Keyboard />,
+      shortcut: '?',
+      onClick: onOpenShortcuts,
     },
   ];
-
-  const handleClick = (action: (typeof mainActions)[0]) => {
-    if (action.onClick) {
-      action.onClick();
-    } else if (action.tabId) {
-      onNavigate(action.tabId);
-    }
-  };
-
-  return (
-    <div className="flex items-center gap-1.5 rounded-xl border border-border/30 bg-muted/50 p-1.5 backdrop-blur-sm">
-      {mainActions.map((action, index) => (
-        <motion.div
-          key={action.id}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: index * 0.05 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => handleClick(action)}
-            className={cn(
-              'h-9 flex-1 gap-1.5 rounded-lg px-3',
-              'hover:bg-primary/10 hover:text-primary',
-              'transition-all duration-200'
-            )}
-          >
-            <span className={cn('rounded-md bg-gradient-to-br p-1 text-white', action.gradient)}>
-              {action.icon}
-            </span>
-            <span className="hidden text-xs font-medium sm:inline">{action.label}</span>
-          </Button>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-// Mini floating action button
-export function QuickActionsFAB({ onCreateTracking }: { onCreateTracking?: () => void }) {
-  const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <motion.div
-      className="fixed bottom-6 right-6 z-50"
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1"
     >
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="absolute bottom-16 right-0 flex flex-col gap-2"
-          >
-            {[
-              { icon: <Mail className="h-4 w-4" />, label: 'Email' },
-              { icon: <FileText className="h-4 w-4" />, label: 'Doc' },
-              { icon: <LinkIcon className="h-4 w-4" />, label: 'Link' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <Button variant="secondary" size="sm" className="gap-2 rounded-full shadow-lg">
-                  {item.icon}
-                  <span className="text-xs">{item.label}</span>
-                </Button>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        onClick={() => {
-          if (!isExpanded) {
-            onCreateTracking?.();
-          }
-          setIsExpanded(!isExpanded);
-        }}
-        className={cn(
-          'h-14 w-14 rounded-full shadow-2xl',
-          'bg-gradient-to-br from-primary to-primary/80',
-          'flex items-center justify-center',
-          'hover:shadow-primary/30',
-          'transition-shadow duration-300'
-        )}
-      >
-        <motion.div animate={{ rotate: isExpanded ? 45 : 0 }} transition={{ duration: 0.2 }}>
-          <Plus className="h-6 w-6 text-primary-foreground" />
-        </motion.div>
-      </motion.button>
+      {actions.map((action) => (
+        <ActionCard key={action.id} action={action} onAction={() => handleAction(action)} />
+      ))}
     </motion.div>
   );
 }
-
-export default QuickActions;
