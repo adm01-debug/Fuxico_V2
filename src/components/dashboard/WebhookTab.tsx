@@ -160,44 +160,61 @@ export default function WebhookTab() {
       {/* Configuration Card */}
       <Card role="article">
         <CardHeader>
-          <div className="flex items-center gap-2">
-            <Webhook className="h-5 w-5 text-primary" />
-            <CardTitle>Configuração de Webhook</CardTitle>
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <Webhook className="h-5 w-5 text-primary" />
+                <CardTitle>Configuração de Webhook</CardTitle>
+              </div>
+              <CardDescription>
+                Configure um endpoint para receber notificações em tempo real sobre eventos de
+                rastreamento.
+              </CardDescription>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <Label htmlFor="webhook-active" className="cursor-pointer font-medium">
+                Webhook ativo
+              </Label>
+              <Switch
+                id="webhook-active"
+                aria-label="Webhook ativo"
+                checked={isActive}
+                onCheckedChange={setIsActive}
+              />
+            </div>
           </div>
-          <CardDescription>
-            Configure um endpoint para receber notificações em tempo real sobre eventos de
-            rastreamento.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* URL Input */}
-          <div className="space-y-2">
-            <Label htmlFor="webhook-url">URL do Webhook</Label>
-            <Input
-              id="webhook-url"
-              type="url"
-              placeholder="https://seu-sistema.com/api/webhook"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground">
-              Endpoint que receberá as notificações via POST
-            </p>
-          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {/* URL Input */}
+            <div className="space-y-2">
+              <Label htmlFor="webhook-url">URL do Webhook</Label>
+              <Input
+                id="webhook-url"
+                type="url"
+                placeholder="https://seu-sistema.com/api/webhook"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Endpoint que receberá as notificações via POST
+              </p>
+            </div>
 
-          {/* Secret Input */}
-          <div className="space-y-2">
-            <Label htmlFor="webhook-secret">Secret (opcional)</Label>
-            <Input
-              id="webhook-secret"
-              type="password"
-              placeholder="Chave secreta para validação"
-              value={secret}
-              onChange={(e) => setSecret(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground">
-              Será enviado no header X-Webhook-Secret para validação
-            </p>
+            {/* Secret Input */}
+            <div className="space-y-2">
+              <Label htmlFor="webhook-secret">Secret (opcional)</Label>
+              <Input
+                id="webhook-secret"
+                type="password"
+                placeholder="Chave secreta para validação"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Será enviado no header X-Webhook-Secret para validação
+              </p>
+            </div>
           </div>
 
           <Separator />
@@ -205,18 +222,23 @@ export default function WebhookTab() {
           {/* Events Selection */}
           <div className="space-y-4">
             <Label>Eventos para notificar</Label>
-            <div role="region" aria-label="WebhookTab" className="grid gap-3">
+            <div
+              role="group"
+              aria-label="Eventos para notificar"
+              className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+            >
               {AVAILABLE_EVENTS.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
+                  className="flex items-start gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
                 >
                   <Checkbox
                     id={event.id}
+                    className="mt-0.5"
                     checked={events.includes(event.id)}
                     onCheckedChange={(checked) => handleEventToggle(event.id, checked as boolean)}
                   />
-                  <div className="space-y-1">
+                  <div className="min-w-0 space-y-1">
                     <Label htmlFor={event.id} className="cursor-pointer font-medium">
                       {event.label}
                     </Label>
@@ -229,22 +251,9 @@ export default function WebhookTab() {
 
           <Separator />
 
-          {/* Active Toggle */}
-          <div className="flex items-center justify-between rounded-lg border bg-card p-4">
-            <div className="space-y-1">
-              <Label htmlFor="webhook-active" className="font-medium">
-                Webhook ativo
-              </Label>
-              <p className="text-xs text-muted-foreground">
-                Desative para pausar o envio de notificações
-              </p>
-            </div>
-            <Switch id="webhook-active" checked={isActive} onCheckedChange={setIsActive} />
-          </div>
-
           {/* Action Buttons */}
-          <div className="flex gap-3 pt-4">
-            <Button onClick={handleSave} disabled={saveConfig.isPending} className="flex-1">
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button onClick={handleSave} disabled={saveConfig.isPending} className="w-auto">
               {saveConfig.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Salvar Configuração
             </Button>

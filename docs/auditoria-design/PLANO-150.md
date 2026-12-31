@@ -1239,8 +1239,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 o cartão de configuração mede ≤ 560 px e o primeiro registro do histórico começa em y ≤ 900.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E036
-- Status: [ ]
-
+- Status: [x]
 ### E084 — Mostrar quem é a pessoa na lista de perfis de acesso
 
 - Onda: 6 Demais telas
