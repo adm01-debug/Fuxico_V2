@@ -220,12 +220,7 @@ export function IndexAdvisorPanel() {
                         </TableCell>
                         <TableCell className="text-right">
                           <Badge
-                            variant="outline"
-                            className={
-                              r.medium_count > 0
-                                ? 'border-amber-500/30 bg-amber-500/15 text-amber-500'
-                                : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-500'
-                            }
+                            variant={r.medium_count > 0 ? 'warning' : 'success'}
                           >
                             {r.medium_count}
                           </Badge>

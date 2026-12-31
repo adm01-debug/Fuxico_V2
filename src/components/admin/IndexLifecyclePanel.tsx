@@ -528,12 +528,7 @@ function IndexLifecyclePanelBase() {
               <div className="space-y-3 text-left">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
-                    variant="outline"
-                    className={
-                      (activePreview ?? previewData)?.safe
-                        ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                        : 'border-destructive/30 text-destructive'
-                    }
+                    variant={(activePreview ?? previewData)?.safe ? 'success' : 'destructive'}
                   >
                     {(activePreview ?? previewData)?.safe ? 'SEGURO' : 'BLOQUEADO'}
                   </Badge>
