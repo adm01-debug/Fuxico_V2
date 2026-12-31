@@ -13,6 +13,7 @@ import {
 } from '@/hooks/use-webhook';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ErrorState } from '@/components/ui/error-state';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +35,7 @@ const DEFAULT_EVENTS = ['email_open', 'link_click', 'bounce'];
 const PLATFORM_LABELS = { slack: 'Slack', teams: 'Microsoft Teams' } as const;
 
 export default function SlackTeamsTab() {
-  const { data: config, isLoading } = useWebhookConfig();
+  const { data: config, isLoading, isError, refetch } = useWebhookConfig();
   const saveConfig = useSaveWebhookConfig();
   const sendNotification = useSendSlackNotification();
 
@@ -113,6 +114,20 @@ export default function SlackTeamsTab() {
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" aria-hidden="true" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card>
+        <CardContent>
+          <ErrorState
+            title="Não foi possível carregar a integração do Slack ou Teams"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refetch()}
+          />
+        </CardContent>
+      </Card>
     );
   }
 
