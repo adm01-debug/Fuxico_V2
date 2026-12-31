@@ -20,7 +20,7 @@ import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 function SequenceWebhookLogsBase() {
-  const { data: logs, isLoading, refetch, isFetching } = useSequenceWebhookLogs(30);
+  const { data: logs, isLoading, isError, refetch, isFetching } = useSequenceWebhookLogs(30);
 
   if (isLoading) {
     return (
@@ -34,6 +34,27 @@ function SequenceWebhookLogsBase() {
         <CardContent>
           <div className="flex h-32 items-center justify-center">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Zap className="h-5 w-5 text-primary" />
+            <CardTitle>Execuções Automáticas</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">Não foi possível carregar</p>
+            <Button variant="ghost" size="sm" onClick={() => refetch()} disabled={isFetching}>
+              Tentar de novo
+            </Button>
           </div>
         </CardContent>
       </Card>

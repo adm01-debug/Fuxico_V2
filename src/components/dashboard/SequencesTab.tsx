@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Plus, Search, Loader2, Play, Users, Send, MessageSquare } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
@@ -39,7 +40,7 @@ function SequencesTabBase() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmProcessOpen, setConfirmProcessOpen] = useState(false);
 
-  const { data: sequences, isLoading, refetch } = useEmailSequences();
+  const { data: sequences, isLoading, isError, isFetching, refetch } = useEmailSequences();
   const updateSequence = useUpdateSequence();
   const deleteSequence = useDeleteSequence();
   const createSequence = useCreateSequence();
@@ -158,135 +159,148 @@ function SequencesTabBase() {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-2">
-                <Users className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Total Inscritos</p>
-                <p className="text-2xl font-bold">{stats.totalEnrolled}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="bg-info/10/10 rounded-lg p-2">
-                <Send className="h-5 w-5 text-info-strong" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Emails Completos</p>
-                <p className="text-2xl font-bold">{stats.totalCompleted}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-success/10 p-2">
-                <MessageSquare className="h-5 w-5 text-success-strong" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Taxa de Resposta</p>
-                <p className="text-2xl font-bold">{stats.replyRate.toFixed(1)}%</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Stats Chart */}
-      <SequenceStatsChart />
-
-      {/* Webhook Execution Logs */}
-      <SequenceWebhookLogs />
-
-      {/* Filters */}
-      <div className="flex items-center gap-4">
-        <div className="relative max-w-sm flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Buscar sequências..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-8"
-          />
-        </div>
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos os status</SelectItem>
-            <SelectItem value="draft">Rascunho</SelectItem>
-            <SelectItem value="active">Ativa</SelectItem>
-            <SelectItem value="paused">Pausada</SelectItem>
-            <SelectItem value="archived">Arquivada</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      {/* Sequences Grid */}
-      {matchFirst(
-        [
-          [
-            isLoading,
-            () => (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {[1, 2, 3].map((i) => (
-                  <Skeleton key={i} className="h-48" />
-                ))}
-              </div>
-            ),
-          ],
-          [
-            filteredSequences.length === 0,
-            () => (
-              <EmptyState
-                type="sequences"
-                title={
-                  sequences?.length === 0
-                    ? 'Nenhuma sequência criada'
-                    : 'Nenhuma sequência encontrada'
-                }
-                description={
-                  sequences?.length === 0
-                    ? 'Crie sua primeira sequência de email automatizada para aumentar suas taxas de resposta.'
-                    : 'Tente ajustar os filtros de busca.'
-                }
-                action={
-                  sequences?.length === 0
-                    ? {
-                        label: 'Criar Primeira Sequência',
-                        onClick: () => setIsCreateDialogOpen(true),
-                        icon: <Plus className="h-4 w-4" />,
-                      }
-                    : undefined
-                }
-              />
-            ),
-          ],
-        ],
-        () => (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filteredSequences.map((sequence) => (
-              <SequenceCard
-                key={sequence.id}
-                sequence={sequence}
-                onSelect={setSelectedSequenceId}
-                onStatusChange={handleStatusChange}
-                onDelete={setDeleteId}
-                onDuplicate={handleDuplicate}
-              />
-            ))}
+      {isError ? (
+        <ErrorState
+          title="Não foi possível carregar as sequências"
+          description="Verifique sua conexão e tente de novo."
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
+      ) : (
+        <>
+          {/* Stats Cards */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-lg bg-primary/10 p-2">
+                    <Users className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Inscritos</p>
+                    <p className="text-2xl font-bold">{stats.totalEnrolled}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="bg-info/10/10 rounded-lg p-2">
+                    <Send className="h-5 w-5 text-info-strong" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Emails Completos</p>
+                    <p className="text-2xl font-bold">{stats.totalCompleted}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-lg bg-success/10 p-2">
+                    <MessageSquare className="h-5 w-5 text-success-strong" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Taxa de Resposta</p>
+                    <p className="text-2xl font-bold">{stats.replyRate.toFixed(1)}%</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-        )
+
+          {/* Stats Chart */}
+          <SequenceStatsChart />
+
+          {/* Webhook Execution Logs */}
+          <SequenceWebhookLogs />
+
+          {/* Filters */}
+          <div className="flex items-center gap-4">
+            <div className="relative max-w-sm flex-1">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Buscar sequências..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-8"
+              />
+            </div>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos os status</SelectItem>
+                <SelectItem value="draft">Rascunho</SelectItem>
+                <SelectItem value="active">Ativa</SelectItem>
+                <SelectItem value="paused">Pausada</SelectItem>
+                <SelectItem value="archived">Arquivada</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Sequences Grid */}
+          {isError
+            ? null
+            : matchFirst(
+                [
+                  [
+                    isLoading,
+                    () => (
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {[1, 2, 3].map((i) => (
+                          <Skeleton key={i} className="h-48" />
+                        ))}
+                      </div>
+                    ),
+                  ],
+                  [
+                    filteredSequences.length === 0,
+                    () => (
+                      <EmptyState
+                        type="sequences"
+                        title={
+                          sequences?.length === 0
+                            ? 'Nenhuma sequência criada'
+                            : 'Nenhuma sequência encontrada'
+                        }
+                        description={
+                          sequences?.length === 0
+                            ? 'Crie sua primeira sequência de email automatizada para aumentar suas taxas de resposta.'
+                            : 'Tente ajustar os filtros de busca.'
+                        }
+                        action={
+                          sequences?.length === 0
+                            ? {
+                                label: 'Criar Primeira Sequência',
+                                onClick: () => setIsCreateDialogOpen(true),
+                                icon: <Plus className="h-4 w-4" />,
+                              }
+                            : undefined
+                        }
+                      />
+                    ),
+                  ],
+                ],
+                () => (
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredSequences.map((sequence) => (
+                      <SequenceCard
+                        key={sequence.id}
+                        sequence={sequence}
+                        onSelect={setSelectedSequenceId}
+                        onStatusChange={handleStatusChange}
+                        onDelete={setDeleteId}
+                        onDuplicate={handleDuplicate}
+                      />
+                    ))}
+                  </div>
+                )
+              )}
+        </>
       )}
 
       {/* Create Dialog */}

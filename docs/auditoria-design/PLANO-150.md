@@ -1689,7 +1689,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com as consultas respondendo 500, os 4 blocos mostram `Tentar de novo`; nenhum mostra `0,0%`, `ajustar os filtros` ou `não encontrada`
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E114 — Separar erro de lista vazia em Usuários e em Recursos em teste
 

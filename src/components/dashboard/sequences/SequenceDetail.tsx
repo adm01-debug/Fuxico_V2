@@ -31,6 +31,7 @@ import {
 import { SequenceStepEditor } from './SequenceStepEditor';
 import { SequenceEnrollments } from './SequenceEnrollments';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { matchFirst } from '@/lib/variant';
 
 interface SequenceDetailProps {
@@ -49,7 +50,7 @@ const statusConfig: Record<
 };
 
 export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
-  const { data, isLoading } = useSequenceDetail(sequenceId);
+  const { data, isLoading, isError, isFetching, refetch } = useSequenceDetail(sequenceId);
   const updateSequence = useUpdateSequence();
 
   const [settings, setSettings] = useState<EmailSequence['settings'] | null>(null);
@@ -71,6 +72,17 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
         </div>
         <Skeleton className="h-64 w-full" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a sequência"
+        description="Verifique sua conexão e tente de novo."
+        onRetry={() => refetch()}
+        isRetrying={isFetching}
+      />
     );
   }
 

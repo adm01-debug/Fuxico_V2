@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 import {
   AreaChart,
   Area,
@@ -16,7 +17,7 @@ import { ptBR } from 'date-fns/locale';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
-  const { data: stats, isLoading } = useSequenceStats(30);
+  const { data: stats, isLoading, isError, isFetching, refetch } = useSequenceStats(30);
 
   if (isLoading) {
     return (
@@ -26,6 +27,26 @@ export function SequenceStatsChart() {
         </CardHeader>
         <CardContent>
           <Skeleton className="h-[250px] w-full" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-medium">
+            Evolução de Inscrições e Respostas (últimos 30 dias)
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">Não foi possível carregar</p>
+            <Button variant="ghost" size="sm" onClick={() => refetch()} disabled={isFetching}>
+              Tentar de novo
+            </Button>
+          </div>
         </CardContent>
       </Card>
     );
