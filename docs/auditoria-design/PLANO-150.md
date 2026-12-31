@@ -1568,7 +1568,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com role_permissions em 500 no salvar, aparece erro e o botão continua "Salvar (n)"; a mensagem de sucesso não aparece.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E052
-- Status: [ ]
+- Status: [x]
 
 ### E106 — Separar erro de "nenhum aviso" nas duas telas de notificações
 

@@ -141,18 +141,20 @@ export default function Permissions() {
     mutationFn: async () => {
       for (const [permissionId, isEnabled] of Array.from(pendingChanges.entries())) {
         if (isEnabled) {
-          await supabase
+          const { error } = await supabase
             .from('role_permissions')
             .upsert(
               { role: selectedRole, permission_id: permissionId },
               { onConflict: 'role,permission_id' }
             );
+          if (error) throw error;
         } else {
-          await supabase
+          const { error } = await supabase
             .from('role_permissions')
             .delete()
             .eq('role', selectedRole)
             .eq('permission_id', permissionId);
+          if (error) throw error;
         }
       }
     },
@@ -161,8 +163,8 @@ export default function Permissions() {
       setPendingChanges(new Map());
       toast.success('Permissões salvas com sucesso');
     },
-    onError: (err: Error) => {
-      toast.error(err.message || 'Erro ao salvar permissões');
+    onError: () => {
+      toast.error('Não foi possível salvar as permissões. Suas marcações continuam na tela.');
     },
   });
 
