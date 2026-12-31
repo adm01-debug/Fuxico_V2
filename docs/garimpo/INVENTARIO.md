@@ -102,7 +102,7 @@ estiver ativa. Não bloqueia nenhuma entrega.
 - **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
 - Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`); F4 **12** (`5 A · 5 B · 2 C · 0 D · 0 E`); F5 **8** (`7 A · 1 C · 0 D · 0 E · 0 B`).
 - F6 **8** (`4 A · 1 B · 3 C · 0 D · 0 E`).
-- Total **120** itens: **A** 51 · **E** 38 · **C** 15 · **D** 6 · **B** 10 - soma 120. **0 sem veredito**.
+- Total **120** itens: **A** 52 · **E** 38 · **C** 14 · **D** 6 · **B** 10 - soma 120. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
 
