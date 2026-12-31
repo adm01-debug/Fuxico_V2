@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -28,11 +28,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
 
-interface AuditLogsProps {
-  hideTitle?: boolean;
-}
-
-export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
+export default function AuditLogs() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -103,13 +99,8 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col gap-2">
-        {!hideTitle && (
-          <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
-            <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
-          </h1>
-        )}
         <p className="text-sm text-muted-foreground">
           Acompanhe tentativas de autenticação, erros de sistema e eventos de segurança.
         </p>
@@ -159,9 +150,6 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
           <Card>
             <CardHeader>
               <CardTitle>Histórico de Eventos</CardTitle>
-              <CardDescription>
-                Registros detalhados de atividades críticas na sua conta.
-              </CardDescription>
             </CardHeader>
             <CardContent>
               {matchFirst(
@@ -187,24 +175,35 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                           <TableBody>
                             {(filteredLogs ?? []).map((log) => (
                               <TableRow key={log.id}>
-                                <TableCell className="whitespace-nowrap font-medium">
+                                <TableCell
+                                  className="whitespace-nowrap px-3 py-2 font-medium"
+                                  title={
+                                    log.created_at
+                                      ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
+                                          locale: ptBR,
+                                        })
+                                      : undefined
+                                  }
+                                >
                                   {log.created_at
-                                    ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
+                                    ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', {
                                         locale: ptBR,
                                       })
                                     : 'N/A'}
                                 </TableCell>
-                                <TableCell className="whitespace-nowrap">
+                                <TableCell className="whitespace-nowrap px-3 py-2">
                                   {getEventTypeLabel(log.event_type)}
                                 </TableCell>
-                                <TableCell>{getSeverityBadge(log.severity || 'info')}</TableCell>
+                                <TableCell className="px-3 py-2">
+                                  {getSeverityBadge(log.severity || 'info')}
+                                </TableCell>
                                 <TableCell
-                                  className="max-w-[300px] truncate"
+                                  className="max-w-[300px] truncate px-3 py-2"
                                   title={log.description || ''}
                                 >
                                   {log.description}
                                 </TableCell>
-                                <TableCell className="text-xs text-muted-foreground">
+                                <TableCell className="px-3 py-2 text-xs text-muted-foreground">
                                   {log.ip_address || 'Sistema'}
                                 </TableCell>
                               </TableRow>

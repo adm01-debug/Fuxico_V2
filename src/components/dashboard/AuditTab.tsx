@@ -88,7 +88,12 @@ function AuditTabBase() {
   }
 
   return (
-    <div className="space-y-6" role="region" aria-label="Painel de Auditoria de Emails">
+    <div
+      className="space-y-6"
+      role="region"
+      aria-label="Painel de Auditoria de Emails"
+      id="audit-emails"
+    >
       <AuditStatsCards stats={stats} />
 
       <Tabs defaultValue="alerts" className="space-y-4">
