@@ -994,7 +994,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 a 1ª linha da tabela começa até y=330 e aparecem 7 ou mais linhas; cartões até 96 px; no cenário extremo a tela não rola para o lado
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E067 — Aproximar a lista do Histórico: largura única e tabela antes do gráfico
 
