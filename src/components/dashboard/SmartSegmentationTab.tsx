@@ -31,7 +31,7 @@ import {
   useRecalculateScores,
   type ContactScore,
 } from '@/hooks/use-lead-scoring';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface Segment {
   id: string;
@@ -407,15 +407,8 @@ export default function SmartSegmentationTab() {
                         <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: 'hsl(var(--card))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px',
-                        fontSize: '12px',
-                      }}
-                    />
-                    <Legend />
+                    <Tooltip contentStyle={CHART_TOOLTIP} />
+                    <Legend wrapperStyle={CHART_LEGEND} />
                   </PieChart>
                 </ResponsiveContainer>
               </CardContent>
