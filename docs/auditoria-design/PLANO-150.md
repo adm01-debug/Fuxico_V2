@@ -1281,7 +1281,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 px com 12 relatórios fechados, cada item ≤ 72 px e a página ≤ 1.500 px; `grep -n "opacity-60" src/components/dashboard/ReportsTab.tsx` = 0
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E036
-- Status: [ ]
+- Status: [x]
 
 ## Onda 7 — Estados e retorno
 

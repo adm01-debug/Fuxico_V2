@@ -19,8 +19,37 @@ serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
 
+  // Duas entradas: (1) pg_cron com o token de internal_config (varredura de vencidos);
+  // (2) o dono do relatório, autenticado por JWT, pedindo "Gerar agora" de um report_id.
+  const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const manualReportId = typeof body?.report_id === "string" ? body.report_id : null;
+
+  let manualOwnerId: string | null = null;
   const cronAuth = await verifyCronRequest(req, supabase);
-  if (cronAuth !== "ok") {
+  if (cronAuth === "ok") {
+    if (manualReportId) {
+      return new Response(JSON.stringify({ error: "report_id é exclusivo do modo manual" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+  } else if (manualReportId) {
+    const authHeader = req.headers.get("Authorization") ?? "";
+    if (!authHeader.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: cronAuthError(cronAuth) }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { data: userData, error: userErr } = await supabase.auth.getUser(authHeader.slice(7));
+    if (userErr || !userData?.user) {
+      return new Response(JSON.stringify({ error: "Não autenticado" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    manualOwnerId = userData.user.id;
+  } else {
     return new Response(JSON.stringify({ error: cronAuthError(cronAuth) }), {
       status: cronAuthStatus(cronAuth),
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -29,16 +58,25 @@ serve(async (req) => {
 
   try {
     // Find reports due to be sent
-    const { data: dueReports, error: fetchError } = await supabase
-      .from("scheduled_reports")
-      .select("*")
-      .eq("enabled", true)
-      .lte("next_send_at", new Date().toISOString());
+    let query = supabase.from("scheduled_reports").select("*");
+    if (manualReportId && manualOwnerId) {
+      query = query.eq("id", manualReportId).eq("user_id", manualOwnerId);
+    } else {
+      query = query.eq("enabled", true).lte("next_send_at", new Date().toISOString());
+    }
+    const { data: dueReports, error: fetchError } = await query;
 
     if (fetchError) {
       log.error("Failed to fetch due reports", fetchError);
       return new Response(JSON.stringify({ error: "Database error" }), {
         status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (manualReportId && (!dueReports || dueReports.length === 0)) {
+      return new Response(JSON.stringify({ error: "Relatório não encontrado" }), {
+        status: 404,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -95,14 +133,13 @@ serve(async (req) => {
         // Calculate next send time
         const nextSend = calculateNextSend(report.report_type);
 
-        // Update report with last_sent_at and next_send_at
+        // Update report with last_sent_at and next_send_at (avulso mantém o próximo envio agendado)
+        const updateFields = manualReportId
+          ? { last_sent_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+          : { last_sent_at: new Date().toISOString(), next_send_at: nextSend, updated_at: new Date().toISOString() };
         await supabase
           .from("scheduled_reports")
-          .update({
-            last_sent_at: new Date().toISOString(),
-            next_send_at: nextSend,
-            updated_at: new Date().toISOString(),
-          })
+          .update(updateFields)
           .eq("id", report.id);
 
         // Create notification

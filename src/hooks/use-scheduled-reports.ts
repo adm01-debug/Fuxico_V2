@@ -184,6 +184,42 @@ export function useScheduledReports() {
     },
   });
 
+  const triggerReport = useMutation({
+    mutationFn: async ({ id }: { id: string }) => {
+      // Disparo avulso: a edge confere que o relatório é do usuário autenticado.
+      const { data, error } = await supabase.functions.invoke<{
+        processed?: number;
+        results?: Array<{ id: string; status: string; error?: string }>;
+        error?: string;
+      }>('process-scheduled-reports', { body: { report_id: id } });
+
+      if (error) {
+        const ctx = (error as { context?: { json?: () => Promise<{ error?: unknown }> } }).context;
+        if (ctx?.json) {
+          const parsed = await ctx.json().catch(() => null);
+          if (parsed?.error) {
+            throw new Error(
+              typeof parsed.error === 'string' ? parsed.error : JSON.stringify(parsed.error)
+            );
+          }
+        }
+        throw error;
+      }
+      const result = data?.results?.find((r) => r.id === id);
+      if (!result || result.status !== 'sent') {
+        throw new Error(result?.error || data?.error || 'Não foi possível gerar o relatório');
+      }
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['scheduled-reports'] });
+      toast.success('Relatório gerado e enviado aos destinatários!');
+    },
+    onError: (error) => {
+      toast.error('Erro ao gerar relatório', { description: error.message });
+    },
+  });
+
   const addRecipient = useMutation({
     mutationFn: async ({ id, email }: { id: string; email: string }) => {
       // Validate email format
@@ -244,5 +280,6 @@ export function useScheduledReports() {
     toggleEnabled,
     addRecipient,
     removeRecipient,
+    triggerReport,
   };
 }
