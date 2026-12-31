@@ -188,8 +188,8 @@ export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyti
                       <TableHead>Destinatário</TableHead>
                       <TableHead>Assunto</TableHead>
                       <TableHead>Data</TableHead>
-                      <TableHead className="text-center">Aberturas</TableHead>
-                      <TableHead className="text-center">Cliques</TableHead>
+                      <TableHead numeric>Aberturas</TableHead>
+                      <TableHead numeric>Cliques</TableHead>
                       <TableHead className="text-right">Última Atividade</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -202,12 +202,12 @@ export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyti
                           <TableCell className="text-sm text-muted-foreground">
                             {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
                           </TableCell>
-                          <TableCell className="text-center">
+                          <TableCell numeric>
                             <Badge variant={item.open_count > 0 ? 'default' : 'secondary'}>
                               {item.open_count}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-center">
+                          <TableCell numeric>
                             <Badge variant={item.click_count > 0 ? 'default' : 'secondary'}>
                               {item.click_count}
                             </Badge>

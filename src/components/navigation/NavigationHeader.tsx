@@ -59,7 +59,7 @@ export function NavigationHeader({
             size="icon"
             aria-label="Voltar para a página anterior"
             onClick={handleBack}
-            className="h-9 w-9 shrink-0 transition-transform active:scale-95"
+            className="h-8 w-8 shrink-0 transition-transform active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Button>

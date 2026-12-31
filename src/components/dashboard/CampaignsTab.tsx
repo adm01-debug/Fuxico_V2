@@ -251,11 +251,11 @@ function CampaignsTabBase() {
                 <TableRow>
                   <TableHead>Campanha</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-center">Emails</TableHead>
-                  <TableHead className="text-center">Aberturas</TableHead>
-                  <TableHead className="text-center">Cliques</TableHead>
-                  <TableHead className="text-center">Taxa Abertura</TableHead>
-                  <TableHead className="text-center">Taxa Cliques</TableHead>
+                  <TableHead numeric>Emails</TableHead>
+                  <TableHead numeric>Aberturas</TableHead>
+                  <TableHead numeric>Cliques</TableHead>
+                  <TableHead numeric>Taxa Abertura</TableHead>
+                  <TableHead numeric>Taxa Cliques</TableHead>
                   <TableHead>Criada em</TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
@@ -286,17 +286,17 @@ function CampaignsTabBase() {
                         )}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-center font-medium">
+                    <TableCell numeric className="font-medium">
                       {campaign.total_emails}
                     </TableCell>
-                    <TableCell className="text-center">{campaign.total_opens}</TableCell>
-                    <TableCell className="text-center">{campaign.total_clicks}</TableCell>
-                    <TableCell className="text-center">
+                    <TableCell numeric>{campaign.total_opens}</TableCell>
+                    <TableCell numeric>{campaign.total_clicks}</TableCell>
+                    <TableCell className="text-center tabular-nums">
                       <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
                         {campaign.open_rate}%
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-center">
+                    <TableCell className="text-center tabular-nums">
                       <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
                         {campaign.click_rate}%
                       </Badge>

@@ -264,12 +264,12 @@ export function MFASettingsPanel() {
 
               <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
                 <DialogTrigger asChild>
-                  <Button variant="destructive" className="h-11 w-full">
+                  <Button variant="destructive" size="touch" className="w-full">
                     <XCircle className="mr-2 h-4 w-4" />
                     Desativar MFA
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-lg">
+                <DialogContent className="sm:max-w-lg">
                   <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-lg">
                       <AlertTriangle className="h-5 w-5 shrink-0 text-destructive" />
@@ -283,16 +283,18 @@ export function MFASettingsPanel() {
                   <DialogFooter className="flex-col gap-2 sm:flex-row">
                     <Button
                       variant="outline"
+                      size="touch"
                       onClick={() => setShowDisableDialog(false)}
-                      className="h-11 w-full sm:w-auto"
+                      className="w-full sm:w-auto"
                     >
                       Cancelar
                     </Button>
                     <Button
                       variant="destructive"
+                      size="touch"
                       onClick={() => disableMFA.mutate()}
                       disabled={disableMFA.isPending}
-                      className="h-11 w-full sm:w-auto"
+                      className="w-full sm:w-auto"
                     >
                       Desativar
                     </Button>
@@ -303,7 +305,8 @@ export function MFASettingsPanel() {
           ) : (
             <>
               <Button
-                className="h-11 w-full"
+                size="touch"
+                className="w-full"
                 onClick={() => startEnrollment.mutate()}
                 disabled={startEnrollment.isPending}
               >
@@ -322,7 +325,7 @@ export function MFASettingsPanel() {
                   if (!open) setVerifyCode('');
                 }}
               >
-                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-lg">
+                <DialogContent className="sm:max-w-lg">
                   <DialogHeader>
                     <DialogTitle>Configurar App Autenticador</DialogTitle>
                     <DialogDescription className="text-sm">
@@ -375,15 +378,17 @@ export function MFASettingsPanel() {
                   <DialogFooter className="flex-col gap-2 sm:flex-row">
                     <Button
                       variant="outline"
+                      size="touch"
                       onClick={() => setShowEnrollDialog(false)}
-                      className="h-11 w-full sm:w-auto"
+                      className="w-full sm:w-auto"
                     >
                       Cancelar
                     </Button>
                     <Button
                       onClick={() => confirmEnrollment.mutate()}
+                      size="touch"
                       disabled={confirmEnrollment.isPending || verifyCode.length !== 6}
-                      className="h-11 w-full sm:w-auto"
+                      className="w-full sm:w-auto"
                     >
                       {confirmEnrollment.isPending ? (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -433,7 +438,7 @@ export function MFASettingsPanel() {
                       size="sm"
                       onClick={regenerateBackupCodes}
                       disabled={generate.isPending}
-                      className="h-10"
+                      className="h-8"
                     >
                       {generate.isPending ? (
                         <Loader2 className="h-4 w-4 animate-spin sm:mr-2" />
@@ -448,13 +453,13 @@ export function MFASettingsPanel() {
 
               {generatedCodes.length > 0 && (
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <Button variant="outline" className="h-10 flex-1" onClick={copyBackupCodes}>
+                  <Button variant="outline" className="flex-1" onClick={copyBackupCodes}>
                     <Copy className="h-4 w-4 sm:mr-2" />
                     <span className="hidden sm:inline">Copiar</span>
                   </Button>
                   <Button
                     variant="outline"
-                    className="h-10 flex-1"
+                    className="flex-1"
                     onClick={regenerateBackupCodes}
                     loading={generate.isPending}
                     disabled={generate.isPending}

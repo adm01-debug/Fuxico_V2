@@ -322,9 +322,9 @@ function AuditTabBase() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Usuário</TableHead>
-                      <TableHead className="text-center">Enviados</TableHead>
-                      <TableHead className="text-center">Recebidos</TableHead>
-                      <TableHead className="text-center">Total</TableHead>
+                      <TableHead numeric>Enviados</TableHead>
+                      <TableHead numeric>Recebidos</TableHead>
+                      <TableHead numeric>Total</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

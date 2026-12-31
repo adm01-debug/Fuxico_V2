@@ -838,7 +838,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A6 "<Button" src --include=*.tsx | grep -cE "[^-]h-(9|11|12)[^0-9]|min-h-\[44px\]"` = 0; nas abas, os botões com texto medem 32 ou 40 px
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E056 — Alinhar números à direita com algarismos de mesma largura
 
@@ -852,7 +852,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "text-center\">" src/components/dashboard/CampaignsTab.tsx` dá 0 nos cabeçalhos numéricos; os dígitos da coluna Aberturas terminam no mesmo x.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E057 — Padronizar largura, margem e rodapé dos modais
 
@@ -866,7 +866,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px a confirmação tem 16 px de margem de cada lado e 8 px entre os botões; `grep -rnE "max-w-3xl|max-w-xl\"|max-w-\[500px\]" src --include=*.tsx | grep Content` dá 0.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E058 — Trocar o vermelho solto pelos tokens `destructive`
 

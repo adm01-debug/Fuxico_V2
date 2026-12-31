@@ -49,7 +49,7 @@ export const CTASection = ({ onNavigateAuth }: CTASectionProps) => (
           size="lg"
           variant="secondary"
           onClick={onNavigateAuth}
-          className="hover:shadow-3xl hover-lift press-effect h-12 rounded-lg px-8 text-base shadow-lg transition-all duration-200 sm:h-14 sm:px-10 sm:text-lg"
+          className="hover:shadow-3xl hover-lift press-effect rounded-lg px-8 text-base shadow-lg transition-all duration-200 sm:h-14 sm:px-10 sm:text-lg"
         >
           Criar Conta Grátis
           <ArrowRight className="ml-2 h-5 w-5" />

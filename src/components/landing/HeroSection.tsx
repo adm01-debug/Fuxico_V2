@@ -190,7 +190,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
         <Button
           size="lg"
           onClick={onNavigateAuth}
-          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="gradient-primary hover-lift press-effect group w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Mail className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
           Começar Agora — É Grátis
@@ -199,7 +199,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           size="lg"
           variant="outline"
           onClick={onOpenDemo}
-          className="hover-lift h-12 w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="hover-lift w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
           Ver Demo
