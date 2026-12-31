@@ -95,21 +95,56 @@ textarea:focus-visible,
   justify-content: center;
 }
 
-/* Enhanced touch targets for mobile */
+/* Enhanced touch targets for mobile (E016)
+   O alvo de 44px e criado por uma area invisivel (::after). Antes, o
+   min-height/min-width aplicado ao proprio controle deformava chaves de
+   24px, caixas de selecao e links dentro de texto. */
 @media (pointer: coarse) {
   button,
-  a,
   [role='button'],
-  input[type='checkbox'],
-  input[type='radio'] {
-    min-height: 44px;
-    min-width: 44px;
+  a {
+    position: relative;
   }
 
-  /* Larger tap targets for navigation */
+  button::after,
+  [role='button']::after,
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* Chaves, caixas e opcoes mantem o tamanho do componente */
+  button[role='switch']::after,
+  button[role='checkbox']::after,
+  button[role='radio']::after,
+  [role='switch']::after,
+  [role='checkbox']::after,
+  [role='radio']::after,
+  input[type='checkbox'],
+  input[type='radio'] {
+    content: none;
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  /* Link dentro de texto corrido nao ganha area de botao */
+  p a::after,
+  li a::after,
+  td a::after {
+    content: none;
+  }
+
+  /* Maior area de toque na navegacao (sem deformar o item) */
   nav a,
   nav button {
-    padding: 12px 16px;
+    min-height: 44px;
   }
 }
 
