@@ -47,6 +47,8 @@ const Auth = () => {
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [authReason, setAuthReason] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -122,6 +124,10 @@ const Auth = () => {
     }
   };
 
+  const handleClearFieldError = (field: 'email' | 'password') => {
+    setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
   const recordLoginAttempt = async (success: boolean) => {
     try {
       await supabase.rpc('record_login_attempt', {
@@ -136,8 +142,12 @@ const Auth = () => {
 
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email || !password) {
-      toast.error('Campos obrigatórios', { description: 'Preencha email e senha' });
+    const nextFieldErrors: { email?: string; password?: string } = {};
+    if (!email.trim()) nextFieldErrors.email = 'Informe seu e-mail.';
+    if (!password) nextFieldErrors.password = 'Informe sua senha.';
+    setFieldErrors(nextFieldErrors);
+    if (nextFieldErrors.email || nextFieldErrors.password) {
+      setLoginError(null);
       return;
     }
     if (isLockedOut) {
@@ -147,8 +157,15 @@ const Auth = () => {
       return;
     }
     setIsLoading(true);
+    setLoginError(null);
     const { error } = await signInWithEmail(email, password);
     if (error) {
+      const isInvalidCredentials = error.message === 'Invalid login credentials';
+      setLoginError(
+        isInvalidCredentials
+          ? 'E-mail ou senha incorretos. Confira e tente de novo.'
+          : 'Não foi possível entrar agora. Tente de novo em instantes.'
+      );
       try {
         await recordLoginAttempt(false);
         const { data } = await supabase.rpc('record_failed_login', { _email: email.toLowerCase() });
@@ -161,24 +178,10 @@ const Auth = () => {
             toast.error('Conta bloqueada temporariamente', {
               description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.`,
             });
-          } else {
-            const remaining = 5 - result.total_attempts;
-            toast.error('Erro ao entrar', {
-              description:
-                remaining > 0
-                  ? `Email ou senha incorretos. ${remaining} tentativa(s) restante(s).`
-                  : 'Email ou senha incorretos.',
-            });
           }
         }
       } catch (err) {
         log.warn('Error recording failed login', err);
-        toast.error('Erro ao entrar', {
-          description:
-            error.message === 'Invalid login credentials'
-              ? 'Email ou senha incorretos'
-              : error.message,
-        });
       }
     } else {
       try {
@@ -207,12 +210,9 @@ const Auth = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           {authReason && (
-            <Alert
-              variant="destructive"
-              className="mb-4 border-destructive/20 bg-destructive/10 text-destructive"
-            >
+            <Alert className="mb-4 border-warning/30 bg-warning/10 text-warning-strong">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Sessão Expirada</AlertTitle>
+              <AlertTitle>Sua sessão expirou</AlertTitle>
               <AlertDescription>{authReason}</AlertDescription>
             </Alert>
           )}
@@ -250,6 +250,9 @@ const Auth = () => {
                   lockoutSeconds={lockoutSeconds}
                   failedAttempts={failedAttempts}
                   onSubmit={handleEmailSignIn}
+                  loginError={loginError}
+                  fieldErrors={fieldErrors}
+                  onClearFieldError={handleClearFieldError}
                 />
               </motion.div>
               <div

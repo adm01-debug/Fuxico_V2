@@ -1630,7 +1630,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "use-toast|error\.message,|tentativa\(s\)" src/pages/Auth.tsx src/components/auth/LoginForm.tsx` = 0; com senha errada há 1 elemento `role=alert` dentro do formulário, inclusive com `record_failed_login` devolvendo `[]`; durante o envio o botão mostra "Entrando...".
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E026, E052
-- Status: [ ]
+- Status: [x]
 
 ### E110 — Trocar as janelas do navegador (confirmar e digitar) por janelas do sistema
 
