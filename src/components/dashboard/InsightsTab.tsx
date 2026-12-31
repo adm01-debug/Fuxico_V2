@@ -148,8 +148,9 @@ function InsightsTabBase() {
               size="sm"
               onClick={handleRefresh}
               disabled={refresh.isPending}
+              loading={refresh.isPending}
             >
-              <RefreshCw className={`mr-2 h-4 w-4 ${refresh.isPending ? 'animate-spin' : ''}`} />
+              <RefreshCw className="mr-2 h-4 w-4" />
               Tentar novamente
             </Button>
           </CardContent>

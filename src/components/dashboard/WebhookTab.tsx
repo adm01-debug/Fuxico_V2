@@ -230,7 +230,7 @@ export default function WebhookTab() {
               {AVAILABLE_EVENTS.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/50"
+                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
                 >
                   <Checkbox
                     id={event.id}
@@ -349,18 +349,12 @@ export default function WebhookTab() {
                     <TableRow key={log.id}>
                       <TableCell>
                         {log.success ? (
-                          <Badge
-                            variant="default"
-                            className="border-green-500/20 bg-green-500/10 text-green-600"
-                          >
+                          <Badge variant="success">
                             <CheckCircle className="mr-1 h-4 w-4" />
                             Sucesso
                           </Badge>
                         ) : (
-                          <Badge
-                            variant="destructive"
-                            className="border-red-500/20 bg-red-500/10 text-red-600"
-                          >
+                          <Badge variant="destructive">
                             <XCircle className="mr-1 h-4 w-4" />
                             Falhou
                           </Badge>

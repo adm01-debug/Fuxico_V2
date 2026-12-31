@@ -174,6 +174,7 @@ function IndexRestorePanelBase() {
                         <Button
                           size="sm"
                           variant="outline"
+                          loading={restore.isPending}
                           disabled={restore.isPending || !user?.id}
                           onClick={() => setConfirming(r)}
                         >

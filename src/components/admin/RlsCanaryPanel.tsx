@@ -54,26 +54,9 @@ function StateBadge({ state }: { state: RowState }) {
           </Badge>
         ),
       ],
-      [
-        state === 'skipped',
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            NÃO EXECUTADO
-          </Badge>
-        ),
-      ],
+      [state === 'skipped', () => <Badge variant="warning">NÃO EXECUTADO</Badge>],
     ],
-    () => (
-      <Badge
-        variant="outline"
-        className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-      >
-        OK
-      </Badge>
-    )
+    () => <Badge variant="success">OK</Badge>
   );
 }
 
@@ -91,37 +74,10 @@ function OverallBadge({ ok, failed, skipped }: { ok: number; failed: number; ski
           </Badge>
         ),
       ],
-      [
-        skipped > 0 && ok === 0,
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            SEM COBERTURA
-          </Badge>
-        ),
-      ],
-      [
-        skipped > 0,
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            PARCIAL
-          </Badge>
-        ),
-      ],
+      [skipped > 0 && ok === 0, () => <Badge variant="warning">SEM COBERTURA</Badge>],
+      [skipped > 0, () => <Badge variant="warning">PARCIAL</Badge>],
     ],
-    () => (
-      <Badge
-        variant="outline"
-        className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-      >
-        OK
-      </Badge>
-    )
+    () => <Badge variant="success">OK</Badge>
   );
 }
 

@@ -371,10 +371,7 @@ function EmailFiltersBaseComponent({
                 </div>
               )}
               {savedFilters.map((saved) => (
-                <div
-                  key={saved.id}
-                  className="flex items-center gap-1 rounded px-2 hover:bg-accent"
-                >
+                <div key={saved.id} className="flex items-center gap-1 rounded px-2 hover:bg-muted">
                   <button
                     type="button"
                     onClick={() => applySavedFilter(saved)}
