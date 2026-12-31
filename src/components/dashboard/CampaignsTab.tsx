@@ -1,5 +1,5 @@
 import { useState, memo } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -48,10 +48,14 @@ import {
   Eye,
   Archive,
   CheckCircle,
-  BarChart3,
 } from 'lucide-react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+
+function formatCampaignDate(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '—';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
 
 function CampaignsTabBase() {
   const { data: campaigns, isLoading } = useCampaigns();
@@ -115,23 +119,13 @@ function CampaignsTabBase() {
 
   return (
     <div role="region" aria-label="CampaignsTab" className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="rounded-lg bg-primary/10 p-2">
-            <FolderOpen className="h-6 w-6 text-primary" />
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">
-              Organize e compare performance de suas campanhas
-            </p>
-          </div>
-        </div>
+      {/* Barra de ação */}
+      <div className="flex items-center justify-end">
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Nova Campanha
+              Nova campanha
             </Button>
           </DialogTrigger>
           <DialogContent>
@@ -180,26 +174,26 @@ function CampaignsTabBase() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card role="article">
-          <CardContent className="pt-6">
+          <CardContent className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total Campanhas</p>
-                <p className="text-2xl font-bold">{campaigns?.length || 0}</p>
+                <p className="text-2xl font-bold tabular-nums">{campaigns?.length || 0}</p>
               </div>
-              <div className="bg-info/10/10 rounded-full p-3 text-info-strong">
+              <div className="rounded-full bg-info/10 p-3 text-info-strong">
                 <FolderOpen className="h-5 w-5" />
               </div>
             </div>
           </CardContent>
         </Card>
         <Card role="article">
-          <CardContent className="pt-6">
+          <CardContent className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total Emails</p>
-                <p className="text-2xl font-bold">{totals.emails}</p>
+                <p className="text-2xl font-bold tabular-nums">{totals.emails}</p>
               </div>
               <div className="rounded-full bg-success/10 p-3 text-success-strong">
                 <Mail className="h-5 w-5" />
@@ -208,11 +202,11 @@ function CampaignsTabBase() {
           </CardContent>
         </Card>
         <Card role="article">
-          <CardContent className="pt-6">
+          <CardContent className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total Aberturas</p>
-                <p className="text-2xl font-bold">{totals.opens}</p>
+                <p className="text-2xl font-bold tabular-nums">{totals.opens}</p>
               </div>
               <div className="rounded-full bg-accent/10 p-3 text-accent-strong">
                 <Eye className="h-5 w-5" />
@@ -221,11 +215,11 @@ function CampaignsTabBase() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="px-4 py-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total Cliques</p>
-                <p className="text-2xl font-bold">{totals.clicks}</p>
+                <p className="text-2xl font-bold tabular-nums">{totals.clicks}</p>
               </div>
               <div className="rounded-full bg-warning/10 p-3 text-warning-strong">
                 <MousePointerClick className="h-5 w-5" />
@@ -237,23 +231,20 @@ function CampaignsTabBase() {
 
       {/* Campaigns Table */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5" />
-            Comparativo de Campanhas
-          </CardTitle>
-          <CardDescription>Veja a performance de cada campanha lado a lado</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {campaigns && campaigns.length > 0 ? (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Campanha</TableHead>
+                  <TableHead className="w-full max-w-0">Campanha</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead numeric>Emails</TableHead>
-                  <TableHead numeric>Aberturas</TableHead>
-                  <TableHead numeric>Cliques</TableHead>
+                  <TableHead numeric className="whitespace-nowrap">
+                    Abertura
+                  </TableHead>
+                  <TableHead numeric className="whitespace-nowrap">
+                    Clique
+                  </TableHead>
                   <TableHead numeric>Taxa Abertura</TableHead>
                   <TableHead numeric>Taxa Cliques</TableHead>
                   <TableHead>Criada em</TableHead>
@@ -263,11 +254,16 @@ function CampaignsTabBase() {
               <TableBody>
                 {campaigns.map((campaign) => (
                   <TableRow key={campaign.id}>
-                    <TableCell>
-                      <div>
-                        <p className="font-medium">{campaign.name}</p>
+                    <TableCell className="w-full max-w-0">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium" title={campaign.name}>
+                          {campaign.name}
+                        </p>
                         {campaign.description && (
-                          <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                          <p
+                            className="truncate text-sm text-muted-foreground"
+                            title={campaign.description}
+                          >
                             {campaign.description}
                           </p>
                         )}
@@ -291,23 +287,23 @@ function CampaignsTabBase() {
                     </TableCell>
                     <TableCell numeric>{campaign.total_opens}</TableCell>
                     <TableCell numeric>{campaign.total_clicks}</TableCell>
-                    <TableCell className="text-center tabular-nums">
+                    <TableCell className="text-right tabular-nums">
                       <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
                         {campaign.open_rate}%
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-center tabular-nums">
+                    <TableCell className="text-right tabular-nums">
                       <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
                         {campaign.click_rate}%
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {format(new Date(campaign.created_at), 'dd MMM yyyy', { locale: ptBR })}
+                    <TableCell className="whitespace-nowrap text-muted-foreground">
+                      {formatCampaignDate(campaign.created_at)}
                     </TableCell>
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
+                          <Button variant="ghost" size="icon" className="h-8 w-8">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -396,20 +392,13 @@ function CampaignsTabBase() {
 function CampaignsSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <Skeleton className="h-10 w-10 rounded-lg" />
-          <div className="space-y-2">
-            <Skeleton className="h-6 w-32" />
-            <Skeleton className="h-4 w-64" />
-          </div>
-        </div>
+      <div className="flex items-center justify-end">
         <Skeleton className="h-10 w-36" />
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <Card key={i}>
-            <CardContent className="pt-6">
+            <CardContent className="px-4 py-3">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <Skeleton className="h-4 w-24" />
@@ -422,11 +411,7 @@ function CampaignsSkeleton() {
         ))}
       </div>
       <Card>
-        <CardHeader>
-          <Skeleton className="h-6 w-48" />
-          <Skeleton className="h-4 w-72" />
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-16 w-full" />
