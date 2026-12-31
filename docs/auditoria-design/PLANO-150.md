@@ -692,7 +692,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "loading" src/components/ui/button.tsx` ≥ 3; varredura de Button com `isPending` em `disabled` sem `loading=` dá 0; a largura do botão não muda ao enviar.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E046 — Corrigir o vão duplo entre ícone e texto do botão
 

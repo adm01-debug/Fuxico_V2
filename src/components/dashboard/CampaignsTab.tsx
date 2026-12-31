@@ -382,6 +382,7 @@ function CampaignsTabBase() {
             <Button
               onClick={handleUpdate}
               disabled={updateCampaign.isPending || !formData.name.trim()}
+              loading={updateCampaign.isPending}
             >
               Salvar Alterações
             </Button>
