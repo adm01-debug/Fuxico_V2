@@ -966,7 +966,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 com 12 vencidos, primeira linha em y ≤ 430 e ≥ 6 linhas visíveis; `Ver vencidos` lista 12 linhas; 1 botão primário no conteúdo
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E065 — Compactar a linha da lista de e-mails para 56 px
 
