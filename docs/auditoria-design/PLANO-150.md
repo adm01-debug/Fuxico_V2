@@ -1139,7 +1139,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, primeira linha em y ≤ 340 e ≥ 6 linhas visíveis; com nome de 100 caracteres a linha mede ≤ 60 px
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E077 — Ajustar o formulário Criar Novo Rastreamento ao padrão
 
