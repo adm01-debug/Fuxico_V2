@@ -95,17 +95,10 @@ export function useWhatsAppConfig() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['whatsapp-config', user?.id] });
-      toast({
-        title: 'Configurações salvas',
-        description: 'Integração WhatsApp atualizada com sucesso.',
-      });
+      toast.success('Configurações salvas', { description: 'Integração WhatsApp atualizada com sucesso.' });
     },
     onError: (err) => {
-      toast({
-        title: 'Erro ao salvar',
-        description: 'Não foi possível salvar as configurações do WhatsApp.',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao salvar', { description: 'Não foi possível salvar as configurações do WhatsApp.' });
       log.error('Error updating whatsapp config:', err);
     },
   });

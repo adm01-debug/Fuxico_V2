@@ -99,17 +99,10 @@ export function useUserPreferences() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-preferences', user?.id] });
-      toast({
-        title: 'Preferências salvas',
-        description: 'Suas configurações foram atualizadas com sucesso.',
-      });
+      toast.success('Preferências salvas', { description: 'Suas configurações foram atualizadas com sucesso.' });
     },
     onError: (error) => {
-      toast({
-        title: 'Erro ao salvar',
-        description: 'Não foi possível salvar suas preferências.',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao salvar', { description: 'Não foi possível salvar suas preferências.' });
       log.error('Error updating preferences:', error);
     },
   });
