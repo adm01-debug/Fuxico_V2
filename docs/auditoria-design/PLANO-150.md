@@ -650,7 +650,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "hover:bg-accent" src/components/ui/button.tsx` dá 0; ao passar o mouse em "Atualizar" o fundo é igual a hsl(var(--muted)).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E043 — Dar ao botão pequeno a altura de 32 px
 
@@ -664,7 +664,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: No navegador, `getBoundingClientRect().height` = 32 em botão size="sm" e 40 no padrão; `grep -nE "sm: .h-10|h-9 w-9" src/components/ui/button.tsx` dá 0.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E016
-- Status: [ ]
+- Status: [x]
 
 ### E044 — Reduzir a altura das linhas de tabela
 
@@ -678,7 +678,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em `/dashboard?tab=api-keys` a 1366×768 a linha de 1 linha mede ≤ 48 px e aparecem ao menos 8 linhas.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E045 — Dar ao botão um estado de carregamento próprio
 
