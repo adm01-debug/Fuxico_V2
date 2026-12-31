@@ -139,17 +139,13 @@ export function CreateReportDialog({
               <Label>Formato</Label>
               <Select
                 value={newReport.format}
-                onValueChange={(v: 'email' | 'pdf' | 'csv') =>
-                  setNewReport((prev) => ({ ...prev, format: v }))
-                }
+                onValueChange={(v: 'email') => setNewReport((prev) => ({ ...prev, format: v }))}
               >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="email">Email</SelectItem>
-                  <SelectItem value="pdf">PDF</SelectItem>
-                  <SelectItem value="csv">CSV</SelectItem>
                 </SelectContent>
               </Select>
             </div>

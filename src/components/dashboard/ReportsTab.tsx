@@ -128,7 +128,7 @@ function ReportsTabBase() {
             <div className="min-w-0">
               <CardTitle>Relatórios Agendados</CardTitle>
               <CardDescription>
-                Configure relatórios automáticos para receber por email ou download
+                Configure relatórios automáticos para receber por email
               </CardDescription>
             </div>
             <CreateReportDialog

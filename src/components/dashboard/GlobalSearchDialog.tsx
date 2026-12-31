@@ -108,7 +108,7 @@ const NAVIGATION_ITEMS: Array<{
     id: 'reports',
     label: 'Relatórios',
     icon: BarChart3,
-    keywords: ['relatorio', 'report', 'exportar', 'csv'],
+    keywords: ['relatorio', 'report', 'agendamento'],
     category: 'Analytics',
   },
   {

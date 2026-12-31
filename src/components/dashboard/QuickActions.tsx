@@ -118,7 +118,7 @@ export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: 
     {
       id: 'reports',
       label: 'Relatórios',
-      description: 'Exportar e agendar',
+      description: 'Agendar envio por email',
       icon: <Download />,
       tabId: 'reports',
     },
