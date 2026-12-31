@@ -1481,7 +1481,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com `standalone_tracked_links` e `tracked_documents` respondendo 500, as telas mostram "Tentar de novo" e nenhuma mostra "primeiro link" ou "Nenhum documento"
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E100 — Parar de mostrar zero quando o Histórico falha ao carregar
 

@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useState, type ReactNode } from 'react';
 import { useTrackedLinks, useLinkClickEvents } from '@/hooks/use-tracked-links';
 import { LinkCreateDialog } from './LinkCreateDialog';
 import { Card, CardContent } from '@/components/ui/card';
@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Table,
   TableBody,
@@ -35,7 +36,7 @@ import { matchFirst } from '@/lib/variant';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
 function LinksTabBase() {
-  const { data: links, isLoading } = useTrackedLinks();
+  const { data: links, isLoading, isError, refetch } = useTrackedLinks();
   const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -65,6 +66,112 @@ function LinksTabBase() {
     );
   }
 
+  let listContent: ReactNode;
+  if (isError) {
+    listContent = (
+      <ErrorState
+        title="Não foi possível carregar os links"
+        description="Verifique sua conexão e tente de novo."
+        onRetry={() => refetch()}
+        isRetrying={isLoading}
+      />
+    );
+  } else if (!links?.length) {
+    listContent = (
+      <EmptyState
+        type="links"
+        title="Crie seu primeiro link rastreável"
+        description="Links rastreados permitem monitorar cliques e engajamento em tempo real"
+        action={<LinkCreateDialog />}
+      />
+    );
+  } else {
+    listContent = (
+      <Card role="article" data-tour="links-table">
+        <Table aria-label="Lista de links rastreados">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Link</TableHead>
+              <TableHead>URL Original</TableHead>
+              <TableHead numeric>Cliques</TableHead>
+              <TableHead>Último Clique</TableHead>
+              <TableHead className="text-right">Ações</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {links.map((link) => (
+              <TableRow key={link.id} className="hover:bg-muted/50">
+                <TableCell>
+                  <div>
+                    <p className="font-medium">{link.title || link.link_id}</p>
+                    {link.description && (
+                      <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                        {link.description}
+                      </p>
+                    )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <a
+                    href={link.original_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex max-w-[250px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary"
+                  >
+                    {link.original_url}
+                    <ExternalLink className="h-4 w-4 flex-shrink-0" />
+                  </a>
+                </TableCell>
+                <TableCell numeric>
+                  <Badge variant={link.click_count > 0 ? 'default' : 'secondary'}>
+                    <MousePointerClick className="mr-1 h-4 w-4" />
+                    {link.click_count}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  {link.last_clicked ? (
+                    <span className="text-sm text-muted-foreground">
+                      {formatDistanceToNow(new Date(link.last_clicked), {
+                        addSuffix: true,
+                        locale: ptBR,
+                      })}
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">Nunca</span>
+                  )}
+                </TableCell>
+                <TableCell className="text-right">
+                  <div className="flex justify-end gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => copyLink(link.link_id)}
+                      data-tour="links-copy-btn"
+                    >
+                      {copiedId === link.link_id ? (
+                        <Check className="h-4 w-4" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSelectedLinkId(link.link_id)}
+                      data-tour="links-events-btn"
+                    >
+                      <MousePointerClick className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -77,97 +184,7 @@ function LinksTabBase() {
         </div>
       </div>
 
-      {!links?.length ? (
-        <EmptyState
-          type="links"
-          title="Crie seu primeiro link rastreável"
-          description="Links rastreados permitem monitorar cliques e engajamento em tempo real"
-          action={<LinkCreateDialog />}
-        />
-      ) : (
-        <Card role="article" data-tour="links-table">
-          <Table aria-label="Lista de links rastreados">
-            <TableHeader>
-              <TableRow>
-                <TableHead>Link</TableHead>
-                <TableHead>URL Original</TableHead>
-                <TableHead numeric>Cliques</TableHead>
-                <TableHead>Último Clique</TableHead>
-                <TableHead className="text-right">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {links.map((link) => (
-                <TableRow key={link.id} className="hover:bg-muted/50">
-                  <TableCell>
-                    <div>
-                      <p className="font-medium">{link.title || link.link_id}</p>
-                      {link.description && (
-                        <p className="max-w-[200px] truncate text-sm text-muted-foreground">
-                          {link.description}
-                        </p>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <a
-                      href={link.original_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex max-w-[250px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary"
-                    >
-                      {link.original_url}
-                      <ExternalLink className="h-4 w-4 flex-shrink-0" />
-                    </a>
-                  </TableCell>
-                  <TableCell numeric>
-                    <Badge variant={link.click_count > 0 ? 'default' : 'secondary'}>
-                      <MousePointerClick className="mr-1 h-4 w-4" />
-                      {link.click_count}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {link.last_clicked ? (
-                      <span className="text-sm text-muted-foreground">
-                        {formatDistanceToNow(new Date(link.last_clicked), {
-                          addSuffix: true,
-                          locale: ptBR,
-                        })}
-                      </span>
-                    ) : (
-                      <span className="text-muted-foreground">Nunca</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => copyLink(link.link_id)}
-                        data-tour="links-copy-btn"
-                      >
-                        {copiedId === link.link_id ? (
-                          <Check className="h-4 w-4" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedLinkId(link.link_id)}
-                        data-tour="links-events-btn"
-                      >
-                        <MousePointerClick className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
-      )}
+      {listContent}
 
       <LinkEventsDialog linkId={selectedLinkId} onClose={() => setSelectedLinkId(null)} />
     </div>
