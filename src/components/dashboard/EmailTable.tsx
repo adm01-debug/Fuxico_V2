@@ -14,7 +14,6 @@ import { EmailFiltersComponent } from './EmailFilters';
 import { useEmailFilters, filterEmails, type EmailFilters } from '@/hooks/use-email-filters';
 import { EmailStatusBadge } from '@/components/ui/email-status-badge';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { motion } from 'framer-motion';
 import { TrackingDetailSheet } from './TrackingDetailSheet';
 import { FollowUpRemindersCard } from './FollowUpRemindersCard';
 
@@ -48,13 +47,12 @@ function EmailRow({
   const status = getEmailStatus(email);
 
   return (
-    <motion.button
-      whileHover={{ scale: 1.002, x: 2 }}
-      whileTap={{ scale: 0.998 }}
+    <button
+      type="button"
       onClick={onSelect}
       aria-pressed={isSelected}
       className={cn(
-        'hover-lift touch-target flex min-h-[4.5rem] w-full items-center gap-3 p-3 text-left transition-all duration-200 hover:bg-muted/50 sm:gap-4 sm:p-4',
+        'group flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-muted/50',
         isSelected && 'border-l-2 border-l-primary bg-primary/5',
         status === 'bounced' && 'bg-email-bounced/5'
       )}
@@ -63,7 +61,7 @@ function EmailRow({
       <div className="hidden flex-shrink-0 xs:flex">
         <div
           className={cn(
-            'flex h-10 w-10 items-center justify-center rounded-full transition-colors',
+            'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
             status === 'bounced' && 'bg-email-bounced/10 text-email-bounced',
             status === 'clicked' && 'bg-email-clicked/10 text-email-clicked',
             status === 'opened' && 'bg-email-opened/10 text-email-opened',
@@ -71,14 +69,16 @@ function EmailRow({
             status === 'sent' && 'bg-email-sent/10 text-email-sent'
           )}
         >
-          <Mail className="h-5 w-5" />
+          <Mail className="h-4 w-4" />
         </div>
       </div>
 
       {/* Content */}
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate text-sm font-medium sm:text-base">{email.recipient_email}</p>
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="truncate text-sm font-medium" title={email.recipient_email}>
+            {email.recipient_email}
+          </p>
           <EmailStatusBadge
             status={status}
             bounceType={email.bounce_type}
@@ -86,10 +86,8 @@ function EmailRow({
             showIcon
           />
         </div>
-        <p className="truncate text-xs text-muted-foreground sm:text-sm">
-          {email.subject || 'Sem assunto'}
-        </p>
-        <p className="mt-0.5 text-xs text-muted-foreground sm:mt-1">
+        <p className="truncate text-xs text-muted-foreground">
+          {email.subject || 'Sem assunto'} ·{' '}
           {formatDistanceToNow(new Date(email.created_at), {
             addSuffix: true,
             locale: ptBR,
@@ -97,12 +95,11 @@ function EmailRow({
         </p>
       </div>
 
-      {/* Stats - Responsive layout */}
-      <div className="flex flex-shrink-0 items-center gap-2 sm:gap-4">
-        {/* Opens - Always visible */}
+      {/* Stats - colunas fixas alinhadas */}
+      <div className="flex flex-shrink-0 items-center gap-2">
         <Tooltip delayDuration={300}>
           <TooltipTrigger asChild>
-            <div className="flex items-center gap-1 text-sm">
+            <div className="flex w-16 items-center justify-end gap-1 text-sm tabular-nums">
               <Eye className="h-4 w-4 text-muted-foreground" />
               <span
                 className={cn(
@@ -112,12 +109,6 @@ function EmailRow({
               >
                 {email.opens ?? 0}
               </span>
-              {/* Self opens - Hidden on mobile */}
-              {(email.selfOpens ?? 0) > 0 && (
-                <span className="hidden text-xs text-muted-foreground sm:inline">
-                  (+{email.selfOpens})
-                </span>
-              )}
             </div>
           </TooltipTrigger>
           <TooltipContent>
@@ -128,23 +119,28 @@ function EmailRow({
           </TooltipContent>
         </Tooltip>
 
-        {/* Clicks - Visible on sm+ */}
-        <div className="hidden items-center gap-1 text-sm sm:flex">
-          <MousePointerClick className="h-4 w-4 text-muted-foreground" />
-          <span
-            className={cn(
-              'font-medium tabular-nums',
-              (email.clicks ?? 0) > 0 ? 'text-email-clicked' : 'text-muted-foreground'
-            )}
-          >
-            {email.clicks ?? 0}
-          </span>
-        </div>
+        <Tooltip delayDuration={300}>
+          <TooltipTrigger asChild>
+            <div className="flex w-16 items-center justify-end gap-1 text-sm tabular-nums">
+              <MousePointerClick className="h-4 w-4 text-muted-foreground" />
+              <span
+                className={cn(
+                  'font-medium tabular-nums',
+                  (email.clicks ?? 0) > 0 ? 'text-email-clicked' : 'text-muted-foreground'
+                )}
+              >
+                {email.clicks ?? 0}
+              </span>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>{email.clicks ?? 0} cliques</p>
+          </TooltipContent>
+        </Tooltip>
 
-        {/* Chevron */}
         <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
       </div>
-    </motion.button>
+    </button>
   );
 }
 
@@ -215,7 +211,7 @@ export function EmailTable({
   const rowVirtualizer = useVirtualizer({
     count: filteredEmails.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 92, // Average height of an EmailRow
+    estimateSize: () => 56, // Average height of an EmailRow
     overscan: 5,
   });
 
@@ -290,13 +286,10 @@ export function EmailTable({
               {rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const email = filteredEmails[virtualRow.index];
                 return (
-                  <motion.div
+                  <div
                     key={virtualRow.key}
                     data-index={virtualRow.index}
                     ref={rowVirtualizer.measureElement}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.2, delay: (virtualRow.index % 10) * 0.03 }}
                     style={{
                       position: 'absolute',
                       top: 0,
@@ -313,7 +306,7 @@ export function EmailTable({
                         setDetailId(email.tracking_id);
                       }}
                     />
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
