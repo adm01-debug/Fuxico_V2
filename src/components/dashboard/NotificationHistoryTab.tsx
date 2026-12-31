@@ -159,6 +159,8 @@ export default function NotificationHistoryTab() {
   const {
     notifications,
     isLoading,
+    error,
+    refetch,
     unreadCount,
     markAsRead,
     markAllAsRead,
@@ -271,101 +273,126 @@ export default function NotificationHistoryTab() {
           </div>
 
           {/* Filters */}
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
-            <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-muted-foreground" />
-              <span className="text-sm font-medium">Filtros:</span>
-            </div>
+          {!error && notifications.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
+              <div className="flex items-center gap-2">
+                <Filter className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium">Filtros:</span>
+              </div>
 
-            {/* Type Filter */}
-            <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="h-9 w-[180px]">
-                <SelectValue placeholder="Tipo" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os tipos</SelectItem>
-                <SelectItem value="bounce_alert">Alerta de Bounce</SelectItem>
-                <SelectItem value="email_open">Email Aberto</SelectItem>
-                <SelectItem value="link_click">Link Clicado</SelectItem>
-                <SelectItem value="document_view">Documento Visualizado</SelectItem>
-                <SelectItem value="reminder">Lembrete</SelectItem>
-              </SelectContent>
-            </Select>
+              {/* Type Filter */}
+              <Select value={typeFilter} onValueChange={setTypeFilter}>
+                <SelectTrigger className="h-9 w-[180px]">
+                  <SelectValue placeholder="Tipo" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os tipos</SelectItem>
+                  <SelectItem value="bounce_alert">Alerta de Bounce</SelectItem>
+                  <SelectItem value="email_open">Email Aberto</SelectItem>
+                  <SelectItem value="link_click">Link Clicado</SelectItem>
+                  <SelectItem value="document_view">Documento Visualizado</SelectItem>
+                  <SelectItem value="reminder">Lembrete</SelectItem>
+                </SelectContent>
+              </Select>
 
-            {/* Severity Filter */}
-            <Select value={severityFilter} onValueChange={setSeverityFilter}>
-              <SelectTrigger className="h-9 w-[160px]">
-                <SelectValue placeholder="Severidade" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todas severidades</SelectItem>
-                <SelectItem value="info">Info</SelectItem>
-                <SelectItem value="warning">Aviso</SelectItem>
-                <SelectItem value="critical">Crítico</SelectItem>
-                <SelectItem value="success">Sucesso</SelectItem>
-              </SelectContent>
-            </Select>
+              {/* Severity Filter */}
+              <Select value={severityFilter} onValueChange={setSeverityFilter}>
+                <SelectTrigger className="h-9 w-[160px]">
+                  <SelectValue placeholder="Severidade" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas severidades</SelectItem>
+                  <SelectItem value="info">Info</SelectItem>
+                  <SelectItem value="warning">Aviso</SelectItem>
+                  <SelectItem value="critical">Crítico</SelectItem>
+                  <SelectItem value="success">Sucesso</SelectItem>
+                </SelectContent>
+              </Select>
 
-            {/* Date Range Filter */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm" className="justify-start text-left font-normal">
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {matchFirst<ReactNode>(
-                    [
+              {/* Date Range Filter */}
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="justify-start text-left font-normal"
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {matchFirst<ReactNode>(
                       [
-                        dateRange?.from && dateRange.to,
-                        () => (
-                          <>
-                            {format(dateRange?.from ?? new Date(), 'dd/MM/yyyy', { locale: ptBR })}{' '}
-                            - {format(dateRange?.to ?? new Date(), 'dd/MM/yyyy', { locale: ptBR })}
-                          </>
-                        ),
+                        [
+                          dateRange?.from && dateRange.to,
+                          () => (
+                            <>
+                              {format(dateRange?.from ?? new Date(), 'dd/MM/yyyy', {
+                                locale: ptBR,
+                              })}{' '}
+                              -{' '}
+                              {format(dateRange?.to ?? new Date(), 'dd/MM/yyyy', { locale: ptBR })}
+                            </>
+                          ),
+                        ],
+                        [
+                          dateRange?.from,
+                          () =>
+                            format(dateRange?.from ?? new Date(), 'dd/MM/yyyy', { locale: ptBR }),
+                        ],
                       ],
-                      [
-                        dateRange?.from,
-                        () => format(dateRange?.from ?? new Date(), 'dd/MM/yyyy', { locale: ptBR }),
-                      ],
-                    ],
-                    () => (
-                      <span>Período</span>
-                    )
-                  )}
+                      () => (
+                        <span>Período</span>
+                      )
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    autoFocus
+                    mode="range"
+                    defaultMonth={dateRange?.from}
+                    selected={dateRange}
+                    onSelect={setDateRange}
+                    numberOfMonths={2}
+                    locale={ptBR}
+                  />
+                </PopoverContent>
+              </Popover>
+
+              {/* Clear Filters */}
+              {hasActiveFilters && (
+                <Button variant="ghost" size="sm" onClick={clearFilters}>
+                  <X className="mr-1 h-4 w-4" />
+                  Limpar filtros
                 </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  autoFocus
-                  mode="range"
-                  defaultMonth={dateRange?.from}
-                  selected={dateRange}
-                  onSelect={setDateRange}
-                  numberOfMonths={2}
-                  locale={ptBR}
-                />
-              </PopoverContent>
-            </Popover>
+              )}
 
-            {/* Clear Filters */}
-            {hasActiveFilters && (
-              <Button variant="ghost" size="sm" onClick={clearFilters}>
-                <X className="mr-1 h-4 w-4" />
-                Limpar filtros
-              </Button>
-            )}
-
-            {/* Results count */}
-            {hasActiveFilters && (
-              <span className="ml-auto text-sm text-muted-foreground">
-                {filteredNotifications.length} de {notifications.length} notificações
-              </span>
-            )}
-          </div>
+              {/* Results count */}
+              {hasActiveFilters && (
+                <span className="ml-auto text-sm text-muted-foreground">
+                  {filteredNotifications.length} de {notifications.length} notificações
+                </span>
+              )}
+            </div>
+          )}
         </CardHeader>
 
         <CardContent>
           {matchFirst(
             [
+              [
+                !!error,
+                () => (
+                  <EmptyState
+                    type="notifications"
+                    title="Não foi possível carregar o histórico"
+                    description="Seus avisos continuam guardados."
+                    action={
+                      <Button variant="outline" onClick={() => refetch()}>
+                        Tentar de novo
+                      </Button>
+                    }
+                  />
+                ),
+              ],
               [
                 notifications.length === 0,
                 () => (

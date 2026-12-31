@@ -24,6 +24,7 @@ export function useNotificationHistory(limit = 50) {
     data: notifications,
     isLoading,
     error,
+    refetch,
   } = useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -142,6 +143,7 @@ export function useNotificationHistory(limit = 50) {
     notifications: notifications ?? [],
     isLoading,
     error,
+    refetch,
     unreadCount,
     markAsRead: markAsRead.mutate,
     markAllAsRead: markAllAsRead.mutate,

@@ -1585,7 +1585,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Tratar erro na tela de notificações no navegador sem mostrar zeros: Com resposta 500, nenhum indicador mostra "0" e existe botão "Tentar de novo"; as 7 chaves ficam desabilitadas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E107 — Mostrar erro na Auditoria e em "E-mails e fraude" em vez de "nenhum log" e zeros
 

@@ -52,6 +52,7 @@ export function useUserPreferences() {
     data: preferences,
     isLoading,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['user-preferences', user?.id],
     queryFn: async () => {
@@ -112,6 +113,7 @@ export function useUserPreferences() {
     preferences: preferences ?? null,
     isLoading,
     error,
+    refetch,
     updatePreferences: updatePreferences.mutate,
     isUpdating: updatePreferences.isPending,
   };

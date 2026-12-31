@@ -160,10 +160,17 @@ export default function PushNotificationsTab() {
   const {
     preferences,
     isLoading: preferencesLoading,
+    error: preferencesError,
+    refetch: refetchPreferences,
     updatePreferences,
     isUpdating,
   } = useUserPreferences();
-  const { data: notifications, isLoading, isError } = usePushNotifications();
+  const {
+    data: notifications,
+    isLoading,
+    isError,
+    refetch: refetchNotifications,
+  } = usePushNotifications();
   const sendPush = useSendPushNotification();
   const markRead = useMarkPushNotificationRead();
   const markAllRead = useMarkAllPushNotificationsRead();
@@ -255,11 +262,20 @@ export default function PushNotificationsTab() {
     }
   };
 
+  const statValue = (value: string): React.ReactNode => {
+    if (isLoading) return <Skeleton className="h-8 w-12" />;
+    if (isError) return '—';
+    return value;
+  };
   const statCards = [
-    { label: 'Recebidas', value: String(stats.total), icon: Bell },
-    { label: 'Não lidas', value: String(stats.unread), icon: BellRing },
-    { label: 'Hoje', value: String(stats.today), icon: Clock },
-    { label: 'Última', value: stats.lastAt ? timeAgo(stats.lastAt) : '—', icon: CheckCheck },
+    { label: 'Recebidas', value: statValue(String(stats.total)), icon: Bell },
+    { label: 'Não lidas', value: statValue(String(stats.unread)), icon: BellRing },
+    { label: 'Hoje', value: statValue(String(stats.today)), icon: Clock },
+    {
+      label: 'Última',
+      value: statValue(stats.lastAt ? timeAgo(stats.lastAt) : '—'),
+      icon: CheckCheck,
+    },
   ];
 
   return (
@@ -360,6 +376,15 @@ export default function PushNotificationsTab() {
 
             <Separator />
 
+            {preferencesError && (
+              <div className="flex items-center justify-between gap-2 text-sm text-destructive-strong">
+                <span>Não foi possível carregar suas preferências.</span>
+                <Button variant="outline" size="sm" onClick={() => refetchPreferences()}>
+                  Tentar de novo
+                </Button>
+              </div>
+            )}
+
             <div className="space-y-3">
               {[
                 {
@@ -383,7 +408,7 @@ export default function PushNotificationsTab() {
                   <Switch
                     id={`push-pref-${row.key}`}
                     checked={row.value}
-                    disabled={preferencesLoading || isUpdating}
+                    disabled={preferencesLoading || !!preferencesError || isUpdating}
                     onCheckedChange={(value) => handleTogglePreference(row.key, value)}
                   />
                 </div>
@@ -401,13 +426,23 @@ export default function PushNotificationsTab() {
             <CardDescription>Eventos que geram notificação para você</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {preferencesLoading ? (
+            {preferencesLoading && (
               <div className="space-y-3">
                 {[0, 1, 2, 3].map((i) => (
                   <Skeleton key={i} className="h-14 w-full" />
                 ))}
               </div>
-            ) : (
+            )}
+            {!preferencesLoading && preferencesError && (
+              <div className="flex items-center justify-between gap-2 rounded-lg border p-3 text-sm text-destructive-strong">
+                <span>Não foi possível carregar suas preferências.</span>
+                <Button variant="outline" size="sm" onClick={() => refetchPreferences()}>
+                  Tentar de novo
+                </Button>
+              </div>
+            )}
+            {!preferencesLoading &&
+              !preferencesError &&
               NOTIFICATION_TYPES.map((type) => (
                 <div key={type.key} className="flex items-center gap-3 rounded-lg border p-3">
                   <div className="rounded-lg bg-muted p-2">
@@ -423,8 +458,7 @@ export default function PushNotificationsTab() {
                     onCheckedChange={(value) => handleTogglePreference(type.key, value)}
                   />
                 </div>
-              ))
-            )}
+              ))}
           </CardContent>
         </Card>
       </div>
@@ -452,25 +486,34 @@ export default function PushNotificationsTab() {
             </Button>
           </CardHeader>
           <CardContent>
-            {isLoading ? (
+            {isLoading && (
               <div className="space-y-3">
                 {[0, 1, 2].map((i) => (
                   <Skeleton key={i} className="h-20 w-full" />
                 ))}
               </div>
-            ) : isError ? (
-              <div className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
-                <AlertTriangle className="mb-1 h-4 w-4" />
-                Não foi possível carregar suas notificações.
-              </div>
-            ) : items.length === 0 ? (
+            )}
+            {!isLoading && isError && (
+              <EmptyState
+                type="notifications"
+                size="sm"
+                title="Não foi possível carregar suas notificações"
+                action={
+                  <Button variant="outline" onClick={() => refetchNotifications()}>
+                    Tentar de novo
+                  </Button>
+                }
+              />
+            )}
+            {!isLoading && !isError && items.length === 0 && (
               <EmptyState
                 type="notifications"
                 title="Nenhuma notificação ainda"
                 description="Quando algo acontecer nos seus emails, a notificação aparece aqui."
                 size="sm"
               />
-            ) : (
+            )}
+            {!isLoading && !isError && items.length > 0 && (
               <ScrollArea className="h-[360px] pr-3">
                 <div className="space-y-2">
                   {items.map((notification) => (
