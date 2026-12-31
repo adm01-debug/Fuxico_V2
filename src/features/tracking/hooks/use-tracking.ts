@@ -192,12 +192,18 @@ export function useTrackingStats() {
       }
 
       // Fallback para query direta
-      const { data: emails } = await supabase
+      const { data: emails, error: emailsError } = await supabase
         .from('tracked_emails')
         .select('id, delivery_status')
         .eq('user_id', user.id);
 
-      const { data: events } = await supabase.from('tracking_events').select('event_type');
+      if (emailsError) throw emailsError;
+
+      const { data: events, error: eventsError } = await supabase
+        .from('tracking_events')
+        .select('event_type');
+
+      if (eventsError) throw eventsError;
 
       const emailList = emails || [];
       const eventList = events || [];

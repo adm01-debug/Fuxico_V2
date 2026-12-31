@@ -11,6 +11,7 @@ import {
   Legend,
 } from 'recharts';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface WeeklyTrendChartProps {
   data: Array<{
@@ -20,14 +21,27 @@ interface WeeklyTrendChartProps {
     emails: number;
   }>;
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
+export function WeeklyTrendChart({ data, isLoading, isError, onRetry }: WeeklyTrendChartProps) {
   if (isLoading) {
     return (
       <div className="flex h-[280px] items-center justify-center">
         <Skeleton className="h-full w-full" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a tendência semanal"
+        description="Verifique a conexão e tente de novo."
+        onRetry={onRetry}
+        className="h-[280px]"
+      />
     );
   }
 

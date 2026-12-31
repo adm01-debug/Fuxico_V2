@@ -1311,7 +1311,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com 500 em rest/v1, a tela mostra "Tentar de novo" e nenhum "0" nos cartões; com conta vazia continua mostrando 0; clicar em "Tentar de novo" refaz a busca
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E089 — Trocar o falso vazio por erro em 6 telas de Engajamento
 

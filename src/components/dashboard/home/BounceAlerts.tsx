@@ -4,14 +4,17 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { AlertTriangle, TrendingUp } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { ErrorState } from '@/components/ui/error-state';
 import type { BounceAlert } from './types';
 
 interface BounceAlertsProps {
   alerts: BounceAlert[];
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function BounceAlerts({ alerts, isLoading }: BounceAlertsProps) {
+export function BounceAlerts({ alerts, isLoading, isError, onRetry }: BounceAlertsProps) {
   if (isLoading) {
     return (
       <div className="space-y-2">
@@ -30,6 +33,17 @@ export function BounceAlerts({ alerts, isLoading }: BounceAlertsProps) {
           </div>
         ))}
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar os alertas"
+        description="Verifique a conexão e tente de novo."
+        onRetry={onRetry}
+        className="py-6"
+      />
     );
   }
 
