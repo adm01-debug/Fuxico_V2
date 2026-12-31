@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   AlertTriangle,
   Bell,
@@ -22,6 +23,8 @@ function BounceAlertsTabBase() {
     alerts,
     thresholds,
     isLoading,
+    isError,
+    refetch,
     unreadCount,
     updateThresholds,
     markAsRead,
@@ -79,224 +82,237 @@ function BounceAlertsTabBase() {
         </div>
       </div>
 
-      {/* Settings Panel */}
-      {showSettings && (
-        <Card role="article">
-          <CardHeader>
-            <CardTitle>Configuração de Limites</CardTitle>
-            <CardDescription>
-              Defina os limites de taxa de bounce para gerar alertas
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div role="region" aria-label="BounceAlertsTab" className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="warning">Limite de Aviso (%)</Label>
-                <Input
-                  id="warning"
-                  type="number"
-                  step="0.1"
-                  min="0"
-                  max="100"
-                  value={warningThreshold}
-                  onChange={(e) => setWarningThreshold(parseFloat(e.target.value))}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Alerta amarelo quando bounce rate ≥ {warningThreshold}%
-                </p>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="critical">Limite Crítico (%)</Label>
-                <Input
-                  id="critical"
-                  type="number"
-                  step="0.1"
-                  min="0"
-                  max="100"
-                  value={criticalThreshold}
-                  onChange={(e) => setCriticalThreshold(parseFloat(e.target.value))}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Alerta vermelho quando bounce rate ≥ {criticalThreshold}%
-                </p>
-              </div>
-            </div>
-            <Button onClick={handleSaveThresholds} className="mt-4">
-              Salvar Configurações
-            </Button>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Stats Cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card role="article">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="rounded-full bg-destructive/10 p-3">
-                <AlertTriangle className="h-6 w-6 text-destructive" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{activeAlerts.length}</p>
-                <p className="text-sm text-muted-foreground">Alertas Ativos</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card role="article">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="rounded-full bg-warning/10 p-3">
-                <Bell className="h-6 w-6 text-warning-strong" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{unreadCount}</p>
-                <p className="text-sm text-muted-foreground">Não Lidos</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="rounded-full bg-success/10 p-3">
-                <CheckCircle2 className="h-6 w-6 text-success-strong" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{resolvedAlerts.length}</p>
-                <p className="text-sm text-muted-foreground">Resolvidos</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Active Alerts */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="h-5 w-5 text-destructive" />
-            Alertas Ativos
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {activeAlerts.length === 0 ? (
-            <div className="py-8 text-center text-muted-foreground">
-              <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-success-strong" />
-              <p>Nenhum alerta ativo</p>
-              <p className="text-sm">Todas as taxas de bounce estão dentro dos limites</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {activeAlerts.map((alert) => (
+      {isError ? (
+        <ErrorState
+          title="Não foi possível carregar os alertas"
+          description="Não sabemos se há devoluções acima do limite agora."
+          onRetry={() => refetch()}
+        />
+      ) : (
+        <>
+          {/* Settings Panel */}
+          {showSettings && (
+            <Card role="article">
+              <CardHeader>
+                <CardTitle>Configuração de Limites</CardTitle>
+                <CardDescription>
+                  Defina os limites de taxa de bounce para gerar alertas
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
                 <div
-                  key={alert.id}
-                  className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
-                    !alert.is_read ? 'bg-muted/50' : ''
-                  }`}
+                  role="region"
+                  aria-label="BounceAlertsTab"
+                  className="grid gap-4 sm:grid-cols-2"
                 >
-                  <div className="flex min-w-0 items-center gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="warning">Limite de Aviso (%)</Label>
+                    <Input
+                      id="warning"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      value={warningThreshold}
+                      onChange={(e) => setWarningThreshold(parseFloat(e.target.value))}
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Alerta amarelo quando bounce rate ≥ {warningThreshold}%
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="critical">Limite Crítico (%)</Label>
+                    <Input
+                      id="critical"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      value={criticalThreshold}
+                      onChange={(e) => setCriticalThreshold(parseFloat(e.target.value))}
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Alerta vermelho quando bounce rate ≥ {criticalThreshold}%
+                    </p>
+                  </div>
+                </div>
+                <Button onClick={handleSaveThresholds} className="mt-4">
+                  Salvar Configurações
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Stats Cards */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Card role="article">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="rounded-full bg-destructive/10 p-3">
+                    <AlertTriangle className="h-6 w-6 text-destructive" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">{activeAlerts.length}</p>
+                    <p className="text-sm text-muted-foreground">Alertas Ativos</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card role="article">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="rounded-full bg-warning/10 p-3">
+                    <Bell className="h-6 w-6 text-warning-strong" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">{unreadCount}</p>
+                    <p className="text-sm text-muted-foreground">Não Lidos</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="rounded-full bg-success/10 p-3">
+                    <CheckCircle2 className="h-6 w-6 text-success-strong" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">{resolvedAlerts.length}</p>
+                    <p className="text-sm text-muted-foreground">Resolvidos</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Active Alerts */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertCircle className="h-5 w-5 text-destructive" />
+                Alertas Ativos
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {activeAlerts.length === 0 ? (
+                <div className="py-8 text-center text-muted-foreground">
+                  <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-success-strong" />
+                  <p>Nenhum alerta ativo</p>
+                  <p className="text-sm">Todas as taxas de bounce estão dentro dos limites</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {activeAlerts.map((alert) => (
                     <div
-                      className={`rounded-full p-2 ${
-                        alert.alert_type === 'critical_bounce_rate'
-                          ? 'bg-destructive/10'
-                          : 'bg-warning/10'
+                      key={alert.id}
+                      className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                        !alert.is_read ? 'bg-muted/50' : ''
                       }`}
                     >
-                      <AlertTriangle
-                        className={`h-5 w-5 ${
-                          alert.alert_type === 'critical_bounce_rate'
-                            ? 'text-destructive'
-                            : 'text-warning-strong'
-                        }`}
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="truncate font-medium" title={alert.domain}>
-                          {alert.domain}
-                        </span>
-                        <Badge
-                          variant={
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div
+                          className={`rounded-full p-2 ${
                             alert.alert_type === 'critical_bounce_rate'
-                              ? 'destructive'
-                              : 'secondary'
-                          }
-                          className="shrink-0"
+                              ? 'bg-destructive/10'
+                              : 'bg-warning/10'
+                          }`}
                         >
-                          {alert.alert_type === 'critical_bounce_rate' ? 'Crítico' : 'Aviso'}
-                        </Badge>
-                        {!alert.is_read && (
-                          <Badge variant="outline" className="shrink-0 text-xs">
-                            Novo
-                          </Badge>
-                        )}
+                          <AlertTriangle
+                            className={`h-5 w-5 ${
+                              alert.alert_type === 'critical_bounce_rate'
+                                ? 'text-destructive'
+                                : 'text-warning-strong'
+                            }`}
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="truncate font-medium" title={alert.domain}>
+                              {alert.domain}
+                            </span>
+                            <Badge
+                              variant={
+                                alert.alert_type === 'critical_bounce_rate'
+                                  ? 'destructive'
+                                  : 'secondary'
+                              }
+                              className="shrink-0"
+                            >
+                              {alert.alert_type === 'critical_bounce_rate' ? 'Crítico' : 'Aviso'}
+                            </Badge>
+                            {!alert.is_read && (
+                              <Badge variant="outline" className="shrink-0 text-xs">
+                                Novo
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            Taxa de bounce:{' '}
+                            <span className="font-medium text-destructive">
+                              {alert.bounce_rate.toFixed(1)}%
+                            </span>{' '}
+                            (limite: {alert.threshold}%)
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {format(new Date(alert.created_at), "dd/MM/yyyy 'às' HH:mm", {
+                              locale: ptBR,
+                            })}
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-sm text-muted-foreground">
-                        Taxa de bounce:{' '}
-                        <span className="font-medium text-destructive">
+                      <div className="flex shrink-0 gap-2 self-end sm:self-auto">
+                        {!alert.is_read && (
+                          <Button variant="ghost" size="sm" onClick={() => markAsRead(alert.id)}>
+                            Marcar como lido
+                          </Button>
+                        )}
+                        <Button variant="outline" size="sm" onClick={() => resolveAlert(alert.id)}>
+                          <Check className="mr-2 h-4 w-4" />
+                          Resolver
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+          {/* Resolved Alerts */}
+          {resolvedAlerts.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-success-strong" />
+                  Alertas Resolvidos
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {resolvedAlerts.slice(0, 5).map((alert) => (
+                    <div
+                      key={alert.id}
+                      className="flex items-center justify-between rounded-lg border p-3 opacity-60"
+                    >
+                      <div>
+                        <span className="font-medium">{alert.domain}</span>
+                        <span className="ml-2 text-sm text-muted-foreground">
                           {alert.bounce_rate.toFixed(1)}%
-                        </span>{' '}
-                        (limite: {alert.threshold}%)
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {format(new Date(alert.created_at), "dd/MM/yyyy 'às' HH:mm", {
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        Resolvido em{' '}
+                        {format(new Date(alert.resolved_at ?? Date.now()), 'dd/MM/yyyy', {
                           locale: ptBR,
                         })}
-                      </p>
+                      </span>
                     </div>
-                  </div>
-                  <div className="flex shrink-0 gap-2 self-end sm:self-auto">
-                    {!alert.is_read && (
-                      <Button variant="ghost" size="sm" onClick={() => markAsRead(alert.id)}>
-                        Marcar como lido
-                      </Button>
-                    )}
-                    <Button variant="outline" size="sm" onClick={() => resolveAlert(alert.id)}>
-                      <Check className="mr-2 h-4 w-4" />
-                      Resolver
-                    </Button>
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </CardContent>
+            </Card>
           )}
-        </CardContent>
-      </Card>
-
-      {/* Resolved Alerts */}
-      {resolvedAlerts.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-success-strong" />
-              Alertas Resolvidos
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {resolvedAlerts.slice(0, 5).map((alert) => (
-                <div
-                  key={alert.id}
-                  className="flex items-center justify-between rounded-lg border p-3 opacity-60"
-                >
-                  <div>
-                    <span className="font-medium">{alert.domain}</span>
-                    <span className="ml-2 text-sm text-muted-foreground">
-                      {alert.bounce_rate.toFixed(1)}%
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground">
-                    Resolvido em{' '}
-                    {format(new Date(alert.resolved_at ?? Date.now()), 'dd/MM/yyyy', {
-                      locale: ptBR,
-                    })}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        </>
       )}
     </div>
   );

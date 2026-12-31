@@ -1342,7 +1342,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com bounce_alerts respondendo 500, a tela não contém "dentro dos limites" nem o cartão "0"; mostra "Tentar de novo".
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E091 — Impedir que a Configuração mostre valores padrão e "salve" sem salvar
 

@@ -230,6 +230,11 @@ export function useBounceAlerts() {
     alerts: alertsQuery.data || [],
     thresholds: thresholdsQuery.data,
     isLoading: alertsQuery.isLoading || thresholdsQuery.isLoading,
+    isError: alertsQuery.isError || thresholdsQuery.isError,
+    refetch: () => {
+      void alertsQuery.refetch();
+      void thresholdsQuery.refetch();
+    },
     unreadCount,
     updateThresholds: updateThresholds.mutate,
     markAsRead: markAsRead.mutate,
