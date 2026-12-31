@@ -4,7 +4,6 @@ import { DocumentUploadDialog } from './DocumentUploadDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
@@ -98,20 +97,25 @@ function DocumentsTabBase() {
                 <TableHead>Destinatário</TableHead>
                 <TableHead numeric>Visualizações</TableHead>
                 <TableHead numeric>Downloads</TableHead>
-                <TableHead>Última Visualização</TableHead>
+                <TableHead className="whitespace-nowrap">Última visita</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {documents.map((doc) => (
-                <TableRow key={doc.id} className="cursor-pointer hover:bg-muted/50">
+                <TableRow key={doc.id} className="hover:bg-muted/50">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <FileText className="h-8 w-8 text-destructive-strong" />
+                      <FileText className="h-5 w-5 shrink-0 text-muted-foreground" />
                       <div>
-                        <p className="max-w-[200px] truncate font-medium">{doc.file_name}</p>
+                        <p className="max-w-xs truncate font-medium" title={doc.file_name}>
+                          {doc.file_name}
+                        </p>
                         {doc.description && (
-                          <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                          <p
+                            className="max-w-xs truncate text-sm text-muted-foreground"
+                            title={doc.description}
+                          >
                             {doc.description}
                           </p>
                         )}
@@ -121,29 +125,42 @@ function DocumentsTabBase() {
                   <TableCell>
                     {doc.recipient_name || doc.recipient_email ? (
                       <div>
-                        {doc.recipient_name && <p className="font-medium">{doc.recipient_name}</p>}
+                        {doc.recipient_name && (
+                          <p
+                            className="max-w-[220px] truncate font-medium"
+                            title={doc.recipient_name}
+                          >
+                            {doc.recipient_name}
+                          </p>
+                        )}
                         {doc.recipient_email && (
-                          <p className="text-sm text-muted-foreground">{doc.recipient_email}</p>
+                          <p
+                            className="max-w-[220px] truncate text-xs text-muted-foreground"
+                            title={doc.recipient_email}
+                          >
+                            {doc.recipient_email}
+                          </p>
                         )}
                       </div>
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
                   </TableCell>
-                  <TableCell numeric>
-                    <Badge
-                      variant={doc.views > 0 ? 'default' : 'secondary'}
-                      data-tour="docs-views-badge"
+                  <TableCell numeric className="tabular-nums" data-tour="docs-views-badge">
+                    <span
+                      className={doc.views > 0 ? 'font-medium' : 'text-muted-foreground'}
+                      title={`${doc.views} visualizações`}
                     >
-                      <Eye className="mr-1 h-4 w-4" />
-                      {doc.views}
-                    </Badge>
+                      {doc.views.toLocaleString('pt-BR')}
+                    </span>
                   </TableCell>
-                  <TableCell numeric>
-                    <Badge variant="outline">
-                      <Download className="mr-1 h-4 w-4" />
-                      {doc.downloads}
-                    </Badge>
+                  <TableCell numeric className="tabular-nums">
+                    <span
+                      className={doc.downloads > 0 ? 'font-medium' : 'text-muted-foreground'}
+                      title={`${doc.downloads} downloads`}
+                    >
+                      {doc.downloads.toLocaleString('pt-BR')}
+                    </span>
                   </TableCell>
                   <TableCell>
                     {doc.last_viewed ? (

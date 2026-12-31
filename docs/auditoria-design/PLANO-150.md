@@ -1078,7 +1078,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 com o cenário extremo a tela não rola para o lado; `grep -cE "cursor-pointer|text-red-500|h-8 w-8" src/components/dashboard/DocumentsTab.tsx` = 0; linha até 57 px
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E073 — Subir os números do Início para a primeira dobra
 
