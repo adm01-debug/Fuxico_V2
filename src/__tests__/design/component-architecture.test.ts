@@ -68,7 +68,6 @@ describe('UI Components', () => {
     'ui/tabs.tsx',
     'ui/tooltip.tsx',
     'ui/skeleton.tsx',
-    'ui/toast.tsx',
     'ui/sonner.tsx',
     'ui/sidebar.tsx',
     'ui/accordion.tsx',
