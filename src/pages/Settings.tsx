@@ -377,7 +377,7 @@ export default function Settings() {
                       title="Testar som de aviso"
                       className="h-9 w-9 shrink-0"
                     >
-                      <Play className="h-3.5 w-3.5" />
+                      <Play className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
@@ -423,7 +423,7 @@ export default function Settings() {
                       title="Testar som crítico"
                       className="h-9 w-9 shrink-0"
                     >
-                      <Play className="h-3.5 w-3.5" />
+                      <Play className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
@@ -805,7 +805,7 @@ export default function Settings() {
                                 onClick={() => handleRefreshExport(request.id)}
                                 disabled={refreshExport.isPending}
                               >
-                                <RefreshCw className="mr-2 h-3.5 w-3.5" />
+                                <RefreshCw className="mr-2 h-4 w-4" />
                                 {linkExpired ? 'Gerar novo link' : 'Abrir link'}
                               </Button>
                             )}

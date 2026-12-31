@@ -303,7 +303,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Globe className="h-12 w-12 text-sky-500" />
         </IllustrationBox>
         <motion.div
-          className="absolute right-1 top-1 h-3 w-3 rounded-full bg-red-500"
+          className="absolute right-1 top-1 h-4 w-4 rounded-full bg-red-500"
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         />
@@ -419,7 +419,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
-              className="h-3 w-3 rounded-full bg-blue-400"
+              className="h-4 w-4 rounded-full bg-blue-400"
               animate={{ x: [0, 10, 0], opacity: [0, 1, 0] }}
               transition={{ duration: 1.5, delay: i * 0.3, repeat: Infinity }}
             />

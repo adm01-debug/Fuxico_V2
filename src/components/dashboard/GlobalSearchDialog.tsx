@@ -542,7 +542,7 @@ function GlobalSearchDialogBase({
             role="status"
             className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground"
           >
-            <Search className="h-3.5 w-3.5 animate-pulse" />
+            <Search className="h-4 w-4 animate-pulse" />
             Buscando nos seus dados...
           </div>
         )}

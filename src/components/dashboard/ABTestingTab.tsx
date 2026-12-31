@@ -69,7 +69,7 @@ function SegmentPreviewLine({
       className="flex items-start gap-2 text-xs text-muted-foreground"
       data-testid="ab-segment-preview"
     >
-      <Users className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
+      <Users className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </p>
   );

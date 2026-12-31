@@ -370,7 +370,7 @@ function NotificationCenterBase() {
                     className="h-7 gap-2 text-xs text-muted-foreground hover:text-foreground"
                     disabled={unreadCount === 0}
                   >
-                    <CheckCheck className="h-3.5 w-3.5" />
+                    <CheckCheck className="h-4 w-4" />
                     Marcar todas
                   </Button>
                   <Button
@@ -379,7 +379,7 @@ function NotificationCenterBase() {
                     onClick={clearAll}
                     className="h-7 gap-2 text-xs text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                     Limpar
                   </Button>
                 </div>

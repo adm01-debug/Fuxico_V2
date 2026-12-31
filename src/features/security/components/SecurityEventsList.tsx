@@ -112,7 +112,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
             <Skeleton className="h-8 w-8 rounded-full" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-4 w-42" />
+              <Skeleton className="w-42 h-4" />
             </div>
             <Skeleton className="h-4 w-24" />
           </div>

@@ -26,9 +26,9 @@ const HeroMockup = () => {
         {/* Browser chrome */}
         <div className="flex items-center gap-2 border-b border-border/50 bg-muted/50 px-4 py-3">
           <div className="flex gap-1.5">
-            <div className="h-3 w-3 rounded-full bg-red-400" />
-            <div className="h-3 w-3 rounded-full bg-yellow-400" />
-            <div className="h-3 w-3 rounded-full bg-green-400" />
+            <div className="h-4 w-4 rounded-full bg-red-400" />
+            <div className="h-4 w-4 rounded-full bg-yellow-400" />
+            <div className="h-4 w-4 rounded-full bg-green-400" />
           </div>
           <div className="mx-4 flex-1">
             <div className="flex items-center gap-2 rounded-md bg-background/60 px-3 py-1.5 text-xs text-muted-foreground">
@@ -115,7 +115,7 @@ const HeroMockup = () => {
                 className="flex items-center gap-3 rounded-lg border border-border/30 bg-muted/30 p-2.5"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-background">
-                  <item.icon className={`h-3.5 w-3.5 ${item.color}`} />
+                  <item.icon className={`h-4 w-4 ${item.color}`} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="text-xs font-medium">{item.email}</span>
@@ -152,9 +152,9 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           variant="secondary"
           className="group mb-6 cursor-pointer border border-primary/20 bg-primary/5 px-4 py-2 text-sm transition-colors hover:bg-primary/10"
         >
-          <Sparkles className="mr-2 h-3.5 w-3.5 text-primary" />
+          <Sparkles className="mr-2 h-4 w-4 text-primary" />
           <span className="gradient-text font-medium">Novo: IA para Otimização de Assuntos</span>
-          <ArrowRight className="ml-2 h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="ml-2 h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
         </Badge>
       </motion.div>
 

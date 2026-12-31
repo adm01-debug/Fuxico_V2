@@ -208,7 +208,7 @@ export default function RealtimeAnalyticsTab() {
             <Activity className="h-6 w-6 text-primary" />
             {isLive && (
               <motion.span
-                className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-emerald-500"
+                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-500"
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />

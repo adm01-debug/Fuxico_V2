@@ -533,7 +533,7 @@ export function CriticalAlertsPanel() {
                           </TableCell>
                           <TableCell className="text-right">{a.admin_count}</TableCell>
                           <TableCell className="text-right">
-                            <Search className="h-3.5 w-3.5 text-muted-foreground" />
+                            <Search className="h-4 w-4 text-muted-foreground" />
                           </TableCell>
                         </TableRow>
                       );

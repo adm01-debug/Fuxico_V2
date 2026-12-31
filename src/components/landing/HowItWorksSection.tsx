@@ -75,7 +75,7 @@ export const HowItWorksSection = () => (
               {step.number}
             </div>
             <div className="absolute -bottom-2 -right-2 flex h-7 w-7 items-center justify-center rounded-lg border-2 border-border bg-card shadow-md sm:h-8 sm:w-8">
-              <step.icon className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
+              <step.icon className="h-4 w-4 text-primary sm:h-4 sm:w-4" />
             </div>
           </motion.div>
           <h3 className="mb-1 font-display text-sm font-semibold sm:text-lg">{step.title}</h3>

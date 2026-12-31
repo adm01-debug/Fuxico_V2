@@ -43,10 +43,10 @@ const StepIndicator = ({
               [index === currentStep, () => 'h-3 w-10 bg-primary'],
               [
                 index < currentStep,
-                () => 'h-3 w-3 cursor-pointer bg-primary/60 hover:bg-primary/80',
+                () => 'h-4 w-4 cursor-pointer bg-primary/60 hover:bg-primary/80',
               ],
             ],
-            () => 'h-3 w-3 bg-muted-foreground/20'
+            () => 'h-4 w-4 bg-muted-foreground/20'
           )
         )}
         whileHover={index < currentStep ? { scale: 1.2 } : {}}

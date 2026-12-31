@@ -169,7 +169,7 @@ function FeatureFlagsTabBase() {
                       className="h-8 w-8"
                       onClick={() => deleteFlag.mutate(flag.id)}
                     >
-                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                      <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                     <Switch
                       checked={flag.enabled}

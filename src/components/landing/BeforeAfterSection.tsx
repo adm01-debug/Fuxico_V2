@@ -124,7 +124,7 @@ export const BeforeAfterSection = () => {
                     className="flex items-center gap-3 rounded-lg border border-primary/15 bg-primary/5 p-3"
                   >
                     <div className="gradient-primary flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg">
-                      <item.icon className="h-3.5 w-3.5 text-white" />
+                      <item.icon className="h-4 w-4 text-white" />
                     </div>
                     <span className="text-sm font-medium">{item.text}</span>
                   </motion.div>

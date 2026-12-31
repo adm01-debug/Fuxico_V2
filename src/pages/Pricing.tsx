@@ -154,7 +154,7 @@ const Pricing = () => {
         >
           <motion.div variants={fadeInUp}>
             <Badge variant="secondary" className="mb-4">
-              <Sparkles className="mr-2 h-3.5 w-3.5" />
+              <Sparkles className="mr-2 h-4 w-4" />
               Preços Simples e Transparentes
             </Badge>
           </motion.div>

@@ -620,7 +620,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "h-3(\.5)? w-3(\.5)?" src --include=*.tsx` só devolve elementos que não são ícone lucide
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E041 — Padronizar a letra dos gráficos em 12 px
 

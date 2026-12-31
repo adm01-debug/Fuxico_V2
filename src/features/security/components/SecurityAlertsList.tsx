@@ -87,7 +87,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
             <Skeleton className="h-8 w-8 rounded-full" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-4 w-48" />
-              <Skeleton className="h-4 w-42" />
+              <Skeleton className="w-42 h-4" />
             </div>
           </div>
         ))}
@@ -118,7 +118,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
             className="flex items-start gap-2 rounded-lg border p-3 sm:gap-3 sm:p-4"
           >
             <div className={`shrink-0 rounded-full p-2 sm:p-2 ${config.bgColor}`}>
-              <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${config.color}`} />
+              <Icon className={`h-4 w-4 sm:h-4 sm:w-4 ${config.color}`} />
             </div>
 
             <div className="min-w-0 flex-1">

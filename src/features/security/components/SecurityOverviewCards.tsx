@@ -138,7 +138,7 @@ export function SecurityOverviewCards() {
                   </p>
                 </div>
                 <div className={`shrink-0 rounded-lg p-2 sm:p-2 ${card.bgColor}`}>
-                  <card.icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 lg:h-5 lg:w-5 ${card.color}`} />
+                  <card.icon className={`h-4 w-4 sm:h-4 sm:w-4 lg:h-5 lg:w-5 ${card.color}`} />
                 </div>
               </div>
             )}
