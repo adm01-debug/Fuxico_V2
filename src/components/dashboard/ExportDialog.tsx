@@ -1,7 +1,7 @@
 import { memo, useState } from 'react';
 import { log } from '@/lib/logger';
 import { format } from 'date-fns';
-import { Download, FileSpreadsheet, FileText, Loader2, Calendar } from 'lucide-react';
+import { FileText, Loader2, Calendar } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -13,60 +13,26 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 
 interface ExportDialogProps {
   onExport?: (options: ExportOptions) => Promise<void>;
-  data?: Record<string, unknown>[];
   children?: React.ReactNode;
 }
 
 interface ExportOptions {
-  format: 'csv' | 'xlsx' | 'json';
   dateFrom: string;
   dateTo: string;
   includeStats: boolean;
   includeEvents: boolean;
 }
 
-function downloadFile(content: string, filename: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-function convertToCSV(data: Record<string, unknown>[]): string {
-  if (data.length === 0) return '';
-
-  const headers = Object.keys(data[0]);
-  const rows = data.map((row) =>
-    headers
-      .map((header) => {
-        const value = row[header];
-        if (value === null || value === undefined) return '';
-        if (typeof value === 'object') return JSON.stringify(value);
-        return String(value).includes(',') ? `"${value}"` : String(value);
-      })
-      .join(',')
-  );
-
-  return [headers.join(','), ...rows].join('\n');
-}
-
-function ExportDialogBase({ onExport, data = [], children }: ExportDialogProps) {
+function ExportDialogBase({ onExport, children }: ExportDialogProps) {
   const [open, setOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [options, setOptions] = useState<ExportOptions>({
-    format: 'csv',
     dateFrom: format(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), 'yyyy-MM-dd'),
     dateTo: format(new Date(), 'yyyy-MM-dd'),
     includeStats: true,
@@ -79,29 +45,13 @@ function ExportDialogBase({ onExport, data = [], children }: ExportDialogProps) 
     try {
       if (onExport) {
         await onExport(options);
-      } else if (data.length > 0) {
-        const filename = `export_${format(new Date(), 'yyyy-MM-dd_HH-mm')}`;
-
-        switch (options.format) {
-          case 'csv':
-            downloadFile(convertToCSV(data), `${filename}.csv`, 'text/csv');
-            break;
-          case 'json':
-            downloadFile(JSON.stringify(data, null, 2), `${filename}.json`, 'application/json');
-            break;
-          case 'xlsx':
-            // For xlsx, we'd need a library like xlsx, so fallback to CSV
-            downloadFile(convertToCSV(data), `${filename}.csv`, 'text/csv');
-            toast.info('Formato XLSX não disponível, exportando como CSV');
-            break;
-        }
       }
 
-      toast.success('Exportação concluída com sucesso!');
+      toast.success('Relatório solicitado com sucesso!');
       setOpen(false);
     } catch (error) {
       log.error('Export error:', error);
-      toast.error('Erro ao exportar dados');
+      toast.error('Erro ao gerar o relatório');
     } finally {
       setIsExporting(false);
     }
@@ -112,54 +62,20 @@ function ExportDialogBase({ onExport, data = [], children }: ExportDialogProps) 
       <DialogTrigger asChild>
         {children || (
           <Button variant="outline" className="gap-2">
-            <Download className="h-4 w-4" />
-            Exportar
+            <FileText className="h-4 w-4" />
+            Gerar relatório
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100vh-2rem)] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg sm:text-xl">Exportar Dados</DialogTitle>
+          <DialogTitle className="text-lg sm:text-xl">Gerar relatório</DialogTitle>
           <DialogDescription className="text-sm">
-            Configure as opções de exportação abaixo.
+            Escolha o período e o que incluir no relatório.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-5 py-4">
-          {/* Format Selection */}
-          <div className="space-y-3">
-            <Label className="text-sm font-medium">Formato do Arquivo</Label>
-            <RadioGroup
-              value={options.format}
-              onValueChange={(value) =>
-                setOptions((prev) => ({ ...prev, format: value as ExportOptions['format'] }))
-              }
-              className="grid grid-cols-3 gap-2"
-            >
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="csv" id="csv" className="h-5 w-5" />
-                <Label htmlFor="csv" className="flex cursor-pointer items-center gap-1.5 text-sm">
-                  <FileSpreadsheet className="h-4 w-4 shrink-0" />
-                  <span>CSV</span>
-                </Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="xlsx" id="xlsx" className="h-5 w-5" />
-                <Label htmlFor="xlsx" className="flex cursor-pointer items-center gap-1.5 text-sm">
-                  <FileSpreadsheet className="h-4 w-4 shrink-0" />
-                  <span>Excel</span>
-                </Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="json" id="json" className="h-5 w-5" />
-                <Label htmlFor="json" className="flex cursor-pointer items-center gap-1.5 text-sm">
-                  <FileText className="h-4 w-4 shrink-0" />
-                  <span>JSON</span>
-                </Label>
-              </div>
-            </RadioGroup>
-          </div>
-
           {/* Date Range */}
           <div className="space-y-3">
             <Label className="flex items-center gap-2 text-sm font-medium">
@@ -244,12 +160,12 @@ function ExportDialogBase({ onExport, data = [], children }: ExportDialogProps) 
             {isExporting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Exportando...
+                Gerando...
               </>
             ) : (
               <>
-                <Download className="h-4 w-4" />
-                Exportar
+                <FileText className="h-4 w-4" />
+                Gerar
               </>
             )}
           </Button>
