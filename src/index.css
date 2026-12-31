@@ -79,11 +79,11 @@
     --warning-foreground: 224 71% 4%;
 
     /* Cores de grafico (serie categorica) */
-    --chart-1: 220 90% 56%;
-    --chart-2: 262 83% 58%;
-    --chart-3: 142 71% 45%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 0 84% 60%;
+    --chart-1: 220 85% 45%;
+    --chart-2: 262 75% 48%;
+    --chart-3: 142 72% 30%;
+    --chart-4: 30 90% 34%;
+    --chart-5: 0 78% 45%;
 
     /* Texto colorido por estado (contraste >= 4,5:1 sobre --card) */
     --primary-strong: 220 90% 40%;
@@ -202,11 +202,11 @@
     --warning-foreground: 0 0% 5%;
 
     /* Cores de grafico (serie categorica) - Dark */
-    --chart-1: 217 91% 60%;
-    --chart-2: 265 89% 62%;
-    --chart-3: 152 76% 42%;
-    --chart-4: 40 95% 55%;
-    --chart-5: 0 72% 50%;
+    --chart-1: 217 91% 68%;
+    --chart-2: 265 89% 74%;
+    --chart-3: 152 70% 58%;
+    --chart-4: 40 95% 64%;
+    --chart-5: 0 88% 68%;
 
     /* Texto colorido por estado (contraste >= 4,5:1 sobre --card) - Dark */
     --primary-strong: 217 91% 72%;

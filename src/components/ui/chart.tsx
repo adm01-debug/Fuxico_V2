@@ -38,7 +38,11 @@ export const CHART_TOOLTIP = {
   fontSize: 12,
 } as const;
 
-export const CHART_LEGEND = { fontSize: 12 } as const;
+export const CHART_LEGEND = {
+  fontSize: 12,
+  iconSize: 8,
+  formatter: (v: React.ReactNode) => <span className="text-xs text-muted-foreground">{v}</span>,
+} as const;
 
 export type ChartConfig = {
   [k in string]: {
