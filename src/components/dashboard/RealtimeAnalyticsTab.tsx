@@ -32,6 +32,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Legend,
   ResponsiveContainer,
 } from 'recharts';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';

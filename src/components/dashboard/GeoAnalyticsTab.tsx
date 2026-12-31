@@ -36,7 +36,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -269,7 +269,7 @@ function GeoAnalyticsTabBase() {
                         borderRadius: '8px',
                       }}
                     />
-                    <Legend />
+                    <Legend {...CHART_LEGEND} />
                     <Bar
                       {...CHART_MOTION}
                       dataKey="opens"

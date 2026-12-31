@@ -15,8 +15,10 @@ import {
   Tooltip,
   CartesianGrid,
   ReferenceLine,
+  ReferenceArea,
+  Legend,
 } from 'recharts';
-import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
   if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
@@ -150,29 +152,36 @@ function TrendPredictionTabBase() {
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="colorEmails" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                    <stop offset="5%" stopColor="hsl(var(--muted-foreground))" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="hsl(var(--muted-foreground))" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorOpens" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="hsl(var(--chart-3))" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="hsl(var(--chart-3))" stopOpacity={0} />
+                    <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis dataKey="date" className="text-xs" tick={CHART_TICK} />
                 <YAxis className="text-xs" tick={CHART_TICK} />
                 <Tooltip contentStyle={CHART_TOOLTIP} />
+                <ReferenceArea
+                  x1={chartData[todayIdx]?.date}
+                  fill="hsl(var(--muted))"
+                  fillOpacity={0.5}
+                  label={{ value: 'Previsão', position: 'insideTop', ...CHART_TICK }}
+                />
                 <ReferenceLine
                   x={chartData[todayIdx]?.date}
                   stroke="hsl(var(--muted-foreground))"
                   strokeDasharray="5 5"
-                  label={{ value: 'Hoje', ...CHART_TICK }}
+                  label={{ value: 'Hoje', position: 'insideTopLeft', ...CHART_TICK }}
                 />
+                <Legend {...CHART_LEGEND} />
                 <Area
                   {...CHART_MOTION}
                   type="monotone"
                   dataKey="emails"
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--muted-foreground))"
                   fill="url(#colorEmails)"
                   name="Emails"
                 />
@@ -180,7 +189,7 @@ function TrendPredictionTabBase() {
                   {...CHART_MOTION}
                   type="monotone"
                   dataKey="opens"
-                  stroke="hsl(var(--chart-3))"
+                  stroke="hsl(var(--chart-1))"
                   fill="url(#colorOpens)"
                   name="Aberturas"
                 />
@@ -188,26 +197,12 @@ function TrendPredictionTabBase() {
                   {...CHART_MOTION}
                   type="monotone"
                   dataKey="clicks"
-                  stroke="hsl(var(--chart-1))"
+                  stroke="hsl(var(--chart-2))"
                   fill="transparent"
-                  strokeDasharray="4 2"
                   name="Cliques"
                 />
               </AreaChart>
             </ResponsiveContainer>
-          </div>
-
-          <div className="mt-4 flex items-center justify-center gap-4 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <div className="h-0.5 w-3 rounded bg-primary" /> Histórico
-            </span>
-            <span className="flex items-center gap-1">
-              <div
-                className="h-0.5 w-3 rounded border-dashed bg-primary"
-                style={{ borderTop: '2px dashed' }}
-              />{' '}
-              Previsão
-            </span>
           </div>
 
           {/* Prediction Details */}
