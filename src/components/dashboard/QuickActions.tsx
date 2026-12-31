@@ -2,7 +2,15 @@ import { useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
-import { Mail, Plus, FileText, Link as LinkIcon, Download, BarChart3, Keyboard } from 'lucide-react';
+import {
+  Mail,
+  Plus,
+  FileText,
+  Link as LinkIcon,
+  Download,
+  BarChart3,
+  Keyboard,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { TabId } from './DashboardSidebar';
 

@@ -104,7 +104,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em E-mails, abrir o filtro de período e apertar Esc: o título continua "Emails"
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E005 — Refazer a grade de Ações Rápidas do Início para caber no card
 
@@ -118,7 +118,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "lg:grid-cols-6|bg-gradient|repeat: Infinity|NEW" src/components/dashboard/QuickActions.tsx` = 0; em 375, 1366 e 1920 os 6 botões têm 40 px de altura e scrollWidth <= clientWidth
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E006 — Abrir o tour só depois do assistente de boas-vindas
 
@@ -146,7 +146,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 e 1920 a borda direita do 4º cartão = borda direita da seção (±1 px); os 4 cartões têm a mesma altura, até 96 px; com 987654321 em 375 e 1366, scrollWidth <= clientWidth no número
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E008 — Impedir que um e-mail longo alargue a tela de Pontuação de leads
 
