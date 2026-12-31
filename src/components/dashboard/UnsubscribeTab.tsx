@@ -19,12 +19,20 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { useUnsubscribedEmails } from '@/hooks/use-unsubscribed-emails';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 function UnsubscribeTabBase() {
-  const { unsubscribedEmails, isLoading, addUnsubscribe, removeUnsubscribe, bulkAddUnsubscribe } =
-    useUnsubscribedEmails();
+  const {
+    unsubscribedEmails,
+    isLoading,
+    error: unsubscribedError,
+    refetch: refetchUnsubscribed,
+    addUnsubscribe,
+    removeUnsubscribe,
+    bulkAddUnsubscribe,
+  } = useUnsubscribedEmails();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isBulkOpen, setIsBulkOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -68,6 +76,18 @@ function UnsubscribeTabBase() {
     bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
     complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
+
+  if (unsubscribedError) {
+    return (
+      <div role="region" aria-label="UnsubscribeTab" className="space-y-6">
+        <ErrorState
+          title="Não foi possível carregar a lista de exclusão"
+          description="Os bloqueios continuam salvos. Verifique a conexão e tente de novo."
+          onRetry={() => void refetchUnsubscribed()}
+        />
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

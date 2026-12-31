@@ -72,6 +72,7 @@ export function useABTests() {
     data: tests = [],
     isLoading,
     error,
+    refetch,
   } = useQuery({
     staleTime: 5 * 60 * 1000, // 5 minutos
     gcTime: 30 * 60 * 1000, // 30 minutos
@@ -291,6 +292,7 @@ export function useABTests() {
     tests,
     isLoading,
     error,
+    refetch,
     createTest,
     startTest,
     pauseTest,

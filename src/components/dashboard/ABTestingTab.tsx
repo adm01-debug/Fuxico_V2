@@ -33,6 +33,7 @@ import { useABTests, useABSegmentPreview } from '@/hooks/use-ab-tests';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { ABTestResultsDialog } from './ABTestResultsDialog';
 import { pickFirst } from '@/lib/variant';
 
@@ -79,6 +80,8 @@ function ABTestingTabBase() {
   const {
     tests = [],
     isLoading,
+    error: testsError,
+    refetch: refetchTests,
     createTest,
     startTest,
     pauseTest,
@@ -165,6 +168,18 @@ function ABTestingTabBase() {
     paused: { label: 'Pausado', variant: 'outline' },
     completed: { label: 'Concluído', variant: 'secondary' },
   };
+
+  if (testsError) {
+    return (
+      <div role="region" aria-label="ABTestingTab" className="space-y-6">
+        <ErrorState
+          title="Não foi possível carregar os testes A/B"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void refetchTests()}
+        />
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

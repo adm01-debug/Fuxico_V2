@@ -20,6 +20,7 @@ import {
 import { toast } from 'sonner';
 import { ContactHistoryDialog } from './ContactHistoryDialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Loader2,
   RefreshCw,
@@ -102,7 +103,7 @@ function StatCard({
 }
 
 export default function LeadScoringTab() {
-  const { data: contacts, isLoading, refetch } = useContactScores();
+  const { data: contacts, isLoading, isError, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
   const [search, setSearch] = useState('');
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
@@ -134,6 +135,16 @@ export default function LeadScoringTab() {
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar os scores dos contatos"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => void refetch()}
+      />
     );
   }
 

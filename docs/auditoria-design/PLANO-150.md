@@ -1328,7 +1328,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Avisar quando a Lista de exclusão não carrega, em vez de mostrar zero bloqueados: Com a consulta respondendo 500, a tela não contém `0` nos KPIs nem `Nenhum e-mail`, e mostra `Tentar de novo`
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E090 — Parar de dizer "dentro dos limites" quando os alertas não carregaram
 

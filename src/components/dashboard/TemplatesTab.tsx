@@ -23,12 +23,21 @@ import { createTracking } from '@/features/tracking/lib/tracking-api';
 import { extractTrackableLinks, injectTracking } from '@/features/tracking/lib/render-tracking';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDialog';
+import { ErrorState } from '@/components/ui/error-state';
 
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
 
 function TemplatesTabBase() {
-  const { templates, isLoading, createTemplate, updateTemplate, deleteTemplate, incrementUsage } =
-    useEmailTemplates();
+  const {
+    templates,
+    isLoading,
+    error: templatesError,
+    refetch: refetchTemplates,
+    createTemplate,
+    updateTemplate,
+    deleteTemplate,
+    incrementUsage,
+  } = useEmailTemplates();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<(typeof templates)[0] | null>(null);
@@ -153,6 +162,18 @@ function TemplatesTabBase() {
   };
 
   const categories = [...new Set(templates.map((t) => t.category))];
+
+  if (templatesError) {
+    return (
+      <div className="space-y-6">
+        <ErrorState
+          title="Não foi possível carregar os templates"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void refetchTemplates()}
+        />
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

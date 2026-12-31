@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Dialog,
   DialogContent,
@@ -54,7 +55,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 function CampaignsTabBase() {
-  const { data: campaigns, isLoading } = useCampaigns();
+  const { data: campaigns, isLoading, isError, refetch } = useCampaigns();
   const createCampaign = useCreateCampaign();
   const updateCampaign = useUpdateCampaign();
   const deleteCampaign = useDeleteCampaign();
@@ -111,6 +112,18 @@ function CampaignsTabBase() {
 
   if (isLoading) {
     return <CampaignsSkeleton />;
+  }
+
+  if (isError) {
+    return (
+      <div role="region" aria-label="CampaignsTab" className="space-y-6">
+        <ErrorState
+          title="Não foi possível carregar as campanhas"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void refetch()}
+        />
+      </div>
+    );
   }
 
   return (
