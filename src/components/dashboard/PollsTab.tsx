@@ -28,6 +28,7 @@ import {
 } from '@/features/polls/hooks/use-polls';
 import { toast } from 'sonner';
 import { format, formatDistanceToNow } from 'date-fns';
+import { Pagination } from '@/components/ui/pagination';
 import { ptBR } from 'date-fns/locale';
 import { BarChart3, Check, Copy, Link2, Lock, Play, Trash2, Vote } from 'lucide-react';
 
@@ -230,12 +231,18 @@ function VotesDialog({ poll, onOpenChange }: VotesDialogProps) {
   );
 }
 
+const PAGE_SIZE = 20;
+
 function PollsTabBase() {
   const { data: polls, isLoading, error } = usePolls();
   const deletePoll = useDeletePoll();
   const [formOpen, setFormOpen] = useState(false);
   const [pollToDelete, setPollToDelete] = useState<Poll | null>(null);
   const [pollToInspect, setPollToInspect] = useState<Poll | null>(null);
+  const [page, setPage] = useState(1);
+
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (polls ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   async function confirmDelete() {
     if (!pollToDelete) return;
@@ -306,7 +313,7 @@ function PollsTabBase() {
       </div>
 
       <div className="space-y-4">
-        {polls.map((poll) => (
+        {pageItems.map((poll) => (
           <PollCard
             key={poll.id}
             poll={poll}
@@ -315,6 +322,15 @@ function PollsTabBase() {
           />
         ))}
       </div>
+
+      {(polls?.length ?? 0) > PAGE_SIZE && (
+        <Pagination
+          page={page}
+          pageSize={PAGE_SIZE}
+          total={polls?.length ?? 0}
+          onPageChange={setPage}
+        />
+      )}
 
       <PollFormDialog open={formOpen} onOpenChange={setFormOpen} />
       <VotesDialog poll={pollToInspect} onOpenChange={(open) => !open && setPollToInspect(null)} />

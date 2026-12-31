@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Pagination } from '@/components/ui/pagination';
+
 import {
   Table,
   TableBody,
@@ -26,6 +29,8 @@ interface TrackingAnalyticsProps {
   embedded?: boolean;
 }
 
+const PAGE_SIZE = 20;
+
 export default function TrackingAnalytics({
   hideTitle = false,
   embedded = false,
@@ -33,6 +38,7 @@ export default function TrackingAnalytics({
   const [filters, setFilters] = useUrlFilters({ q: '' });
   const searchTerm = filters.q;
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
   const {
     data: monthlyStats,
     isLoading: monthlyLoading,
@@ -75,6 +81,9 @@ export default function TrackingAnalytics({
       item.recipient_email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.subject?.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (filteredHistory ?? []).slice(pageStart, pageStart + PAGE_SIZE);
+  const total = filteredHistory?.length ?? 0;
 
   return (
     <div className={cn(embedded ? 'space-y-6' : 'mx-auto max-w-[1400px] space-y-6 p-4 md:p-6')}>
@@ -162,7 +171,10 @@ export default function TrackingAnalytics({
                 aria-label="Buscar por e-mail ou assunto"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-8 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 value={searchTerm}
-                onChange={(e) => setFilters({ q: e.target.value })}
+                onChange={(e) => {
+                  setFilters({ q: e.target.value });
+                  setPage(1);
+                }}
               />
             </div>
           </div>
@@ -173,59 +185,65 @@ export default function TrackingAnalytics({
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Destinatário</TableHead>
-                    <TableHead>Assunto</TableHead>
-                    <TableHead>Data</TableHead>
-                    <TableHead numeric>Aberturas</TableHead>
-                    <TableHead numeric>Cliques</TableHead>
-                    <TableHead className="text-right">Última Atividade</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredHistory?.length ? (
-                    filteredHistory.map((item) => (
-                      <TableRow key={item.tracking_id}>
-                        <TableCell
-                          className="max-w-xs truncate font-medium"
-                          title={item.recipient_email ?? undefined}
-                        >
-                          {item.recipient_email}
-                        </TableCell>
-                        <TableCell className="max-w-sm truncate" title={item.subject ?? undefined}>
-                          {item.subject}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
-                          {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
-                        </TableCell>
-                        <TableCell numeric className="text-right tabular-nums">
-                          {item.open_count}
-                        </TableCell>
-                        <TableCell numeric className="text-right tabular-nums">
-                          {item.click_count}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
-                          {item.last_opened_at
-                            ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
-                                locale: ptBR,
-                              })
-                            : 'Nunca'}
+            <>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Destinatário</TableHead>
+                      <TableHead>Assunto</TableHead>
+                      <TableHead>Data</TableHead>
+                      <TableHead numeric>Aberturas</TableHead>
+                      <TableHead numeric>Cliques</TableHead>
+                      <TableHead className="text-right">Última Atividade</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredHistory?.length ? (
+                      pageItems.map((item) => (
+                        <TableRow key={item.tracking_id}>
+                          <TableCell
+                            className="max-w-xs truncate font-medium"
+                            title={item.recipient_email ?? undefined}
+                          >
+                            {item.recipient_email}
+                          </TableCell>
+                          <TableCell
+                            className="max-w-sm truncate"
+                            title={item.subject ?? undefined}
+                          >
+                            {item.subject}
+                          </TableCell>
+                          <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                            {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
+                          </TableCell>
+                          <TableCell numeric className="text-right tabular-nums">
+                            {item.open_count}
+                          </TableCell>
+                          <TableCell numeric className="text-right tabular-nums">
+                            {item.click_count}
+                          </TableCell>
+                          <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
+                            {item.last_opened_at
+                              ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
+                                  locale: ptBR,
+                                })
+                              : 'Nunca'}
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    ) : (
+                      <TableRow>
+                        <TableCell colSpan={6} className="h-24 text-center">
+                          Nenhum registro encontrado.
                         </TableCell>
                       </TableRow>
-                    ))
-                  ) : (
-                    <TableRow>
-                      <TableCell colSpan={6} className="h-24 text-center">
-                        Nenhum registro encontrado.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+                    )}
+                  </TableBody>
+                </Table>
+              </div>
+              <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
+            </>
           )}
         </CardContent>
       </Card>
