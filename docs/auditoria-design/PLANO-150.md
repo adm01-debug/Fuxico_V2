@@ -924,7 +924,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "setDetailId(email.tracking_id)" src/components/dashboard/EmailTable.tsx` = 2; com 12 e-mails, clicar em uma linha abre o painel lateral com o assunto daquele e-mail e fechar o painel volta à lista
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E062 — Colocar busca, filtros e contagem dos e-mails em uma linha só
 
