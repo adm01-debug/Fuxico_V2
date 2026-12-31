@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { PanelState } from '@/components/admin/PanelState';
 import {
   Table,
@@ -213,11 +214,17 @@ export default function AdminObservability() {
   const navigate = useNavigate();
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const { data: isAdmin, isLoading: checkingAdmin } = useQuery({
+  const {
+    data: isAdmin,
+    isLoading: checkingAdmin,
+    isError: isAdminError,
+    refetch: refetchIsAdmin,
+  } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
-      const { data } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      const { data, error } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      if (error) throw error;
       return !!data;
     },
     enabled: !!user?.id,
@@ -294,6 +301,17 @@ export default function AdminObservability() {
     }
   };
 
+  if (isAdminError) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <ErrorState
+          title="Não foi possível conferir seu acesso"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => refetchIsAdmin()}
+        />
+      </div>
+    );
+  }
   if (checkingAdmin || !isAdmin) {
     return (
       <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">

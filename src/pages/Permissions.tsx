@@ -13,6 +13,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreatePermissionDialog, EditPermissionDialog } from './permissions/PermissionFormDialog';
 import { PermissionMatrix } from './permissions/PermissionMatrix';
 import { PermissionListView } from './permissions/PermissionListView';
+import { ErrorState } from '@/components/ui/error-state';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface Permission {
   id: string;
@@ -43,11 +45,17 @@ export default function Permissions() {
     category: 'general',
   });
 
-  const { data: isAdmin, isLoading: isCheckingAdmin } = useQuery({
+  const {
+    data: isAdmin,
+    isLoading: isCheckingAdmin,
+    isError: isAdminError,
+    refetch: refetchIsAdmin,
+  } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
-      const { data } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      const { data, error } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      if (error) throw error;
       return data;
     },
     enabled: !!user?.id,
@@ -185,8 +193,20 @@ export default function Permissions() {
 
   if (isCheckingAdmin)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin" />
+      <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
+        <Skeleton className="h-12 w-64" />
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
+
+  if (isAdminError)
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <ErrorState
+          title="Não foi possível conferir seu acesso"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => refetchIsAdmin()}
+        />
       </div>
     );
 
