@@ -980,7 +980,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 cada linha mede de 52 a 60 px; `grep -cE "whileHover|hover-lift|initial=" src/components/dashboard/EmailTable.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E003, E025
-- Status: [ ]
+- Status: [x]
 
 ### E066 — Compactar o topo do Agendamento e contar os envios que falharam
 
