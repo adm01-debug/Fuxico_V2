@@ -852,7 +852,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "text-center\">" src/components/dashboard/CampaignsTab.tsx` dá 0 nos cabeçalhos numéricos; os dígitos da coluna Aberturas terminam no mesmo x.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E057 — Padronizar largura, margem e rodapé dos modais
 

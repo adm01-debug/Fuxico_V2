@@ -55,12 +55,17 @@ const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTableRowElem
 );
 TableRow.displayName = 'TableRow';
 
-const TableHead = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
+interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
+  numeric?: boolean;
+}
+
+const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
+  ({ className, numeric, ...props }, ref) => (
     <th
       ref={ref}
       className={cn(
         'h-10 px-3 text-left align-middle text-xs font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
+        numeric && 'text-right tabular-nums',
         className
       )}
       {...props}
@@ -69,11 +74,19 @@ const TableHead = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLTableCel
 );
 TableHead.displayName = 'TableHead';
 
-const TableCell = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
+interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
+  numeric?: boolean;
+}
+
+const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
+  ({ className, numeric, ...props }, ref) => (
     <td
       ref={ref}
-      className={cn('px-3 py-2 align-middle [&:has([role=checkbox])]:pr-0', className)}
+      className={cn(
+        'px-3 py-2 align-middle [&:has([role=checkbox])]:pr-0',
+        numeric && 'text-right tabular-nums',
+        className
+      )}
       {...props}
     />
   )

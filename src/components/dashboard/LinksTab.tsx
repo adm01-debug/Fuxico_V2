@@ -91,7 +91,7 @@ function LinksTabBase() {
               <TableRow>
                 <TableHead>Link</TableHead>
                 <TableHead>URL Original</TableHead>
-                <TableHead className="text-center">Cliques</TableHead>
+                <TableHead numeric>Cliques</TableHead>
                 <TableHead>Último Clique</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -120,7 +120,7 @@ function LinksTabBase() {
                       <ExternalLink className="h-4 w-4 flex-shrink-0" />
                     </a>
                   </TableCell>
-                  <TableCell className="text-center">
+                  <TableCell numeric>
                     <Badge variant={link.click_count > 0 ? 'default' : 'secondary'}>
                       <MousePointerClick className="mr-1 h-4 w-4" />
                       {link.click_count}

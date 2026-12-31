@@ -233,13 +233,13 @@ export default function LeadScoringTab() {
                   <TableHead>Contato</TableHead>
                   <TableHead className="whitespace-nowrap">Score</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
+                  <TableHead numeric className="whitespace-nowrap">
                     <Mail className="inline h-4 w-4" />
                   </TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
+                  <TableHead numeric className="whitespace-nowrap">
                     <Eye className="inline h-4 w-4" />
                   </TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
+                  <TableHead numeric className="whitespace-nowrap">
                     <MousePointerClick className="inline h-4 w-4" />
                   </TableHead>
                   <TableHead className="whitespace-nowrap">Última Interação</TableHead>
@@ -267,13 +267,13 @@ export default function LeadScoringTab() {
                     <TableCell>
                       <ScoreBadge level={contact.score_level} />
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.total_emails_sent}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.unique_opens}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.total_clicks}
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-sm text-muted-foreground">

@@ -96,8 +96,8 @@ function DocumentsTabBase() {
               <TableRow>
                 <TableHead>Documento</TableHead>
                 <TableHead>Destinatário</TableHead>
-                <TableHead className="text-center">Visualizações</TableHead>
-                <TableHead className="text-center">Downloads</TableHead>
+                <TableHead numeric>Visualizações</TableHead>
+                <TableHead numeric>Downloads</TableHead>
                 <TableHead>Última Visualização</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -130,7 +130,7 @@ function DocumentsTabBase() {
                       <span className="text-muted-foreground">—</span>
                     )}
                   </TableCell>
-                  <TableCell className="text-center">
+                  <TableCell numeric>
                     <Badge
                       variant={doc.views > 0 ? 'default' : 'secondary'}
                       data-tour="docs-views-badge"
@@ -139,7 +139,7 @@ function DocumentsTabBase() {
                       {doc.views}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-center">
+                  <TableCell numeric>
                     <Badge variant="outline">
                       <Download className="mr-1 h-4 w-4" />
                       {doc.downloads}
