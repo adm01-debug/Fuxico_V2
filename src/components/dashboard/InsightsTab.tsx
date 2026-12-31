@@ -40,11 +40,11 @@ const TYPE_STYLES: Record<
     badge: 'border-sky-500/40 text-sky-700',
   },
   success: {
-    card: 'border-emerald-500/40 bg-emerald-500/5',
+    card: 'border-success/40 bg-success/5',
     icon: CheckCircle2,
-    iconClass: 'text-emerald-600',
+    iconClass: 'text-success-strong',
     label: 'Ponto forte',
-    badge: 'border-emerald-500/40 text-emerald-700',
+    badge: 'border-success/40 text-success-strong',
   },
 };
 

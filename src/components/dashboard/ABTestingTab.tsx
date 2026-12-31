@@ -497,7 +497,7 @@ function ABTestingTabBase() {
                       <div
                         className={`rounded-lg border-2 p-4 ${pickFirst(
                           [
-                            [test.winner === 'A', 'border-green-500 bg-green-500/5'],
+                            [test.winner === 'A', 'border-success bg-success/5'],
                             [
                               suggestedWinner === 'A' && !test.winner,
                               'border-blue-500/50 bg-blue-500/5',
@@ -530,7 +530,7 @@ function ABTestingTabBase() {
                       <div
                         className={`rounded-lg border-2 p-4 ${pickFirst(
                           [
-                            [test.winner === 'B', 'border-green-500 bg-green-500/5'],
+                            [test.winner === 'B', 'border-success bg-success/5'],
                             [
                               suggestedWinner === 'B' && !test.winner,
                               'border-purple-500/50 bg-purple-500/5',

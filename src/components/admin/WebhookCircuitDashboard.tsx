@@ -36,7 +36,7 @@ function stateBadge(state: CircuitRow['state']) {
   const map: Record<CircuitRow['state'], { label: string; cls: string }> = {
     open: { label: 'OPEN', cls: 'bg-destructive/15 text-destructive border-destructive/30' },
     half_open: { label: 'HALF-OPEN', cls: 'bg-amber-500/15 text-amber-500 border-amber-500/30' },
-    closed: { label: 'CLOSED', cls: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30' },
+    closed: { label: 'CLOSED', cls: 'bg-success/15 text-success-strong border-success/30' },
   };
   const { label, cls } = map[state] ?? map.closed;
   return (
@@ -130,9 +130,9 @@ function WebhookCircuitDashboardBase() {
               {isLoading ? <Skeleton className="h-7 w-10" /> : summary.half}
             </p>
           </div>
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
-            <p className="text-xs text-emerald-600 dark:text-emerald-400">Fechados (saudáveis)</p>
-            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="rounded-lg border border-success/30 bg-success/5 p-3">
+            <p className="text-xs text-success-strong">Fechados (saudáveis)</p>
+            <p className="text-2xl font-bold text-success-strong">
               {isLoading ? <Skeleton className="h-7 w-10" /> : summary.closed}
             </p>
           </div>
@@ -155,7 +155,7 @@ function WebhookCircuitDashboardBase() {
               summary.total === 0,
               () => (
                 <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-8 text-sm text-muted-foreground">
-                  <ShieldCheck className="h-8 w-8 text-emerald-500" />
+                  <ShieldCheck className="h-8 w-8 text-success-strong" />
                   Nenhum circuit breaker ativo. Todos os webhooks estão saudáveis.
                 </div>
               ),

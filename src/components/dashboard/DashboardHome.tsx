@@ -331,7 +331,7 @@ export default function DashboardHome({
           value={metrics.totalClicks.toLocaleString('pt-BR')}
           change={metrics.clickRate}
           changeLabel="taxa"
-          icon={<MousePointerClick className="h-5 w-5 text-green-500 sm:h-6 sm:w-6" />}
+          icon={<MousePointerClick className="h-5 w-5 text-success-strong sm:h-6 sm:w-6" />}
           trend={matchFirst(
             [
               [metrics.clickRate > 5, () => 'up'],
@@ -434,7 +434,7 @@ export default function DashboardHome({
                 <p className="text-xs text-muted-foreground">Aberturas (7d)</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-500">
+                <p className="text-2xl font-bold text-success-strong">
                   {trendsSummary?.totalClicks?.toLocaleString('pt-BR') || '-'}
                 </p>
                 <p className="text-xs text-muted-foreground">Cliques (7d)</p>

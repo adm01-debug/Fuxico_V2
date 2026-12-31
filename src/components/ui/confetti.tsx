@@ -109,7 +109,7 @@ export const SuccessCheck = ({ show }: { show: boolean }) => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20"
+          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-success/20"
         >
           <motion.svg
             width="32"
@@ -120,7 +120,7 @@ export const SuccessCheck = ({ show }: { show: boolean }) => {
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-green-500"
+            className="text-success-strong"
           >
             <motion.path
               d="M20 6L9 17L4 12"
@@ -224,7 +224,7 @@ export const AnimatedNumber = ({
 export const PulseRing = ({ show, color = 'primary' }: { show: boolean; color?: string }) => {
   const colorClasses: Record<string, string> = {
     primary: 'bg-primary/30',
-    success: 'bg-green-500/30',
+    success: 'bg-success/30',
     warning: 'bg-yellow-500/30',
     destructive: 'bg-red-500/30',
   };

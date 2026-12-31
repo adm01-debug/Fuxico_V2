@@ -212,7 +212,7 @@ export function IndexAdvisorPanel() {
                             className={
                               r.high_count > 0
                                 ? 'border-destructive/30 bg-destructive/15 text-destructive'
-                                : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-500'
+                                : 'border-success/30 bg-success/15 text-success-strong'
                             }
                           >
                             {r.high_count}

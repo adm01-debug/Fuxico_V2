@@ -320,8 +320,8 @@ function EmailSchedulingTabBase() {
                 <p className="text-sm text-muted-foreground">Enviados</p>
                 <p className="text-2xl font-bold tabular-nums">{sentEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-green-500/10 p-3">
-                <CheckCircle2 className="h-6 w-6 text-green-500" />
+              <div className="rounded-lg bg-success/10 p-3">
+                <CheckCircle2 className="h-6 w-6 text-success-strong" />
               </div>
             </div>
           </CardContent>

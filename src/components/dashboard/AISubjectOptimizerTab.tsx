@@ -312,7 +312,7 @@ export default function AISubjectOptimizerTab() {
                               thresholdVariant(
                                 suggestion.score,
                                 [
-                                  [85, 'bg-emerald-500'],
+                                  [85, 'bg-success text-success-foreground'],
                                   [75, 'bg-amber-500'],
                                 ],
                                 'bg-orange-500'
@@ -363,7 +363,7 @@ export default function AISubjectOptimizerTab() {
                             'h-full rounded-full',
                             matchFirst(
                               [
-                                [time.score >= 85, () => 'bg-emerald-500'],
+                                [time.score >= 85, () => 'bg-success text-success-foreground'],
                                 [time.score >= 70, () => 'bg-amber-500'],
                               ],
                               () => 'bg-orange-500'

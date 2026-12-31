@@ -115,8 +115,8 @@ export default function IPWhitelistPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-green-500/10 p-2">
-              <CheckCircle className="h-5 w-5 text-green-500" />
+            <div className="rounded-lg bg-success/10 p-2">
+              <CheckCircle className="h-5 w-5 text-success-strong" />
             </div>
             <div>
               <CardTitle>IP Whitelist</CardTitle>

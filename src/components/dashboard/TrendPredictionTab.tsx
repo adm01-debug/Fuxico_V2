@@ -21,7 +21,7 @@ import {
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
-  if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
+  if (trend === 'up') return <TrendingUp className="h-4 w-4 text-success-strong" />;
   if (trend === 'down') return <TrendingDown className="h-4 w-4 text-destructive" />;
   return <Minus className="h-4 w-4 text-muted-foreground" />;
 }
@@ -224,7 +224,7 @@ function TrendPredictionTabBase() {
                 >
                   <p className="text-xs text-muted-foreground">{p.date.slice(5)}</p>
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
-                  <p className="text-xs text-green-600">{p.predictedOpens} abr</p>
+                  <p className="text-xs text-success-strong">{p.predictedOpens} abr</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>
                     <Badge variant="outline" className="mt-1 cursor-help text-xs">
                       {p.confidence}%

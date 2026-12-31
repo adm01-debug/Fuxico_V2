@@ -47,7 +47,7 @@ function rateBadge(rate: number) {
       [rate >= 25, () => 'bg-destructive/15 text-destructive border-destructive/30'],
       [rate >= 5, () => 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'],
     ],
-    () => 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+    () => 'bg-success/15 text-success-strong text-success-strong border-success/30'
   );
   return (
     <Badge variant="outline" className={cn('font-mono text-xs', cls)}>
@@ -129,7 +129,7 @@ function WebhookFailureRatesTableBase() {
               rows.length === 0,
               () => (
                 <div className="flex flex-col items-center gap-2 rounded-md border border-dashed p-8 text-sm text-muted-foreground">
-                  <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                  <CheckCircle2 className="h-8 w-8 text-success-strong" />
                   Nenhum evento de webhook registrado nos últimos 7 dias.
                 </div>
               ),

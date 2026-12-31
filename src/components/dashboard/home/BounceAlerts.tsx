@@ -36,10 +36,10 @@ export function BounceAlerts({ alerts, isLoading }: BounceAlertsProps) {
   if (alerts.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-6 text-muted-foreground">
-        <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-green-500/10">
-          <TrendingUp className="h-5 w-5 text-green-500" />
+        <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-success/10">
+          <TrendingUp className="h-5 w-5 text-success-strong" />
         </div>
-        <p className="text-sm font-medium text-green-600">Nenhum bounce recente</p>
+        <p className="text-sm font-medium text-success-strong">Nenhum bounce recente</p>
         <p className="text-xs">Seus emails estão sendo entregues corretamente</p>
       </div>
     );

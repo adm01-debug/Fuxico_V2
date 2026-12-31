@@ -31,7 +31,7 @@ function getEventColor(type: ContactHistoryItem['type']) {
     case 'email_sent':
       return 'bg-blue-500';
     case 'email_open':
-      return 'bg-green-500';
+      return 'bg-success text-success-foreground';
     case 'link_click':
       return 'bg-purple-500';
     case 'bounce':
@@ -103,8 +103,8 @@ function ContactHistoryDialogBase({ email, open, onOpenChange }: ContactHistoryD
                 <div className="text-2xl font-bold">{stats.totalEmails}</div>
                 <div className="text-xs text-muted-foreground">Emails</div>
               </div>
-              <div className="rounded-lg bg-green-500/10 p-3 text-center">
-                <div className="text-2xl font-bold text-green-600">{stats.totalOpens}</div>
+              <div className="rounded-lg bg-success/10 p-3 text-center">
+                <div className="text-2xl font-bold text-success-strong">{stats.totalOpens}</div>
                 <div className="text-xs text-muted-foreground">Aberturas</div>
               </div>
               <div className="rounded-lg bg-purple-500/10 p-3 text-center">
