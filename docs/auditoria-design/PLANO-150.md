@@ -319,7 +319,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: O polígono `.recharts-polar-angle-axis > polygon` tem `fill` calculado `none`; as duas `.recharts-radar-polygon` ficam visíveis; nenhum valor de `radarData` passa de 100
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E020 — Cortar domínio longo no cartão de alerta para não empurrar os botões
 
@@ -333,7 +333,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a massa "extreme", scrollWidth <= innerWidth em 1366 e 375 e o botão "Resolver" inteiro dentro da tela.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E021 — Corrigir as letras quebradas na tela de assinatura
 
