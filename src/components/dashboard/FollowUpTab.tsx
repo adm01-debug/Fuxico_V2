@@ -151,7 +151,7 @@ function FollowUpTabBase() {
         );
       case 'sent':
         return (
-          <Badge className="gap-1 bg-green-500">
+          <Badge variant="success" className="gap-1">
             <CheckCircle className="h-4 w-4" /> Enviado
           </Badge>
         );
@@ -163,7 +163,7 @@ function FollowUpTabBase() {
         );
       case 'opened':
         return (
-          <Badge className="gap-1 bg-blue-500">
+          <Badge variant="info" className="gap-1">
             <Mail className="h-4 w-4" /> Aberto
           </Badge>
         );

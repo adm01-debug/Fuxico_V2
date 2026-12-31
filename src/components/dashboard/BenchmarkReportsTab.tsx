@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/select';
 import { TrendingUp, ArrowUpRight, ArrowDownRight, Target, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 import {
   RadarChart,
@@ -244,13 +243,7 @@ export default function BenchmarkReportsTab() {
                 <CardContent className="p-4">
                   <div className="mb-3 flex items-center justify-between">
                     <span className="text-sm font-medium">{metric.name}</span>
-                    <Badge
-                      variant={isGood ? 'default' : 'destructive'}
-                      className={cn(
-                        'gap-1 text-xs',
-                        isGood && 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500'
-                      )}
-                    >
+                    <Badge variant={isGood ? 'success' : 'destructive'} className="gap-1 text-xs">
                       {isGood ? (
                         <ArrowUpRight className="h-4 w-4" />
                       ) : (
