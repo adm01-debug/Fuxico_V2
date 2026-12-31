@@ -80,7 +80,7 @@ function CheckRow({ ok, label, detail }: { ok: boolean; label: string; detail?: 
     <div className="flex items-center justify-between rounded-md border p-3">
       <div className="flex items-center gap-2">
         {ok ? (
-          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+          <CheckCircle2 className="h-4 w-4 text-success-strong" />
         ) : (
           <AlertTriangle className="h-4 w-4 text-destructive" />
         )}
@@ -358,7 +358,7 @@ function DatabaseMaintenancePanelBase() {
                 (locks.data ?? []).length === 0,
                 () => (
                   <div className="flex items-center gap-2 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                    <CheckCircle2 className="h-4 w-4 text-success-strong" />
                     Nenhuma query bloqueada neste momento.
                   </div>
                 ),

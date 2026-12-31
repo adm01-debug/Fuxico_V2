@@ -61,7 +61,7 @@ function formatDate(value: string | null) {
 }
 
 function statusClasses(status: CustomDomain['status']) {
-  if (status === 'verified') return 'border-green-500/30 bg-green-500/10 text-green-600';
+  if (status === 'verified') return 'border-success/30 bg-success/10 text-success-strong';
   if (status === 'failed') return 'border-red-500/30 bg-red-500/10 text-red-600';
   return 'border-amber-500/30 bg-amber-500/10 text-amber-600';
 }
@@ -306,7 +306,7 @@ export default function CustomDomainsTab() {
                     <div className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-start gap-3">
                         {domain?.verified ? (
-                          <ShieldCheck className="mt-0.5 h-5 w-5 text-green-600" />
+                          <ShieldCheck className="mt-0.5 h-5 w-5 text-success-strong" />
                         ) : (
                           <Globe className="mt-0.5 h-5 w-5 text-muted-foreground" />
                         )}

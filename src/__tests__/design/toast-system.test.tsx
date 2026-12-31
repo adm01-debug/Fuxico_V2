@@ -34,8 +34,9 @@ describe('Sonner Component', () => {
     expect(sonnerContent).toContain('theme=');
   });
 
-  it('should style success toasts with green', () => {
-    expect(sonnerContent).toContain('green-500');
+  it('should style success toasts with the success token', () => {
+    expect(sonnerContent).toContain('border-success/30');
+    expect(sonnerContent).toContain('bg-success/10');
   });
 
   it('should style error toasts with destructive', () => {

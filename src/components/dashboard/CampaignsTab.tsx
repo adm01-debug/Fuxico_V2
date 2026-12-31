@@ -201,7 +201,7 @@ function CampaignsTabBase() {
                 <p className="text-sm text-muted-foreground">Total Emails</p>
                 <p className="text-2xl font-bold">{totals.emails}</p>
               </div>
-              <div className="rounded-full bg-green-500/10 p-3 text-green-500">
+              <div className="rounded-full bg-success/10 p-3 text-success-strong">
                 <Mail className="h-5 w-5" />
               </div>
             </div>

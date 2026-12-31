@@ -237,7 +237,9 @@ export function TourSelector({ onStartTour, completedTours, className }: TourSel
             <SelectItem key={id} value={id}>
               <div className="flex items-center gap-2">
                 <span>{label}</span>
-                {completedTours.includes(id) && <span className="text-xs text-green-500">✓</span>}
+                {completedTours.includes(id) && (
+                  <span className="text-xs text-success-strong">✓</span>
+                )}
               </div>
             </SelectItem>
           ))}

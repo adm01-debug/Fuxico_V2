@@ -103,8 +103,8 @@ export default function ResetPassword() {
     'bg-destructive',
     'bg-orange-500',
     'bg-yellow-500',
-    'bg-lime-500',
-    'bg-green-500',
+    'bg-success text-success-foreground',
+    'bg-success text-success-foreground',
   ];
   const strengthLabels = ['Muito fraca', 'Fraca', 'Razoável', 'Boa', 'Forte'];
 
@@ -245,17 +245,17 @@ export default function ResetPassword() {
             <div className="space-y-1 text-xs text-muted-foreground">
               <p>A senha deve conter:</p>
               <ul className="list-inside list-disc space-y-0.5">
-                <li className={password.length >= 8 ? 'text-green-600' : ''}>
+                <li className={password.length >= 8 ? 'text-success-strong' : ''}>
                   Mínimo {PASSWORD_MIN_LENGTH} caracteres
                 </li>
-                <li className={/[A-Z]/.test(password) ? 'text-green-600' : ''}>
+                <li className={/[A-Z]/.test(password) ? 'text-success-strong' : ''}>
                   Uma letra maiúscula
                 </li>
-                <li className={/[a-z]/.test(password) ? 'text-green-600' : ''}>
+                <li className={/[a-z]/.test(password) ? 'text-success-strong' : ''}>
                   Uma letra minúscula
                 </li>
-                <li className={/\d/.test(password) ? 'text-green-600' : ''}>Um número</li>
-                <li className={/[^A-Za-z\d]/.test(password) ? 'text-green-600' : ''}>
+                <li className={/\d/.test(password) ? 'text-success-strong' : ''}>Um número</li>
+                <li className={/[^A-Za-z\d]/.test(password) ? 'text-success-strong' : ''}>
                   Um caractere especial
                 </li>
               </ul>

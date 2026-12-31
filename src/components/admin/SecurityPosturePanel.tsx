@@ -72,7 +72,7 @@ interface StaleArchive {
 }
 
 const AMBER = 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400';
-const GREEN = 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
+const GREEN = 'border-success/30 bg-success/10 text-success-strong text-success-strong';
 const RED = 'border-destructive/30 bg-destructive/10 text-destructive';
 
 function ErrorBox({ label, error }: { label: string; error: unknown }) {
@@ -213,7 +213,7 @@ export function SecurityPosturePanel() {
                     orphanTotal === 0,
                     () => (
                       <div className="flex items-center gap-2 rounded-md border p-3 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <CheckCircle2 className="h-4 w-4 text-success-strong" />
                         Nenhum registro órfão encontrado.
                       </div>
                     ),
@@ -301,7 +301,7 @@ export function SecurityPosturePanel() {
                     driftTotal === 0,
                     () => (
                       <div className="flex items-center gap-2 rounded-md border p-3 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <CheckCircle2 className="h-4 w-4 text-success-strong" />
                         Nenhuma alteração entre os dois últimos snapshots.
                       </div>
                     ),
@@ -382,7 +382,7 @@ export function SecurityPosturePanel() {
                           [(poolData?.utilization_pct ?? 0) >= 80, 'bg-destructive'],
                           [(poolData?.utilization_pct ?? 0) >= 60, 'bg-amber-500'],
                         ],
-                        'bg-emerald-500'
+                        'bg-success text-success-foreground'
                       )
                     )}
                     style={{ width: `${Math.min(100, poolData?.utilization_pct ?? 0)}%` }}

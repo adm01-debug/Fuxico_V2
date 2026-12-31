@@ -275,8 +275,8 @@ export default function Permissions() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-green-500/10 p-2">
-                  <Shield className="h-5 w-5 text-green-500" />
+                <div className="rounded-lg bg-success/10 p-2">
+                  <Shield className="h-5 w-5 text-success-strong" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{adminPermissionCount}</p>
