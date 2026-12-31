@@ -349,7 +349,12 @@ export default function CustomDomainsTab() {
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button size="sm" variant="outline" disabled={removeDomain.isPending}>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              loading={removeDomain.isPending}
+                              disabled={removeDomain.isPending}
+                            >
                               <Trash2 className="mr-2 h-4 w-4" />
                               Remover
                             </Button>

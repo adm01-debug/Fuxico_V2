@@ -169,6 +169,7 @@ function CampaignsTabBase() {
               </Button>
               <Button
                 onClick={handleCreate}
+                loading={createCampaign.isPending}
                 disabled={createCampaign.isPending || !formData.name.trim()}
               >
                 Criar Campanha
