@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { matchFirst } from '@/lib/variant';
 
 interface UserRole {
@@ -49,6 +50,7 @@ export default function Roles() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newUserId, setNewUserId] = useState('');
   const [newRole, setNewRole] = useState<'admin' | 'user'>('user');
+  const [roleToRemove, setRoleToRemove] = useState<UserRole | null>(null);
 
   // Check if current user is admin
   const { data: isAdmin } = useQuery({
@@ -101,6 +103,16 @@ export default function Roles() {
   });
 
   // Delete role mutation
+  const confirmRemoveRole = async () => {
+    if (!roleToRemove) return;
+    try {
+      await deleteRoleMutation.mutateAsync(roleToRemove.id);
+      setRoleToRemove(null);
+    } catch {
+      // O erro já é mostrado pelo onError da mutation; a janela fica aberta.
+    }
+  };
+
   const deleteRoleMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('user_roles').delete().eq('id', id);
@@ -293,11 +305,7 @@ export default function Roles() {
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               className="text-destructive"
-                              onClick={() => {
-                                if (confirm('Tem certeza que deseja remover esta role?')) {
-                                  deleteRoleMutation.mutate(userRole.id);
-                                }
-                              }}
+                              onClick={() => setRoleToRemove(userRole)}
                             >
                               <Trash2 className="mr-2 h-4 w-4" />
                               Remover Role
@@ -355,6 +363,17 @@ export default function Roles() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        <ConfirmDialog
+          open={!!roleToRemove}
+          onOpenChange={(open) => {
+            if (!open && !deleteRoleMutation.isPending) setRoleToRemove(null);
+          }}
+          title="Remover perfil de acesso"
+          description={`Remover o perfil de acesso de ${roleToRemove?.user_id ?? ''}?`}
+          confirmLabel="Remover"
+          onConfirm={confirmRemoveRole}
+          isLoading={deleteRoleMutation.isPending}
+        />
       </div>
     </div>
   );

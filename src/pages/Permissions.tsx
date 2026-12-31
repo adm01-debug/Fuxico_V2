@@ -311,7 +311,9 @@ export default function Permissions() {
               rolePermissions={rolePermissions}
               isLoading={isLoadingPermissions}
               onEdit={setEditingPermission}
-              onDelete={(id) => deletePermissionMutation.mutate(id)}
+              onDelete={async (id) => {
+                await deletePermissionMutation.mutateAsync(id);
+              }}
             />
           </TabsContent>
         </Tabs>

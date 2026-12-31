@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogFooter,
 } from '@/components/ui/dialog';
 import { Copy, Plus, Trash2, Eye, Check, Loader2, Pencil } from 'lucide-react';
 import { toast } from 'sonner';
@@ -26,6 +27,14 @@ import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDial
 import { ErrorState } from '@/components/ui/error-state';
 
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
+
+function isValidEmail(value: string): boolean {
+  const at = value.indexOf('@');
+  if (at <= 0 || at !== value.lastIndexOf('@')) return false;
+  const domain = value.slice(at + 1);
+  const dot = domain.indexOf('.');
+  return dot > 0 && dot < domain.length - 1 && !/\s/.test(value);
+}
 
 function TemplatesTabBase() {
   const {
@@ -45,6 +54,15 @@ function TemplatesTabBase() {
   const [newTemplate, setNewTemplate] = useState(EMPTY_TEMPLATE);
   const [editingTemplate, setEditingTemplate] = useState<EmailTemplate | null>(null);
   const [editForm, setEditForm] = useState(EMPTY_TEMPLATE);
+  const [copyTemplate, setCopyTemplate] = useState<EmailTemplate | null>(null);
+  const [copyEmail, setCopyEmail] = useState('');
+  const copyEmailValid = isValidEmail(copyEmail.trim());
+
+  const closeCopy = () => {
+    if (isPreparing !== null) return;
+    setCopyTemplate(null);
+    setCopyEmail('');
+  };
 
   const createIsDirty = Object.entries(newTemplate).some(
     ([key, value]) => value !== EMPTY_TEMPLATE[key as keyof typeof EMPTY_TEMPLATE]
@@ -99,17 +117,10 @@ function TemplatesTabBase() {
   };
 
   const handleCopyTemplate = async (template: (typeof templates)[0]) => {
+    const recipient = copyEmail.trim();
+    if (!isValidEmail(recipient)) return;
     setIsPreparing(template.id);
     try {
-      // Solicita o destinatário para criar tracking end-to-end.
-      const recipient = window
-        .prompt('E-mail do destinatário (para gerar pixel + links de tracking):', '')
-        ?.trim();
-      if (!recipient) {
-        setIsPreparing(null);
-        return;
-      }
-
       const links = extractTrackableLinks(template.body);
       const tracking = await createTracking({
         recipientEmail: recipient,
@@ -130,7 +141,9 @@ function TemplatesTabBase() {
 
       await navigator.clipboard.writeText(bodyWithTracking);
       incrementUsage.mutate(template.id);
-      toast.success('Template copiado com tracking pronto!', {
+      setCopyTemplate(null);
+      setCopyEmail('');
+      toast.success('Modelo copiado. Cole no seu e-mail.', {
         description: `Pixel /api/public/track/open.gif + ${links.length} link(s) reescrito(s).`,
       });
     } catch (err) {
@@ -347,7 +360,10 @@ function TemplatesTabBase() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleCopyTemplate(template)}
+                            onClick={() => {
+                              setCopyEmail('');
+                              setCopyTemplate(template);
+                            }}
                             disabled={isPreparing === template.id}
                             aria-label="Copiar com tracking"
                           >
@@ -396,7 +412,10 @@ function TemplatesTabBase() {
             <Button
               className="w-full"
               onClick={() => {
-                if (selectedTemplate) handleCopyTemplate(selectedTemplate);
+                if (selectedTemplate) {
+                  setCopyEmail('');
+                  setCopyTemplate(selectedTemplate);
+                }
                 setIsPreviewOpen(false);
               }}
             >
@@ -477,6 +496,47 @@ function TemplatesTabBase() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={copyTemplate !== null}
+        onOpenChange={(o) => {
+          if (!o) closeCopy();
+        }}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Copiar modelo com rastreamento</DialogTitle>
+            <DialogDescription>
+              Informe o e-mail de quem vai receber para gerar o pixel e os links rastreados.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2 py-2">
+            <Label htmlFor="copy-template-email">E-mail do destinatário</Label>
+            <Input
+              id="copy-template-email"
+              type="email"
+              required
+              value={copyEmail}
+              onChange={(e) => setCopyEmail(e.target.value)}
+              placeholder="cliente@empresa.com"
+              disabled={isPreparing !== null}
+            />
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeCopy} disabled={isPreparing !== null}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => {
+                if (copyTemplate) void handleCopyTemplate(copyTemplate);
+              }}
+              disabled={!copyEmailValid || isPreparing !== null}
+            >
+              {isPreparing !== null ? 'Preparando…' : 'Copiar modelo'}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 

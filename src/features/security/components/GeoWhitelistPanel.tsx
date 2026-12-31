@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { Globe2, Plus, Trash2, Search, MapPin, Loader2, AlertTriangle } from 'lucide-react';
 import {
   Dialog,
@@ -149,6 +150,18 @@ export default function GeoWhitelistPanel() {
     },
   });
 
+  const [countryToRemove, setCountryToRemove] = useState<GeoWhitelistEntry | null>(null);
+
+  const confirmRemove = async () => {
+    if (!countryToRemove) return;
+    try {
+      await removeMutation.mutateAsync(countryToRemove.id);
+      setCountryToRemove(null);
+    } catch {
+      // O erro já é mostrado pelo onError da mutation; a janela fica aberta.
+    }
+  };
+
   const filteredCountries = geoWhitelist?.filter(
     (entry) =>
       entry.country_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -277,11 +290,7 @@ export default function GeoWhitelistPanel() {
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8 text-destructive hover:text-destructive"
-                          onClick={() => {
-                            if (confirm(`Remover ${entry.country_name} da whitelist?`)) {
-                              removeMutation.mutate(entry.id);
-                            }
-                          }}
+                          onClick={() => setCountryToRemove(entry)}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -336,6 +345,17 @@ export default function GeoWhitelistPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!countryToRemove}
+        onOpenChange={(open) => {
+          if (!open && !removeMutation.isPending) setCountryToRemove(null);
+        }}
+        title="Remover país"
+        description={`Remover ${countryToRemove?.country_name ?? ''} da lista de permissão?`}
+        confirmLabel="Remover"
+        onConfirm={confirmRemove}
+        isLoading={removeMutation.isPending}
+      />
     </Card>
   );
 }

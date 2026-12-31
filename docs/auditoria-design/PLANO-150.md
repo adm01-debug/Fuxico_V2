@@ -1647,7 +1647,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Trocar a caixa do navegador ao copiar um modelo por um modal do sistema: `grep -c "prompt(" src/components/dashboard/TemplatesTab.tsx` = 0; `abc` não habilita o botão
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E057
-- Status: [ ]
+- Status: [x]
 
 ### E111 — Pedir confirmação antes de cancelar uma solicitação de assinatura
 

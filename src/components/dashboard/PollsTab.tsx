@@ -251,12 +251,11 @@ function PollsTabBase() {
       toast.success('Enquete excluída', {
         description: 'Os votos vinculados também foram removidos.',
       });
+      setPollToDelete(null);
     } catch (deleteError) {
       toast.error('Não foi possível excluir', {
         description: deleteError instanceof Error ? deleteError.message : 'Tente novamente',
       });
-    } finally {
-      setPollToDelete(null);
     }
   }
 
