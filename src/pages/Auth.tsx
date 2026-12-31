@@ -303,7 +303,7 @@ const Auth = () => {
                   <span className="w-full border-t border-border/50" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card px-3 font-medium text-muted-foreground/70">ou</span>
+                  <span className="bg-card px-3 font-medium text-muted-foreground">ou</span>
                 </div>
               </div>
 
@@ -371,7 +371,7 @@ const Auth = () => {
               >
                 Esqueceu sua senha?
               </Link>
-              <p className="text-center text-xs text-muted-foreground/60">
+              <p className="text-center text-xs text-muted-foreground">
                 Ao entrar, você concorda com nossos{' '}
                 <Link
                   to="/privacy"
@@ -392,7 +392,7 @@ const Auth = () => {
         </motion.div>
 
         <motion.p
-          className="mt-6 text-center text-xs text-muted-foreground/40"
+          className="mt-6 text-center text-xs text-muted-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}

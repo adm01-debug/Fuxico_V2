@@ -62,13 +62,18 @@ function RequestCard({ request }: { request: SignatureRequest }) {
           <div className="min-w-0">
             <p className="truncate font-medium">{request.documentName}</p>
             <p className="text-xs text-muted-foreground">
-              {signedCount} de {request.signers.length} assinaram ? criada{' '}
+              {signedCount} de {request.signers.length}{' '}
+              {request.signers.length === 1 ? 'assinou' : 'assinaram'} · criada{' '}
               {formatDistanceToNow(new Date(request.created_at), {
                 addSuffix: true,
                 locale: ptBR,
               })}
-              {request.expires_at
-                ? ' ? expira ' + formatDistanceToNow(new Date(request.expires_at), { locale: ptBR })
+              {request.expires_at && (request.status === 'sent' || request.status === 'in_progress')
+                ? ' · expira ' +
+                  formatDistanceToNow(new Date(request.expires_at), {
+                    locale: ptBR,
+                    addSuffix: true,
+                  })
                 : ''}
             </p>
             {request.message && (

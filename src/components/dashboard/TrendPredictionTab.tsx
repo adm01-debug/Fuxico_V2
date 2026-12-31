@@ -112,17 +112,17 @@ function TrendPredictionTabBase() {
         </CardHeader>
         <CardContent>
           {/* Trend Summary */}
-          <div className="mb-6 grid grid-cols-3 gap-4">
-            <div className="rounded-lg bg-muted/50 p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Emails</p>
+          <div className="mb-6 grid gap-2 sm:grid-cols-3 sm:gap-4">
+            <div className="flex items-center justify-between rounded-lg bg-muted/50 p-3 sm:block sm:p-4 sm:text-center">
+              <p className="text-xs text-muted-foreground sm:mb-1">Emails</p>
               <TrendBadge trend={data.summary.emailsTrend} metric="emails" />
             </div>
-            <div className="rounded-lg bg-muted/50 p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Aberturas</p>
+            <div className="flex items-center justify-between rounded-lg bg-muted/50 p-3 sm:block sm:p-4 sm:text-center">
+              <p className="text-xs text-muted-foreground sm:mb-1">Aberturas</p>
               <TrendBadge trend={data.summary.opensTrend} metric="aberturas" />
             </div>
-            <div className="rounded-lg bg-muted/50 p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Cliques</p>
+            <div className="flex items-center justify-between rounded-lg bg-muted/50 p-3 sm:block sm:p-4 sm:text-center">
+              <p className="text-xs text-muted-foreground sm:mb-1">Cliques</p>
               <TrendBadge trend={data.summary.clicksTrend} metric="cliques" />
             </div>
           </div>

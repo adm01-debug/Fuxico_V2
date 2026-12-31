@@ -331,7 +331,7 @@ export default function AISubjectOptimizerTab() {
             ) : (
               <Card className="border-dashed">
                 <CardContent className="p-8 text-center">
-                  <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground/50" />
+                  <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
                   <h3 className="mb-1 font-semibold">Otimize seus assuntos</h3>
                   <p className="text-sm text-muted-foreground">
                     Digite um assunto e clique em "Gerar Sugestões" para receber recomendações

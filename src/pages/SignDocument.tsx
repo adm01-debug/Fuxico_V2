@@ -129,7 +129,7 @@ export default function SignDocument() {
       return;
     }
     if (!agreed) {
-      setSubmitError('? necessário concordar com os termos para assinar.');
+      setSubmitError('Marque a caixa acima para confirmar que você leu e concorda.');
       return;
     }
 
@@ -269,7 +269,7 @@ export default function SignDocument() {
                 <Label htmlFor="signer-email">E-mail do convite</Label>
                 <Input id="signer-email" value={signerEmail} readOnly className="bg-muted/40" />
                 <p className="text-xs text-muted-foreground">
-                  A assinatura ? vinculada a este e-mail. Se estiver errado, peça um novo convite.
+                  A assinatura é vinculada a este e-mail. Se estiver errado, peça um novo convite.
                 </p>
               </div>
 
