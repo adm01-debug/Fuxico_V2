@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Pagination } from '@/components/ui/pagination';
 import { toast } from 'sonner';
 import { ContactHistoryDialog } from './ContactHistoryDialog';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -101,11 +102,14 @@ function StatCard({
   );
 }
 
+const PAGE_SIZE = 20;
+
 export default function LeadScoringTab() {
   const { data: contacts, isLoading, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
   const [search, setSearch] = useState('');
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
   const handleRecalculate = async () => {
     try {
       const count = await recalculate.mutateAsync();
@@ -128,6 +132,9 @@ export default function LeadScoringTab() {
     cool: filteredContacts.filter((c) => c.score_level === 'cool').length,
     cold: filteredContacts.filter((c) => c.score_level === 'cold').length,
   };
+
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = filteredContacts.slice(pageStart, pageStart + PAGE_SIZE);
 
   if (isLoading) {
     return (
@@ -178,7 +185,10 @@ export default function LeadScoringTab() {
           <Input
             placeholder="Buscar contato por email..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             className="pl-8"
           />
         </div>
@@ -226,7 +236,7 @@ export default function LeadScoringTab() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredContacts.map((contact) => (
+                {pageItems.map((contact) => (
                   <TableRow
                     key={contact.id}
                     className="cursor-pointer hover:bg-muted/50"
@@ -279,6 +289,14 @@ export default function LeadScoringTab() {
                 ))}
               </TableBody>
             </Table>
+          )}
+          {filteredContacts.length > PAGE_SIZE && (
+            <Pagination
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={filteredContacts.length}
+              onPageChange={setPage}
+            />
           )}
           {filteredContacts.length > 0 && (
             <p className="text-xs text-muted-foreground">

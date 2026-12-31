@@ -52,6 +52,9 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Pagination } from '@/components/ui/pagination';
+
+const PAGE_SIZE = 20;
 
 function CampaignsTabBase() {
   const { data: campaigns, isLoading } = useCampaigns();
@@ -62,6 +65,7 @@ function CampaignsTabBase() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<CampaignWithStats | null>(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
+  const [page, setPage] = useState(1);
 
   const handleCreate = async () => {
     if (!formData.name.trim()) return;
@@ -108,6 +112,9 @@ function CampaignsTabBase() {
     }),
     { emails: 0, opens: 0, clicks: 0 }
   ) || { emails: 0, opens: 0, clicks: 0 };
+
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (campaigns ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   if (isLoading) {
     return <CampaignsSkeleton />;
@@ -246,94 +253,102 @@ function CampaignsTabBase() {
         </CardHeader>
         <CardContent>
           {campaigns && campaigns.length > 0 ? (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Campanha</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead numeric>Emails</TableHead>
-                  <TableHead numeric>Aberturas</TableHead>
-                  <TableHead numeric>Cliques</TableHead>
-                  <TableHead numeric>Taxa Abertura</TableHead>
-                  <TableHead numeric>Taxa Cliques</TableHead>
-                  <TableHead>Criada em</TableHead>
-                  <TableHead className="w-12"></TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {campaigns.map((campaign) => (
-                  <TableRow key={campaign.id}>
-                    <TableCell>
-                      <div>
-                        <p className="font-medium">{campaign.name}</p>
-                        {campaign.description && (
-                          <p className="max-w-[200px] truncate text-sm text-muted-foreground">
-                            {campaign.description}
-                          </p>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={campaign.status === 'active' ? 'default' : 'secondary'}>
-                        {campaign.status === 'active' ? (
-                          <>
-                            <CheckCircle className="mr-1 h-4 w-4" /> Ativa
-                          </>
-                        ) : (
-                          <>
-                            <Archive className="mr-1 h-4 w-4" /> Arquivada
-                          </>
-                        )}
-                      </Badge>
-                    </TableCell>
-                    <TableCell numeric className="font-medium">
-                      {campaign.total_emails}
-                    </TableCell>
-                    <TableCell numeric>{campaign.total_opens}</TableCell>
-                    <TableCell numeric>{campaign.total_clicks}</TableCell>
-                    <TableCell className="text-center tabular-nums">
-                      <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
-                        {campaign.open_rate}%
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-center tabular-nums">
-                      <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
-                        {campaign.click_rate}%
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {format(new Date(campaign.created_at), 'dd MMM yyyy', { locale: ptBR })}
-                    </TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => openEditDialog(campaign)}>
-                            <Pencil className="mr-2 h-4 w-4" />
-                            Editar
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleArchive(campaign)}>
-                            <Archive className="mr-2 h-4 w-4" />
-                            {campaign.status === 'active' ? 'Arquivar' : 'Reativar'}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => handleDelete(campaign.id)}
-                            className="text-destructive"
-                          >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Excluir
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+            <>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Campanha</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead numeric>Emails</TableHead>
+                    <TableHead numeric>Aberturas</TableHead>
+                    <TableHead numeric>Cliques</TableHead>
+                    <TableHead numeric>Taxa Abertura</TableHead>
+                    <TableHead numeric>Taxa Cliques</TableHead>
+                    <TableHead>Criada em</TableHead>
+                    <TableHead className="w-12"></TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {pageItems.map((campaign) => (
+                    <TableRow key={campaign.id}>
+                      <TableCell>
+                        <div>
+                          <p className="font-medium">{campaign.name}</p>
+                          {campaign.description && (
+                            <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                              {campaign.description}
+                            </p>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={campaign.status === 'active' ? 'default' : 'secondary'}>
+                          {campaign.status === 'active' ? (
+                            <>
+                              <CheckCircle className="mr-1 h-4 w-4" /> Ativa
+                            </>
+                          ) : (
+                            <>
+                              <Archive className="mr-1 h-4 w-4" /> Arquivada
+                            </>
+                          )}
+                        </Badge>
+                      </TableCell>
+                      <TableCell numeric className="font-medium">
+                        {campaign.total_emails}
+                      </TableCell>
+                      <TableCell numeric>{campaign.total_opens}</TableCell>
+                      <TableCell numeric>{campaign.total_clicks}</TableCell>
+                      <TableCell className="text-center tabular-nums">
+                        <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
+                          {campaign.open_rate}%
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-center tabular-nums">
+                        <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
+                          {campaign.click_rate}%
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {format(new Date(campaign.created_at), 'dd MMM yyyy', { locale: ptBR })}
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => openEditDialog(campaign)}>
+                              <Pencil className="mr-2 h-4 w-4" />
+                              Editar
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleArchive(campaign)}>
+                              <Archive className="mr-2 h-4 w-4" />
+                              {campaign.status === 'active' ? 'Arquivar' : 'Reativar'}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() => handleDelete(campaign.id)}
+                              className="text-destructive"
+                            >
+                              <Trash2 className="mr-2 h-4 w-4" />
+                              Excluir
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <Pagination
+                page={page}
+                pageSize={PAGE_SIZE}
+                total={campaigns.length}
+                onPageChange={setPage}
+              />
+            </>
           ) : (
             <EmptyState
               type="campaigns"

@@ -35,14 +35,20 @@ import { matchFirst } from '@/lib/variant';
 import { PenLine } from 'lucide-react';
 import { SignatureRequestDialog } from '@/features/signatures/components/SignatureRequestDialog';
 import { SignatureStatusList } from '@/features/signatures/components/SignatureStatusList';
+import { Pagination } from '@/components/ui/pagination';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+
+const PAGE_SIZE = 20;
 
 function DocumentsTabBase() {
   const { data: documents, isLoading } = useTrackedDocuments();
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [signatureDoc, setSignatureDoc] = useState<{ id: string; fileName: string } | null>(null);
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (documents ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   const getTrackingUrl = (documentId: string) => {
     return `${SUPABASE_URL}/functions/v1/track-document?id=${documentId}`;
@@ -103,7 +109,7 @@ function DocumentsTabBase() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {documents.map((doc) => (
+              {pageItems.map((doc) => (
                 <TableRow key={doc.id} className="cursor-pointer hover:bg-muted/50">
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -195,6 +201,12 @@ function DocumentsTabBase() {
             </TableBody>
           </Table>
         </Card>
+        <Pagination
+          page={page}
+          pageSize={PAGE_SIZE}
+          total={documents?.length ?? 0}
+          onPageChange={setPage}
+        />
       )}
 
       <SignatureStatusList />

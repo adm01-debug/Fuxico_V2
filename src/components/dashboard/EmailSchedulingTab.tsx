@@ -55,6 +55,9 @@ import {
   useDeleteScheduledEmail,
   CreateScheduledEmail,
 } from '@/hooks/use-scheduled-emails';
+import { Pagination } from '@/components/ui/pagination';
+
+const PAGE_SIZE = 20;
 
 function getStatusBadge(status: string, scheduledAt: string) {
   const isOverdue = isPast(new Date(scheduledAt)) && status === 'pending';
@@ -250,6 +253,9 @@ function EmailSchedulingTabBase() {
   const cancelEmail = useCancelScheduledEmail();
   const deleteEmail = useDeleteScheduledEmail();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (emails ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   if (isLoading) {
     return (
@@ -380,113 +386,124 @@ function EmailSchedulingTabBase() {
               </Button>
             </div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Destinatário</TableHead>
-                  <TableHead>Assunto</TableHead>
-                  <TableHead>Agendado para</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {emails?.map((email) => (
-                  <TableRow key={email.id}>
-                    <TableCell>
-                      <div className="max-w-xs truncate font-medium" title={email.recipient_email}>
-                        {email.recipient_email}
-                      </div>
-                      {email.sender_email && email.sender_email !== email.recipient_email && (
+            <>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Destinatário</TableHead>
+                    <TableHead>Assunto</TableHead>
+                    <TableHead>Agendado para</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {pageItems.map((email) => (
+                    <TableRow key={email.id}>
+                      <TableCell>
                         <div
-                          className="max-w-xs truncate text-xs text-muted-foreground"
-                          title={email.sender_email}
+                          className="max-w-xs truncate font-medium"
+                          title={email.recipient_email}
                         >
-                          De: {email.sender_email}
+                          {email.recipient_email}
                         </div>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      <div className="max-w-xs truncate" title={email.subject}>
-                        {email.subject}
-                      </div>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap tabular-nums">
-                      <div className="text-sm">
-                        {format(new Date(email.scheduled_at), "dd/MM/yyyy 'às' HH:mm", {
-                          locale: ptBR,
-                        })}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {formatDistanceToNow(new Date(email.scheduled_at), {
-                          addSuffix: true,
-                          locale: ptBR,
-                        })}
-                      </div>
-                    </TableCell>
-                    <TableCell>{getStatusBadge(email.status, email.scheduled_at)}</TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        {email.status === 'pending' && (
+                        {email.sender_email && email.sender_email !== email.recipient_email && (
+                          <div
+                            className="max-w-xs truncate text-xs text-muted-foreground"
+                            title={email.sender_email}
+                          >
+                            De: {email.sender_email}
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <div className="max-w-xs truncate" title={email.subject}>
+                          {email.subject}
+                        </div>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap tabular-nums">
+                        <div className="text-sm">
+                          {format(new Date(email.scheduled_at), "dd/MM/yyyy 'às' HH:mm", {
+                            locale: ptBR,
+                          })}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {formatDistanceToNow(new Date(email.scheduled_at), {
+                            addSuffix: true,
+                            locale: ptBR,
+                          })}
+                        </div>
+                      </TableCell>
+                      <TableCell>{getStatusBadge(email.status, email.scheduled_at)}</TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          {email.status === 'pending' && (
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="outline" size="sm">
+                                  <Ban className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Cancelar agendamento?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    O email não será enviado. Esta ação pode ser desfeita agendando
+                                    novamente.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Voltar</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => cancelEmail.mutate(email.id)}
+                                    disabled={cancelEmail.isPending}
+                                  >
+                                    Cancelar Envio
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          )}
+
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <Ban className="h-4 w-4" />
+                              <Button variant="outline" size="sm" className="text-destructive">
+                                <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Cancelar agendamento?</AlertDialogTitle>
+                                <AlertDialogTitle>Excluir email?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  O email não será enviado. Esta ação pode ser desfeita agendando
-                                  novamente.
+                                  Esta ação não pode ser desfeita. O registro será removido
+                                  permanentemente.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>Voltar</AlertDialogCancel>
+                                <AlertDialogCancel>Cancelar</AlertDialogCancel>
                                 <AlertDialogAction
-                                  onClick={() => cancelEmail.mutate(email.id)}
-                                  disabled={cancelEmail.isPending}
+                                  onClick={() => deleteEmail.mutate(email.id)}
+                                  disabled={deleteEmail.isPending}
+                                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                 >
-                                  Cancelar Envio
+                                  Excluir
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
-                        )}
-
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="text-destructive">
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Excluir email?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                Esta ação não pode ser desfeita. O registro será removido
-                                permanentemente.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                              <AlertDialogAction
-                                onClick={() => deleteEmail.mutate(email.id)}
-                                disabled={deleteEmail.isPending}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                              >
-                                Excluir
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <Pagination
+                page={page}
+                pageSize={PAGE_SIZE}
+                total={emails?.length ?? 0}
+                onPageChange={setPage}
+              />
+            </>
           )}
         </CardContent>
       </Card>

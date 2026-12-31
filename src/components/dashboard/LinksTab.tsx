@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import { useTrackedLinks, useLinkClickEvents } from '@/hooks/use-tracked-links';
 import { LinkCreateDialog } from './LinkCreateDialog';
 import { Card, CardContent } from '@/components/ui/card';
+import { Pagination } from '@/components/ui/pagination';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -34,10 +35,15 @@ import { matchFirst } from '@/lib/variant';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
+const PAGE_SIZE = 20;
+
 function LinksTabBase() {
   const { data: links, isLoading } = useTrackedLinks();
   const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (links ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   const getTrackingUrl = (linkId: string) => {
     return `${SUPABASE_URL}/functions/v1/track-standalone-link/${linkId}`;
@@ -97,7 +103,7 @@ function LinksTabBase() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {links.map((link) => (
+              {pageItems.map((link) => (
                 <TableRow key={link.id} className="hover:bg-muted/50">
                   <TableCell>
                     <div>
@@ -167,6 +173,12 @@ function LinksTabBase() {
             </TableBody>
           </Table>
         </Card>
+        <Pagination
+          page={page}
+          pageSize={PAGE_SIZE}
+          total={links?.length ?? 0}
+          onPageChange={setPage}
+        />
       )}
 
       <LinkEventsDialog linkId={selectedLinkId} onClose={() => setSelectedLinkId(null)} />
