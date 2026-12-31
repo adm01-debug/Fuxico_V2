@@ -678,7 +678,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em `/dashboard?tab=api-keys` a 1366×768 a linha de 1 linha mede ≤ 48 px e aparecem ao menos 8 linhas.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E045 — Dar ao botão um estado de carregamento próprio
 
