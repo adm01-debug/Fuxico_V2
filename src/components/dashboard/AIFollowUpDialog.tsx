@@ -205,7 +205,7 @@ function AIFollowUpDialogBase({
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="flex items-center gap-2 text-sm">
+                    <CardTitle className="flex items-center gap-2">
                       <Clock className="h-4 w-4" />
                       Melhor horário para envio
                     </CardTitle>
@@ -217,7 +217,7 @@ function AIFollowUpDialogBase({
 
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="flex items-center gap-2 text-sm">
+                    <CardTitle className="flex items-center gap-2">
                       <Lightbulb className="h-4 w-4" />
                       Dicas
                     </CardTitle>

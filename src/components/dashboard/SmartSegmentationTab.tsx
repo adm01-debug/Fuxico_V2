@@ -424,7 +424,7 @@ export default function SmartSegmentationTab() {
             {/* Recommendations */}
             <Card className="lg:col-span-2">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4" />
                   Recomendações por Segmento
                 </CardTitle>

@@ -395,11 +395,11 @@ function NotificationCenterBase() {
                     <div className="relative">
                       <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
                       <div className="relative rounded-full bg-muted/50 p-6">
-                        <Bell className="h-8 w-8 text-muted-foreground/50" />
+                        <Bell className="h-8 w-8 text-muted-foreground" />
                       </div>
                     </div>
                     <p className="mt-4 text-sm font-medium">Tudo em dia!</p>
-                    <p className="text-xs text-muted-foreground/70">Notificações aparecerão aqui</p>
+                    <p className="text-xs text-muted-foreground">Notificações aparecerão aqui</p>
                   </div>
                 ) : (
                   <div className="py-2">

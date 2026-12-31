@@ -280,7 +280,7 @@ export default function Settings() {
         {/* Notification Channels */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <CardTitle className="flex items-center gap-2 sm:text-lg">
               <Bell className="h-5 w-5 shrink-0" />
               Canais de Notificação
             </CardTitle>
@@ -524,7 +524,7 @@ export default function Settings() {
         {/* Event Types */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <CardTitle className="flex items-center gap-2 sm:text-lg">
               <FileText className="h-5 w-5 shrink-0" />
               Tipos de Evento
             </CardTitle>
@@ -587,7 +587,7 @@ export default function Settings() {
         {/* Auto Reminder Settings */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <CardTitle className="flex items-center gap-2 sm:text-lg">
               <Clock className="h-5 w-5 shrink-0" />
               Lembretes Automáticos
             </CardTitle>
@@ -648,7 +648,7 @@ export default function Settings() {
         {/* Accessibility Settings */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <CardTitle className="flex items-center gap-2 sm:text-lg">
               <Type className="h-5 w-5 shrink-0" />
               Acessibilidade
             </CardTitle>
@@ -690,7 +690,7 @@ export default function Settings() {
         {/* Google Integration */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <CardTitle className="flex items-center gap-2 sm:text-lg">
               <Link2 className="h-5 w-5 shrink-0" />
               Integração Gmail
             </CardTitle>

@@ -306,7 +306,7 @@ export default function PushNotificationsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Smartphone className="h-4 w-4" />
               Configuração do dispositivo
             </CardTitle>
@@ -396,7 +396,7 @@ export default function PushNotificationsTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               Tipos de notificação
             </CardTitle>
@@ -438,7 +438,7 @@ export default function PushNotificationsTab() {
         <Card className="lg:col-span-3">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="flex items-center gap-2">
                 <Bell className="h-4 w-4" />
                 Notificações recebidas
               </CardTitle>
@@ -493,7 +493,7 @@ export default function PushNotificationsTab() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Send className="h-4 w-4" />
               Enviar notificação
             </CardTitle>

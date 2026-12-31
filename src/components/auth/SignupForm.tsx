@@ -37,7 +37,7 @@ export const SignupForm = ({
         Email
       </Label>
       <div className="group relative">
-        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50 transition-colors group-focus-within:text-primary" />
+        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="signup-email"
           type="email"
@@ -53,7 +53,7 @@ export const SignupForm = ({
         Senha
       </Label>
       <div className="group relative">
-        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50 transition-colors group-focus-within:text-primary" />
+        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="signup-password"
           type={showPassword ? 'text' : 'password'}

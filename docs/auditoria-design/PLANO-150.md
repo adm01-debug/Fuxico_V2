@@ -347,7 +347,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "'\? |assinatura \? " src/pages/SignDocument.tsx` = 0 resultados.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E022 — Trocar os "?" soltos dos textos de assinatura pelo separador certo
 
@@ -361,7 +361,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE " \? (criada|expira|o signat)" src/features/signatures/components/SignatureStatusList.tsx src/features/signatures/components/SignatureRequestDialog.tsx` = 0; a tela mostra "expira em cerca de 5 horas"
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E023 — Impedir que os selos "Crescente/Decrescente" se sobreponham no celular (Tendências)
 
@@ -375,7 +375,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px, `right` de cada selo ≤ `right` do cartão que o contém, com dados crescentes e decrescentes
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E024 — Centralizar o campo do código na verificação em dois fatores
 
@@ -389,7 +389,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 e 1366, a distância das caixas até a borda esquerda e até a direita do conteúdo do card difere em no máximo 1 px.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 2 — Fundação
 
@@ -405,7 +405,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Build e, na aba Início, `getComputedStyle` de `.text-xs` = 12px, `.text-sm` = 14px, `.text-2xl` = 24px
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E026 — Criar os tokens de cor de texto por estado
 
@@ -419,7 +419,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: As classes `text-success-strong`, `text-warning-strong`, `text-destructive-strong` e `text-info-strong` geram cor com contraste ≥ 4,5:1 sobre `--card` nos dois temas (calcular por script)
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E027 — Ajustar a luminosidade de sucesso, alerta e erro para o texto em cima passar no contraste
 
@@ -433,7 +433,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Contraste preenchimento × `-foreground` ≥ 4,5:1 nos 3 pares, nos 2 temas
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E028 — Escurecer o cinza de apoio e proibir cinza com opacidade
 
@@ -447,7 +447,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "text-muted-foreground/[0-9]+" src --include=*.tsx` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E029 — Igualar as variáveis `--text-*` e os títulos globais aos papéis da escala
 
@@ -461,7 +461,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `h1` sem classe mede 24px, `h2` 18px, `h3` 16px, `h4` 14px; `npx vitest run src/__tests__/design` passa
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E030 — Corrigir o azul primário do tema escuro
 
@@ -475,7 +475,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: axe `color-contrast` sem ocorrência em botão primário nas 55 rotas do tema escuro
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E031 — Dar contorno visível a campos e caixas de seleção
 
@@ -489,7 +489,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Contraste `--input` × `--card` ≥ 3:1 nos dois temas (script)
 - Impacto: M · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E032 — Reduzir para 4 raios e 3 sombras nomeados
 
@@ -503,7 +503,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "rounded-(xl|2xl|3xl)|shadow-(xl|2xl)" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E033 — Unificar duração e curva das animações das telas de trabalho e dos gráficos
 
@@ -520,7 +520,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Encurtar a animação de entrada dos gráficos: Todo `<Area|Bar|Line|Pie|Radar ` em `src/components` recebe `CHART_MOTION`; 300 ms após os dados chegarem o gráfico está completo
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E034 — Fixar a grade de 4 px no Tailwind e limpar os passos soltos
 
@@ -534,7 +534,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: O mesmo grep nas pastas de trabalho = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E035 — Nomear as camadas de sobreposição
 
@@ -548,7 +548,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "\bz-(\[|[1-9])" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 

@@ -206,7 +206,7 @@ const Pricing = () => {
                   >
                     <plan.icon className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="font-display text-2xl">{plan.name}</CardTitle>
+                  <CardTitle className="font-display">{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
                   <div className="mt-4">
                     <span className="font-display text-4xl font-bold">{plan.price}</span>
@@ -236,7 +236,7 @@ const Pricing = () => {
                         {feature.included ? (
                           <Check className="h-4 w-4 flex-shrink-0 text-green-500" />
                         ) : (
-                          <X className="h-4 w-4 flex-shrink-0 text-muted-foreground/50" />
+                          <X className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                         )}
                         <span className={!feature.included ? 'line-through' : ''}>
                           {feature.text}

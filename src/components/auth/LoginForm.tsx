@@ -51,7 +51,7 @@ export const LoginForm = ({
         Email
       </Label>
       <div className="group relative">
-        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50 transition-colors group-focus-within:text-primary" />
+        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="login-email"
           type="email"
@@ -67,7 +67,7 @@ export const LoginForm = ({
         Senha
       </Label>
       <div className="group relative">
-        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50 transition-colors group-focus-within:text-primary" />
+        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="login-password"
           type={showPassword ? 'text' : 'password'}

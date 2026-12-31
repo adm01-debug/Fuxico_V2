@@ -88,7 +88,7 @@ export function SecurityDashboard() {
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2">
                   <Monitor className="h-5 w-5" />
                   Sessões Recentes
                 </CardTitle>
@@ -101,7 +101,7 @@ export function SecurityDashboard() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2">
                   <AlertTriangle className="h-5 w-5" />
                   Alertas Recentes
                 </CardTitle>
@@ -115,7 +115,7 @@ export function SecurityDashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5" />
                 Eventos de Segurança
               </CardTitle>

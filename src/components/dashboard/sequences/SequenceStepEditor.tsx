@@ -334,7 +334,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
       {isAddingStep ? (
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Badge variant="outline" className="font-mono">
                 {steps.length + 1}
               </Badge>

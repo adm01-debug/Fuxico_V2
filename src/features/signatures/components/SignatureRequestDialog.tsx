@@ -158,7 +158,7 @@ export function SignatureRequestDialog({
         <DialogHeader>
           <DialogTitle>Solicitar assinatura</DialogTitle>
           <DialogDescription>
-            {document ? document.fileName : 'Documento'} ? o signatário recebe um link público e
+            {document ? document.fileName : 'Documento'}: o signatário recebe um link público e
             assina sem precisar de conta.
           </DialogDescription>
         </DialogHeader>

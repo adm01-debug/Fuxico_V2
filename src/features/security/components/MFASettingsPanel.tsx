@@ -209,7 +209,7 @@ export function MFASettingsPanel() {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <Card>
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="flex items-center gap-2 sm:text-lg">
             <Key className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             <span className="truncate">Autenticação em Duas Etapas</span>
           </CardTitle>
@@ -400,7 +400,7 @@ export function MFASettingsPanel() {
 
       <Card>
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="flex items-center gap-2 sm:text-lg">
             <Mail className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             Códigos de Backup
           </CardTitle>
@@ -480,7 +480,7 @@ export function MFASettingsPanel() {
 
       <Card className="md:col-span-2">
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+          <CardTitle className="flex items-center gap-2 sm:text-lg">
             <Smartphone className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             Métodos de Verificação
           </CardTitle>

@@ -168,7 +168,7 @@ export default function AISubjectOptimizerTab() {
         {/* Input Form */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Wand2 className="h-4 w-4" />
               Configuração
             </CardTitle>
@@ -331,7 +331,7 @@ export default function AISubjectOptimizerTab() {
             ) : (
               <Card className="border-dashed">
                 <CardContent className="p-8 text-center">
-                  <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground/50" />
+                  <Brain className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
                   <h3 className="mb-1 font-semibold">Otimize seus assuntos</h3>
                   <p className="text-sm text-muted-foreground">
                     Digite um assunto e clique em "Gerar Sugestões" para receber recomendações
@@ -346,7 +346,7 @@ export default function AISubjectOptimizerTab() {
           {bestTimes.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex items-center gap-2">
                   <Clock className="h-4 w-4" />
                   Melhores Horários para Envio
                 </CardTitle>

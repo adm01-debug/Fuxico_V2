@@ -108,7 +108,7 @@ const NAVIGATION_ITEMS: Array<{
     id: 'reports',
     label: 'Relatórios',
     icon: BarChart3,
-    keywords: ['relatorio', 'report', 'exportar', 'csv'],
+    keywords: ['relatorio', 'report', 'agendamento'],
     category: 'Analytics',
   },
   {
@@ -458,7 +458,7 @@ function GlobalSearchDialogBase({
             aria-label="GlobalSearchDialog"
             className="flex flex-col items-center gap-2 py-6"
           >
-            <Search className="h-10 w-10 text-muted-foreground/50" />
+            <Search className="h-10 w-10 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">Nenhum resultado encontrado</p>
             <p className="text-xs text-muted-foreground">Tente buscar por outro termo</p>
           </div>

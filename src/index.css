@@ -19,16 +19,16 @@
     --font-body: 'Space Grotesk', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Modular Type Scale (1.25 ratio) */
-    --text-xs: 0.64rem;
-    --text-sm: 0.8rem;
+    /* Type Scale alinhada ao tailwind.config.ts */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
     --text-base: 1rem;
-    --text-lg: 1.25rem;
-    --text-xl: 1.563rem;
-    --text-2xl: 1.953rem;
-    --text-3xl: 2.441rem;
-    --text-4xl: 3.052rem;
-    --text-5xl: 3.815rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    --text-4xl: 2.5rem;
+    --text-5xl: 3.5rem;
 
     /* Letter Spacing Tokens */
     --tracking-tighter: -0.05em;
@@ -64,19 +64,19 @@
     --secondary-foreground: 224 71% 4%;
 
     --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted-foreground: 220 9% 40%;
 
     --accent: 262 83% 58%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%;
+    --success: 142 72% 29%;
     --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning-foreground: 224 71% 4%;
 
     /* Cores de grafico (serie categorica) */
     --chart-1: 220 90% 56%;
@@ -84,6 +84,16 @@
     --chart-3: 142 71% 45%;
     --chart-4: 38 92% 50%;
     --chart-5: 0 84% 60%;
+
+    /* Texto colorido por estado (contraste >= 4,5:1 sobre --card) */
+    --primary-strong: 220 90% 40%;
+    --accent-strong: 262 83% 45%;
+    --success-strong: 142 72% 25%;
+    --warning-strong: 28 90% 30%;
+    --destructive-strong: 0 72% 42%;
+    --info: 205 90% 48%;
+    --info-foreground: 0 0% 100%;
+    --info-strong: 205 90% 30%;
 
     --border: 220 13% 91%;
     --input: 220 9% 55%;
@@ -133,13 +143,13 @@
     /* Premium Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(220 90% 56%), hsl(262 83% 58%));
     --gradient-primary-hover: linear-gradient(135deg, hsl(220 90% 50%), hsl(262 83% 52%));
-    --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(160 84% 39%));
-    --gradient-warning: linear-gradient(135deg, hsl(38 92% 50%), hsl(25 95% 53%));
-    --gradient-danger: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 72% 51%));
+    --gradient-success: linear-gradient(135deg, hsl(142 72% 29%), hsl(160 84% 26%));
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 50%), hsl(25 95% 45%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 56%), hsl(0 72% 48%));
     --gradient-mesh:
       radial-gradient(at 40% 20%, hsl(220 90% 56% / 0.15) 0px, transparent 50%),
       radial-gradient(at 80% 0%, hsl(262 83% 58% / 0.1) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, hsl(142 71% 45% / 0.08) 0px, transparent 50%);
+      radial-gradient(at 0% 50%, hsl(142 72% 29% / 0.08) 0px, transparent 50%);
 
     /* Animation Timing */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -177,15 +187,15 @@
     --secondary-foreground: 220 20% 95%;
 
     --muted: 225 50% 14%;
-    --muted-foreground: 220 15% 60%;
+    --muted-foreground: 220 15% 70%;
 
     --accent: 265 89% 62%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 76% 42%;
+    --success: 152 76% 32%;
     --success-foreground: 0 0% 100%;
 
     --warning: 40 95% 55%;
@@ -197,6 +207,16 @@
     --chart-3: 152 76% 42%;
     --chart-4: 40 95% 55%;
     --chart-5: 0 72% 50%;
+
+    /* Texto colorido por estado (contraste >= 4,5:1 sobre --card) - Dark */
+    --primary-strong: 217 91% 72%;
+    --accent-strong: 265 89% 75%;
+    --success-strong: 152 70% 60%;
+    --warning-strong: 40 95% 65%;
+    --destructive-strong: 0 90% 72%;
+    --info: 205 90% 55%;
+    --info-foreground: 0 0% 100%;
+    --info-strong: 205 90% 72%;
 
     --border: 225 40% 16%;
     --input: 225 20% 44%;
@@ -282,22 +302,28 @@
   }
 
   h1 {
-    font-size: var(--text-4xl);
+    font-size: var(--text-2xl);
     font-weight: 700;
     letter-spacing: var(--tracking-tighter);
+    line-height: 2rem;
   }
 
   h2 {
-    font-size: var(--text-3xl);
+    font-size: var(--text-lg);
     font-weight: 600;
+    line-height: 1.625rem;
   }
 
   h3 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.5rem;
   }
 
   h4 {
-    font-size: var(--text-xl);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25rem;
   }
 
   /* Mono text */

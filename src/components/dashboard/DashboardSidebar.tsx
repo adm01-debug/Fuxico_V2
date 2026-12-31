@@ -510,7 +510,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
         <div className="flex items-center justify-between px-2 py-2">
           {!isCollapsed && (
             <motion.span
-              className="text-[10px] text-muted-foreground/60"
+              className="text-[10px] text-muted-foreground"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >

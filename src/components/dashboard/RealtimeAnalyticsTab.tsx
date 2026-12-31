@@ -281,7 +281,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Chart */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             Atividade nas Últimas 24h
             {isLive && (
               <Badge variant="outline" className="gap-1 text-xs">

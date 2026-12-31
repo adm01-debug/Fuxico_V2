@@ -133,7 +133,7 @@ function InsightsTabBase() {
       ) : isError ? (
         <Card className="border-destructive/40">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-destructive" />
               Não foi possível gerar a análise
             </CardTitle>
@@ -193,7 +193,7 @@ function InsightsTabBase() {
                 <Card key={`${insight.title}-${index}`} className={style.card}>
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="flex items-start gap-2 text-base">
+                      <CardTitle className="flex items-start gap-2">
                         <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${style.iconClass}`} />
                         <span>{insight.title}</span>
                       </CardTitle>
