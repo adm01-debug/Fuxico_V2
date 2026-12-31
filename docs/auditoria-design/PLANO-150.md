@@ -1788,7 +1788,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Confirmar exclusão e responder às ações do histórico de notificações: Clicar na lixeira não dispara DELETE; só o botão do diálogo dispara; com resposta 500 cada ação gera 1 aviso de erro; `grep -c onError src/hooks/use-notification-history.ts` >= 4.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E110
-- Status: [ ]
+- Status: [x]
 
 ### E120 — Usar um só medidor de senha e fazê-lo dizer a verdade
 
