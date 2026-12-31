@@ -215,7 +215,7 @@ export default function LeadScoringTab() {
           placeholder="Buscar contato por email..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-10"
+          className="pl-8"
         />
       </div>
 

@@ -584,11 +584,11 @@ function GlobalSearchDialogBase({
       {/* Footer with hint */}
       <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-muted-foreground">
         <span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">↵</kbd> selecionar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-[10px]">↵</kbd> selecionar
           <span className="mx-2">•</span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">↑↓</kbd> navegar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-[10px]">↑↓</kbd> navegar
           <span className="mx-2">•</span>
-          <kbd className="rounded bg-muted px-1.5 py-0.5 text-[10px]">esc</kbd> fechar
+          <kbd className="rounded bg-muted px-2 py-0.5 text-[10px]">esc</kbd> fechar
         </span>
       </div>
     </CommandDialog>

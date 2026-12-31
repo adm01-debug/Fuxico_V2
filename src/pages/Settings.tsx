@@ -887,7 +887,7 @@ export default function Settings() {
 
         {/* Saving indicator */}
         {isUpdating && (
-          <div className="fixed bottom-4 left-4 right-4 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-primary-foreground shadow-lg sm:left-auto sm:justify-start">
+          <div className="fixed bottom-4 left-4 right-4 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-primary-foreground shadow-lg sm:left-auto sm:justify-start">
             <Loader2 className="h-4 w-4 animate-spin" />
             <span className="text-sm font-medium">Salvando alterações...</span>
           </div>

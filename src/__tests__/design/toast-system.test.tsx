@@ -95,16 +95,16 @@ describe('Sonner Component', () => {
     expect(sonnerContent).toContain('blue-500');
   });
 
-  it('should use rounded-xl for toast shape', () => {
-    expect(sonnerContent).toContain('rounded-xl');
+  it('should use rounded-lg for toast shape', () => {
+    expect(sonnerContent).toContain('rounded-lg');
   });
 
   it('should use rounded-lg for buttons', () => {
     expect(sonnerContent).toContain('rounded-lg');
   });
 
-  it('should apply shadow-xl', () => {
-    expect(sonnerContent).toContain('shadow-xl');
+  it('should apply shadow-lg', () => {
+    expect(sonnerContent).toContain('shadow-lg');
   });
 
   it('should use semantic bg-background token', () => {

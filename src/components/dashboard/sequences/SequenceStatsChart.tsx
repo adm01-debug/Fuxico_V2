@@ -13,6 +13,7 @@ import {
 import { useSequenceStats } from '@/features/sequences/hooks/useSequenceStats';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
   const { data: stats, isLoading } = useSequenceStats(30);
@@ -83,6 +84,7 @@ export function SequenceStatsChart() {
               />
               <Legend />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="enrollments"
                 name="Inscrições"
@@ -92,6 +94,7 @@ export function SequenceStatsChart() {
                 strokeWidth={2}
               />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="replies"
                 name="Respostas"

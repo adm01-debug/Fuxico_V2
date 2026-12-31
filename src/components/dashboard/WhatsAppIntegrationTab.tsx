@@ -98,7 +98,7 @@ export default function WhatsAppIntegrationTab() {
 
   if (isLoading && !localConfig) {
     return (
-      <div className="flex items-center justify-center py-20">
+      <div className="flex items-center justify-center py-16">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
@@ -132,7 +132,7 @@ export default function WhatsAppIntegrationTab() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 p-2">
             <MessageCircle className="h-6 w-6 text-green-500" />
           </div>
           <div>

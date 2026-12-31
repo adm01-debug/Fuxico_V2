@@ -75,7 +75,7 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-5 py-4">
+        <div className="space-y-6 py-4">
           {/* Date Range */}
           <div className="space-y-3">
             <Label className="flex items-center gap-2 text-sm font-medium">
@@ -83,7 +83,7 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
               Período
             </Label>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="dateFrom" className="text-xs text-muted-foreground">
                   De
                 </Label>
@@ -95,7 +95,7 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
                   className="h-11"
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="dateTo" className="text-xs text-muted-foreground">
                   Até
                 </Label>

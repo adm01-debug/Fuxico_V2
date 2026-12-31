@@ -102,7 +102,7 @@ export function MetricsSkeleton({ className }: SkeletonProps) {
                 />
               </div>
               <Skeleton
-                className="h-12 w-12 animate-pulse rounded-xl"
+                className="h-12 w-12 animate-pulse rounded-lg"
                 style={{ animationDelay: `${i * 100}ms` }}
               />
             </div>
@@ -234,7 +234,7 @@ export function DashboardHomeSkeleton() {
             {Array.from({ length: 6 }).map((_, i) => (
               <Skeleton
                 key={i}
-                className="h-24 animate-pulse rounded-xl"
+                className="h-24 animate-pulse rounded-lg"
                 style={{ animationDelay: `${i * 50}ms` }}
               />
             ))}

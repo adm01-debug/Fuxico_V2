@@ -130,7 +130,7 @@ function ContactHistoryDialogBase({ email, open, onOpenChange }: ContactHistoryD
 
                   <div className="space-y-4">
                     {data?.timeline.map((item) => (
-                      <div key={item.id} className="relative flex items-start gap-4 pl-10">
+                      <div key={item.id} className="relative flex items-start gap-4 pl-8">
                         {/* Timeline dot */}
                         <div
                           className={`absolute left-2 h-5 w-5 rounded-full ${getEventColor(item.type)} flex items-center justify-center text-white`}

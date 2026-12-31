@@ -16,7 +16,7 @@ export const FooterSection = ({ onNavigatePricing, onOpenDemo }: FooterSectionPr
             <img
               src={logoImg}
               alt="FUXICO"
-              className="h-10 w-10 rounded-xl object-cover shadow-lg"
+              className="h-10 w-10 rounded-lg object-cover shadow-lg"
             />
             <div>
               <span className="font-display text-lg font-bold">FUXICO</span>

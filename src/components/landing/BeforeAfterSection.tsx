@@ -53,7 +53,7 @@ export const BeforeAfterSection = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-destructive/5 to-transparent" />
             <CardContent className="relative p-6 sm:p-8">
               <div className="mb-6 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10">
                   <EyeOff className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
@@ -104,7 +104,7 @@ export const BeforeAfterSection = () => {
             </div>
             <CardContent className="relative p-6 sm:p-8">
               <div className="mb-6 flex items-center gap-3">
-                <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-xl shadow-lg">
+                <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-lg shadow-lg">
                   <Eye className="h-5 w-5 text-white" />
                 </div>
                 <div>

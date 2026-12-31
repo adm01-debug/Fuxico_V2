@@ -200,7 +200,7 @@ function EmailFiltersBaseComponent({
             placeholder="Buscar por destinatário ou assunto..."
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            className="h-11 pl-9 pr-9"
+            className="h-11 pl-8 pr-8"
           />
           {searchValue && (
             <button
@@ -356,7 +356,7 @@ function EmailFiltersBaseComponent({
                 )}
                 <span className="hidden sm:inline">Filtros salvos</span>
                 {savedFilters.length > 0 && (
-                  <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-xs">
+                  <Badge variant="secondary" className="ml-2 h-5 px-2 text-xs">
                     {savedFilters.length}
                   </Badge>
                 )}
@@ -373,7 +373,7 @@ function EmailFiltersBaseComponent({
               {savedFilters.map((saved) => (
                 <div
                   key={saved.id}
-                  className="flex items-center gap-1 rounded-sm px-2 hover:bg-accent"
+                  className="flex items-center gap-1 rounded px-2 hover:bg-accent"
                 >
                   <button
                     type="button"
@@ -426,7 +426,7 @@ function EmailFiltersBaseComponent({
       {/* Active filters and results count - Stack on mobile */}
       <div className="flex flex-col-reverse justify-between gap-2 sm:flex-row sm:items-center">
         {/* Active filter badges */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2">
           {hasActiveFilters && (
             <>
               <span className="hidden text-xs text-muted-foreground sm:inline sm:text-sm">

@@ -117,16 +117,16 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
             key={alert.id}
             className="flex items-start gap-2 rounded-lg border p-3 sm:gap-3 sm:p-4"
           >
-            <div className={`shrink-0 rounded-full p-1.5 sm:p-2 ${config.bgColor}`}>
+            <div className={`shrink-0 rounded-full p-2 sm:p-2 ${config.bgColor}`}>
               <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${config.color}`} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-start gap-1.5 sm:items-center sm:gap-2">
+              <div className="flex flex-wrap items-start gap-2 sm:items-center sm:gap-2">
                 <p className="text-xs font-medium leading-tight sm:text-sm">
                   {getEventTypeLabel(alert.event_type)}
                 </p>
-                <Badge variant={config.badge} className="px-1.5 py-0.5 text-[10px] sm:text-xs">
+                <Badge variant={config.badge} className="px-2 py-0.5 text-[10px] sm:text-xs">
                   {alert.severity === 'error' ? 'Crítico' : 'Atenção'}
                 </Badge>
               </div>

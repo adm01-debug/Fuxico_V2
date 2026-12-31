@@ -8,14 +8,14 @@ export const DashboardSkeleton = () => (
     </div>
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
       {[1, 2, 3, 4].map((i) => (
-        <Skeleton key={i} className="h-32 w-full rounded-xl" />
+        <Skeleton key={i} className="h-32 w-full rounded-lg" />
       ))}
     </div>
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <Skeleton className="h-[400px] rounded-xl lg:col-span-2" />
-      <Skeleton className="h-[400px] rounded-xl" />
+      <Skeleton className="h-[400px] rounded-lg lg:col-span-2" />
+      <Skeleton className="h-[400px] rounded-lg" />
     </div>
-    <Skeleton className="h-64 w-full rounded-xl" />
+    <Skeleton className="h-64 w-full rounded-lg" />
   </div>
 );
 

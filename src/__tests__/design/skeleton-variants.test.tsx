@@ -77,7 +77,7 @@ describe('MetricsSkeleton', () => {
 
   it('renders icon placeholder in each card', () => {
     const { container } = render(<MetricsSkeleton />);
-    const iconPlaceholders = container.querySelectorAll('.rounded-xl');
+    const iconPlaceholders = container.querySelectorAll('.rounded-lg');
     expect(iconPlaceholders.length).toBeGreaterThanOrEqual(4);
   });
 

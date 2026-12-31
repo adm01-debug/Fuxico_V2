@@ -40,7 +40,7 @@ export const ScrollIndicator = ({ targetId, className = '' }: ScrollIndicatorPro
 export const ScrollProgress = () => {
   return (
     <motion.div
-      className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-primary to-accent"
+      className="fixed left-0 right-0 top-0 z-overlay h-1 origin-left bg-gradient-to-r from-primary to-accent"
       style={{ scaleX: 0 }}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
@@ -57,7 +57,7 @@ interface SectionDotsProps {
 
 export const SectionDots = ({ sections, activeSection, onSectionClick }: SectionDotsProps) => {
   return (
-    <div className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 transform flex-col gap-3 lg:flex">
+    <div className="fixed right-6 top-1/2 z-nav hidden -translate-y-1/2 transform flex-col gap-3 lg:flex">
       {sections.map((section, index) => (
         <button
           key={section}
@@ -69,7 +69,7 @@ export const SectionDots = ({ sections, activeSection, onSectionClick }: Section
             {section}
           </span>
           <motion.div
-            className={`h-2 w-2 rounded-full transition-all duration-300 ${
+            className={`h-2 w-2 rounded-full transition-all duration-200 ${
               activeSection === index
                 ? 'w-6 bg-primary'
                 : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'

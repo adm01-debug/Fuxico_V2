@@ -211,7 +211,7 @@ function SequencesTabBase() {
             placeholder="Buscar sequências..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9"
+            className="pl-8"
           />
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>

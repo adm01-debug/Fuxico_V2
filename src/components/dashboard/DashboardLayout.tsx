@@ -318,7 +318,7 @@ export default function DashboardLayout() {
         <SidebarInset role="main" aria-label="Conteúdo Principal" className="flex-1">
           <TopProgressBar key={activeTab} />
           {/* Header */}
-          <header className="sticky top-0 z-10 flex flex-col border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <header className="sticky top-0 z-sticky flex flex-col border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="flex h-14 items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-4 lg:px-6">
               <SidebarTrigger className="h-10 w-10 shrink-0 md:hidden" />
 
@@ -341,7 +341,7 @@ export default function DashboardLayout() {
                   >
                     <Search className="h-4 w-4 flex-shrink-0" />
                     <span className="truncate text-sm">Buscar...</span>
-                    <kbd className="ml-auto hidden rounded bg-muted px-1.5 py-0.5 text-[10px] lg:inline">
+                    <kbd className="ml-auto hidden rounded bg-muted px-2 py-0.5 text-[10px] lg:inline">
                       Alt+F
                     </kbd>
                   </Button>
@@ -363,7 +363,7 @@ export default function DashboardLayout() {
                 <TooltipWrapper content="Novo rastreamento" shortcut="Alt+N">
                   <Button
                     size="sm"
-                    className="h-10 w-10 gap-1.5 px-0 sm:h-10 sm:w-auto sm:px-3"
+                    className="h-10 w-10 gap-2 px-0 sm:h-10 sm:w-auto sm:px-3"
                     onClick={() => setShowCreateTracking(true)}
                   >
                     <Plus className="h-5 w-5" />
@@ -415,7 +415,7 @@ export default function DashboardLayout() {
           </header>
 
           {/* Main Content with Tab Transition */}
-          <main className="flex-1 overflow-x-hidden p-4 pb-20 md:pb-8 lg:p-6 xl:p-8">
+          <main className="flex-1 overflow-x-hidden p-4 pb-16 md:pb-8 lg:p-6 xl:p-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}

@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 type TrendRow = {
   bucket_date: string;
@@ -208,6 +209,7 @@ export function IndexUsageDashboard() {
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     {chartData.indexes.map((idx, i) => (
                       <Line
+                        {...CHART_MOTION}
                         key={idx}
                         type="monotone"
                         dataKey={idx}

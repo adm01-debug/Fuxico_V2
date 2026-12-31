@@ -162,7 +162,7 @@ export default function AuditLogs() {
                 [
                   [
                     isLoading,
-                    () => <div className="flex justify-center py-10">Carregando auditoria...</div>,
+                    () => <div className="flex justify-center py-8">Carregando auditoria...</div>,
                   ],
                   [
                     filteredLogs && filteredLogs.length > 0,

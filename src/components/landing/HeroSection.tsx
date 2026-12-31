@@ -21,7 +21,7 @@ const HeroMockup = () => {
     >
       <motion.div
         style={{ rotateX: rotate }}
-        className="relative overflow-hidden rounded-2xl border border-border/50 bg-card/80 shadow-2xl backdrop-blur-xl"
+        className="relative overflow-hidden rounded-lg border border-border/50 bg-card/80 shadow-lg backdrop-blur-xl"
       >
         {/* Browser chrome */}
         <div className="flex items-center gap-2 border-b border-border/50 bg-muted/50 px-4 py-3">
@@ -65,7 +65,7 @@ const HeroMockup = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 + i * 0.15 }}
-                className="rounded-xl border border-border/50 bg-card p-3 sm:p-4"
+                className="rounded-lg border border-border/50 bg-card p-3 sm:p-4"
               >
                 <div
                   className={`h-8 w-8 rounded-lg bg-gradient-to-br ${m.color} mb-2 flex items-center justify-center`}
@@ -78,7 +78,7 @@ const HeroMockup = () => {
             ))}
           </div>
           {/* Chart placeholder */}
-          <div className="flex h-32 items-end gap-1 rounded-xl border border-border/30 bg-muted/30 p-4">
+          <div className="flex h-32 items-end gap-1 rounded-lg border border-border/30 bg-muted/30 p-4">
             {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
               <motion.div
                 key={i}
@@ -190,7 +190,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
         <Button
           size="lg"
           onClick={onNavigateAuth}
-          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-xl border-0 px-8 text-base text-white shadow-glow transition-all duration-300 hover:shadow-glow-lg sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Mail className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
           Começar Agora — É Grátis
@@ -199,7 +199,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           size="lg"
           variant="outline"
           onClick={onOpenDemo}
-          className="hover-lift h-12 w-full gap-2 rounded-xl border-2 px-8 text-base transition-all duration-300 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="hover-lift h-12 w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
         >
           <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
           Ver Demo

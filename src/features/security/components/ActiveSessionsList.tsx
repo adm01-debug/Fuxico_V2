@@ -213,12 +213,12 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2">
                   <p className="truncate text-sm font-medium sm:text-base">
                     {getDeviceName(deviceInfo, s.user_agent)}
                   </p>
                   {isCurrentSession && (
-                    <Badge variant="default" className="px-1.5 py-0.5 text-[10px] sm:text-xs">
+                    <Badge variant="default" className="px-2 py-0.5 text-[10px] sm:text-xs">
                       <CheckCircle2 className="mr-0.5 h-2.5 w-2.5 sm:mr-1 sm:h-3 sm:w-3" />
                       Atual
                     </Badge>

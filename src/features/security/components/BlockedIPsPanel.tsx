@@ -146,7 +146,7 @@ export default function BlockedIPsPanel() {
             placeholder="Buscar por IP ou motivo..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 

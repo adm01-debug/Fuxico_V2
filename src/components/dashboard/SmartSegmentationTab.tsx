@@ -31,6 +31,7 @@ import {
   useRecalculateScores,
   type ContactScore,
 } from '@/hooks/use-lead-scoring';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface Segment {
   id: string;
@@ -250,7 +251,7 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -267,7 +268,7 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -295,7 +296,7 @@ export default function SmartSegmentationTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
             <Users className="h-6 w-6 text-cyan-500" />
           </div>
           <div>
@@ -318,7 +319,7 @@ export default function SmartSegmentationTab() {
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5"
+              className="gap-2"
               onClick={handleRecalculate}
               disabled={recalculate.isPending}
             >
@@ -356,7 +357,7 @@ export default function SmartSegmentationTab() {
                 <Card className="cursor-pointer transition-shadow hover:shadow-md">
                   <CardContent className="p-4">
                     <div className="mb-3 flex items-center gap-2">
-                      <div className={cn('rounded-lg p-1.5', segment.bgColor)}>
+                      <div className={cn('rounded-lg p-2', segment.bgColor)}>
                         <segment.icon className={cn('h-4 w-4', segment.color)} />
                       </div>
                       <span className="text-sm font-medium">{segment.name.split(' ')[0]}</span>
@@ -393,6 +394,7 @@ export default function SmartSegmentationTab() {
                 <ResponsiveContainer width="100%" height={250}>
                   <PieChart>
                     <Pie
+                      {...CHART_MOTION}
                       data={pieData}
                       cx="50%"
                       cy="50%"
@@ -483,7 +485,7 @@ export default function SmartSegmentationTab() {
                       {segment.criteria.map((c, i) => (
                         <li
                           key={i}
-                          className="flex items-center gap-1.5 text-xs text-muted-foreground"
+                          className="flex items-center gap-2 text-xs text-muted-foreground"
                         >
                           <span className="h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                           {c}

@@ -75,7 +75,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
 
   return (
     <Card>
-      <CardContent className="space-y-4 p-5">
+      <CardContent className="space-y-4 p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h3 className="font-display text-base font-semibold">{poll.question}</h3>
