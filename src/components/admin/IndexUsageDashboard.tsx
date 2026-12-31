@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/table';
 import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 type TrendRow = {
   bucket_date: string;
@@ -196,17 +196,10 @@ export function IndexUsageDashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData.data}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                    <XAxis dataKey="bucket_date" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'hsl(var(--card))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: 8,
-                        fontSize: 12,
-                      }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <XAxis dataKey="bucket_date" tick={CHART_TICK} />
+                    <YAxis tick={CHART_TICK} />
+                    <Tooltip contentStyle={CHART_TOOLTIP} />
+                    <Legend wrapperStyle={CHART_LEGEND} />
                     {chartData.indexes.map((idx, i) => (
                       <Line
                         {...CHART_MOTION}

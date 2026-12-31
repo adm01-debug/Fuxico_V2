@@ -31,7 +31,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface BenchmarkMetric {
   name: string;
@@ -308,13 +308,7 @@ export default function BenchmarkReportsTab() {
             <ResponsiveContainer width="100%" height={300}>
               <RadarChart data={radarData}>
                 <PolarGrid className="stroke-border" />
-                <PolarAngleAxis
-                  dataKey="metric"
-                  tick={{
-                    fontSize: 11,
-                    fill: 'hsl(var(--muted-foreground))',
-                  }}
-                />
+                <PolarAngleAxis dataKey="metric" tick={CHART_TICK} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                 <Radar
                   {...CHART_MOTION}
@@ -335,7 +329,7 @@ export default function BenchmarkReportsTab() {
                   strokeWidth={1}
                   strokeDasharray="4 4"
                 />
-                <Legend />
+                <Legend wrapperStyle={CHART_LEGEND} />
               </RadarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -350,21 +344,10 @@ export default function BenchmarkReportsTab() {
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={barData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis
-                  dataKey="name"
-                  className="fill-muted-foreground text-xs"
-                  tick={{ fontSize: 11 }}
-                />
-                <YAxis className="fill-muted-foreground text-xs" tick={{ fontSize: 11 }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                  }}
-                />
-                <Legend />
+                <XAxis dataKey="name" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+                <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+                <Tooltip contentStyle={CHART_TOOLTIP} />
+                <Legend wrapperStyle={CHART_LEGEND} />
                 <Bar
                   dataKey="Você"
                   fill="hsl(var(--primary))"

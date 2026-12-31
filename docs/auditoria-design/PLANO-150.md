@@ -634,7 +634,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "fontSize: ?.?1[01]|fontSize: ?.?12px" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ## Onda 4 — Componentes base
 

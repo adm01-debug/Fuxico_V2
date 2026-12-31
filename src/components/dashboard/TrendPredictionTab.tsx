@@ -16,7 +16,7 @@ import {
   CartesianGrid,
   ReferenceLine,
 } from 'recharts';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
   if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
@@ -159,21 +159,14 @@ function TrendPredictionTabBase() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis dataKey="date" className="text-xs" tick={{ fontSize: 10 }} />
-                <YAxis className="text-xs" tick={{ fontSize: 10 }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                  }}
-                />
+                <XAxis dataKey="date" className="text-xs" tick={CHART_TICK} />
+                <YAxis className="text-xs" tick={CHART_TICK} />
+                <Tooltip contentStyle={CHART_TOOLTIP} />
                 <ReferenceLine
                   x={chartData[todayIdx]?.date}
                   stroke="hsl(var(--muted-foreground))"
                   strokeDasharray="5 5"
-                  label={{ value: 'Hoje', fontSize: 10 }}
+                  label={{ value: 'Hoje', ...CHART_TICK }}
                 />
                 <Area
                   {...CHART_MOTION}

@@ -11,7 +11,7 @@ import {
   Legend,
 } from 'recharts';
 import type { MonthlyTrackingStat } from '@/hooks/use-tracking-monthly-stats';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface TrackingMonthlyChartProps {
   data: MonthlyTrackingStat[];
@@ -68,17 +68,10 @@ export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonth
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-        <XAxis dataKey="label" tick={{ fontSize: 12 }} className="text-muted-foreground" />
-        <YAxis allowDecimals={false} tick={{ fontSize: 12 }} className="text-muted-foreground" />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
-            borderRadius: '8px',
-            fontSize: '12px',
-          }}
-        />
-        <Legend />
+        <XAxis dataKey="label" tick={CHART_TICK} className="text-muted-foreground" />
+        <YAxis allowDecimals={false} tick={CHART_TICK} className="text-muted-foreground" />
+        <Tooltip contentStyle={CHART_TOOLTIP} />
+        <Legend wrapperStyle={CHART_LEGEND} />
         <Area
           {...CHART_MOTION}
           type="monotone"

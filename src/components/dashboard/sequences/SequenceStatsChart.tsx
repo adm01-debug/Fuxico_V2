@@ -13,7 +13,7 @@ import {
 import { useSequenceStats } from '@/features/sequences/hooks/useSequenceStats';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 export function SequenceStatsChart() {
   const { data: stats, isLoading } = useSequenceStats(30);
@@ -61,13 +61,13 @@ export function SequenceStatsChart() {
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="displayDate"
-                tick={{ fontSize: 12 }}
+                tick={CHART_TICK}
                 tickLine={false}
                 axisLine={false}
                 className="text-muted-foreground"
               />
               <YAxis
-                tick={{ fontSize: 12 }}
+                tick={CHART_TICK}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}

@@ -34,7 +34,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface RealtimeEvent {
   id: string;
@@ -309,20 +309,9 @@ export default function RealtimeAnalyticsTab() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-              <XAxis
-                dataKey="time"
-                className="fill-muted-foreground text-xs"
-                tick={{ fontSize: 11 }}
-              />
-              <YAxis className="fill-muted-foreground text-xs" tick={{ fontSize: 11 }} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: 'hsl(var(--card))',
-                  border: '1px solid hsl(var(--border))',
-                  borderRadius: '8px',
-                  fontSize: '12px',
-                }}
-              />
+              <XAxis dataKey="time" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+              <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
+              <Tooltip contentStyle={CHART_TOOLTIP} />
               <Area
                 {...CHART_MOTION}
                 type="monotone"

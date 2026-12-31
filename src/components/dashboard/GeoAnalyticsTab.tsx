@@ -36,7 +36,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -261,7 +261,7 @@ function GeoAnalyticsTabBase() {
                   <BarChart data={barData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis type="number" />
-                    <YAxis type="category" dataKey="country" width={100} tick={{ fontSize: 12 }} />
+                    <YAxis type="category" dataKey="country" width={100} tick={CHART_TICK} />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',

@@ -10,7 +10,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface WeeklyTrendChartProps {
   data: Array<{
@@ -55,17 +55,10 @@ export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-        <XAxis dataKey="date" tick={{ fontSize: 12 }} className="text-muted-foreground" />
-        <YAxis tick={{ fontSize: 12 }} className="text-muted-foreground" />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
-            borderRadius: '8px',
-            fontSize: '12px',
-          }}
-        />
-        <Legend />
+        <XAxis dataKey="date" tick={CHART_TICK} className="text-muted-foreground" />
+        <YAxis tick={CHART_TICK} className="text-muted-foreground" />
+        <Tooltip contentStyle={CHART_TOOLTIP} />
+        <Legend wrapperStyle={CHART_LEGEND} />
         <Area
           {...CHART_MOTION}
           type="monotone"

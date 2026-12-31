@@ -28,6 +28,18 @@ export const CHART_MOTION_OFF = {
   isAnimationActive: false,
 } as const;
 
+// Tipografia unica dos graficos: 12 px, na cor do texto secundario.
+export const CHART_TICK = { fontSize: 12, fill: 'hsl(var(--muted-foreground))' } as const;
+
+export const CHART_TOOLTIP = {
+  backgroundColor: 'hsl(var(--card))',
+  border: '1px solid hsl(var(--border))',
+  borderRadius: 8,
+  fontSize: 12,
+} as const;
+
+export const CHART_LEGEND = { fontSize: 12 } as const;
+
 export type ChartConfig = {
   [k in string]: {
     label?: ReactNode;
