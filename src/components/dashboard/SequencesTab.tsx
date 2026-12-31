@@ -37,6 +37,7 @@ function SequencesTabBase() {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [confirmProcessOpen, setConfirmProcessOpen] = useState(false);
 
   const { data: sequences, isLoading, refetch } = useEmailSequences();
   const updateSequence = useUpdateSequence();
@@ -138,13 +139,17 @@ function SequencesTabBase() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={handleProcessSequences} disabled={isProcessing}>
+          <Button
+            variant="outline"
+            onClick={() => setConfirmProcessOpen(true)}
+            disabled={isProcessing}
+          >
             {isProcessing ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               <Play className="mr-2 h-4 w-4" />
             )}
-            Processar Agora
+            {isProcessing ? 'Enviando…' : 'Enviar pendentes'}
           </Button>
           <Button onClick={() => setIsCreateDialogOpen(true)}>
             <Plus className="mr-2 h-4 w-4" />
@@ -299,6 +304,15 @@ function SequencesTabBase() {
         description="Tem certeza que deseja excluir esta sequência? Todos os dados de inscrições e histórico serão perdidos."
         confirmLabel="Excluir"
         onConfirm={handleDelete}
+      />
+      <ConfirmDialog
+        open={confirmProcessOpen}
+        onOpenChange={setConfirmProcessOpen}
+        variant="warning"
+        title="Enviar etapas pendentes agora?"
+        description="Os contatos com etapa vencida nas sequências ativas receberão o e-mail imediatamente."
+        confirmLabel="Enviar agora"
+        onConfirm={handleProcessSequences}
       />
     </div>
   );

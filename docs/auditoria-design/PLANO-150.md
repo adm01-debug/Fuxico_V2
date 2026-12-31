@@ -1675,7 +1675,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Clicar no botão não gera chamada a `process-sequences` até confirmar; Cancelar não gera nenhuma
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E110
-- Status: [ ]
+- Status: [x]
 
 ### E113 — Mostrar falha em Sequências, no gráfico, nas execuções e no detalhe
 
