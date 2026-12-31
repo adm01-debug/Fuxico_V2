@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, type ReactNode } from 'react';
 import type { TrackedEmail } from '@/features/tracking/lib/tracking-api';
 import {
   useTrackedEmails,
@@ -7,9 +7,11 @@ import {
 } from '@/features/tracking/hooks/use-tracking';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { Mail, Eye, MousePointerClick, ChevronRight, Loader2 } from 'lucide-react';
+import { Mail, Eye, MousePointerClick, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ErrorState } from '@/components/ui/error-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { EmailFiltersComponent } from './EmailFilters';
 import { useEmailFilters, filterEmails, type EmailFilters } from '@/hooks/use-email-filters';
 import { EmailStatusBadge } from '@/components/ui/email-status-badge';
@@ -189,7 +191,7 @@ export function EmailTable({
     [debouncedSearch]
   );
 
-  const { data: fetchedEmails, isLoading } = useTrackedEmails(serverFilters);
+  const { data: fetchedEmails, isLoading, isError, refetch } = useTrackedEmails(serverFilters);
 
   // Identidade estável do array evita invalidar o memo de filtragem a cada render.
   const emails = useMemo(
@@ -220,10 +222,96 @@ export function EmailTable({
   // pai não tem altura explícita.
   const useSimpleLayout = filteredEmails.length <= 30;
 
-  if (isLoading && !externalEmails) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+  const showError = isError && !externalEmails;
+  const showLoading = isLoading && !externalEmails;
+
+  let listContent: ReactNode;
+  if (showError) {
+    listContent = (
+      <ErrorState
+        title="Não foi possível carregar os e-mails"
+        description="Verifique sua conexão."
+        onRetry={() => refetch()}
+        isRetrying={isLoading}
+      />
+    );
+  } else if (showLoading) {
+    listContent = (
+      <div className="flex flex-col gap-3 p-4" role="status" aria-label="Carregando e-mails">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <Skeleton key={i} className="h-14 w-full" />
+        ))}
+      </div>
+    );
+  } else if (filteredEmails.length === 0) {
+    listContent = <EmptyState hasFilters={hasActiveFilters} />;
+  } else if (useSimpleLayout) {
+    listContent = (
+      // Renderização simples sem virtualização (listas com até 30 itens)
+      <div
+        ref={parentRef}
+        className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[400px] flex-1 overflow-auto"
+        role="region"
+        aria-label="Lista de emails rastreados"
+      >
+        <div className="divide-y divide-border">
+          {filteredEmails.map((email) => (
+            <EmailRow
+              key={email.tracking_id || email.id}
+              email={email}
+              isSelected={selectedId === email.tracking_id}
+              onSelect={() => {
+                onSelect(email.tracking_id);
+                setDetailId(email.tracking_id);
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  } else {
+    listContent = (
+      // Virtualização para listas grandes
+      <div
+        ref={parentRef}
+        className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[500px] flex-1 overflow-auto"
+        role="region"
+        aria-label="Lista de emails rastreados"
+      >
+        <div
+          style={{
+            height: `${rowVirtualizer.getTotalSize()}px`,
+            width: '100%',
+            position: 'relative',
+          }}
+        >
+          {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+            const email = filteredEmails[virtualRow.index];
+            return (
+              <div
+                key={virtualRow.key}
+                data-index={virtualRow.index}
+                ref={rowVirtualizer.measureElement}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  transform: `translateY(${virtualRow.start}px)`,
+                }}
+              >
+                <EmailRow
+                  email={email}
+                  isSelected={selectedId === email.tracking_id}
+                  onSelect={() => {
+                    onSelect(email.tracking_id);
+                    setDetailId(email.tracking_id);
+                  }}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     );
   }
@@ -244,74 +332,7 @@ export function EmailTable({
 
         <FollowUpRemindersCard />
 
-        {filteredEmails.length === 0 ? (
-          <EmptyState hasFilters={hasActiveFilters} />
-        ) : useSimpleLayout ? (
-          // Renderização simples sem virtualização (listas com até 30 itens)
-          <div
-            ref={parentRef}
-            className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[400px] flex-1 overflow-auto"
-            role="region"
-            aria-label="Lista de emails rastreados"
-          >
-            <div className="divide-y divide-border">
-              {filteredEmails.map((email) => (
-                <EmailRow
-                  key={email.tracking_id || email.id}
-                  email={email}
-                  isSelected={selectedId === email.tracking_id}
-                  onSelect={() => {
-                    onSelect(email.tracking_id);
-                    setDetailId(email.tracking_id);
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
-          // Virtualização para listas grandes
-          <div
-            ref={parentRef}
-            className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[500px] flex-1 overflow-auto"
-            role="region"
-            aria-label="Lista de emails rastreados"
-          >
-            <div
-              style={{
-                height: `${rowVirtualizer.getTotalSize()}px`,
-                width: '100%',
-                position: 'relative',
-              }}
-            >
-              {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const email = filteredEmails[virtualRow.index];
-                return (
-                  <div
-                    key={virtualRow.key}
-                    data-index={virtualRow.index}
-                    ref={rowVirtualizer.measureElement}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      width: '100%',
-                      transform: `translateY(${virtualRow.start}px)`,
-                    }}
-                  >
-                    <EmailRow
-                      email={email}
-                      isSelected={selectedId === email.tracking_id}
-                      onSelect={() => {
-                        onSelect(email.tracking_id);
-                        setDetailId(email.tracking_id);
-                      }}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {listContent}
       </div>
       <TrackingDetailSheet
         trackingId={detailId ?? ''}

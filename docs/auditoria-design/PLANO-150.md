@@ -1467,7 +1467,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a RPC `get_emails_with_stats` e a consulta reserva respondendo 500, a tela mostra "Tentar de novo" e não mostra "Nenhum"; os filtros aparecem durante o carregamento
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E099 — Mostrar erro em Links e em Documentos em vez do convite para criar o primeiro
 
