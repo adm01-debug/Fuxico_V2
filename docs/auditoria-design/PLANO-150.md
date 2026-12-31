@@ -952,7 +952,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 com 12 lembretes o cartão fechado mede até 56 px; aberto, até 320 px; o botão tem `aria-expanded`
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 ### E064 — Encurtar o topo do Acompanhamento e dar caminho para todos os vencidos
 
