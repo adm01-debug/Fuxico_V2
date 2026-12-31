@@ -13,7 +13,7 @@ export const dashboardSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '🎉 Bem-vindo ao FUXICO!',
+    title: 'Tour do painel',
     content:
       'O sistema completo de rastreamento de emails. Vamos fazer um tour rápido pelas principais funcionalidades!',
     skipBeacon: true,

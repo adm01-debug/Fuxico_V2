@@ -21,7 +21,6 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useGeoStats, CountryStats } from '@/hooks/use-geo-stats';
 import { EmptyState } from '@/components/ui/empty-state';
 import {
@@ -39,7 +38,7 @@ import {
 } from 'recharts';
 
 const COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--chart-2))',
   'hsl(var(--chart-3))',
   'hsl(var(--chart-4))',
@@ -83,37 +82,37 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
   const percentage = maxTotal > 0 ? (country.total / maxTotal) * 100 : 0;
 
   return (
-    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+    <>
       <TableRow className="group">
         <TableCell>
-          <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-auto p-0">
-              {isOpen ? (
-                <ChevronDown className="mr-2 h-4 w-4" />
-              ) : (
-                <ChevronRight className="mr-2 h-4 w-4" />
-              )}
-              <span className="mr-2">{getFlag(country.country)}</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 px-2 justify-start"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <ChevronRight className="h-4 w-4" />
+            )}
+            <span className="flex items-center gap-2">
+              <span>{getFlag(country.country)}</span>
               <span className="font-medium">{country.country}</span>
-              <Badge variant="secondary" className="ml-2">
+              <Badge variant="secondary">
                 {country.cities.length} {country.cities.length === 1 ? 'cidade' : 'cidades'}
               </Badge>
-            </Button>
-          </CollapsibleTrigger>
+            </span>
+          </Button>
         </TableCell>
-        <TableCell>
-          <div className="flex items-center gap-2">
-            <Eye className="h-4 w-4 text-muted-foreground" />
-            <span className="font-semibold">{country.opens}</span>
-          </div>
+        <TableCell className="text-right tabular-nums">
+          <span className="font-semibold">{country.opens}</span>
         </TableCell>
-        <TableCell>
-          <div className="flex items-center gap-2">
-            <MousePointerClick className="h-4 w-4 text-muted-foreground" />
-            <span className="font-semibold">{country.clicks}</span>
-          </div>
+        <TableCell className="text-right tabular-nums">
+          <span className="font-semibold">{country.clicks}</span>
         </TableCell>
-        <TableCell>
+        <TableCell className="text-right tabular-nums">
           <span className="font-bold">{country.total}</span>
         </TableCell>
         <TableCell className="w-32">
@@ -121,9 +120,8 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
         </TableCell>
       </TableRow>
 
-      <CollapsibleContent asChild>
-        <>
-          {country.cities.map((city, idx) => (
+      {isOpen &&
+        country.cities.map((city, idx) => (
             <TableRow key={`${country.country}-${city.city}-${idx}`} className="bg-muted/30">
               <TableCell className="pl-12">
                 <div className="flex items-center gap-2">
@@ -131,13 +129,13 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
                   <span className="text-sm">{city.city}</span>
                 </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="text-right tabular-nums">
                 <span className="text-sm text-muted-foreground">{city.opens}</span>
               </TableCell>
-              <TableCell>
+              <TableCell className="text-right tabular-nums">
                 <span className="text-sm text-muted-foreground">{city.clicks}</span>
               </TableCell>
-              <TableCell>
+              <TableCell className="text-right tabular-nums">
                 <span className="text-sm">{city.total}</span>
               </TableCell>
               <TableCell>
@@ -145,9 +143,7 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
               </TableCell>
             </TableRow>
           ))}
-        </>
-      </CollapsibleContent>
-    </Collapsible>
+    </>
   );
 }
 
@@ -223,8 +219,8 @@ function GeoAnalyticsTabBase() {
                 <p className="text-sm text-muted-foreground">Total de Aberturas</p>
                 <p className="text-3xl font-bold">{totalOpens}</p>
               </div>
-              <div className="bg-chart-2/10 rounded-lg p-3">
-                <Eye className="text-chart-2 h-6 w-6" />
+              <div className="bg-accent/10 rounded-lg p-3">
+                <Eye className="text-accent h-6 w-6" />
               </div>
             </div>
           </CardContent>
@@ -237,8 +233,8 @@ function GeoAnalyticsTabBase() {
                 <p className="text-sm text-muted-foreground">Total de Cliques</p>
                 <p className="text-3xl font-bold">{totalClicks}</p>
               </div>
-              <div className="bg-chart-3/10 rounded-lg p-3">
-                <MousePointerClick className="text-chart-3 h-6 w-6" />
+              <div className="bg-success/10 rounded-lg p-3">
+                <MousePointerClick className="text-success h-6 w-6" />
               </div>
             </div>
           </CardContent>
@@ -350,9 +346,9 @@ function GeoAnalyticsTabBase() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>País / Cidade</TableHead>
-                    <TableHead>Aberturas</TableHead>
-                    <TableHead>Cliques</TableHead>
-                    <TableHead>Total</TableHead>
+                    <TableHead className="text-right">Aberturas</TableHead>
+                    <TableHead className="text-right">Cliques</TableHead>
+                    <TableHead className="text-right">Total</TableHead>
                     <TableHead className="w-32">Proporção</TableHead>
                   </TableRow>
                 </TableHeader>

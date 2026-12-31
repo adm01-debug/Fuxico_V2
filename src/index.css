@@ -78,6 +78,13 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
+    /* Cores de grafico (serie categorica) */
+    --chart-1: 220 90% 56%;
+    --chart-2: 262 83% 58%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+
     --border: 220 13% 91%;
     --input: 220 13% 91%;
     --ring: 220 90% 56%;
@@ -186,6 +193,13 @@
 
     --warning: 40 95% 55%;
     --warning-foreground: 0 0% 5%;
+
+    /* Cores de grafico (serie categorica) - Dark */
+    --chart-1: 217 91% 60%;
+    --chart-2: 265 89% 62%;
+    --chart-3: 152 76% 42%;
+    --chart-4: 40 95% 55%;
+    --chart-5: 0 72% 50%;
 
     --border: 225 40% 16%;
     --input: 225 40% 16%;
