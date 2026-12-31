@@ -309,11 +309,7 @@ export default function NotificationHistoryTab() {
             {/* Date Range Filter */}
             <Popover>
               <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9 justify-start text-left font-normal"
-                >
+                <Button variant="outline" size="sm" className="justify-start text-left font-normal">
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {matchFirst<ReactNode>(
                     [
@@ -352,7 +348,7 @@ export default function NotificationHistoryTab() {
 
             {/* Clear Filters */}
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="h-9">
+              <Button variant="ghost" size="sm" onClick={clearFilters}>
                 <X className="mr-1 h-4 w-4" />
                 Limpar filtros
               </Button>

@@ -264,7 +264,8 @@ function EmailFiltersBaseComponent({
                   <Button
                     key={option.value}
                     variant={filters.period === option.value ? 'secondary' : 'ghost'}
-                    className="min-h-[44px] w-full justify-start"
+                    size="touch"
+                    className="w-full justify-start"
                     onClick={() => {
                       if (option.value !== 'custom') {
                         onFiltersChange({

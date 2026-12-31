@@ -838,7 +838,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A6 "<Button" src --include=*.tsx | grep -cE "[^-]h-(9|11|12)[^0-9]|min-h-\[44px\]"` = 0; nas abas, os botões com texto medem 32 ou 40 px
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E056 — Alinhar números à direita com algarismos de mesma largura
 

@@ -23,7 +23,7 @@ export function BackButton({
         size={showLabel ? 'sm' : 'icon'}
         onClick={onClick}
         className={cn(
-          'group h-9 w-9 rounded-full transition-all duration-200 hover:bg-primary/10 hover:text-primary sm:h-10 sm:w-10',
+          'group rounded-full transition-all duration-200 hover:bg-primary/10 hover:text-primary',
           showLabel && 'w-auto gap-2 px-3',
           className
         )}

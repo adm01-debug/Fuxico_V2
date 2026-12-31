@@ -191,12 +191,18 @@ function CreateTrackingDialogBase({
               <Button
                 type="button"
                 variant="outline"
+                size="touch"
                 onClick={handleClose}
-                className="h-11 w-full sm:w-auto"
+                className="w-full sm:w-auto"
               >
                 Cancelar
               </Button>
-              <Button type="submit" disabled={mutation.isPending} className="h-11 w-full sm:w-auto">
+              <Button
+                type="submit"
+                size="touch"
+                disabled={mutation.isPending}
+                className="w-full sm:w-auto"
+              >
                 {mutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Criar Rastreamento
               </Button>
@@ -225,9 +231,9 @@ function CreateTrackingDialogBase({
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon"
+                    size="icon-sm"
                     onClick={() => handleCopy(result.trackingId, 'id')}
-                    className="h-11 w-11 shrink-0"
+                    className="shrink-0"
                   >
                     {copied === 'id' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
@@ -247,9 +253,9 @@ function CreateTrackingDialogBase({
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon"
+                    size="icon-sm"
                     onClick={() => handleCopy(result.pixelHtml, 'html')}
-                    className="h-11 w-11 shrink-0 self-start"
+                    className="shrink-0 self-start"
                   >
                     {copied === 'html' ? (
                       <Check className="h-4 w-4" />
@@ -292,7 +298,7 @@ function CreateTrackingDialogBase({
             </div>
 
             <DialogFooter>
-              <Button onClick={handleClose} className="h-11 w-full sm:w-auto">
+              <Button size="touch" onClick={handleClose} className="w-full sm:w-auto">
                 Fechar
               </Button>
             </DialogFooter>
