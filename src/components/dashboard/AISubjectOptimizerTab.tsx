@@ -313,9 +313,9 @@ export default function AISubjectOptimizerTab() {
                                 suggestion.score,
                                 [
                                   [85, 'bg-success text-success-foreground'],
-                                  [75, 'bg-amber-500'],
+                                  [75, 'bg-warning text-warning-foreground'],
                                 ],
-                                'bg-orange-500'
+                                'bg-warning text-warning-foreground'
                               )
                             )}
                             initial={{ width: 0 }}
@@ -364,9 +364,9 @@ export default function AISubjectOptimizerTab() {
                             matchFirst(
                               [
                                 [time.score >= 85, () => 'bg-success text-success-foreground'],
-                                [time.score >= 70, () => 'bg-amber-500'],
+                                [time.score >= 70, () => 'bg-warning text-warning-foreground'],
                               ],
-                              () => 'bg-orange-500'
+                              () => 'bg-warning text-warning-foreground'
                             )
                           )}
                           initial={{ width: 0 }}

@@ -16,7 +16,7 @@ interface HealthResult {
 function gradeColor(grade: string) {
   if (grade.startsWith('A')) return 'bg-success/20 text-success-strong';
   if (grade === 'B') return 'bg-blue-500/20 text-blue-600';
-  if (grade === 'C') return 'bg-yellow-500/20 text-yellow-600';
+  if (grade === 'C') return 'bg-warning/20 text-warning-strong';
   return 'bg-red-500/20 text-red-600';
 }
 

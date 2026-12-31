@@ -34,8 +34,8 @@ export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
       value: stats?.unresolvedAlerts || 0,
       icon: AlertTriangle,
       subtitle: 'Não resolvidos',
-      valueClass: 'text-orange-600',
-      iconClass: 'text-orange-500',
+      valueClass: 'text-warning-strong',
+      iconClass: 'text-warning-strong',
     },
     { title: 'Usuários Ativos', value: stats?.userCount || 0, icon: Users, subtitle: 'Hoje' },
   ];

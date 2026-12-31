@@ -138,8 +138,8 @@ export default function BenchmarkReportsTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
-            <Award className="h-6 w-6 text-amber-500" />
+          <div className="rounded-lg bg-gradient-to-br from-warning/20 to-warning/20 p-2">
+            <Award className="h-6 w-6 text-warning-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Relatórios Comparativos</h2>
@@ -198,14 +198,14 @@ export default function BenchmarkReportsTab() {
               <Badge variant="outline" className="gap-2 px-4 py-2 text-lg">
                 {matchFirst(
                   [
-                    [overallScore >= 80, () => <Award className="h-5 w-5 text-amber-500" />],
+                    [overallScore >= 80, () => <Award className="h-5 w-5 text-warning-strong" />],
                     [
                       overallScore >= 60,
                       () => <TrendingUp className="h-5 w-5 text-success-strong" />,
                     ],
                   ],
                   () => (
-                    <Target className="h-5 w-5 text-orange-500" />
+                    <Target className="h-5 w-5 text-warning-strong" />
                   )
                 )}
                 {matchFirst(

@@ -265,7 +265,7 @@ export default function DashboardHome({
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="text-orange-500"
+                  className="text-warning-strong"
                 >
                   <Flame className="h-5 w-5" />
                 </motion.span>
@@ -344,7 +344,7 @@ export default function DashboardHome({
         <MetricCard
           title="Taxa de Bounce"
           value={`${metrics.bounceRate.toFixed(1)}%`}
-          icon={<AlertTriangle className="h-5 w-5 text-orange-500 sm:h-6 sm:w-6" />}
+          icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
           trend={matchFirst(
             [
               [metrics.bounceRate < 2, () => 'up'],
@@ -394,7 +394,7 @@ export default function DashboardHome({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-yellow-500" />
+              <Zap className="h-4 w-4 text-warning-strong" />
               Atividade em Tempo Real
             </CardTitle>
             <CardDescription>Últimos eventos de tracking</CardDescription>

@@ -51,8 +51,8 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
       case 'warning':
         return {
           icon: AlertTriangle,
-          color: 'text-orange-500',
-          bgColor: 'bg-orange-500/10',
+          color: 'text-warning-strong',
+          bgColor: 'bg-warning/10',
           badge: 'secondary' as const,
         };
       default:

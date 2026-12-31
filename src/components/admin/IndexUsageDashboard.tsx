@@ -70,7 +70,7 @@ function formatBytes(bytes: number | null | undefined): string {
 function classificationBadge(c: RankingRow['classification']) {
   const map: Record<RankingRow['classification'], string> = {
     hot: 'bg-red-500/15 text-red-500 border-red-500/30',
-    warm: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+    warm: 'bg-warning/15 text-warning-strong border-warning/30',
     cool: 'bg-sky-500/15 text-sky-500 border-sky-500/30',
     cold: 'bg-slate-500/15 text-slate-500 border-slate-500/30',
   };
