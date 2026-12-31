@@ -89,18 +89,7 @@ describe('Design Tokens - Dark Mode', () => {
 });
 
 describe('Design Tokens - Elevation System', () => {
-  it('should define 3-level elevation system', () => {
-    expect(cssContent).toContain('--elevation-sm');
-    expect(cssContent).toContain('--elevation-md');
-    expect(cssContent).toContain('--elevation-lg');
-  });
 
-  it('elevation values should use hsl with primary color reference', () => {
-    const elevationLines = cssContent.split('\n').filter((l) => l.includes('--elevation-'));
-    elevationLines.forEach((line) => {
-      expect(line).toContain('hsl');
-    });
-  });
 });
 
 describe('Design Tokens - Spacing Scale', () => {

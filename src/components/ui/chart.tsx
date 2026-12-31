@@ -17,6 +17,17 @@ import { cn } from '@/lib/utils';
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const;
 
+export const CHART_MOTION = {
+  animationBegin: 0,
+  animationDuration: 200,
+  animationEasing: "ease-out",
+} as const;
+
+export const CHART_MOTION_OFF = {
+  ...CHART_MOTION,
+  isAnimationActive: false,
+} as const;
+
 export type ChartConfig = {
   [k in string]: {
     label?: ReactNode;
