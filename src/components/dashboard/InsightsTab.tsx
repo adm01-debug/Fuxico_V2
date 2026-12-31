@@ -26,11 +26,11 @@ const TYPE_STYLES: Record<
   { card: string; icon: typeof Info; iconClass: string; label: string; badge: string }
 > = {
   warning: {
-    card: 'border-amber-500/40 bg-amber-500/5',
+    card: 'border-warning/40 bg-warning/5',
     icon: AlertTriangle,
-    iconClass: 'text-amber-600',
+    iconClass: 'text-warning-strong',
     label: 'Atenção',
-    badge: 'border-amber-500/40 text-amber-700',
+    badge: 'border-warning/40 text-warning-strong',
   },
   info: {
     card: 'border-sky-500/40 bg-sky-500/5',

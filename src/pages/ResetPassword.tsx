@@ -101,8 +101,8 @@ export default function ResetPassword() {
 
   const strengthColors = [
     'bg-destructive',
-    'bg-orange-500',
-    'bg-yellow-500',
+    'bg-warning text-warning-foreground',
+    'bg-warning text-warning-foreground',
     'bg-lime-500',
     'bg-green-500',
   ];

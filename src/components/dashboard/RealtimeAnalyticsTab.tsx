@@ -189,7 +189,7 @@ export default function RealtimeAnalyticsTab() {
       value: liveOpens > 0 ? Math.round((liveClicks / liveOpens) * 100) : 0,
       change: 5,
       icon: Zap,
-      color: 'text-amber-500',
+      color: 'text-warning-strong',
     },
   ];
 

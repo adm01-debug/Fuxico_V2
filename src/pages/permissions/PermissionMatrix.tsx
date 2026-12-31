@@ -61,9 +61,9 @@ export function PermissionMatrix({
 
       <TabsContent value={selectedRole} className="mt-4 space-y-4">
         {selectedRole === 'admin' && (
-          <div className="flex items-start gap-3 rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-yellow-600" />
-            <p className="text-sm text-yellow-600 dark:text-yellow-500">
+          <div className="flex items-start gap-3 rounded-lg border border-warning/20 bg-warning/10 p-4">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning-strong" />
+            <p className="text-sm text-warning-strong ">
               <strong>Nota:</strong> Administradores têm acesso completo a todas as permissões e não
               podem ter permissões removidas.
             </p>

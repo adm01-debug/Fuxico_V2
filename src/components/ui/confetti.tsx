@@ -225,7 +225,7 @@ export const PulseRing = ({ show, color = 'primary' }: { show: boolean; color?: 
   const colorClasses: Record<string, string> = {
     primary: 'bg-primary/30',
     success: 'bg-green-500/30',
-    warning: 'bg-yellow-500/30',
+    warning: 'bg-warning/30',
     destructive: 'bg-red-500/30',
   };
 

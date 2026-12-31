@@ -63,7 +63,7 @@ function formatDate(value: string | null) {
 function statusClasses(status: CustomDomain['status']) {
   if (status === 'verified') return 'border-green-500/30 bg-green-500/10 text-green-600';
   if (status === 'failed') return 'border-red-500/30 bg-red-500/10 text-red-600';
-  return 'border-amber-500/30 bg-amber-500/10 text-amber-600';
+  return 'border-warning/30 bg-warning/10 text-warning-strong';
 }
 
 function InstructionBlock({

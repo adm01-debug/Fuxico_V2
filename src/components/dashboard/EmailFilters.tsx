@@ -381,7 +381,7 @@ function EmailFiltersBaseComponent({
                     <span className="truncate">{saved.name}</span>
                     {saved.is_default && (
                       <Star
-                        className="h-4 w-4 shrink-0 fill-yellow-400 text-yellow-500"
+                        className="h-4 w-4 shrink-0 fill-warning text-warning-strong"
                         aria-label="Filtro padrão"
                       />
                     )}

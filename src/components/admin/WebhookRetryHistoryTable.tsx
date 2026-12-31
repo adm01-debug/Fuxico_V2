@@ -49,7 +49,7 @@ function statusBadge(status: string) {
       ],
       [
         s === 'pending' || s === 'retrying',
-        () => 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+        () => 'bg-warning/15 text-warning-strong  border-warning/30',
       ],
       [
         s === 'delivered' || s === 'success',

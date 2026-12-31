@@ -179,7 +179,7 @@ export function IndexAdvisorPanel() {
                           className={
                             d.severity === 'HIGH'
                               ? 'border-destructive/30 bg-destructive/15 text-destructive'
-                              : 'border-amber-500/30 bg-amber-500/15 text-amber-500'
+                              : 'border-warning/30 bg-warning/15 text-warning-strong'
                           }
                         >
                           {d.severity}

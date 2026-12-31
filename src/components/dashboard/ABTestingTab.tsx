@@ -508,7 +508,7 @@ function ABTestingTabBase() {
                       >
                         <div className="mb-2 flex items-center justify-between">
                           <Badge variant="info">Variante A</Badge>
-                          {test.winner === 'A' && <Trophy className="h-4 w-4 text-yellow-500" />}
+                          {test.winner === 'A' && <Trophy className="h-4 w-4 text-warning-strong" />}
                         </div>
                         <p className="mb-3 line-clamp-2 text-sm font-medium">
                           "{test.variant_a_subject}"
@@ -541,7 +541,7 @@ function ABTestingTabBase() {
                       >
                         <div className="mb-2 flex items-center justify-between">
                           <Badge variant="info">Variante B</Badge>
-                          {test.winner === 'B' && <Trophy className="h-4 w-4 text-yellow-500" />}
+                          {test.winner === 'B' && <Trophy className="h-4 w-4 text-warning-strong" />}
                         </div>
                         <p className="mb-3 line-clamp-2 text-sm font-medium">
                           "{test.variant_b_subject}"

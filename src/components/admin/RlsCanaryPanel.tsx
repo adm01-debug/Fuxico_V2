@@ -167,14 +167,14 @@ export function RlsCanaryPanel() {
                   <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {okCount} testados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <MinusCircle className="h-4 w-4 text-amber-500" /> {skippedCount} não executados
+                  <MinusCircle className="h-4 w-4 text-warning-strong" /> {skippedCount} não executados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   <XCircle className="h-4 w-4 text-destructive" /> {failedCount} falhas
                 </span>
               </div>
               {skippedCount > 0 && (
-                <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-700 dark:text-amber-400">
+                <div className="rounded-md border border-warning/30 bg-warning/5 p-3 text-xs text-warning-strong ">
                   Testes marcados como NÃO EXECUTADO não provam que a RLS está correta: o canary não
                   conseguiu montar o cenário (dados de teste ausentes ou tabela vazia).
                 </div>

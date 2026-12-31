@@ -435,7 +435,7 @@ function DeliverabilityTabBase() {
                         <td className="px-2 py-3 text-right">
                           <span
                             className={
-                              domain.delivery_rate >= 90 ? 'text-green-600' : 'text-yellow-600'
+                              domain.delivery_rate >= 90 ? 'text-green-600' : 'text-warning-strong'
                             }
                           >
                             {Number(domain.delivery_rate).toFixed(1)}%

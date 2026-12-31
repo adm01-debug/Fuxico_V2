@@ -92,7 +92,7 @@ export default function WhatsAppIntegrationTab() {
       label: 'Respondidas',
       value: formatStat(stats?.replied),
       icon: Users,
-      color: 'text-amber-500',
+      color: 'text-warning-strong',
     },
   ];
 

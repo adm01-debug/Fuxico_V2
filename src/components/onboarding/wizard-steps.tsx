@@ -110,7 +110,7 @@ export function createWizardSteps(
       title: 'Como Funciona',
       description: 'Entenda o processo de rastreamento',
       icon: <Zap className="h-8 w-8" />,
-      color: 'from-yellow-500/20 to-yellow-500/5',
+      color: 'from-warning/20 to-warning/5',
       content: (
         <div className="space-y-4">
           {[
@@ -392,7 +392,7 @@ export function createWizardSteps(
                 icon: Zap,
                 label: 'Tempo real',
                 value: '⚡',
-                color: 'from-yellow-500/10 to-yellow-500/5',
+                color: 'from-warning/10 to-warning/5',
               },
               {
                 icon: Shield,
@@ -424,9 +424,9 @@ export function createWizardSteps(
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 px-4 py-2"
+            className="inline-flex items-center gap-2 rounded-full border border-warning/20 bg-gradient-to-r from-warning/10 to-warning/10 px-4 py-2"
           >
-            <Star className="h-4 w-4 text-yellow-500" />
+            <Star className="h-4 w-4 text-warning-strong" />
             <span className="text-sm font-medium">+50 XP - Primeira Configuração</span>
           </motion.div>
         </div>

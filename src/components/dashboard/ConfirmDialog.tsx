@@ -28,7 +28,7 @@ interface ConfirmDialogProps {
 
 const variantConfig: Record<DialogVariant, { icon: typeof AlertTriangle; color: string }> = {
   danger: { icon: Trash2, color: 'text-destructive' },
-  warning: { icon: AlertTriangle, color: 'text-yellow-500' },
+  warning: { icon: AlertTriangle, color: 'text-warning-strong' },
   info: { icon: Info, color: 'text-blue-500' },
 };
 

@@ -152,14 +152,14 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Sem dados para exibir',
     description: 'Envie emails rastreados para começar a ver análises detalhadas.',
     actionLabel: 'Ver Tutorial',
-    gradient: 'from-orange-500 to-amber-400',
+    gradient: 'from-warning/40 to-warning/40',
     illustration: (
       <div className="relative">
-        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-400/20 p-4">
+        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-lg bg-gradient-to-br from-warning/20 to-warning/20 p-4">
           {[40, 60, 35, 75, 50].map((height, i) => (
             <motion.div
               key={i}
-              className="w-3 rounded-t bg-gradient-to-t from-orange-500 to-amber-400"
+              className="w-3 rounded-t bg-gradient-to-t from-warning/40 to-warning/40"
               initial={{ height: 0 }}
               animate={{ height: `${height}%` }}
               transition={{ duration: 0.8, delay: i * 0.1, repeat: Infinity, repeatDelay: 2 }}
@@ -171,7 +171,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <TrendingUp className="h-5 w-5 text-orange-500" />
+          <TrendingUp className="h-5 w-5 text-warning-strong" />
         </motion.div>
       </div>
     ),
@@ -224,14 +224,14 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhuma notificação',
     description: 'Você está em dia! Novas notificações aparecerão aqui.',
     actionLabel: 'Configurar Alertas',
-    gradient: 'from-yellow-500 to-orange-400',
+    gradient: 'from-warning/40 to-warning/40',
     illustration: (
       <div className="relative">
         <IllustrationBox
-          gradient="from-yellow-500/20 to-orange-400/20"
+          gradient="from-warning/20 to-warning/20"
           animate={{ rotate: [0, 10, -10, 0] }}
         >
-          <Bell className="h-12 w-12 text-yellow-500" />
+          <Bell className="h-12 w-12 text-warning-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-1 -top-1 text-xl"
@@ -364,21 +364,21 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum lembrete de follow-up',
     description: 'Configure lembretes automáticos para fazer follow-up nos momentos certos.',
     actionLabel: 'Criar Lembrete',
-    gradient: 'from-amber-500 to-yellow-400',
+    gradient: 'from-warning/40 to-warning/40',
     illustration: (
       <div className="relative">
         <IllustrationBox
-          gradient="from-amber-500/20 to-yellow-400/20"
+          gradient="from-warning/20 to-warning/20"
           animate={{ rotate: [0, 5, -5, 0] }}
         >
-          <Clock className="h-12 w-12 text-amber-500" />
+          <Clock className="h-12 w-12 text-warning-strong" />
         </IllustrationBox>
         <motion.div
-          className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-amber-400/30"
+          className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-warning/30"
           animate={{ scale: [1, 1.1, 1] }}
           transition={{ duration: 1, repeat: Infinity }}
         >
-          <Bell className="h-4 w-4 text-amber-500" />
+          <Bell className="h-4 w-4 text-warning-strong" />
         </motion.div>
       </div>
     ),
@@ -491,14 +491,14 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Sem dados para análise',
     description: 'Envie emails rastreados para gerar insights com IA automaticamente.',
     actionLabel: 'Criar Rastreamento',
-    gradient: 'from-yellow-500 to-amber-400',
+    gradient: 'from-warning/40 to-warning/40',
     illustration: (
       <div className="relative">
         <IllustrationBox
-          gradient="from-yellow-500/20 to-amber-400/20"
+          gradient="from-warning/20 to-warning/20"
           animate={{ rotate: [0, 5, -5, 0] }}
         >
-          <Sparkles className="h-12 w-12 text-yellow-500" />
+          <Sparkles className="h-12 w-12 text-warning-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -right-2 -top-2"
