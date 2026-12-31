@@ -1,0 +1,99 @@
+name: Migrations de producao (manual, com aprovacao)
+
+# Fluxo oficial de aplicacao de migration no banco de producao do Fuxico.
+# Roda SO na main e SO por disparo manual: nunca em push, nunca em PR.
+# A execucao fica parada ate um revisor aprovar no ambiente "producao".
+#
+# Como usar: docs/FLUXO-MIGRATION.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: "Nome do arquivo em supabase/migrations (ex: 20261231120000_porta_indicadores_360_fuxico)"
+        required: true
+        type: string
+      modo:
+        description: "conferir = so le o banco e diz o que falta; aplicar = escreve"
+        required: true
+        type: choice
+        default: conferir
+        options:
+          - conferir
+          - aplicar
+      confirmacao:
+        description: 'Para aplicar, digite exatamente: APLICO'
+        required: false
+        type: string
+        default: ""
+
+concurrency:
+  group: migrations-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migration:
+    name: ${{ inputs.modo }} ${{ inputs.arquivo }}
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Confere que o disparo veio da main
+        run: |
+          if [ "$GITHUB_REF_NAME" != "main" ]; then
+            echo "Este workflow so roda na main." >&2
+            exit 1
+          fi
+          echo "ref=$GITHUB_REF_NAME commit=$GITHUB_SHA"
+
+      - name: Exige APLICO quando o modo e aplicar
+        if: ${{ inputs.modo == 'aplicar' }}
+        run: |
+          if [ "${{ inputs.confirmacao }}" != "APLICO" ]; then
+            echo "Modo aplicar exige a confirmacao literal APLICO." >&2
+            exit 1
+          fi
+
+      - name: Sintaxe dos scripts
+        run: |
+          node --check scripts/db/migracao.mjs
+          node --check scripts/db/conferir-reconciliacao.mjs
+
+      - name: Reconcilia antes de tocar em nada (so leitura)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || secrets.SUPABASE_PROJECT_REF }}
+        run: node scripts/db/conferir-reconciliacao.mjs --arquivo "${{ inputs.arquivo }}"
+
+      - name: Confere o que falta desta migration (so leitura)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || secrets.SUPABASE_PROJECT_REF }}
+        run: node scripts/db/migracao.mjs --conferir --arquivo "${{ inputs.arquivo }}"
+
+      - name: Aplica
+        if: ${{ inputs.modo == 'aplicar' }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          SHA=$(node -e "console.log(require('crypto').createHash('sha256').update(require('fs').readFileSync('supabase/migrations/${{ inputs.arquivo }}.sql')).digest('hex'))")
+          echo "sha256=$SHA"
+          node scripts/db/migracao.mjs --aplicar --arquivo "${{ inputs.arquivo }}" --sha256 "$SHA"
+
+      - name: Remede o banco depois de aplicar
+        if: ${{ inputs.modo == 'aplicar' }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || secrets.SUPABASE_PROJECT_REF }}
+        run: node scripts/db/conferir-reconciliacao.mjs --arquivo "${{ inputs.arquivo }}"

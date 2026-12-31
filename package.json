@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "seed:staging": "node --experimental-strip-types scripts/seed-staging.ts",
+    "db:migracao": "node scripts/db/migracao.mjs",
+    "db:reconciliar": "node scripts/db/conferir-reconciliacao.mjs",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
