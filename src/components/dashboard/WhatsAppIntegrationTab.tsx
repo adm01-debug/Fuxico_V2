@@ -25,16 +25,11 @@ import {
   Clock,
   CheckCircle2,
   AlertTriangle,
-  Send,
-  Users,
   ArrowRight,
   Shield,
   Loader2,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { useWhatsAppConfig, type WhatsAppConfig } from '@/hooks/use-whatsapp-config';
-import { useWhatsAppStats } from '@/hooks/use-whatsapp-stats';
 
 export default function WhatsAppIntegrationTab() {
   const { config: remoteConfig, isLoading, updateConfig, isUpdating } = useWhatsAppConfig();
@@ -49,8 +44,6 @@ export default function WhatsAppIntegrationTab() {
 
   const config = localConfig || remoteConfig;
 
-  const { data: stats, isLoading: isLoadingStats } = useWhatsAppStats();
-
   const handleSave = () => {
     if (localConfig) {
       updateConfig(localConfig);
@@ -64,37 +57,6 @@ export default function WhatsAppIntegrationTab() {
       setLocalConfig({ ...config, ...updates });
     }
   };
-
-  // Sem dado real na base o valor e "—" (traco), nunca um numero inventado.
-  const formatStat = (value: number | undefined) =>
-    isLoadingStats || value === undefined ? '—' : String(value);
-
-  const statsItems = [
-    {
-      label: 'Mensagens Enviadas',
-      value: formatStat(stats?.messagesSent),
-      icon: Send,
-      color: 'text-info-strong',
-    },
-    {
-      label: 'Entregues',
-      value: formatStat(stats?.delivered),
-      icon: CheckCircle2,
-      color: 'text-success-strong',
-    },
-    {
-      label: 'Lidas',
-      value: formatStat(stats?.read),
-      icon: MessageCircle,
-      color: 'text-accent-strong',
-    },
-    {
-      label: 'Respondidas',
-      value: formatStat(stats?.replied),
-      icon: Users,
-      color: 'text-warning-strong',
-    },
-  ];
 
   if (isLoading && !localConfig) {
     return (
@@ -150,26 +112,6 @@ export default function WhatsAppIntegrationTab() {
           )}
           {config.enabled ? 'Ativo' : 'Inativo'}
         </Badge>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {statsItems.map((item, i) => (
-          <motion.div
-            key={item.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <Card>
-              <CardContent className="p-4">
-                <item.icon className={cn('mb-2 h-5 w-5', item.color)} />
-                <div className="text-2xl font-bold">{item.value}</div>
-                <p className="text-xs text-muted-foreground">{item.label}</p>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

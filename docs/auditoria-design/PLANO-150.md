@@ -1384,7 +1384,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: grep -nE "156|148,|124,|67," no arquivo = 0; a aba abre com o cartão de configuração no lugar da faixa de números.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E094 — Parar de inventar números na Segmentação quando não há dados
 
