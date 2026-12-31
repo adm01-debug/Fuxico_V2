@@ -74,15 +74,19 @@ export const SequenceCard = React.memo(function SequenceCard({
       onClick={() => onSelect(sequence.id)}
     >
       <CardHeader className="pb-2">
-        <div className="flex items-start justify-between">
-          <div className="space-y-1">
-            <CardTitle className="text-lg">{sequence.name}</CardTitle>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1 space-y-1">
+            <CardTitle className="line-clamp-2 text-lg" title={sequence.name}>
+              {sequence.name}
+            </CardTitle>
             {sequence.description && (
               <p className="line-clamp-1 text-sm text-muted-foreground">{sequence.description}</p>
             )}
           </div>
-          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-            <Badge variant={status.variant}>{status.label}</Badge>
+          <div className="flex shrink-0 items-center gap-2" onClick={(e) => e.stopPropagation()}>
+            <Badge variant={status.variant} className="shrink-0 whitespace-nowrap">
+              {status.label}
+            </Badge>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="h-8 w-8">

@@ -277,7 +277,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px com toque, `[role=switch]` mede 44×24 (tamanho do componente) e o alvo efetivo dos botões é ≥ 44 px
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E017 — Impedir que e-mail, origem e motivo longos estourem a Lista de exclusão
 
@@ -291,7 +291,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com e-mail de 80 e motivo de 200 caracteres, todas as linhas medem a mesma altura (≤ 60 px) e a página não rola para o lado em 1366 nem em 375
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E018 — Separar título, selo e ações dos cards de Teste A/B, Modelos e Sequências
 
@@ -305,7 +305,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com nome de 100 caracteres em 375 e 1366 px, distância entre selo e botão ≥ 8 px e altura do selo ≤ 24 px
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E019 — Fazer o radar de desempenho mostrar as duas séries (Benchmark)
 

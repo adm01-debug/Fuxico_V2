@@ -289,11 +289,13 @@ function TemplatesTabBase() {
                 {templates.map((template) => (
                   <Card key={template.id} className="bg-muted/30">
                     <CardContent className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="mb-1 flex items-center gap-2">
-                            <h4 className="font-medium">{template.name}</h4>
-                            <Badge variant="outline" className="text-xs">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1">
+                          <div className="mb-1 flex flex-wrap items-center gap-2">
+                            <h4 className="line-clamp-2 font-medium" title={template.name}>
+                              {template.name}
+                            </h4>
+                            <Badge variant="outline" className="shrink-0 whitespace-nowrap text-xs">
                               {template.category}
                             </Badge>
                           </div>
@@ -305,7 +307,7 @@ function TemplatesTabBase() {
                             Usado {template.usage_count}x
                           </p>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex shrink-0 gap-2">
                           <Button
                             variant="ghost"
                             size="icon"

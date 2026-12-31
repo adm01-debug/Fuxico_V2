@@ -280,25 +280,34 @@ function UnsubscribeTabBase() {
                     key={item.id}
                     className="flex items-center justify-between rounded-lg bg-muted/30 p-3 hover:bg-muted/50"
                   >
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">{item.email}</span>
-                        <Badge className={sourceLabels[item.source]?.color || ''}>
+                        <span className="truncate text-sm font-medium" title={item.email}>
+                          {item.email}
+                        </span>
+                        <Badge
+                          className={`max-w-40 shrink-0 truncate ${sourceLabels[item.source]?.color || ''}`}
+                        >
                           {sourceLabels[item.source]?.label || item.source}
                         </Badge>
                       </div>
                       <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
-                        <span>
+                        <span className="shrink-0">
                           {format(new Date(item.unsubscribed_at), "dd/MM/yyyy 'às' HH:mm", {
                             locale: ptBR,
                           })}
                         </span>
-                        {item.reason && <span>• {item.reason}</span>}
+                        {item.reason && (
+                          <span className="truncate" title={item.reason}>
+                            • {item.reason}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <Button
                       variant="ghost"
                       size="icon"
+                      className="shrink-0"
                       onClick={() => removeUnsubscribe.mutate(item.id)}
                       disabled={removeUnsubscribe.isPending}
                     >
