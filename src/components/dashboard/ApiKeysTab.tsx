@@ -65,7 +65,7 @@ const ZAPIER_PAYLOAD_EXAMPLE = `{
 
 export default function ApiKeysTab() {
   const queryClient = useQueryClient();
-  const { data: apiKeys, isLoading, isFetching } = useApiKeys();
+  const { data: apiKeys, isLoading, isError, isFetching, refetch } = useApiKeys();
   const createApiKey = useCreateApiKey();
   const setActive = useSetApiKeyActive();
   const testApiKey = useTestApiKey();
@@ -233,6 +233,22 @@ export default function ApiKeysTab() {
                   <div className="flex h-24 items-center justify-center">
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   </div>
+                ),
+              ],
+              [
+                isError,
+                () => (
+                  <EmptyState
+                    type="webhooks"
+                    title="Não foi possível carregar suas chaves"
+                    description="Verifique a conexão e tente de novo."
+                    size="sm"
+                    action={
+                      <Button variant="outline" size="sm" onClick={() => refetch()}>
+                        Tentar de novo
+                      </Button>
+                    }
+                  />
                 ),
               ],
               [

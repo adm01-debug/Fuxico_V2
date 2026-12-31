@@ -1554,7 +1554,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Diferenciar "falhou" de "nenhum domínio" em Domínio próprio: Com a consulta em 500 o botão de adicionar domínio não existe na tela e o aviso de erro aparece.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E105 — Só dizer "Permissões salvas" quando o banco confirmar
 

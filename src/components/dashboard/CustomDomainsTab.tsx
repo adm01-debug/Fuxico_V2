@@ -192,7 +192,7 @@ function InstructionsCard({
 }
 
 export default function CustomDomainsTab() {
-  const { data: domain, isLoading, isFetching, refetch } = useCustomDomain();
+  const { data: domain, isLoading, isError, isFetching, refetch } = useCustomDomain();
   const registerDomain = useRegisterCustomDomain();
   const verifyDomain = useVerifyCustomDomain();
   const removeDomain = useRemoveCustomDomain();
@@ -297,6 +297,22 @@ export default function CustomDomainsTab() {
                     <Skeleton className="h-10 w-full" />
                     <Skeleton className="h-10 w-2/3" />
                   </div>
+                ),
+              ],
+              [
+                isError,
+                () => (
+                  <EmptyState
+                    type="webhooks"
+                    title="Não foi possível carregar o domínio"
+                    description="Verifique a conexão e tente de novo."
+                    size="sm"
+                    action={
+                      <Button variant="outline" size="sm" onClick={() => refetch()}>
+                        Tentar de novo
+                      </Button>
+                    }
+                  />
                 ),
               ],
               [
