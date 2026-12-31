@@ -1616,7 +1616,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com user_preferences em 500 nenhum Switch aparece; com gmail_configurations em 500 o botão "Conectar Gmail Corporativo" não aparece.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E109 — Mostrar o erro de login junto do campo, sempre
 

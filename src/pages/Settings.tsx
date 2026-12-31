@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   playNotificationSound,
   NOTIFICATION_SOUNDS,
@@ -63,9 +64,21 @@ import {
 } from '@/hooks/use-gmail-integration';
 
 export default function Settings() {
-  const { preferences, isLoading, updatePreferences, isUpdating } = useUserPreferences();
+  const {
+    preferences,
+    isLoading,
+    error: preferencesError,
+    refetch: refetchPreferences,
+    updatePreferences,
+    isUpdating,
+  } = useUserPreferences();
   const { user, signOut } = useAuth();
-  const { data: dsarRequests = [], isLoading: isDsarLoading } = useDsarRequests();
+  const {
+    data: dsarRequests = [],
+    isLoading: isDsarLoading,
+    isError: isDsarError,
+    refetch: refetchDsar,
+  } = useDsarRequests();
   const requestExport = useRequestDsarExport();
   const refreshExport = useRefreshDsarExport();
   const requestDeletion = useRequestDsarDeletion();
@@ -73,7 +86,12 @@ export default function Settings() {
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const deletionPending = hasOpenDeletion(dsarRequests);
   const queryClient = useQueryClient();
-  const { data: gmailConfig, isLoading: isGmailLoading } = useGmailConfiguration();
+  const {
+    data: gmailConfig,
+    isLoading: isGmailLoading,
+    isError: isGmailError,
+    refetch: refetchGmail,
+  } = useGmailConfiguration();
   const disconnectGmail = useDisconnectGmail();
 
   useEffect(() => {
@@ -272,415 +290,433 @@ export default function Settings() {
           fallbackPath="/dashboard"
         />
 
-        {/* Notification Channels */}
-        <Card>
-          <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="sm: flex items-center gap-2">
-              <Bell className="h-5 w-5 shrink-0" />
-              Canais de Notificação
-            </CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
-              Escolha como você quer receber notificações de tracking
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
-            {/* Sound Toggle */}
-            <div className="flex items-start justify-between gap-3 sm:items-center">
-              <div className="flex min-w-0 items-start gap-3 sm:items-center">
-                <Volume2 className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
-                <div className="min-w-0">
-                  <Label htmlFor="sound" className="text-sm sm:text-base">
-                    Som
-                  </Label>
-                  <p className="text-xs text-muted-foreground sm:text-sm">
-                    Tocar som ao receber notificações
-                  </p>
-                </div>
-              </div>
-              <Switch
-                id="sound"
-                checked={preferences?.sound_enabled ?? true}
-                onCheckedChange={(checked) => handleToggle('sound_enabled', checked)}
-                disabled={isUpdating}
-                className="shrink-0"
-              />
-            </div>
-
-            {preferences?.sound_enabled && (
-              <div className="space-y-4 pl-0 sm:pl-8">
-                {/* Sound Type */}
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                  <Label htmlFor="soundType" className="min-w-[80px] text-sm">
-                    Tipo de som:
-                  </Label>
-                  <Select
-                    value={currentSoundType}
-                    onValueChange={handleSoundTypeChange}
-                    disabled={isUpdating}
-                  >
-                    <SelectTrigger id="soundType" className="w-full sm:w-40">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {NOTIFICATION_SOUNDS.map((sound) => (
-                        <SelectItem key={sound.value} value={sound.value}>
-                          {sound.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {/* Warning Volume */}
-                <div className="space-y-2">
-                  <Label className="text-sm">Volume Aviso:</Label>
-                  <div className="flex items-center gap-2">
-                    {matchFirst(
-                      [
-                        [
-                          warningVolume === 0,
-                          () => <VolumeX className="h-4 w-4 shrink-0 text-muted-foreground" />,
-                        ],
-                        [
-                          warningVolume < 0.5,
-                          () => <Volume1 className="h-4 w-4 shrink-0 text-muted-foreground" />,
-                        ],
-                      ],
-                      () => (
-                        <Volume2 className="h-4 w-4 shrink-0 text-muted-foreground" />
-                      )
-                    )}
-                    <Slider
-                      value={[warningVolume]}
-                      onValueChange={handleWarningVolumeChange}
-                      onValueCommit={handleWarningVolumeCommit}
-                      min={0}
-                      max={1}
-                      step={0.1}
-                      className="flex-1"
-                      disabled={isUpdating}
-                    />
-                    <span className="w-10 text-right text-sm text-muted-foreground">
-                      {Math.round(warningVolume * 100)}%
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={() =>
-                        playNotificationSound('warning', currentSoundType, warningVolume)
-                      }
-                      title="Testar som de aviso"
-                      className="h-9 w-9 shrink-0"
-                    >
-                      <Play className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Critical Volume */}
-                <div className="space-y-2">
-                  <Label className="text-sm">Volume Crítico:</Label>
-                  <div className="flex items-center gap-2">
-                    {matchFirst(
-                      [
-                        [
-                          criticalVolume === 0,
-                          () => <VolumeX className="h-4 w-4 shrink-0 text-destructive" />,
-                        ],
-                        [
-                          criticalVolume < 0.5,
-                          () => <Volume1 className="h-4 w-4 shrink-0 text-destructive" />,
-                        ],
-                      ],
-                      () => (
-                        <Volume2 className="h-4 w-4 shrink-0 text-destructive" />
-                      )
-                    )}
-                    <Slider
-                      value={[criticalVolume]}
-                      onValueChange={handleCriticalVolumeChange}
-                      onValueCommit={handleCriticalVolumeCommit}
-                      min={0}
-                      max={1}
-                      step={0.1}
-                      className="flex-1"
-                      disabled={isUpdating}
-                    />
-                    <span className="w-10 text-right text-sm text-muted-foreground">
-                      {Math.round(criticalVolume * 100)}%
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={() =>
-                        playNotificationSound('critical', currentSoundType, criticalVolume)
-                      }
-                      title="Testar som crítico"
-                      className="h-9 w-9 shrink-0"
-                    >
-                      <Play className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <Separator />
-
-            {/* Desktop Notifications */}
-            <div className="flex items-start justify-between gap-3 sm:items-center">
-              <div className="flex min-w-0 items-start gap-3 sm:items-center">
-                <Monitor className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
-                <div className="min-w-0">
-                  <Label htmlFor="desktop" className="text-sm sm:text-base">
-                    Desktop
-                  </Label>
-                  <p className="text-xs text-muted-foreground sm:text-sm">
-                    Mostrar notificações do navegador
-                  </p>
-                </div>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                {typeof Notification !== 'undefined' && Notification.permission === 'denied' && (
-                  <span className="hidden text-xs text-destructive xs:inline">Bloqueado</span>
-                )}
-                {typeof Notification !== 'undefined' && Notification.permission === 'default' && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => Notification.requestPermission()}
-                    className="h-8 text-xs"
-                  >
-                    Ativar
-                  </Button>
-                )}
-                {typeof Notification !== 'undefined' && Notification.permission === 'granted' && (
-                  <span className="hidden text-xs text-success-strong xs:inline">Ativo</span>
-                )}
-                <Switch
-                  id="desktop"
-                  checked={preferences?.desktop_enabled ?? true}
-                  onCheckedChange={(checked) => handleToggle('desktop_enabled', checked)}
-                  disabled={isUpdating}
-                  className="shrink-0"
-                />
-              </div>
-            </div>
-
-            <Separator />
-
-            {/* Email Notifications */}
-            <div className="flex items-start justify-between gap-3 sm:items-center">
-              <div className="flex min-w-0 items-start gap-3 sm:items-center">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
-                <div className="min-w-0">
-                  <Label htmlFor="email" className="text-sm sm:text-base">
-                    Email
-                  </Label>
-                  <p className="text-xs text-muted-foreground sm:text-sm">
-                    Receber resumo por email
-                  </p>
-                </div>
-              </div>
-              <Switch
-                id="email"
-                checked={preferences?.email_enabled ?? false}
-                onCheckedChange={(checked) => handleToggle('email_enabled', checked)}
-                disabled={isUpdating}
-                className="shrink-0"
-              />
-            </div>
-
-            {preferences?.email_enabled && (
-              <div className="flex flex-col gap-2 pl-0 sm:flex-row sm:items-center sm:gap-4 sm:pl-8">
-                <Label htmlFor="frequency" className="text-sm">
-                  Frequência:
-                </Label>
-                <Select
-                  value={preferences?.email_digest_frequency ?? 'daily'}
-                  onValueChange={handleDigestChange}
-                  disabled={isUpdating}
-                >
-                  <SelectTrigger id="frequency" className="w-full sm:w-40">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="realtime">Tempo real</SelectItem>
-                    <SelectItem value="hourly">A cada hora</SelectItem>
-                    <SelectItem value="daily">Diário</SelectItem>
-                    <SelectItem value="weekly">Semanal</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Event Types */}
-        <Card>
-          <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="sm: flex items-center gap-2">
-              <FileText className="h-5 w-5 shrink-0" />
-              Tipos de Evento
-            </CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
-              Selecione quais eventos devem gerar notificações
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
-            {/* Event toggles */}
-            {[
-              {
-                id: 'notify_on_open',
-                label: 'Abertura de Email',
-                description: 'Quando alguém abre seu email',
-                key: 'notify_on_open',
-              },
-              {
-                id: 'notify_on_click',
-                label: 'Clique em Link',
-                description: 'Quando alguém clica em um link',
-                key: 'notify_on_click',
-              },
-              {
-                id: 'notify_on_document_view',
-                label: 'Visualização de Documento',
-                description: 'Quando alguém visualiza um documento',
-                key: 'notify_on_document_view',
-              },
-              {
-                id: 'notify_on_document_download',
-                label: 'Download de Documento',
-                description: 'Quando alguém baixa um documento',
-                key: 'notify_on_document_download',
-              },
-            ].map((event, index, arr) => (
-              <div key={event.id}>
+        {preferencesError ? (
+          <Card>
+            <ErrorState
+              title="Não foi possível carregar suas preferências"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetchPreferences()}
+              isRetrying={isLoading}
+            />
+          </Card>
+        ) : (
+          <>
+            {/* Notification Channels */}
+            <Card>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="sm: flex items-center gap-2">
+                  <Bell className="h-5 w-5 shrink-0" />
+                  Canais de Notificação
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
+                  Escolha como você quer receber notificações de tracking
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
+                {/* Sound Toggle */}
                 <div className="flex items-start justify-between gap-3 sm:items-center">
-                  <div className="min-w-0">
-                    <Label htmlFor={event.id} className="text-sm sm:text-base">
-                      {event.label}
-                    </Label>
-                    <p className="text-xs text-muted-foreground sm:text-sm">{event.description}</p>
+                  <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                    <Volume2 className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
+                    <div className="min-w-0">
+                      <Label htmlFor="sound" className="text-sm sm:text-base">
+                        Som
+                      </Label>
+                      <p className="text-xs text-muted-foreground sm:text-sm">
+                        Tocar som ao receber notificações
+                      </p>
+                    </div>
                   </div>
                   <Switch
-                    id={event.id}
-                    checked={
-                      (preferences?.[event.key as keyof typeof preferences] as boolean) ?? true
-                    }
-                    onCheckedChange={(checked) => handleToggle(event.key, checked)}
+                    id="sound"
+                    checked={preferences?.sound_enabled ?? true}
+                    onCheckedChange={(checked) => handleToggle('sound_enabled', checked)}
                     disabled={isUpdating}
                     className="shrink-0"
                   />
                 </div>
-                {index < arr.length - 1 && <Separator className="mt-4 sm:mt-6" />}
-              </div>
-            ))}
-          </CardContent>
-        </Card>
 
-        {/* Auto Reminder Settings */}
-        <Card>
-          <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="sm: flex items-center gap-2">
-              <Clock className="h-5 w-5 shrink-0" />
-              Lembretes Automáticos
-            </CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
-              Configure lembretes automáticos para follow-up de emails não abertos
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
-            <div className="flex items-start justify-between gap-3 sm:items-center">
-              <div className="min-w-0">
-                <Label htmlFor="auto_reminder" className="text-sm sm:text-base">
-                  Criar Lembretes Automaticamente
-                </Label>
-                <p className="text-xs text-muted-foreground sm:text-sm">
-                  Ao enviar emails rastreados, criar lembrete de follow-up
-                </p>
-              </div>
-              <Switch
-                id="auto_reminder"
-                checked={preferences?.auto_reminder_enabled ?? false}
-                onCheckedChange={(checked) => handleToggle('auto_reminder_enabled', checked)}
-                disabled={isUpdating}
-                className="shrink-0"
-              />
-            </div>
+                {preferences?.sound_enabled && (
+                  <div className="space-y-4 pl-0 sm:pl-8">
+                    {/* Sound Type */}
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                      <Label htmlFor="soundType" className="min-w-[80px] text-sm">
+                        Tipo de som:
+                      </Label>
+                      <Select
+                        value={currentSoundType}
+                        onValueChange={handleSoundTypeChange}
+                        disabled={isUpdating}
+                      >
+                        <SelectTrigger id="soundType" className="w-full sm:w-40">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {NOTIFICATION_SOUNDS.map((sound) => (
+                            <SelectItem key={sound.value} value={sound.value}>
+                              {sound.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
 
-            {preferences?.auto_reminder_enabled && (
-              <>
-                <Separator />
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <div className="min-w-0">
-                    <Label htmlFor="reminder_days" className="text-sm sm:text-base">
-                      Dias para Lembrete
-                    </Label>
-                    <p className="text-xs text-muted-foreground sm:text-sm">
-                      Após quantos dias sem abertura criar alerta
-                    </p>
+                    {/* Warning Volume */}
+                    <div className="space-y-2">
+                      <Label className="text-sm">Volume Aviso:</Label>
+                      <div className="flex items-center gap-2">
+                        {matchFirst(
+                          [
+                            [
+                              warningVolume === 0,
+                              () => <VolumeX className="h-4 w-4 shrink-0 text-muted-foreground" />,
+                            ],
+                            [
+                              warningVolume < 0.5,
+                              () => <Volume1 className="h-4 w-4 shrink-0 text-muted-foreground" />,
+                            ],
+                          ],
+                          () => (
+                            <Volume2 className="h-4 w-4 shrink-0 text-muted-foreground" />
+                          )
+                        )}
+                        <Slider
+                          value={[warningVolume]}
+                          onValueChange={handleWarningVolumeChange}
+                          onValueCommit={handleWarningVolumeCommit}
+                          min={0}
+                          max={1}
+                          step={0.1}
+                          className="flex-1"
+                          disabled={isUpdating}
+                        />
+                        <span className="w-10 text-right text-sm text-muted-foreground">
+                          {Math.round(warningVolume * 100)}%
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() =>
+                            playNotificationSound('warning', currentSoundType, warningVolume)
+                          }
+                          title="Testar som de aviso"
+                          className="h-9 w-9 shrink-0"
+                        >
+                          <Play className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Critical Volume */}
+                    <div className="space-y-2">
+                      <Label className="text-sm">Volume Crítico:</Label>
+                      <div className="flex items-center gap-2">
+                        {matchFirst(
+                          [
+                            [
+                              criticalVolume === 0,
+                              () => <VolumeX className="h-4 w-4 shrink-0 text-destructive" />,
+                            ],
+                            [
+                              criticalVolume < 0.5,
+                              () => <Volume1 className="h-4 w-4 shrink-0 text-destructive" />,
+                            ],
+                          ],
+                          () => (
+                            <Volume2 className="h-4 w-4 shrink-0 text-destructive" />
+                          )
+                        )}
+                        <Slider
+                          value={[criticalVolume]}
+                          onValueChange={handleCriticalVolumeChange}
+                          onValueCommit={handleCriticalVolumeCommit}
+                          min={0}
+                          max={1}
+                          step={0.1}
+                          className="flex-1"
+                          disabled={isUpdating}
+                        />
+                        <span className="w-10 text-right text-sm text-muted-foreground">
+                          {Math.round(criticalVolume * 100)}%
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() =>
+                            playNotificationSound('critical', currentSoundType, criticalVolume)
+                          }
+                          title="Testar som crítico"
+                          className="h-9 w-9 shrink-0"
+                        >
+                          <Play className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Input
-                      id="reminder_days"
-                      type="number"
-                      min={1}
-                      max={30}
-                      value={preferences?.auto_reminder_days ?? 3}
-                      onChange={(e) => handleReminderDaysChange(e.target.value)}
+                )}
+
+                <Separator />
+
+                {/* Desktop Notifications */}
+                <div className="flex items-start justify-between gap-3 sm:items-center">
+                  <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                    <Monitor className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
+                    <div className="min-w-0">
+                      <Label htmlFor="desktop" className="text-sm sm:text-base">
+                        Desktop
+                      </Label>
+                      <p className="text-xs text-muted-foreground sm:text-sm">
+                        Mostrar notificações do navegador
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {typeof Notification !== 'undefined' &&
+                      Notification.permission === 'denied' && (
+                        <span className="hidden text-xs text-destructive xs:inline">Bloqueado</span>
+                      )}
+                    {typeof Notification !== 'undefined' &&
+                      Notification.permission === 'default' && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => Notification.requestPermission()}
+                          className="h-8 text-xs"
+                        >
+                          Ativar
+                        </Button>
+                      )}
+                    {typeof Notification !== 'undefined' &&
+                      Notification.permission === 'granted' && (
+                        <span className="hidden text-xs text-success-strong xs:inline">Ativo</span>
+                      )}
+                    <Switch
+                      id="desktop"
+                      checked={preferences?.desktop_enabled ?? true}
+                      onCheckedChange={(checked) => handleToggle('desktop_enabled', checked)}
                       disabled={isUpdating}
-                      className="h-10 w-20"
+                      className="shrink-0"
                     />
-                    <span className="text-sm text-muted-foreground">dias</span>
                   </div>
                 </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
 
-        {/* Accessibility Settings */}
-        <Card>
-          <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="sm: flex items-center gap-2">
-              <Type className="h-5 w-5 shrink-0" />
-              Acessibilidade
-            </CardTitle>
-            <CardDescription className="text-xs sm:text-sm">
-              Personalize a interface para melhor visualização
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6 p-4 pt-0 sm:p-6 sm:pt-0">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="font_size" className="text-sm sm:text-base">
-                  Tamanho da Fonte
-                </Label>
-                <span className="rounded bg-primary/10 px-2 py-0.5 text-sm font-medium text-primary">
-                  {preferences?.font_size ?? 16}px
-                </span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="text-xs text-muted-foreground">A</span>
-                <Slider
-                  id="font_size"
-                  value={[preferences?.font_size ?? 16]}
-                  onValueChange={(value) => updatePreferences({ font_size: value[0] })}
-                  min={12}
-                  max={24}
-                  step={1}
-                  className="flex-1"
-                  disabled={isUpdating}
-                />
-                <span className="text-lg text-muted-foreground">A</span>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Ajuste o tamanho base da fonte para facilitar a leitura. (Padrão: 16px)
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+                <Separator />
+
+                {/* Email Notifications */}
+                <div className="flex items-start justify-between gap-3 sm:items-center">
+                  <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground sm:mt-0" />
+                    <div className="min-w-0">
+                      <Label htmlFor="email" className="text-sm sm:text-base">
+                        Email
+                      </Label>
+                      <p className="text-xs text-muted-foreground sm:text-sm">
+                        Receber resumo por email
+                      </p>
+                    </div>
+                  </div>
+                  <Switch
+                    id="email"
+                    checked={preferences?.email_enabled ?? false}
+                    onCheckedChange={(checked) => handleToggle('email_enabled', checked)}
+                    disabled={isUpdating}
+                    className="shrink-0"
+                  />
+                </div>
+
+                {preferences?.email_enabled && (
+                  <div className="flex flex-col gap-2 pl-0 sm:flex-row sm:items-center sm:gap-4 sm:pl-8">
+                    <Label htmlFor="frequency" className="text-sm">
+                      Frequência:
+                    </Label>
+                    <Select
+                      value={preferences?.email_digest_frequency ?? 'daily'}
+                      onValueChange={handleDigestChange}
+                      disabled={isUpdating}
+                    >
+                      <SelectTrigger id="frequency" className="w-full sm:w-40">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="realtime">Tempo real</SelectItem>
+                        <SelectItem value="hourly">A cada hora</SelectItem>
+                        <SelectItem value="daily">Diário</SelectItem>
+                        <SelectItem value="weekly">Semanal</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Event Types */}
+            <Card>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="sm: flex items-center gap-2">
+                  <FileText className="h-5 w-5 shrink-0" />
+                  Tipos de Evento
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
+                  Selecione quais eventos devem gerar notificações
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
+                {/* Event toggles */}
+                {[
+                  {
+                    id: 'notify_on_open',
+                    label: 'Abertura de Email',
+                    description: 'Quando alguém abre seu email',
+                    key: 'notify_on_open',
+                  },
+                  {
+                    id: 'notify_on_click',
+                    label: 'Clique em Link',
+                    description: 'Quando alguém clica em um link',
+                    key: 'notify_on_click',
+                  },
+                  {
+                    id: 'notify_on_document_view',
+                    label: 'Visualização de Documento',
+                    description: 'Quando alguém visualiza um documento',
+                    key: 'notify_on_document_view',
+                  },
+                  {
+                    id: 'notify_on_document_download',
+                    label: 'Download de Documento',
+                    description: 'Quando alguém baixa um documento',
+                    key: 'notify_on_document_download',
+                  },
+                ].map((event, index, arr) => (
+                  <div key={event.id}>
+                    <div className="flex items-start justify-between gap-3 sm:items-center">
+                      <div className="min-w-0">
+                        <Label htmlFor={event.id} className="text-sm sm:text-base">
+                          {event.label}
+                        </Label>
+                        <p className="text-xs text-muted-foreground sm:text-sm">
+                          {event.description}
+                        </p>
+                      </div>
+                      <Switch
+                        id={event.id}
+                        checked={
+                          (preferences?.[event.key as keyof typeof preferences] as boolean) ?? true
+                        }
+                        onCheckedChange={(checked) => handleToggle(event.key, checked)}
+                        disabled={isUpdating}
+                        className="shrink-0"
+                      />
+                    </div>
+                    {index < arr.length - 1 && <Separator className="mt-4 sm:mt-6" />}
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Auto Reminder Settings */}
+            <Card>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="sm: flex items-center gap-2">
+                  <Clock className="h-5 w-5 shrink-0" />
+                  Lembretes Automáticos
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
+                  Configure lembretes automáticos para follow-up de emails não abertos
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4 p-4 pt-0 sm:space-y-6 sm:p-6 sm:pt-0">
+                <div className="flex items-start justify-between gap-3 sm:items-center">
+                  <div className="min-w-0">
+                    <Label htmlFor="auto_reminder" className="text-sm sm:text-base">
+                      Criar Lembretes Automaticamente
+                    </Label>
+                    <p className="text-xs text-muted-foreground sm:text-sm">
+                      Ao enviar emails rastreados, criar lembrete de follow-up
+                    </p>
+                  </div>
+                  <Switch
+                    id="auto_reminder"
+                    checked={preferences?.auto_reminder_enabled ?? false}
+                    onCheckedChange={(checked) => handleToggle('auto_reminder_enabled', checked)}
+                    disabled={isUpdating}
+                    className="shrink-0"
+                  />
+                </div>
+
+                {preferences?.auto_reminder_enabled && (
+                  <>
+                    <Separator />
+                    <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                      <div className="min-w-0">
+                        <Label htmlFor="reminder_days" className="text-sm sm:text-base">
+                          Dias para Lembrete
+                        </Label>
+                        <p className="text-xs text-muted-foreground sm:text-sm">
+                          Após quantos dias sem abertura criar alerta
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          id="reminder_days"
+                          type="number"
+                          min={1}
+                          max={30}
+                          value={preferences?.auto_reminder_days ?? 3}
+                          onChange={(e) => handleReminderDaysChange(e.target.value)}
+                          disabled={isUpdating}
+                          className="h-10 w-20"
+                        />
+                        <span className="text-sm text-muted-foreground">dias</span>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Accessibility Settings */}
+            <Card>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="sm: flex items-center gap-2">
+                  <Type className="h-5 w-5 shrink-0" />
+                  Acessibilidade
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
+                  Personalize a interface para melhor visualização
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6 p-4 pt-0 sm:p-6 sm:pt-0">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="font_size" className="text-sm sm:text-base">
+                      Tamanho da Fonte
+                    </Label>
+                    <span className="rounded bg-primary/10 px-2 py-0.5 text-sm font-medium text-primary">
+                      {preferences?.font_size ?? 16}px
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs text-muted-foreground">A</span>
+                    <Slider
+                      id="font_size"
+                      value={[preferences?.font_size ?? 16]}
+                      onValueChange={(value) => updatePreferences({ font_size: value[0] })}
+                      min={12}
+                      max={24}
+                      step={1}
+                      className="flex-1"
+                      disabled={isUpdating}
+                    />
+                    <span className="text-lg text-muted-foreground">A</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Ajuste o tamanho base da fonte para facilitar a leitura. (Padrão: 16px)
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </>
+        )}
 
         {/* Google Integration */}
         <Card>
@@ -699,7 +735,16 @@ export default function Settings() {
                 Ao conectar sua conta, nossa extensão poderá sincronizar automaticamente o
                 rastreamento de emails enviados.
               </p>
-              {gmailSection}
+              {isGmailError ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm text-destructive-strong">Não foi possível carregar.</p>
+                  <Button variant="outline" size="sm" onClick={() => void refetchGmail()}>
+                    Tentar de novo
+                  </Button>
+                </div>
+              ) : (
+                gmailSection
+              )}
             </div>
           </CardContent>
         </Card>
@@ -755,12 +800,20 @@ export default function Settings() {
               <div className="space-y-2">
                 <h4 className="text-sm font-medium">Solicitações</h4>
                 {isDsarLoading && <Skeleton className="h-14 w-full" />}
-                {!isDsarLoading && dsarRequests.length === 0 && (
+                {isDsarError && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm text-destructive-strong">Não foi possível carregar.</p>
+                    <Button variant="outline" size="sm" onClick={() => void refetchDsar()}>
+                      Tentar de novo
+                    </Button>
+                  </div>
+                )}
+                {!isDsarLoading && !isDsarError && dsarRequests.length === 0 && (
                   <p className="text-xs text-muted-foreground">
                     Nenhuma exportação solicitada ainda.
                   </p>
                 )}
-                {!isDsarLoading && dsarRequests.length > 0 && (
+                {!isDsarLoading && !isDsarError && dsarRequests.length > 0 && (
                   <ul className="divide-y rounded-md border">
                     {dsarRequests.map((request) => {
                       const isInline = request.export_path?.startsWith('inline:') ?? false;
