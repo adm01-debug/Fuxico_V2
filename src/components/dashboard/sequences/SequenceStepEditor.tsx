@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ConfirmDialog } from '../ConfirmDialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -132,8 +133,9 @@ function StepCard({
     setIsOpen(true);
   };
 
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const handleDeleteClick = () => {
-    guard.confirmClose(onDelete);
+    setConfirmDeleteOpen(true);
   };
 
   const hasChanges = formDataDiffers(formData, stepToFormData(step));
@@ -274,6 +276,17 @@ function StepCard({
         onCancel={guard.keepEditing}
         description="Esta etapa tem alterações que ainda não foram salvas. Se fechar agora, elas serão perdidas."
         confirmLabel="Descartar alterações"
+      />
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        onOpenChange={setConfirmDeleteOpen}
+        title={`Remover a etapa ${index + 1}?`}
+        description="Os e-mails desta etapa deixam de ser enviados. Não dá para desfazer."
+        confirmLabel="Remover etapa"
+        onConfirm={() => {
+          setConfirmDeleteOpen(false);
+          onDelete();
+        }}
       />
     </Collapsible>
   );

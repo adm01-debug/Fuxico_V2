@@ -35,6 +35,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { ABTestResultsDialog } from './ABTestResultsDialog';
+import { ConfirmDialog } from './ConfirmDialog';
 import { pickFirst } from '@/lib/variant';
 
 function SegmentPreviewLine({
@@ -90,6 +91,7 @@ function ABTestingTabBase() {
   } = useABTests();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [resultsTestId, setResultsTestId] = useState<string | null>(null);
+  const [testToDelete, setTestToDelete] = useState<(typeof tests)[0] | null>(null);
   const resultsTest = tests.find((t) => t.id === resultsTestId) ?? null;
   const [newTest, setNewTest] = useState({
     name: '',
@@ -499,7 +501,9 @@ function ABTestingTabBase() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          onClick={() => deleteTest.mutate(test.id)}
+                          aria-label={`Excluir ${test.name}`}
+                          onClick={() => setTestToDelete(test)}
+                          disabled={deleteTest.isPending}
                         >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
@@ -648,6 +652,22 @@ function ABTestingTabBase() {
         test={resultsTest as never}
         open={!!resultsTestId}
         onOpenChange={(o) => !o && setResultsTestId(null)}
+      />
+      <ConfirmDialog
+        open={!!testToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteTest.isPending) setTestToDelete(null);
+        }}
+        title={`Excluir o teste “${testToDelete?.name ?? ''}”?`}
+        description="O teste e o histórico de resultados dele são apagados. Não dá para desfazer."
+        confirmLabel="Excluir teste"
+        onConfirm={() => {
+          if (!testToDelete) return;
+          const id = testToDelete.id;
+          setTestToDelete(null);
+          deleteTest.mutate(id);
+        }}
+        isLoading={deleteTest.isPending}
       />
     </div>
   );

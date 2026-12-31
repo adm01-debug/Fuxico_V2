@@ -22,6 +22,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { ConfirmDialog } from './ConfirmDialog';
 
 function UnsubscribeTabBase() {
   const {
@@ -38,6 +39,7 @@ function UnsubscribeTabBase() {
   const [searchTerm, setSearchTerm] = useState('');
   const [newEmail, setNewEmail] = useState({ email: '', reason: '' });
   const [bulkEmails, setBulkEmails] = useState('');
+  const [itemToRemove, setItemToRemove] = useState<{ id: string; email: string } | null>(null);
 
   const handleAddEmail = async () => {
     if (!newEmail.email || !newEmail.email.includes('@')) {
@@ -328,7 +330,8 @@ function UnsubscribeTabBase() {
                       variant="ghost"
                       size="icon"
                       className="shrink-0"
-                      onClick={() => removeUnsubscribe.mutate(item.id)}
+                      aria-label={`Remover ${item.email} da lista de exclusão`}
+                      onClick={() => setItemToRemove(item)}
                       disabled={removeUnsubscribe.isPending}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
@@ -367,6 +370,22 @@ function UnsubscribeTabBase() {
           </p>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={!!itemToRemove}
+        onOpenChange={(open) => {
+          if (!open && !removeUnsubscribe.isPending) setItemToRemove(null);
+        }}
+        title={`Remover "${itemToRemove?.email ?? ''}" da lista?`}
+        description="Este endereço voltará a receber e-mails."
+        confirmLabel="Remover da lista"
+        onConfirm={() => {
+          if (!itemToRemove) return;
+          const id = itemToRemove.id;
+          setItemToRemove(null);
+          removeUnsubscribe.mutate(id);
+        }}
+        isLoading={removeUnsubscribe.isPending}
+      />
     </div>
   );
 }

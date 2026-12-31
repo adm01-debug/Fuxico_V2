@@ -46,6 +46,7 @@ import {
 } from '@/features/sequences/hooks/useEmailSequences';
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { ConfirmDialog } from '../ConfirmDialog';
 
 interface SequenceEnrollmentsProps {
   enrollments: SequenceEnrollment[];
@@ -86,6 +87,7 @@ export function SequenceEnrollments({
   const [isEnrollDialogOpen, setIsEnrollDialogOpen] = useState(false);
   const [newContactEmail, setNewContactEmail] = useState('');
   const [newContactName, setNewContactName] = useState('');
+  const [enrollmentToCancel, setEnrollmentToCancel] = useState<SequenceEnrollment | null>(null);
 
   const enrollContact = useEnrollContact();
   const cancelEnrollment = useCancelEnrollment();
@@ -245,7 +247,7 @@ export function SequenceEnrollments({
                           {enrollment.status !== 'cancelled' &&
                             enrollment.status !== 'completed' && (
                               <DropdownMenuItem
-                                onClick={() => handleCancel(enrollment)}
+                                onClick={() => setEnrollmentToCancel(enrollment)}
                                 className="text-destructive"
                               >
                                 <XCircle className="mr-2 h-4 w-4" />
@@ -313,6 +315,22 @@ export function SequenceEnrollments({
           </form>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!enrollmentToCancel}
+        onOpenChange={(open) => {
+          if (!open && !cancelEnrollment.isPending) setEnrollmentToCancel(null);
+        }}
+        title={`Cancelar a inscrição de ${enrollmentToCancel?.contact_email ?? ''}?`}
+        description="Os próximos e-mails desta sequência não serão enviados para este contato."
+        confirmLabel="Cancelar inscrição"
+        cancelLabel="Manter"
+        onConfirm={async () => {
+          if (!enrollmentToCancel) return;
+          await handleCancel(enrollmentToCancel);
+          setEnrollmentToCancel(null);
+        }}
+        isLoading={cancelEnrollment.isPending}
+      />
     </div>
   );
 }

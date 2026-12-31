@@ -1,6 +1,7 @@
 /** Hook para histórico de notificações */
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
 import { Json } from '@/integrations/supabase/types';
 
@@ -62,6 +63,9 @@ export function useNotificationHistory(limit = 50) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notification-history', user?.id] });
     },
+    onError: () => {
+      toast.error('Não foi possível marcar a notificação como lida.');
+    },
   });
 
   const markAllAsRead = useMutation({
@@ -78,6 +82,10 @@ export function useNotificationHistory(limit = 50) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notification-history', user?.id] });
+      toast.success('Notificações marcadas como lidas');
+    },
+    onError: () => {
+      toast.error('Não foi possível marcar as notificações como lidas.');
     },
   });
 
@@ -95,6 +103,10 @@ export function useNotificationHistory(limit = 50) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notification-history', user?.id] });
+      toast.success('Notificação excluída');
+    },
+    onError: () => {
+      toast.error('Não foi possível excluir a notificação.');
     },
   });
 
@@ -108,6 +120,10 @@ export function useNotificationHistory(limit = 50) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notification-history', user?.id] });
+      toast.success('Histórico excluído');
+    },
+    onError: () => {
+      toast.error('Não foi possível limpar o histórico.');
     },
   });
 
@@ -137,6 +153,9 @@ export function useNotificationHistory(limit = 50) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notification-history', user?.id] });
     },
+    onError: () => {
+      toast.error('Não foi possível registrar a notificação.');
+    },
   });
 
   return {
@@ -150,5 +169,8 @@ export function useNotificationHistory(limit = 50) {
     deleteNotification: deleteNotification.mutate,
     clearAll: clearAll.mutate,
     addNotification: addNotification.mutate,
+    isDeletingNotification: deleteNotification.isPending,
+    isClearing: clearAll.isPending,
+    isMarkingAllAsRead: markAllAsRead.isPending,
   };
 }
