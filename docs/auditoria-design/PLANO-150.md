@@ -1050,7 +1050,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, `document.documentElement.scrollHeight` = 768 na aba Entrar; campos, abas e botões medem 40 px de altura no mouse.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E071 — Refinar a tabela de Links: endereço legível, cliques em coluna e linha menor
 
