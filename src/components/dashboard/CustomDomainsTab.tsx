@@ -44,7 +44,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { EmptyState } from '@/components/ui/empty-state';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
@@ -215,20 +215,18 @@ export default function CustomDomainsTab() {
       await navigator.clipboard.writeText(value);
       setCopied(value);
       window.setTimeout(() => setCopied(null), 2000);
-      toast({ title: `${label} copiado` });
+      toast.success(`${label} copiado`);
     } catch (error) {
       log.error('CustomDomainsTab: falha ao copiar', error);
-      toast({ title: 'Nao foi possivel copiar', variant: 'destructive' });
+      toast.error('Nao foi possivel copiar');
     }
   };
 
   const handleRegister = async () => {
     const value = domainInput.trim().toLowerCase();
     if (!isValidDomain(value)) {
-      toast({
-        title: 'Dominio invalido',
+      toast.error('Dominio invalido', {
         description: 'Use o formato exemplo.com.br, sem http:// e sem caminho.',
-        variant: 'destructive',
       });
       return;
     }
@@ -236,16 +234,13 @@ export default function CustomDomainsTab() {
     try {
       await registerDomain.mutateAsync({ domain: value, verificationType });
       setDomainInput('');
-      toast({
-        title: 'Dominio registrado',
+      toast.success('Dominio registrado', {
         description: 'Siga as instrucoes e clique em Verificar agora.',
       });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao registrar dominio', error);
-      toast({
-        title: 'Erro ao registrar dominio',
+      toast.error('Erro ao registrar dominio', {
         description: 'Verifique o dominio e tente novamente.',
-        variant: 'destructive',
       });
     }
   };
@@ -258,17 +253,13 @@ export default function CustomDomainsTab() {
         domain: domain.domain,
         verificationType: domain.verification_type,
       });
-      toast({
-        title: result.verified ? 'Dominio verificado' : 'Verificacao pendente',
+      toast.error(result.verified ? 'Dominio verificado' : 'Verificacao pendente', {
         description: result.message,
-        variant: result.verified ? 'default' : 'destructive',
       });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao verificar dominio', error);
-      toast({
-        title: 'Erro ao verificar',
+      toast.error('Erro ao verificar', {
         description: 'Nao foi possivel consultar a prova publica agora.',
-        variant: 'destructive',
       });
     }
   };
@@ -276,10 +267,10 @@ export default function CustomDomainsTab() {
   const handleRemove = async () => {
     try {
       await removeDomain.mutateAsync();
-      toast({ title: 'Dominio removido', description: 'Voce pode registrar outro dominio.' });
+      toast.success('Dominio removido', { description: 'Voce pode registrar outro dominio.' });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao remover dominio', error);
-      toast({ title: 'Erro ao remover o dominio', variant: 'destructive' });
+      toast.error('Erro ao remover o dominio');
     }
   };
 

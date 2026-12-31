@@ -1,61 +1,16 @@
 // =============================================================================
 // FUXICO - Toast & Notification System Tests
-// Validates toaster component, sonner config, and visual variants
+// Validates sonner config and visual variants
 // =============================================================================
 
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 
-const toasterContent = fs.readFileSync(
-  path.resolve(__dirname, '../../components/ui/toaster.tsx'),
-  'utf-8'
-);
-
 const sonnerContent = fs.readFileSync(
   path.resolve(__dirname, '../../components/ui/sonner.tsx'),
   'utf-8'
 );
-
-describe('Toaster Component', () => {
-  it('should import CheckCircle2 icon for success', () => {
-    expect(toasterContent).toContain('CheckCircle2');
-  });
-
-  it('should import AlertCircle icon for errors', () => {
-    expect(toasterContent).toContain('AlertCircle');
-  });
-
-  it('should define variant icons mapping', () => {
-    expect(toasterContent).toContain('variantIcons');
-  });
-
-  it('should render icon based on variant', () => {
-    expect(toasterContent).toMatch(/variant\s*===\s*['"]destructive['"]/);
-  });
-
-  it('should render icon with proper spacing', () => {
-    expect(toasterContent).toContain('flex');
-    expect(toasterContent).toContain('gap-3');
-  });
-
-  it('should include ToastClose button', () => {
-    expect(toasterContent).toContain('ToastClose');
-  });
-
-  it('should include ToastViewport', () => {
-    expect(toasterContent).toContain('ToastViewport');
-  });
-
-  it('should support title and description', () => {
-    expect(toasterContent).toContain('ToastTitle');
-    expect(toasterContent).toContain('ToastDescription');
-  });
-
-  it('should support action slot', () => {
-    expect(toasterContent).toContain('{action}');
-  });
-});
 
 describe('Sonner Component', () => {
   it('should use bottom-right position', () => {

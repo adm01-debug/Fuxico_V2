@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -38,7 +38,6 @@ function LinksTabBase() {
   const { data: links, isLoading } = useTrackedLinks();
   const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const { toast } = useToast();
 
   const getTrackingUrl = (linkId: string) => {
     return `${SUPABASE_URL}/functions/v1/track-standalone-link/${linkId}`;
@@ -48,7 +47,7 @@ function LinksTabBase() {
     const url = getTrackingUrl(linkId);
     await navigator.clipboard.writeText(url);
     setCopiedId(linkId);
-    toast({ title: 'Link copiado!' });
+    toast.success('Link copiado!');
     setTimeout(() => setCopiedId(null), 2000);
   };
 

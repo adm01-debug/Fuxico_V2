@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 
 export interface WhatsAppConfig {
@@ -31,7 +31,6 @@ const defaultConfig: Omit<WhatsAppConfig, 'id' | 'user_id'> = {
 
 export function useWhatsAppConfig() {
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const {
@@ -95,16 +94,13 @@ export function useWhatsAppConfig() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['whatsapp-config', user?.id] });
-      toast({
-        title: 'Configurações salvas',
+      toast.success('Configurações salvas', {
         description: 'Integração WhatsApp atualizada com sucesso.',
       });
     },
     onError: (err) => {
-      toast({
-        title: 'Erro ao salvar',
+      toast.error('Erro ao salvar', {
         description: 'Não foi possível salvar as configurações do WhatsApp.',
-        variant: 'destructive',
       });
       log.error('Error updating whatsapp config:', err);
     },

@@ -26,7 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Loader2, Send, CheckCircle, XCircle, Webhook, Clock, RefreshCw } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { format } from 'date-fns';
@@ -85,11 +85,7 @@ export default function WebhookTab() {
 
   const handleSave = async () => {
     if (!url) {
-      toast({
-        title: 'URL obrigatória',
-        description: 'Informe a URL do webhook',
-        variant: 'destructive',
-      });
+      toast.error('URL obrigatória', { description: 'Informe a URL do webhook' });
       return;
     }
 
@@ -100,55 +96,40 @@ export default function WebhookTab() {
         events,
         is_active: isActive,
       });
-      toast({ title: 'Configuração salva', description: 'Webhook configurado com sucesso' });
+      toast.success('Configuração salva', { description: 'Webhook configurado com sucesso' });
     } catch (error) {
       log.error('WebhookTab: falha ao salvar configuração', error);
-      toast({
-        title: 'Erro ao salvar',
-        description: 'Não foi possível salvar a configuração',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao salvar', { description: 'Não foi possível salvar a configuração' });
     }
   };
 
   const handleTest = async () => {
     if (!url) {
-      toast({
-        title: 'URL obrigatória',
-        description: 'Informe a URL do webhook para testar',
-        variant: 'destructive',
-      });
+      toast.error('URL obrigatória', { description: 'Informe a URL do webhook para testar' });
       return;
     }
 
     try {
       await testWebhook.mutateAsync(url);
-      toast({ title: 'Teste enviado', description: 'Requisição de teste enviada para o webhook' });
+      toast.success('Teste enviado', { description: 'Requisição de teste enviada para o webhook' });
       setTimeout(() => refetchLogs(), 2000);
     } catch (error) {
       log.error('WebhookTab: falha no teste de webhook', error);
-      toast({
-        title: 'Erro no teste',
-        description: 'Falha ao enviar requisição de teste',
-        variant: 'destructive',
-      });
+      toast.error('Erro no teste', { description: 'Falha ao enviar requisição de teste' });
     }
   };
 
   const handleReplay = async () => {
     if (!config?.id) {
-      toast({
-        title: 'Webhook não configurado',
+      toast.error('Webhook não configurado', {
         description: 'Salve a configuração antes de reenviar falhas',
-        variant: 'destructive',
       });
       return;
     }
 
     try {
       const result = await replayFailed.mutateAsync({ webhookId: config.id });
-      toast({
-        title: result.enqueued > 0 ? 'Falhas reenfileiradas' : 'Nada para reenviar',
+      toast.success(result.enqueued > 0 ? 'Falhas reenfileiradas' : 'Nada para reenviar', {
         description:
           result.enqueued > 0
             ? `${result.enqueued} envio(s) na fila. O reenvio roda a cada 2 minutos.`
@@ -157,13 +138,11 @@ export default function WebhookTab() {
       refetchLogs();
     } catch (error) {
       log.error('WebhookTab: falha ao reenfileirar webhooks', error);
-      toast({
-        title: 'Erro ao reenviar',
+      toast.error('Erro ao reenviar', {
         description:
           error instanceof Error
             ? error.message
             : 'N\u00e3o foi poss\u00edvel reenfileirar as falhas',
-        variant: 'destructive',
       });
     }
   };

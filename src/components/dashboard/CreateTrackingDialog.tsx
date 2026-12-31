@@ -19,7 +19,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Plus, Copy, Check, Loader2 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useUserPreferences } from '@/hooks/use-user-preferences';
 import { useCreateReminder } from '@/hooks/use-follow-up-reminders';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
@@ -49,7 +49,6 @@ function CreateTrackingDialogBase({
   const [result, setResult] = useState<CreateTrackingResponse | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const { preferences } = useUserPreferences();
   const createReminder = useCreateReminder();
@@ -68,19 +67,14 @@ function CreateTrackingDialogBase({
         });
       }
 
-      toast({
-        title: 'Rastreamento criado!',
+      toast.success('Rastreamento criado!', {
         description: preferences?.auto_reminder_enabled
           ? `Pixel gerado e lembrete de ${preferences.auto_reminder_days} dias criado.`
           : 'O pixel de rastreamento foi gerado com sucesso.',
       });
     },
     onError: () => {
-      toast({
-        title: 'Erro',
-        description: 'Não foi possível criar o rastreamento.',
-        variant: 'destructive',
-      });
+      toast.error('Erro', { description: 'Não foi possível criar o rastreamento.' });
     },
   });
 
