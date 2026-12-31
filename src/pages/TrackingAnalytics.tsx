@@ -10,7 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Search, Mail, Eye, Percent, MousePointerClick, Loader2 } from 'lucide-react';
+import { Search, Mail, Eye, Percent, MousePointerClick } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BackButton } from '@/components/ui/back-button';
@@ -37,9 +39,17 @@ export default function TrackingAnalytics({
     data: monthlyStats,
     isLoading: monthlyLoading,
     isError: monthlyError,
+    refetch: refetchMonthly,
+    isFetching: monthlyFetching,
   } = useTrackingMonthlyStats(12);
 
-  const { data: history, isLoading } = useQuery({
+  const {
+    data: history,
+    isLoading,
+    isError,
+    refetch,
+    isFetching,
+  } = useQuery({
     queryKey: ['tracking-history'],
     queryFn: async () => {
       // Query direta à view via REST API (RLS filtra por user_id via JWT)
@@ -63,18 +73,111 @@ export default function TrackingAnalytics({
       const { data, error } = await query;
 
       if (error) {
-        console.warn('Tracking analytics query failed:', error);
-        return [];
+        console.error('Tracking analytics query failed:', error);
+        throw error;
       }
       return (data ?? []) as TrackingHistoryItem[];
     },
   });
+
+  const totalEmails = history?.length ?? 0;
+  const totalAberturas =
+    history?.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0) || 0;
+  const totalCliques =
+    history?.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0) || 0;
 
   const filteredHistory = history?.filter(
     (item) =>
       item.recipient_email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.subject?.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const taxaAbertura = history?.length
+    ? Math.round((history.filter((i) => i.open_count > 0).length / history.length) * 100)
+    : 0;
+
+  const renderValorIndicador = (valor: React.ReactNode) => {
+    if (isLoading) return <Skeleton className="h-8 w-20" />;
+    if (isError) return '—';
+    return <>{valor}</>;
+  };
+
+  const renderConteudoTabela = () => {
+    if (isLoading) {
+      return (
+        <div className="space-y-3" aria-busy="true">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="h-8 w-full" />
+          ))}
+        </div>
+      );
+    }
+    if (isError) {
+      return (
+        <ErrorState
+          title="Não foi possível carregar o histórico"
+          description="Verifique sua conexão e tente de novo."
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
+      );
+    }
+    return (
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Destinatário</TableHead>
+              <TableHead>Assunto</TableHead>
+              <TableHead>Data</TableHead>
+              <TableHead numeric>Aberturas</TableHead>
+              <TableHead numeric>Cliques</TableHead>
+              <TableHead className="text-right">Última Atividade</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filteredHistory?.length ? (
+              filteredHistory.map((item) => (
+                <TableRow key={item.tracking_id}>
+                  <TableCell
+                    className="max-w-xs truncate font-medium"
+                    title={item.recipient_email ?? undefined}
+                  >
+                    {item.recipient_email}
+                  </TableCell>
+                  <TableCell className="max-w-sm truncate" title={item.subject ?? undefined}>
+                    {item.subject}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                    {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
+                  </TableCell>
+                  <TableCell numeric className="text-right tabular-nums">
+                    {item.open_count}
+                  </TableCell>
+                  <TableCell numeric className="text-right tabular-nums">
+                    {item.click_count}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
+                    {item.last_opened_at
+                      ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
+                          locale: ptBR,
+                        })
+                      : 'Nunca'}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={6} className="h-24 text-center">
+                  Nenhum registro encontrado.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    );
+  };
 
   return (
     <div className={cn(embedded ? 'space-y-6' : 'mx-auto max-w-[1400px] space-y-6 p-4 md:p-6')}>
@@ -103,7 +206,9 @@ export default function TrackingAnalytics({
             <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-bold tabular-nums">{history?.length || 0}</div>
+            <div className="text-2xl font-bold tabular-nums">
+              {renderValorIndicador(totalEmails)}
+            </div>
           </CardContent>
         </Card>
         <Card>
@@ -113,12 +218,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.length
-                ? Math.round(
-                    (history.filter((i) => i.open_count > 0).length / history.length) * 100
-                  )
-                : 0}
-              %
+              {renderValorIndicador(taxaAbertura)}
             </div>
           </CardContent>
         </Card>
@@ -129,7 +229,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0) || 0}
+              {renderValorIndicador(totalAberturas)}
             </div>
           </CardContent>
         </Card>
@@ -140,7 +240,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0) || 0}
+              {renderValorIndicador(totalCliques)}
             </div>
           </CardContent>
         </Card>
@@ -167,67 +267,7 @@ export default function TrackingAnalytics({
             </div>
           </div>
         </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Destinatário</TableHead>
-                    <TableHead>Assunto</TableHead>
-                    <TableHead>Data</TableHead>
-                    <TableHead numeric>Aberturas</TableHead>
-                    <TableHead numeric>Cliques</TableHead>
-                    <TableHead className="text-right">Última Atividade</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredHistory?.length ? (
-                    filteredHistory.map((item) => (
-                      <TableRow key={item.tracking_id}>
-                        <TableCell
-                          className="max-w-xs truncate font-medium"
-                          title={item.recipient_email ?? undefined}
-                        >
-                          {item.recipient_email}
-                        </TableCell>
-                        <TableCell className="max-w-sm truncate" title={item.subject ?? undefined}>
-                          {item.subject}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
-                          {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
-                        </TableCell>
-                        <TableCell numeric className="text-right tabular-nums">
-                          {item.open_count}
-                        </TableCell>
-                        <TableCell numeric className="text-right tabular-nums">
-                          {item.click_count}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
-                          {item.last_opened_at
-                            ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
-                                locale: ptBR,
-                              })
-                            : 'Nunca'}
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  ) : (
-                    <TableRow>
-                      <TableCell colSpan={6} className="h-24 text-center">
-                        Nenhum registro encontrado.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </CardContent>
+        <CardContent>{renderConteudoTabela()}</CardContent>
       </Card>
 
       <Card>
@@ -240,6 +280,8 @@ export default function TrackingAnalytics({
             data={monthlyStats ?? []}
             isLoading={monthlyLoading}
             isError={monthlyError}
+            onRetry={() => refetchMonthly()}
+            isRetrying={monthlyFetching}
           />
         </CardContent>
       </Card>

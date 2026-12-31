@@ -1495,7 +1495,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com `v_tracking_summary` respondendo 500 os 4 indicadores mostram "—" e há 2 botões "Tentar de novo"; `grep -c "return \[\]" src/pages/TrackingAnalytics.tsx` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E101 — Mostrar o erro em Tendências em vez de 0,0%
 
