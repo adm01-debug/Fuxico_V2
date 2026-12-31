@@ -1197,7 +1197,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768: 1ª linha da tabela com topo <= 420 px e pelo menos 5 linhas visíveis; faixa de indicadores <= 96 px de altura; `grep -c "text-3xl\|max-w-md\|<Progress" src/components/dashboard/DeliverabilityTab.tsx` = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E081 — Alinhar a Auditoria à largura e à escala das outras abas
 
