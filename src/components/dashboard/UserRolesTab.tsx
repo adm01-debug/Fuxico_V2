@@ -40,6 +40,8 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export function UserRolesTab() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -50,7 +52,12 @@ export function UserRolesTab() {
     newRole?: 'admin' | 'user';
   } | null>(null);
 
-  const { data: users = [], isLoading } = useUsersWithRoles();
+  const { data: users = [], isLoading, isError, isFetching, refetch } = useUsersWithRoles();
+  const hasActiveFilter = searchTerm.trim() !== '' || roleFilter !== 'all';
+  const clearFilters = () => {
+    setSearchTerm('');
+    setRoleFilter('all');
+  };
   const assignRole = useAssignRole();
   const removeRole = useRemoveRole();
 
@@ -167,12 +174,36 @@ export function UserRolesTab() {
               ),
             ],
             [
+              isError,
+              () => (
+                <ErrorState
+                  title="Não foi possível carregar os usuários"
+                  description="Verifique sua conexão e tente de novo."
+                  onRetry={() => refetch()}
+                  isRetrying={isFetching}
+                />
+              ),
+            ],
+            [
+              filteredUsers.length === 0 && hasActiveFilter,
+              () => (
+                <EmptyState
+                  type="search"
+                  title="Nenhum usuário com esses filtros"
+                  description="Ajuste a busca ou o filtro de role para ver outros usuários."
+                  actionLabel="Limpar filtros"
+                  onAction={clearFilters}
+                />
+              ),
+            ],
+            [
               filteredUsers.length === 0,
               () => (
-                <div className="py-8 text-center text-muted-foreground">
-                  <User className="mx-auto mb-4 h-12 w-12 opacity-50" />
-                  <p>Nenhum usuário encontrado</p>
-                </div>
+                <EmptyState
+                  type="search"
+                  title="Nenhum usuário ainda"
+                  description="Os usuários aparecem aqui depois de usar o sistema."
+                />
               ),
             ],
           ],

@@ -1706,7 +1706,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Corrigir vazio e erro dos recursos em teste: Com feature_flags respondendo 500, a tela não contém "Nenhum"; com lista vazia, o botão "Novo recurso" abre o diálogo; `grep -c 'type="webhooks"' src/components/dashboard/FeatureFlagsTab.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E115 — Não acusar "Acesso Negado" quando a checagem de permissão falha ou ainda carrega
 

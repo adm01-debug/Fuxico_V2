@@ -17,11 +17,13 @@ import { Plus, Trash2, Loader2, Flag, Settings2 } from 'lucide-react';
 import { useFeatureFlags } from '@/hooks/use-feature-flags';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { useWhitelabel } from '@/hooks/use-whitelabel';
 import { Separator } from '@/components/ui/separator';
 
 function FeatureFlagsTabBase() {
-  const { flags, isLoading, toggleFlag, createFlag, deleteFlag } = useFeatureFlags();
+  const { flags, isLoading, isError, isFetching, refetch, toggleFlag, createFlag, deleteFlag } =
+    useFeatureFlags();
   const { config: wlConfig, saveConfig: saveWlConfig } = useWhitelabel();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newFlag, setNewFlag] = useState({ key: '', name: '', description: '' });
@@ -133,11 +135,20 @@ function FeatureFlagsTabBase() {
           </div>
         </CardHeader>
         <CardContent>
-          {flags.length === 0 ? (
+          {isError ? (
+            <ErrorState
+              title="Não foi possível carregar os recursos em teste"
+              description="Verifique sua conexão e tente de novo."
+              onRetry={() => refetch()}
+              isRetrying={isFetching}
+            />
+          ) : flags.length === 0 ? (
             <EmptyState
-              type="webhooks"
-              title="Nenhuma feature flag"
-              description="Crie flags para controlar funcionalidades."
+              type="search"
+              title="Nenhum recurso em teste"
+              description="Crie um recurso para ligar ou desligar uma função sem publicar de novo."
+              actionLabel="Novo recurso"
+              onAction={() => setIsCreateOpen(true)}
             />
           ) : (
             <div className="space-y-3">

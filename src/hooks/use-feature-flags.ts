@@ -19,7 +19,13 @@ export function useFeatureFlags() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: flags = [], isLoading } = useQuery({
+  const {
+    data: flags = [],
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useQuery({
     queryKey: ['feature-flags'],
     queryFn: async () => {
       const { data, error } = await supabase.from('feature_flags').select('*').order('name');
@@ -91,5 +97,15 @@ export function useFeatureFlags() {
     onError: (error) => toast.error('Erro ao remover flag', { description: error.message }),
   });
 
-  return { flags, isLoading, isEnabled, toggleFlag, createFlag, deleteFlag };
+  return {
+    flags,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+    isEnabled,
+    toggleFlag,
+    createFlag,
+    deleteFlag,
+  };
 }
