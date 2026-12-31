@@ -16,14 +16,14 @@ import {
   Eye,
   MousePointerClick,
   Loader2,
-  AlertTriangle,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { EmptyState } from '@/components/ui/empty-state';
-import { TableSkeleton } from '@/components/ui/skeletons';
+import { ErrorState } from '@/components/ui/error-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
 import { useIsAdmin } from '@/hooks';
 import {
@@ -246,17 +246,16 @@ export default function SmartSegmentationTab() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
-            <Users className="h-6 w-6 text-info-strong" />
-          </div>
-          <div>
-            <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
-            <p className="text-sm text-muted-foreground">Carregando contatos classificados…</p>
-          </div>
+      <div className="space-y-6" aria-busy="true" aria-label="Carregando segmentos">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full" />
+          ))}
         </div>
-        <TableSkeleton />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Skeleton className="h-80 w-full" />
+          <Skeleton className="h-80 w-full" />
+        </div>
       </div>
     );
   }
@@ -272,18 +271,11 @@ export default function SmartSegmentationTab() {
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
           </div>
         </div>
-        <Card>
-          <CardContent className="flex flex-col items-center gap-3 p-8 text-center">
-            <AlertTriangle className="h-8 w-8 text-destructive" />
-            <p className="text-sm text-muted-foreground">
-              Não foi possível carregar os contatos classificados.
-            </p>
-            <Button variant="outline" size="sm" onClick={() => void refetch()}>
-              <RefreshCw className="mr-2 h-4 w-4" />
-              Tentar novamente
-            </Button>
-          </CardContent>
-        </Card>
+        <ErrorState
+          title="Não foi possível carregar os segmentos"
+          description="Verifique sua conexão e tente de novo."
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
@@ -334,8 +326,8 @@ export default function SmartSegmentationTab() {
       {rows.length === 0 ? (
         <EmptyState
           type="leads"
-          title="Nenhum contato classificado ainda"
-          description="A segmentação usa o histórico de abertura e clique dos e-mails enviados. Recalcule para classificar os contatos existentes."
+          title="Nenhum contato pontuado ainda"
+          description="Os grupos aparecem quando seus contatos abrirem ou clicarem em e-mails rastreados."
           action={
             isAdmin ? { label: 'Recalcular segmentação', onClick: handleRecalculate } : undefined
           }

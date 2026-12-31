@@ -1398,7 +1398,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "\|\| (100|15|35|30|20)\b" src/components/dashboard/SmartSegmentationTab.tsx` = 0; com a consulta falhando aparece "Tentar de novo" e nenhum número; a soma dos grupos é igual ao total de contatos
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E095 — Mostrar erro ou vazio em Entregabilidade em vez de reputação 0 ou 50
 
