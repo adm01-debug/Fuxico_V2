@@ -706,7 +706,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: A distância medida entre a borda do ícone e o início do texto é 8 px em "Nova Campanha", "Gerar nova chave" e "Copiar link"
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E047 — Trocar a caixa de seleção redonda por quadrada
 
@@ -720,7 +720,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Raio calculado da caixa = 4 px; na captura do modal de relatório as 8 métricas são quadradas.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E032
-- Status: [ ]
+- Status: [x]
 
 ### E048 — Trocar o realce roxo de menus, busca e linhas de lista por cinza
 
@@ -737,7 +737,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Suavizar o realce roxo das linhas de lista: `grep -rn "hover:bg-accent" src/components/dashboard` dá 0.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E049 — Criar os selos de sucesso, alerta e informação
 

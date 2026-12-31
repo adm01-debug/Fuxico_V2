@@ -230,7 +230,7 @@ export default function WebhookTab() {
               {AVAILABLE_EVENTS.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/50"
+                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
                 >
                   <Checkbox
                     id={event.id}
