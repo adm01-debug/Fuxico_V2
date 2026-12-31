@@ -10,6 +10,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface WeeklyTrendChartProps {
   data: Array<{
@@ -66,6 +67,7 @@ export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
         />
         <Legend />
         <Area
+          {...CHART_MOTION}
           type="monotone"
           dataKey="opens"
           name="Aberturas"
@@ -74,6 +76,7 @@ export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
           fill="url(#colorOpens)"
         />
         <Area
+          {...CHART_MOTION}
           type="monotone"
           dataKey="clicks"
           name="Cliques"

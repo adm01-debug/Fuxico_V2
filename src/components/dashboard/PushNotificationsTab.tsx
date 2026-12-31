@@ -268,7 +268,7 @@ export default function PushNotificationsTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
             <BellRing className="h-6 w-6 text-indigo-500" />
           </div>
           <div>

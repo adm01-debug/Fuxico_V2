@@ -9,7 +9,7 @@ interface HeaderSectionProps {
 }
 
 export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
-  <motion.header className="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-2xl">
+  <motion.header className="sticky top-0 z-overlay border-b border-border/40 bg-background/70 backdrop-blur-2xl">
     <div className="container mx-auto px-4 py-4 sm:px-6">
       <div className="flex items-center justify-between">
         <motion.div
@@ -22,9 +22,9 @@ export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
             <img
               src={logoImg}
               alt="FUXICO"
-              className="relative z-10 h-10 w-10 rounded-xl object-cover shadow-lg"
+              className="relative z-sticky h-10 w-10 rounded-lg object-cover shadow-lg"
             />
-            <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary to-accent opacity-30 blur transition-opacity duration-300 group-hover:opacity-60" />
+            <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-primary to-accent opacity-30 blur transition-opacity duration-200 group-hover:opacity-60" />
           </div>
           <div>
             <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">
@@ -51,7 +51,7 @@ export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
           </Button>
           <Button
             onClick={onNavigateAuth}
-            className="gradient-primary press-effect h-10 border-0 px-3 text-sm text-white shadow-glow transition-all duration-300 hover:shadow-glow-lg sm:px-5 sm:text-base"
+            className="gradient-primary press-effect h-10 border-0 px-3 text-sm text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:px-5 sm:text-base"
           >
             <span className="hidden sm:inline">Começar Grátis</span>
             <span className="sm:hidden">Iniciar</span>

@@ -11,6 +11,7 @@ import {
   Legend,
 } from 'recharts';
 import type { MonthlyTrackingStat } from '@/hooks/use-tracking-monthly-stats';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface TrackingMonthlyChartProps {
   data: MonthlyTrackingStat[];
@@ -79,6 +80,7 @@ export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonth
         />
         <Legend />
         <Area
+          {...CHART_MOTION}
           type="monotone"
           dataKey="opens"
           name="Aberturas"
@@ -87,6 +89,7 @@ export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonth
           fill="url(#monthlyOpens)"
         />
         <Area
+          {...CHART_MOTION}
           type="monotone"
           dataKey="clicks"
           name="Cliques"
@@ -95,6 +98,7 @@ export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonth
           fill="url(#monthlyClicks)"
         />
         <Area
+          {...CHART_MOTION}
           type="monotone"
           dataKey="bounces"
           name="Bounces"

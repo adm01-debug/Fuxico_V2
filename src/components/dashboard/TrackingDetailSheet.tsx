@@ -145,14 +145,14 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         </SheetHeader>
 
         {isLoading ? (
-          <div className="flex flex-1 items-center justify-center gap-2 py-10 text-muted-foreground">
+          <div className="flex flex-1 items-center justify-center gap-2 py-8 text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             <span className="text-sm">Carregando interações...</span>
           </div>
         ) : null}
 
         {isError ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-8 text-center">
             <AlertCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
             <p className="text-sm text-muted-foreground">
               Não foi possível carregar o detalhe deste e-mail.
@@ -212,7 +212,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
                     {links.map((link) => (
                       <li
                         key={link.linkId}
-                        className="flex items-center justify-between gap-2 rounded border border-border/60 px-2 py-1.5"
+                        className="flex items-center justify-between gap-2 rounded border border-border/60 px-2 py-2"
                       >
                         <span className="truncate text-xs" title={link.url}>
                           {link.url}

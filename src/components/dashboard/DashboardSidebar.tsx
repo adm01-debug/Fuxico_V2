@@ -157,7 +157,7 @@ function NotificationBadge({
           () => 'outline'
         )}
         className={cn(
-          'flex h-5 min-w-5 items-center justify-center px-1.5 text-[10px] font-bold',
+          'flex h-5 min-w-5 items-center justify-center px-2 text-[10px] font-bold',
           isNew && 'bg-primary text-primary-foreground',
           isBeta && 'border-violet-500/30 bg-violet-500/20 text-violet-500',
           variant === 'warning' && 'border-warning/30 bg-warning/20 text-warning',
@@ -315,7 +315,7 @@ function SidebarMenuItemButton({
       >
         <div
           className={cn(
-            'absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-all duration-300',
+            'absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-all duration-200',
             isActive && 'h-4'
           )}
         />
@@ -409,7 +409,7 @@ function CategoryGroup({
               />
               <span>{category.label}</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <AnimatePresence>
                 {!isOpen && totalBadges > 0 && (
                   <motion.div
@@ -470,8 +470,8 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
             whileHover={{ scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 400 }}
           >
-            <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary/30 to-accent/20 opacity-60 blur-md dark:opacity-80" />
-            <img src={logoImg} alt="FUXICO" className="relative h-9 w-9 rounded-xl shadow-lg" />
+            <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-primary/30 to-accent/20 opacity-60 blur-md dark:opacity-80" />
+            <img src={logoImg} alt="FUXICO" className="relative h-9 w-9 rounded-lg shadow-lg" />
           </motion.div>
           {!isCollapsed && (
             <motion.div
@@ -482,7 +482,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <span className="dark:text-neon font-display text-sm font-bold">FUXICO</span>
                 <Sparkles className="h-3 w-3 text-primary" />
               </div>

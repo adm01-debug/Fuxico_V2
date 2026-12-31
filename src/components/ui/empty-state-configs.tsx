@@ -64,7 +64,7 @@ const IllustrationBox = ({
   animate?: Record<string, number[] | string[] | number>;
 }) => (
   <motion.div
-    className={`h-24 w-24 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center`}
+    className={`h-24 w-24 rounded-lg bg-gradient-to-br ${gradient} flex items-center justify-center`}
     animate={animate as TargetAndTransition}
     transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
   >
@@ -155,7 +155,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     gradient: 'from-orange-500 to-amber-400',
     illustration: (
       <div className="relative">
-        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-400/20 p-4">
+        <div className="flex h-24 w-24 items-end justify-center gap-1 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-400/20 p-4">
           {[40, 60, 35, 75, 50].map((height, i) => (
             <motion.div
               key={i}

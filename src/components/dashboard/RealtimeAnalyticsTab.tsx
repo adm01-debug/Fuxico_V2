@@ -34,6 +34,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface RealtimeEvent {
   id: string;
@@ -226,12 +227,7 @@ export default function RealtimeAnalyticsTab() {
             {connected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
             {connected ? 'Conectado' : 'Desconectado'}
           </Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsLive(!isLive)}
-            className="gap-1.5"
-          >
+          <Button variant="outline" size="sm" onClick={() => setIsLive(!isLive)} className="gap-2">
             {isLive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {isLive ? 'Pausar' : 'Ao Vivo'}
           </Button>
@@ -328,6 +324,7 @@ export default function RealtimeAnalyticsTab() {
                 }}
               />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="opens"
                 stroke="hsl(var(--primary))"
@@ -336,6 +333,7 @@ export default function RealtimeAnalyticsTab() {
                 name="Aberturas"
               />
               <Area
+                {...CHART_MOTION}
                 type="monotone"
                 dataKey="clicks"
                 stroke="hsl(210, 100%, 50%)"

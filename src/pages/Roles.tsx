@@ -222,7 +222,7 @@ export default function Roles() {
             placeholder="Buscar por ID do usuário..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 

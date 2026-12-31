@@ -296,7 +296,7 @@ export default function CustomDomainsTab() {
             conta; links com dominio proprio tem mais confianca e menos chance de cair em spam.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="space-y-6">
           {matchFirst(
             [
               [

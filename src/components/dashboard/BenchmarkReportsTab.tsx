@@ -31,6 +31,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface BenchmarkMetric {
   name: string;
@@ -138,7 +139,7 @@ export default function BenchmarkReportsTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
+          <div className="rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
             <Award className="h-6 w-6 text-amber-500" />
           </div>
           <div>
@@ -316,6 +317,7 @@ export default function BenchmarkReportsTab() {
                 />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                 <Radar
+                  {...CHART_MOTION}
                   name="Você"
                   dataKey="you"
                   stroke="hsl(var(--primary))"
@@ -324,6 +326,7 @@ export default function BenchmarkReportsTab() {
                   strokeWidth={2}
                 />
                 <Radar
+                  {...CHART_MOTION}
                   name="Média do Setor"
                   dataKey="industry"
                   stroke="hsl(var(--muted-foreground))"
@@ -362,14 +365,21 @@ export default function BenchmarkReportsTab() {
                   }}
                 />
                 <Legend />
-                <Bar dataKey="Você" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                 <Bar
+                  dataKey="Você"
+                  fill="hsl(var(--primary))"
+                  radius={[4, 4, 0, 0]}
+                  {...CHART_MOTION}
+                />
+                <Bar
+                  {...CHART_MOTION}
                   dataKey="Média do Setor"
                   fill="hsl(var(--muted-foreground))"
                   opacity={0.5}
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
+                  {...CHART_MOTION}
                   dataKey="Top Performers"
                   fill="hsl(45, 100%, 50%)"
                   opacity={0.7}

@@ -145,7 +145,7 @@ export function PasswordStrengthIndicator({
         <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
           <div
             className={cn(
-              'h-full rounded-full transition-all duration-300',
+              'h-full rounded-full transition-all duration-200',
               isBreached ? 'bg-destructive' : analysis.config.color
             )}
             style={{ width: `${isBreached ? 100 : analysis.percentage}%` }}

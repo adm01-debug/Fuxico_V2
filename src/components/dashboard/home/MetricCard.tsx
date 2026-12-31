@@ -82,7 +82,7 @@ export function MetricCard({
     return (
       <Card role="region" aria-label="Estatísticas" className={cn('h-full', className)}>
         <CardContent className="p-4">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <Skeleton className="h-4 w-4 rounded" />
             <Skeleton className="h-4 w-24" />
           </div>
@@ -117,7 +117,7 @@ export function MetricCard({
       className={cn('h-full border-border/60', className)}
     >
       <CardContent className="p-4">
-        <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
           {icon && <span className="flex-shrink-0 [&>svg]:h-4 [&>svg]:w-4">{icon}</span>}
           <p className="truncate text-sm font-medium">{title}</p>
           {sparklineData && sparklineData.length > 0 && (
@@ -141,7 +141,7 @@ export function MetricCard({
           {change !== undefined && (
             <span
               className={cn(
-                'flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-medium',
+                'flex items-center gap-0.5 rounded-md px-2 py-0.5 text-xs font-medium',
                 trendBg,
                 trendColor
               )}

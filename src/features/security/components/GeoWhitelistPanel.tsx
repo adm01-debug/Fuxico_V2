@@ -209,7 +209,7 @@ export default function GeoWhitelistPanel() {
             placeholder="Buscar país..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10"
+            className="pl-8"
           />
         </div>
 

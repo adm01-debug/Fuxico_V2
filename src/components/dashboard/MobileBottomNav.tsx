@@ -85,7 +85,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-nav bg-background/80 backdrop-blur-sm md:hidden"
               onClick={() => setIsMoreOpen(false)}
             />
 
@@ -95,7 +95,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-16 left-0 right-0 z-50 max-h-[60vh] overflow-hidden rounded-t-2xl border-t bg-background shadow-2xl md:hidden"
+              className="fixed bottom-16 left-0 right-0 z-overlay max-h-[60vh] overflow-hidden rounded-t-2xl border-t bg-background shadow-lg md:hidden"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b p-4">
@@ -121,7 +121,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
                         transition={{ delay: index * 0.03 }}
                         onClick={() => handleTabChange(item.id)}
                         className={cn(
-                          'flex min-h-[80px] flex-col items-center justify-center gap-2 rounded-xl p-3 transition-all',
+                          'flex min-h-[80px] flex-col items-center justify-center gap-2 rounded-lg p-3 transition-all',
                           isActive
                             ? 'bg-primary/10 text-primary'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -149,7 +149,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
       </AnimatePresence>
 
       {/* Bottom Navigation Bar */}
-      <nav className="safe-area-pb fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
+      <nav className="safe-area-pb fixed bottom-0 left-0 right-0 z-overlay border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
         <div className="flex h-16 items-center justify-around px-2">
           {MAIN_NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -164,7 +164,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
               >
                 <div
                   className={cn(
-                    'flex h-6 w-10 items-center justify-center rounded-full transition-all duration-300',
+                    'flex h-6 w-10 items-center justify-center rounded-full transition-all duration-200',
                     isActive && 'scale-110 bg-primary/10'
                   )}
                 >
@@ -202,7 +202,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
           >
             <div
               className={cn(
-                'flex h-6 w-10 items-center justify-center rounded-full transition-all duration-300',
+                'flex h-6 w-10 items-center justify-center rounded-full transition-all duration-200',
                 (isMoreOpen || isActiveInMore) && 'scale-110 bg-primary/10'
               )}
             >

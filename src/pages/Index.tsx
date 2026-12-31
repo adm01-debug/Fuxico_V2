@@ -51,7 +51,7 @@ const Index = () => {
 
       {/* Progress bar */}
       <motion.div
-        className="gradient-primary fixed left-0 right-0 top-0 z-[60] h-0.5 origin-left"
+        className="gradient-primary fixed left-0 right-0 top-0 z-toast h-0.5 origin-left"
         style={{ scaleX: scrollYProgress }}
       />
 

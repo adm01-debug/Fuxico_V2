@@ -36,6 +36,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -270,12 +271,14 @@ function GeoAnalyticsTabBase() {
                     />
                     <Legend />
                     <Bar
+                      {...CHART_MOTION}
                       dataKey="opens"
                       name="Aberturas"
                       fill="hsl(var(--primary))"
                       radius={[0, 4, 4, 0]}
                     />
                     <Bar
+                      {...CHART_MOTION}
                       dataKey="clicks"
                       name="Cliques"
                       fill="hsl(var(--chart-3))"
@@ -298,6 +301,7 @@ function GeoAnalyticsTabBase() {
                 <ResponsiveContainer width="100%" height={280}>
                   <PieChart>
                     <Pie
+                      {...CHART_MOTION}
                       data={pieData}
                       cx="50%"
                       cy="50%"

@@ -61,9 +61,9 @@ export const StatsSection = () => (
           key={index}
           variants={scaleIn}
           whileHover={{ y: -4, scale: 1.02 }}
-          className="group rounded-2xl border border-border/50 bg-card/60 p-5 text-center backdrop-blur-sm transition-all duration-300 hover:border-primary/30 sm:p-6"
+          className="group rounded-lg border border-border/50 bg-card/60 p-5 text-center backdrop-blur-sm transition-all duration-200 hover:border-primary/30 sm:p-6"
         >
-          <div className="mb-3 inline-flex rounded-xl bg-primary/10 p-2 transition-colors group-hover:bg-primary/20">
+          <div className="mb-3 inline-flex rounded-lg bg-primary/10 p-2 transition-colors group-hover:bg-primary/20">
             <stat.icon className="h-4 w-4 text-primary" />
           </div>
           <div className="gradient-text font-display text-2xl font-bold sm:text-4xl">

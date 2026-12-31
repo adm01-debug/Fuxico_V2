@@ -50,7 +50,7 @@ export const BenefitsSection = () => (
           {benefits.map((item, index) => (
             <motion.div
               key={index}
-              className="group flex cursor-default items-start gap-4 rounded-xl p-4 transition-all duration-300 hover:bg-muted/50"
+              className="group flex cursor-default items-start gap-4 rounded-lg p-4 transition-all duration-200 hover:bg-muted/50"
               whileHover={{ x: 6 }}
             >
               <div className="gradient-success flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg shadow-md transition-shadow group-hover:shadow-lg">
@@ -74,9 +74,9 @@ export const BenefitsSection = () => (
             whileHover={{ y: -6, scale: 1.03 }}
             transition={{ type: 'spring', stiffness: 300 }}
           >
-            <Card className="border bg-card/60 p-5 text-center backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 sm:p-6">
+            <Card className="border bg-card/60 p-5 text-center backdrop-blur-sm transition-all duration-200 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 sm:p-6">
               <div
-                className={`inline-flex rounded-xl bg-gradient-to-br p-2.5 ${stat.gradient} mb-3 shadow-lg`}
+                className={`inline-flex rounded-lg bg-gradient-to-br p-2.5 ${stat.gradient} mb-3 shadow-lg`}
               >
                 <stat.icon className="h-5 w-5 text-white" />
               </div>

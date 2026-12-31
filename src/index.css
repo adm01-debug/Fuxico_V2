@@ -96,7 +96,7 @@
     --info-strong: 205 90% 30%;
 
     --border: 220 13% 91%;
-    --input: 220 13% 91%;
+    --input: 220 9% 55%;
     --ring: 220 90% 56%;
 
     --radius: 0.75rem;
@@ -157,9 +157,6 @@
     --ease-spring: cubic-bezier(0.68, -0.6, 0.32, 1.6);
 
     /* Elevation System - 3 levels */
-    --elevation-sm: 0 1px 3px hsl(var(--primary) / 0.04), 0 1px 2px hsl(var(--primary) / 0.06);
-    --elevation-md: 0 4px 12px hsl(var(--primary) / 0.08), 0 2px 4px hsl(var(--primary) / 0.04);
-    --elevation-lg: 0 12px 40px hsl(var(--primary) / 0.12), 0 4px 12px hsl(var(--primary) / 0.06);
 
     /* Spacing Scale (4px base) */
     --space-1: 0.25rem; /* 4px */
@@ -182,7 +179,7 @@
     --popover: 225 70% 7%;
     --popover-foreground: 220 20% 95%;
 
-    --primary: 217 91% 60%;
+    --primary: 220 85% 54%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 265 89% 62%;
 
@@ -222,7 +219,7 @@
     --info-strong: 205 90% 72%;
 
     --border: 225 40% 16%;
-    --input: 225 40% 16%;
+    --input: 225 20% 44%;
     --ring: 217 91% 60%;
 
     /* Enhanced Dark Shadows with color bleed */
@@ -236,7 +233,7 @@
     /* Sidebar - deeper, richer */
     --sidebar-background: 228 84% 4%;
     --sidebar-foreground: 220 20% 95%;
-    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary: 220 85% 54%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 225 60% 13%;
     --sidebar-accent-foreground: 220 20% 95%;

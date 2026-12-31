@@ -67,7 +67,7 @@ export const AchievementBadge = ({
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className={`relative rounded-xl border-2 p-4 transition-all duration-300 ${
+      className={`relative rounded-lg border-2 p-4 transition-all duration-200 ${
         unlocked
           ? 'border-yellow-500/30 bg-gradient-to-br from-yellow-500/10 to-orange-500/10'
           : 'border-border bg-muted/50 grayscale'
@@ -135,7 +135,7 @@ export const LevelProgress = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-4"
+      className="rounded-lg border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-4"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -180,7 +180,7 @@ export const QuickStat = ({ value, label, icon, trend, trendValue }: QuickStatPr
   const Icon = iconMap[icon];
 
   return (
-    <motion.div whileHover={{ y: -2 }} className="rounded-xl border border-border bg-card p-4">
+    <motion.div whileHover={{ y: -2 }} className="rounded-lg border border-border bg-card p-4">
       <div className="mb-2 flex items-center justify-between">
         <Icon className="h-5 w-5 text-primary" />
         {trend && trendValue && (

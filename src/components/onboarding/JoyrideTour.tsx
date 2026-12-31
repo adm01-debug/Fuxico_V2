@@ -46,7 +46,7 @@ function CustomTooltip({
   return (
     <div
       {...tooltipProps}
-      className="max-w-md rounded-xl border border-border bg-card shadow-2xl duration-200 animate-in fade-in-0 zoom-in-95"
+      className="max-w-md rounded-lg border border-border bg-card shadow-lg duration-200 animate-in fade-in-0 zoom-in-95"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border p-4">

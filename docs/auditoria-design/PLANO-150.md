@@ -475,7 +475,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: axe `color-contrast` sem ocorrência em botão primário nas 55 rotas do tema escuro
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E031 — Dar contorno visível a campos e caixas de seleção
 
@@ -489,7 +489,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Contraste `--input` × `--card` ≥ 3:1 nos dois temas (script)
 - Impacto: M · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E032 — Reduzir para 4 raios e 3 sombras nomeados
 
@@ -503,7 +503,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "rounded-(xl|2xl|3xl)|shadow-(xl|2xl)" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E033 — Unificar duração e curva das animações das telas de trabalho e dos gráficos
 
@@ -520,7 +520,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Encurtar a animação de entrada dos gráficos: Todo `<Area|Bar|Line|Pie|Radar ` em `src/components` recebe `CHART_MOTION`; 300 ms após os dados chegarem o gráfico está completo
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E034 — Fixar a grade de 4 px no Tailwind e limpar os passos soltos
 
@@ -534,7 +534,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: O mesmo grep nas pastas de trabalho = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E035 — Nomear as camadas de sobreposição
 
@@ -548,7 +548,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "\bz-(\[|[1-9])" src --include=*.tsx` = 0
 - Impacto: M · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 

@@ -16,6 +16,7 @@ import {
   CartesianGrid,
   ReferenceLine,
 } from 'recharts';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
   if (trend === 'up') return <TrendingUp className="h-4 w-4 text-green-500" />;
@@ -175,6 +176,7 @@ function TrendPredictionTabBase() {
                   label={{ value: 'Hoje', fontSize: 10 }}
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="emails"
                   stroke="hsl(var(--primary))"
@@ -182,6 +184,7 @@ function TrendPredictionTabBase() {
                   name="Emails"
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="opens"
                   stroke="#22c55e"
@@ -189,6 +192,7 @@ function TrendPredictionTabBase() {
                   name="Aberturas"
                 />
                 <Area
+                  {...CHART_MOTION}
                   type="monotone"
                   dataKey="clicks"
                   stroke="#3b82f6"

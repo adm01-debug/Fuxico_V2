@@ -199,14 +199,14 @@ function NotificationCenterBase() {
       </PopoverTrigger>
 
       <PopoverContent
-        className="w-[380px] overflow-hidden border-border/50 p-0 shadow-2xl"
+        className="w-[380px] overflow-hidden border-border/50 p-0 shadow-lg"
         align="end"
         sideOffset={8}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
               <Bell className="h-5 w-5 text-primary" />
             </div>
             <div>
@@ -367,7 +367,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={markAllAsRead}
-                    className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+                    className="h-7 gap-2 text-xs text-muted-foreground hover:text-foreground"
                     disabled={unreadCount === 0}
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
@@ -377,7 +377,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={clearAll}
-                    className="h-7 gap-1.5 text-xs text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                    className="h-7 gap-2 text-xs text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Limpar
@@ -394,7 +394,7 @@ function NotificationCenterBase() {
                   >
                     <div className="relative">
                       <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
-                      <div className="relative rounded-full bg-muted/50 p-5">
+                      <div className="relative rounded-full bg-muted/50 p-6">
                         <Bell className="h-8 w-8 text-muted-foreground" />
                       </div>
                     </div>
@@ -432,7 +432,7 @@ function NotificationCenterBase() {
 
                             <div
                               className={cn(
-                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all',
+                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all',
                                 config.bgColor,
                                 'border',
                                 config.borderColor
@@ -463,11 +463,11 @@ function NotificationCenterBase() {
                               <p className="mt-0.5 truncate text-xs text-muted-foreground">
                                 {notification.message}
                               </p>
-                              <div className="mt-1.5 flex items-center gap-2">
+                              <div className="mt-2 flex items-center gap-2">
                                 <Badge
                                   variant="outline"
                                   className={cn(
-                                    'px-1.5 py-0 text-[10px]',
+                                    'px-2 py-0 text-[10px]',
                                     config.color,
                                     config.bgColor
                                   )}

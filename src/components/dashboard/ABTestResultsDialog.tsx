@@ -18,6 +18,7 @@ import {
   Legend,
 } from 'recharts';
 import { Trophy, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { CHART_MOTION } from '@/components/ui/chart';
 
 interface ABTest {
   id: string;
@@ -146,8 +147,15 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                 formatter={(v) => `${Number(v).toFixed(2)}%`}
               />
               <Legend />
-              <Bar dataKey="A" fill="hsl(var(--primary))" name="Variante A" radius={[4, 4, 0, 0]} />
               <Bar
+                dataKey="A"
+                fill="hsl(var(--primary))"
+                name="Variante A"
+                radius={[4, 4, 0, 0]}
+                {...CHART_MOTION}
+              />
+              <Bar
+                {...CHART_MOTION}
                 dataKey="B"
                 fill="hsl(var(--chart-2, 217 91% 60%))"
                 name="Variante B"

@@ -142,7 +142,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
           const metadata = event.metadata as Record<string, string | undefined> | null;
 
           return (
-            <div key={event.id} className="relative flex items-start gap-4 pl-10">
+            <div key={event.id} className="relative flex items-start gap-4 pl-8">
               {/* Timeline dot */}
               <div
                 className={`absolute left-0 rounded-full border-2 bg-background p-2 ${matchFirst(

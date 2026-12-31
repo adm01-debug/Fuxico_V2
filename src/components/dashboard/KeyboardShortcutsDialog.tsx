@@ -125,7 +125,7 @@ export function KeyboardShortcutsDialog({ open, onOpenChange }: KeyboardShortcut
           {SHORTCUT_CATEGORIES.map((category) => (
             <div key={category.title}>
               <div className="mb-3 flex items-center gap-2">
-                <Badge variant="secondary" className="gap-1.5">
+                <Badge variant="secondary" className="gap-2">
                   {category.icon}
                   {category.title}
                 </Badge>

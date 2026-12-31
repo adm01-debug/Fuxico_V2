@@ -127,7 +127,7 @@ export function LockedAccountsPanel() {
             placeholder="Buscar por email ou IP..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9"
+            className="pl-8"
           />
         </div>
 
