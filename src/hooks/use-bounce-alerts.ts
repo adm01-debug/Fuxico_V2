@@ -137,6 +137,9 @@ export function useBounceAlerts() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
     },
+    onError: () => {
+      toast.error('Não foi possível atualizar o alerta.');
+    },
   });
 
   const resolveAlert = useMutation({
@@ -154,6 +157,9 @@ export function useBounceAlerts() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
       toast.success('Alerta resolvido');
+    },
+    onError: () => {
+      toast.error('Não foi possível atualizar o alerta.');
     },
   });
 
@@ -218,14 +224,16 @@ export function useBounceAlerts() {
     },
     onSuccess: (count) => {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
-      if (count > 0) {
-        toast.warning(`${count} novo(s) alerta(s) de bounce detectado(s)`);
+      if (count === 0) {
+        toast.success('Nenhum domínio acima do limite');
+      } else if (count === 1) {
+        toast.success('1 alerta novo');
       } else {
-        toast.success('Nenhum novo alerta de bounce detectado');
+        toast.success(`${count} alertas novos`);
       }
     },
-    onError: (err: Error) => {
-      toast.error(err?.message || 'Não foi possível verificar as devoluções');
+    onError: () => {
+      toast.error('Não foi possível verificar agora. Tente de novo.');
     },
   });
 
@@ -246,5 +254,8 @@ export function useBounceAlerts() {
     resolveAlert: resolveAlert.mutate,
     checkAlerts: checkAndCreateAlerts.mutate,
     isCheckingAlerts: checkAndCreateAlerts.isPending,
+    isUpdatingThresholds: updateThresholds.isPending,
+    isReadingAlertId: markAsRead.isPending ? markAsRead.variables : null,
+    isResolvingAlertId: resolveAlert.isPending ? resolveAlert.variables : null,
   };
 }

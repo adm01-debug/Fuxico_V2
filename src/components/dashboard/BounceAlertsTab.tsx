@@ -31,6 +31,9 @@ function BounceAlertsTabBase() {
     resolveAlert,
     checkAlerts,
     isCheckingAlerts,
+    isUpdatingThresholds,
+    isReadingAlertId,
+    isResolvingAlertId,
   } = useBounceAlerts();
 
   const [showSettings, setShowSettings] = useState(false);
@@ -77,7 +80,7 @@ function BounceAlertsTabBase() {
             ) : (
               <Bell className="mr-2 h-4 w-4" />
             )}
-            Verificar Agora
+            {isCheckingAlerts ? 'Verificando…' : 'Verificar agora'}
           </Button>
         </div>
       </div>
@@ -136,8 +139,12 @@ function BounceAlertsTabBase() {
                     </p>
                   </div>
                 </div>
-                <Button onClick={handleSaveThresholds} className="mt-4">
-                  Salvar Configurações
+                <Button
+                  onClick={handleSaveThresholds}
+                  className="mt-4"
+                  disabled={isUpdatingThresholds}
+                >
+                  {isUpdatingThresholds ? 'Salvando…' : 'Salvar Configurações'}
                 </Button>
               </CardContent>
             </Card>
@@ -263,13 +270,23 @@ function BounceAlertsTabBase() {
                       </div>
                       <div className="flex shrink-0 gap-2 self-end sm:self-auto">
                         {!alert.is_read && (
-                          <Button variant="ghost" size="sm" onClick={() => markAsRead(alert.id)}>
-                            Marcar como lido
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => markAsRead(alert.id)}
+                            disabled={isReadingAlertId === alert.id}
+                          >
+                            {isReadingAlertId === alert.id ? 'Salvando…' : 'Marcar como lido'}
                           </Button>
                         )}
-                        <Button variant="outline" size="sm" onClick={() => resolveAlert(alert.id)}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => resolveAlert(alert.id)}
+                          disabled={isResolvingAlertId === alert.id}
+                        >
                           <Check className="mr-2 h-4 w-4" />
-                          Resolver
+                          {isResolvingAlertId === alert.id ? 'Salvando…' : 'Resolver'}
                         </Button>
                       </div>
                     </div>
