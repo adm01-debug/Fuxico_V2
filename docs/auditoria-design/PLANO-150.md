@@ -1225,7 +1225,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: grep -E "max-w-(2xl|4xl|6xl)" nos contêineres das 6 páginas = 0; cada página tem exatamente 1 h1; abrir a URL direto e clicar em Voltar leva a /dashboard.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E083 — Encurtar o formulário de Webhooks para o histórico aparecer sem rolar tanto
 

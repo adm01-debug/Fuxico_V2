@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
 import { Shield, Key, AlertTriangle, Monitor, Clock, Globe, Globe2 } from 'lucide-react';
 import { SecurityOverviewCards } from './SecurityOverviewCards';
 import { ActiveSessionsList } from './ActiveSessionsList';
@@ -19,20 +18,6 @@ export function SecurityDashboard() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Header - Responsive */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="min-w-0">
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Central de Segurança</h2>
-          <p className="text-sm text-muted-foreground">
-            Gerencie todas as configurações de segurança
-          </p>
-        </div>
-        <Badge variant="outline" className="flex w-fit shrink-0 items-center gap-1">
-          <Shield className="h-4 w-4" />
-          <span className="text-xs sm:text-sm">Proteção Ativa</span>
-        </Badge>
-      </div>
-
       <SecurityOverviewCards />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
