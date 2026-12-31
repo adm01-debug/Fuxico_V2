@@ -134,16 +134,16 @@ export function IndexUsageDashboard() {
 
   // Paleta de cores para as linhas do gráfico
   const palette = [
-    'hsl(var(--primary))',
-    '#f97316',
-    '#22c55e',
-    '#eab308',
-    '#a855f7',
-    '#06b6d4',
-    '#ef4444',
-    '#10b981',
-    '#ec4899',
-    '#6366f1',
+    'hsl(var(--chart-1))',
+    'hsl(var(--chart-2))',
+    'hsl(var(--chart-3))',
+    'hsl(var(--chart-4))',
+    'hsl(var(--chart-5))',
+    'hsl(var(--chart-1) / 0.7)',
+    'hsl(var(--chart-2) / 0.7)',
+    'hsl(var(--chart-3) / 0.7)',
+    'hsl(var(--chart-4) / 0.7)',
+    'hsl(var(--chart-5) / 0.7)',
   ];
 
   return (

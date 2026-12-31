@@ -190,11 +190,11 @@ export default function SmartSegmentationTab() {
           value: s.count,
           color: matchFirst(
             [
-              [s.id === 'hot', () => '#ef4444'],
-              [s.id === 'warm', () => '#f59e0b'],
-              [s.id === 'cool', () => '#3b82f6'],
+              [s.id === 'hot', () => 'hsl(var(--chart-5))'],
+              [s.id === 'warm', () => 'hsl(var(--chart-4))'],
+              [s.id === 'cool', () => 'hsl(var(--chart-1))'],
             ],
-            () => '#6b7280'
+            () => 'hsl(var(--muted-foreground))'
           ),
         })),
     [segments]

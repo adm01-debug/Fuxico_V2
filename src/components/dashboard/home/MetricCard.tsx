@@ -125,8 +125,8 @@ export function MetricCard({
               data={sparklineData}
               color={matchFirst(
                 [
-                  [trend === 'up', () => 'hsl(142, 76%, 36%)'],
-                  [trend === 'down', () => 'hsl(0, 84%, 60%)'],
+                  [trend === 'up', () => 'hsl(var(--chart-3))'],
+                  [trend === 'down', () => 'hsl(var(--chart-5))'],
                 ],
                 () => 'hsl(var(--primary))'
               )}
