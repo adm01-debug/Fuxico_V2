@@ -357,7 +357,7 @@ export default function BenchmarkReportsTab() {
                 <Bar
                   {...CHART_MOTION}
                   dataKey="Top Performers"
-                  fill="hsl(45, 100%, 50%)"
+                  fill="hsl(var(--chart-4))"
                   opacity={0.7}
                   radius={[4, 4, 0, 0]}
                 />

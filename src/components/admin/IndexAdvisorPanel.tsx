@@ -219,9 +219,7 @@ export function IndexAdvisorPanel() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Badge
-                            variant={r.medium_count > 0 ? 'warning' : 'success'}
-                          >
+                          <Badge variant={r.medium_count > 0 ? 'warning' : 'success'}>
                             {r.medium_count}
                           </Badge>
                         </TableCell>

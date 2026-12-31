@@ -88,11 +88,7 @@ function CheckRow({ ok, label, detail }: { ok: boolean; label: string; detail?: 
       </div>
       <div className="flex items-center gap-2">
         {detail && <span className="font-mono text-xs text-muted-foreground">{detail}</span>}
-        <Badge
-          variant={ok ? 'success' : 'destructive'}
-        >
-          {ok ? 'OK' : 'ATENÇÃO'}
-        </Badge>
+        <Badge variant={ok ? 'success' : 'destructive'}>{ok ? 'OK' : 'ATENÇÃO'}</Badge>
       </div>
     </div>
   );
@@ -211,9 +207,7 @@ function DatabaseMaintenancePanelBase() {
             () => (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <Badge
-                    variant={h?.status === 'healthy' ? 'success' : 'destructive'}
-                  >
+                  <Badge variant={h?.status === 'healthy' ? 'success' : 'destructive'}>
                     {h?.status === 'healthy' ? 'SAUDÁVEL' : 'DEGRADADO'}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
@@ -281,9 +275,7 @@ function DatabaseMaintenancePanelBase() {
             () => (
               <>
                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <Badge
-                    variant={violations === 0 ? 'success' : 'destructive'}
-                  >
+                  <Badge variant={violations === 0 ? 'success' : 'destructive'}>
                     {violations === 0 ? 'Sem violações' : `${violations} violações`}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
