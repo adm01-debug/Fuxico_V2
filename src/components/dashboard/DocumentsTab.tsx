@@ -96,117 +96,121 @@ function DocumentsTabBase() {
           action={<DocumentUploadDialog />}
         />
       ) : (
-        <Card role="article" data-tour="docs-table">
-          <Table aria-label="Lista de documentos rastreados">
-            <TableHeader>
-              <TableRow>
-                <TableHead>Documento</TableHead>
-                <TableHead>Destinatário</TableHead>
-                <TableHead numeric>Visualizações</TableHead>
-                <TableHead numeric>Downloads</TableHead>
-                <TableHead>Última Visualização</TableHead>
-                <TableHead className="text-right">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {pageItems.map((doc) => (
-                <TableRow key={doc.id} className="cursor-pointer hover:bg-muted/50">
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <FileText className="h-8 w-8 text-destructive-strong" />
-                      <div>
-                        <p className="max-w-[200px] truncate font-medium">{doc.file_name}</p>
-                        {doc.description && (
-                          <p className="max-w-[200px] truncate text-sm text-muted-foreground">
-                            {doc.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    {doc.recipient_name || doc.recipient_email ? (
-                      <div>
-                        {doc.recipient_name && <p className="font-medium">{doc.recipient_name}</p>}
-                        {doc.recipient_email && (
-                          <p className="text-sm text-muted-foreground">{doc.recipient_email}</p>
-                        )}
-                      </div>
-                    ) : (
-                      <span className="text-muted-foreground">—</span>
-                    )}
-                  </TableCell>
-                  <TableCell numeric>
-                    <Badge
-                      variant={doc.views > 0 ? 'default' : 'secondary'}
-                      data-tour="docs-views-badge"
-                    >
-                      <Eye className="mr-1 h-4 w-4" />
-                      {doc.views}
-                    </Badge>
-                  </TableCell>
-                  <TableCell numeric>
-                    <Badge variant="outline">
-                      <Download className="mr-1 h-4 w-4" />
-                      {doc.downloads}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {doc.last_viewed ? (
-                      <span className="text-sm text-muted-foreground">
-                        {formatDistanceToNow(new Date(doc.last_viewed), {
-                          addSuffix: true,
-                          locale: ptBR,
-                        })}
-                      </span>
-                    ) : (
-                      <span className="text-muted-foreground">Nunca</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => copyLink(doc.document_id)}
-                        data-tour="docs-copy-btn"
-                      >
-                        {copiedId === doc.document_id ? (
-                          <Check className="h-4 w-4" />
-                        ) : (
-                          <Copy className="h-4 w-4" />
-                        )}
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        title="Solicitar assinatura"
-                        aria-label={`Solicitar assinatura de ${doc.file_name}`}
-                        onClick={() => setSignatureDoc({ id: doc.id, fileName: doc.file_name })}
-                      >
-                        <PenLine className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedDocId(doc.document_id)}
-                        data-tour="docs-events-btn"
-                      >
-                        <Eye className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
+        <>
+          <Card role="article" data-tour="docs-table">
+            <Table aria-label="Lista de documentos rastreados">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Documento</TableHead>
+                  <TableHead>Destinatário</TableHead>
+                  <TableHead numeric>Visualizações</TableHead>
+                  <TableHead numeric>Downloads</TableHead>
+                  <TableHead>Última Visualização</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
-        <Pagination
-          page={page}
-          pageSize={PAGE_SIZE}
-          total={documents?.length ?? 0}
-          onPageChange={setPage}
-        />
+              </TableHeader>
+              <TableBody>
+                {pageItems.map((doc) => (
+                  <TableRow key={doc.id} className="cursor-pointer hover:bg-muted/50">
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <FileText className="h-8 w-8 text-destructive-strong" />
+                        <div>
+                          <p className="max-w-[200px] truncate font-medium">{doc.file_name}</p>
+                          {doc.description && (
+                            <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                              {doc.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      {doc.recipient_name || doc.recipient_email ? (
+                        <div>
+                          {doc.recipient_name && (
+                            <p className="font-medium">{doc.recipient_name}</p>
+                          )}
+                          {doc.recipient_email && (
+                            <p className="text-sm text-muted-foreground">{doc.recipient_email}</p>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell numeric>
+                      <Badge
+                        variant={doc.views > 0 ? 'default' : 'secondary'}
+                        data-tour="docs-views-badge"
+                      >
+                        <Eye className="mr-1 h-4 w-4" />
+                        {doc.views}
+                      </Badge>
+                    </TableCell>
+                    <TableCell numeric>
+                      <Badge variant="outline">
+                        <Download className="mr-1 h-4 w-4" />
+                        {doc.downloads}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {doc.last_viewed ? (
+                        <span className="text-sm text-muted-foreground">
+                          {formatDistanceToNow(new Date(doc.last_viewed), {
+                            addSuffix: true,
+                            locale: ptBR,
+                          })}
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">Nunca</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => copyLink(doc.document_id)}
+                          data-tour="docs-copy-btn"
+                        >
+                          {copiedId === doc.document_id ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <Copy className="h-4 w-4" />
+                          )}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          title="Solicitar assinatura"
+                          aria-label={`Solicitar assinatura de ${doc.file_name}`}
+                          onClick={() => setSignatureDoc({ id: doc.id, fileName: doc.file_name })}
+                        >
+                          <PenLine className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setSelectedDocId(doc.document_id)}
+                          data-tour="docs-events-btn"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+          <Pagination
+            page={page}
+            pageSize={PAGE_SIZE}
+            total={documents?.length ?? 0}
+            onPageChange={setPage}
+          />
+        </>
       )}
 
       <SignatureStatusList />
