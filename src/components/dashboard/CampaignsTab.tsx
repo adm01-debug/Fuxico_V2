@@ -57,6 +57,10 @@ function formatCampaignDate(value: string) {
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 }
 
+import { Pagination } from '@/components/ui/pagination';
+
+const PAGE_SIZE = 20;
+
 function CampaignsTabBase() {
   const { data: campaigns, isLoading } = useCampaigns();
   const createCampaign = useCreateCampaign();
@@ -66,6 +70,7 @@ function CampaignsTabBase() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<CampaignWithStats | null>(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
+  const [page, setPage] = useState(1);
 
   const handleCreate = async () => {
     if (!formData.name.trim()) return;
@@ -112,6 +117,9 @@ function CampaignsTabBase() {
     }),
     { emails: 0, opens: 0, clicks: 0 }
   ) || { emails: 0, opens: 0, clicks: 0 };
+
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (campaigns ?? []).slice(pageStart, pageStart + PAGE_SIZE);
 
   if (isLoading) {
     return <CampaignsSkeleton />;
@@ -252,7 +260,7 @@ function CampaignsTabBase() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {campaigns.map((campaign) => (
+                {pageItems.map((campaign) => (
                   <TableRow key={campaign.id}>
                     <TableCell className="w-full max-w-0">
                       <div className="min-w-0">
@@ -330,6 +338,12 @@ function CampaignsTabBase() {
                 ))}
               </TableBody>
             </Table>
+            <Pagination
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={campaigns.length}
+              onPageChange={setPage}
+            />
           ) : (
             <EmptyState
               type="campaigns"
