@@ -160,7 +160,7 @@ export function createWizardSteps(
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
               </div>
-              <ArrowRight className="h-5 w-5 text-muted-foreground/30" />
+              <ArrowRight className="h-5 w-5 text-muted-foreground" />
             </motion.div>
           ))}
         </div>

@@ -355,7 +355,7 @@ function EmailSchedulingTabBase() {
         <CardContent>
           {emails?.length === 0 ? (
             <div className="py-12 text-center">
-              <Mail className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
+              <Mail className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
               <h3 className="mb-2 text-lg font-semibold">Nenhum email agendado</h3>
               <p className="mb-4 text-muted-foreground">
                 Clique em "Agendar Email" para criar seu primeiro agendamento.

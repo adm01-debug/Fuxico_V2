@@ -236,7 +236,7 @@ const Pricing = () => {
                         {feature.included ? (
                           <Check className="h-4 w-4 flex-shrink-0 text-green-500" />
                         ) : (
-                          <X className="h-4 w-4 flex-shrink-0 text-muted-foreground/50" />
+                          <X className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                         )}
                         <span className={!feature.included ? 'line-through' : ''}>
                           {feature.text}

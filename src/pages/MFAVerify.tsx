@@ -156,8 +156,13 @@ export default function MFAVerify() {
               />
             </div>
           ) : (
-            <InputOTP maxLength={6} value={code} onChange={setCode}>
-              <InputOTPGroup className="justify-center">
+            <InputOTP
+              maxLength={6}
+              value={code}
+              onChange={setCode}
+              containerClassName="justify-center"
+            >
+              <InputOTPGroup>
                 <InputOTPSlot index={0} />
                 <InputOTPSlot index={1} />
                 <InputOTPSlot index={2} />

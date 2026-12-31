@@ -80,7 +80,7 @@ export const CompanyLogos = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="text-xl font-bold text-muted-foreground/50 transition-colors hover:text-muted-foreground"
+              className="text-xl font-bold text-muted-foreground transition-colors hover:text-muted-foreground"
             >
               {company}
             </motion.div>
