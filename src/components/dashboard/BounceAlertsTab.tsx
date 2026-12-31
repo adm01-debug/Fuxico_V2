@@ -57,7 +57,7 @@ function BounceAlertsTabBase() {
   return (
     <div role="region" aria-label="BounceAlertsTab" className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold">Alertas de Bounce</h2>
           <p className="text-muted-foreground">Monitore taxas de bounce altas automaticamente</p>
@@ -190,11 +190,11 @@ function BounceAlertsTabBase() {
               {activeAlerts.map((alert) => (
                 <div
                   key={alert.id}
-                  className={`flex items-center justify-between rounded-lg border p-4 ${
+                  className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
                     !alert.is_read ? 'bg-muted/50' : ''
                   }`}
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <div
                       className={`rounded-full p-2 ${
                         alert.alert_type === 'critical_bounce_rate'
@@ -210,20 +210,23 @@ function BounceAlertsTabBase() {
                         }`}
                       />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium">{alert.domain}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="truncate font-medium" title={alert.domain}>
+                          {alert.domain}
+                        </span>
                         <Badge
                           variant={
                             alert.alert_type === 'critical_bounce_rate'
                               ? 'destructive'
                               : 'secondary'
                           }
+                          className="shrink-0"
                         >
                           {alert.alert_type === 'critical_bounce_rate' ? 'Crítico' : 'Aviso'}
                         </Badge>
                         {!alert.is_read && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className="shrink-0 text-xs">
                             Novo
                           </Badge>
                         )}
@@ -242,7 +245,7 @@ function BounceAlertsTabBase() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex shrink-0 gap-2 self-end sm:self-auto">
                     {!alert.is_read && (
                       <Button variant="ghost" size="sm" onClick={() => markAsRead(alert.id)}>
                         Marcar como lido

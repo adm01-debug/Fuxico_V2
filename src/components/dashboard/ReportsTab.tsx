@@ -124,8 +124,8 @@ function ReportsTabBase() {
       {/* Scheduled Reports */}
       <Card role="article">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
               <CardTitle>Relatórios Agendados</CardTitle>
               <CardDescription>
                 Configure relatórios automáticos para receber por email ou download
@@ -159,15 +159,17 @@ function ReportsTabBase() {
                 className={`${report.enabled ? 'border-primary/30' : 'opacity-60'}`}
               >
                 <CardContent className="p-4">
-                  <div className="mb-4 flex items-start justify-between">
-                    <div className="flex items-center gap-3">
+                  <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex min-w-0 items-center gap-3">
                       <div
                         className={`rounded-lg p-2 ${report.enabled ? 'bg-primary/10' : 'bg-muted'}`}
                       >
                         {typeLabels[report.report_type]?.icon}
                       </div>
-                      <div>
-                        <h4 className="font-medium">{report.name}</h4>
+                      <div className="min-w-0">
+                        <h4 className="line-clamp-2 font-medium" title={report.name}>
+                          {report.name}
+                        </h4>
                         <div className="mt-1 flex items-center gap-2">
                           <Badge variant="outline">{typeLabels[report.report_type]?.label}</Badge>
                           <Badge variant="secondary">{formatLabels[report.format]?.label}</Badge>
@@ -253,7 +255,7 @@ function ReportsTabBase() {
           <CardTitle className="text-base">Estatísticas Rápidas</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="text-center">
               <p className="text-2xl font-bold text-primary">{reports?.length || 0}</p>
               <p className="text-xs text-muted-foreground">Relatórios configurados</p>

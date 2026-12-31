@@ -190,8 +190,8 @@ function ABTestingTabBase() {
     <div className="space-y-6">
       <Card role="article">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
               <CardTitle className="flex items-center gap-2">
                 <FlaskConical className="h-5 w-5" />
                 Testes A/B
@@ -416,11 +416,16 @@ function ABTestingTabBase() {
                   className={test.status === 'running' ? 'border-primary/50' : ''}
                 >
                   <CardContent className="p-6">
-                    <div className="mb-4 flex items-start justify-between">
-                      <div>
-                        <div className="mb-1 flex items-center gap-2">
-                          <h4 className="text-lg font-semibold">{test.name}</h4>
-                          <Badge variant={statusLabels[test.status]?.variant || 'secondary'}>
+                    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                          <h4 className="line-clamp-2 text-lg font-semibold" title={test.name}>
+                            {test.name}
+                          </h4>
+                          <Badge
+                            variant={statusLabels[test.status]?.variant || 'secondary'}
+                            className="shrink-0 whitespace-nowrap"
+                          >
                             {statusLabels[test.status]?.label}
                           </Badge>
                           {test.winner && (
@@ -436,7 +441,7 @@ function ABTestingTabBase() {
                           </p>
                         )}
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         {test.status === 'draft' && (
                           <Button size="sm" onClick={() => startTest.mutate(test.id)}>
                             <Play className="mr-1 h-4 w-4" />

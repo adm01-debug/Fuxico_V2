@@ -96,11 +96,25 @@ export default function BenchmarkReportsTab() {
     },
   ];
 
-  const radarData = metrics.map((m) => ({
-    metric: m.name.replace('Taxa de ', ''),
-    you: Math.round((m.yourValue / m.topPerformers) * 100),
-    industry: Math.round((m.industryAvg / m.topPerformers) * 100),
-  }));
+  // Métricas inversas (bounce, rejeição, tempo): menor é melhor, então o score
+  // é quanto o topo do setor vale frente ao seu número, e não o contrário.
+  const isInverseMetric = (name: string) =>
+    name.includes('Bounce') || name.includes('Rejeição') || name.includes('Tempo');
+
+  const radarData = metrics.map((m) => {
+    const rawYou = isInverseMetric(m.name)
+      ? (m.topPerformers / Math.max(m.yourValue, 0.01)) * 100
+      : (m.yourValue / m.topPerformers) * 100;
+    const rawIndustry = isInverseMetric(m.name)
+      ? (m.topPerformers / Math.max(m.industryAvg, 0.01)) * 100
+      : (m.industryAvg / m.topPerformers) * 100;
+
+    return {
+      metric: m.name.replace('Taxa de ', ''),
+      you: Math.min(100, Math.round(rawYou)),
+      industry: Math.min(100, Math.round(rawIndustry)),
+    };
+  });
 
   const barData = metrics.map((m) => ({
     name: m.name.split(' ').slice(-1)[0],
@@ -295,15 +309,12 @@ export default function BenchmarkReportsTab() {
                 <PolarGrid className="stroke-border" />
                 <PolarAngleAxis
                   dataKey="metric"
-                  className="fill-muted-foreground text-xs"
-                  tick={{ fontSize: 11 }}
+                  tick={{
+                    fontSize: 11,
+                    fill: 'hsl(var(--muted-foreground))',
+                  }}
                 />
-                <PolarRadiusAxis
-                  angle={30}
-                  domain={[0, 100]}
-                  className="fill-muted-foreground text-xs"
-                  tick={{ fontSize: 10 }}
-                />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                 <Radar
                   name="Você"
                   dataKey="you"
