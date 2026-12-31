@@ -51,6 +51,9 @@ import { AIFollowUpDialog } from './AIFollowUpDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
+import { Pagination } from '@/components/ui/pagination';
+
+const PAGE_SIZE = 20;
 
 function FollowUpTabBase() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -66,6 +69,7 @@ function FollowUpTabBase() {
     days_since_sent: number;
     tracking_id: string;
   } | null>(null);
+  const [page, setPage] = useState(1);
 
   const { data: reminders = [], isLoading } = useFollowUpReminders();
   const { data: dueReminders = [] } = useDueReminders();
@@ -79,6 +83,8 @@ function FollowUpTabBase() {
     if (filter === 'due') return r.status === 'pending' && r.days_since_sent >= r.reminder_days;
     return r.status === filter;
   });
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = filteredReminders.slice(pageStart, pageStart + PAGE_SIZE);
 
   const stats = {
     pending: reminders.filter((r) => r.status === 'pending').length,
@@ -231,7 +237,14 @@ function FollowUpTabBase() {
             <BellRing className="h-4 w-4 text-destructive" />
             {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
           </p>
-          <Button size="sm" variant="outline" onClick={() => setFilter('due')}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setFilter('due');
+              setPage(1);
+            }}
+          >
             Ver vencidos
           </Button>
         </div>
@@ -242,9 +255,10 @@ function FollowUpTabBase() {
         <div className="flex gap-2">
           <Select
             value={filter}
-            onValueChange={(v) =>
-              setFilter(v as 'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled')
-            }
+            onValueChange={(v) => {
+              setFilter(v as 'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled');
+              setPage(1);
+            }}
           >
             <SelectTrigger className="w-40">
               <SelectValue placeholder="Filtrar" />
@@ -365,7 +379,7 @@ function FollowUpTabBase() {
                   ],
                 ],
                 () =>
-                  filteredReminders.map((reminder) => (
+                  pageItems.map((reminder) => (
                     <TableRow key={reminder.id}>
                       <TableCell className="font-medium">{reminder.recipient_email}</TableCell>
                       <TableCell className="max-w-[200px] truncate">
@@ -439,6 +453,14 @@ function FollowUpTabBase() {
               )}
             </TableBody>
           </Table>
+          {filteredReminders.length > PAGE_SIZE && (
+            <Pagination
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={filteredReminders.length}
+              onPageChange={setPage}
+            />
+          )}
         </CardContent>
       </Card>
 

@@ -1125,7 +1125,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Paginar os eventos de segurança: Com 200 eventos: 50 linhas no DOM, rodapé "1–50 de 200", "Próxima" mostra "51–100 de 200" e a busca encontra registro que está na página 3.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar mais campanhas por tela, com nome e data em uma linha
 
