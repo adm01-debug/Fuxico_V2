@@ -46,7 +46,7 @@ const themeConfig: {
     label: 'Modo Escuro',
     shortLabel: 'Escuro',
     icon: <Moon className="h-4 w-4" />,
-    gradient: 'from-indigo-500 to-purple-600',
+    gradient: 'from-accent to-accent-strong',
   },
   {
     value: 'system',
@@ -192,7 +192,7 @@ export function ModeToggle({
               className={cn(
                 'absolute inset-0 rounded-full bg-gradient-to-r',
                 resolvedTheme === 'dark'
-                  ? 'from-indigo-500 to-purple-600'
+                  ? 'from-accent to-accent-strong'
                   : 'from-warning/40 to-warning/40'
               )}
             />

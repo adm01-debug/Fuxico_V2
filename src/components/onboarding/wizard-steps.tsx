@@ -98,7 +98,7 @@ export function createWizardSteps(
               icon={Bell}
               title="Alertas"
               description="Em tempo real"
-              color="from-purple-500/10 to-purple-500/5"
+              color="from-accent/10 to-accent/5"
               delay={0.7}
             />
           </div>
@@ -133,7 +133,7 @@ export function createWizardSteps(
               title: 'Receba notificações',
               description: 'Alertas em tempo real quando abrem',
               icon: <Bell className="h-5 w-5" />,
-              color: 'from-purple-500 to-purple-600',
+              color: 'from-accent to-accent-strong',
             },
           ].map((item, index) => (
             <motion.div
@@ -330,7 +330,7 @@ export function createWizardSteps(
       title: 'Tudo Pronto! 🚀',
       description: 'Você está pronto para começar',
       icon: <Rocket className="h-8 w-8" />,
-      color: 'from-purple-500/20 to-purple-500/5',
+      color: 'from-accent/20 to-accent/5',
       content: (
         <div className="space-y-6 text-center">
           <motion.div
@@ -342,7 +342,7 @@ export function createWizardSteps(
             <div className="relative">
               <CelebrationBurst trigger={true} />
               <motion.div
-                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-purple-600 shadow-lg"
+                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-lg"
                 animate={{
                   boxShadow: [
                     '0 0 0 0 rgba(var(--primary), 0.4)',
@@ -367,7 +367,7 @@ export function createWizardSteps(
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            <h3 className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-xl font-semibold text-transparent">
+            <h3 className="bg-gradient-to-r from-primary to-accent bg-clip-text text-xl font-semibold text-transparent">
               Configuração concluída!
             </h3>
             <p className="text-sm text-muted-foreground">
@@ -404,7 +404,7 @@ export function createWizardSteps(
                 icon: BarChart3,
                 label: 'Analytics',
                 value: '📊',
-                color: 'from-purple-500/10 to-purple-500/5',
+                color: 'from-accent/10 to-accent/5',
               },
             ].map((item, index) => (
               <motion.div

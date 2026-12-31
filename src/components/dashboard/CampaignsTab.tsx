@@ -214,7 +214,7 @@ function CampaignsTabBase() {
                 <p className="text-sm text-muted-foreground">Total Aberturas</p>
                 <p className="text-2xl font-bold">{totals.opens}</p>
               </div>
-              <div className="rounded-full bg-purple-500/10 p-3 text-purple-500">
+              <div className="rounded-full bg-accent/10 p-3 text-accent-strong">
                 <Eye className="h-5 w-5" />
               </div>
             </div>

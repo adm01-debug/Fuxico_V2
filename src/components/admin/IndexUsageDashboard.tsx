@@ -72,7 +72,7 @@ function classificationBadge(c: RankingRow['classification']) {
     hot: 'bg-destructive/15 text-destructive-strong border-destructive/30',
     warm: 'bg-warning/15 text-warning-strong border-warning/30',
     cool: 'bg-info/10/15 text-info-strong border-info/30/30',
-    cold: 'bg-slate-500/15 text-slate-500 border-slate-500/30',
+    cold: 'bg-muted/15 text-muted-foreground border-muted/30',
   };
   return (
     <Badge variant="outline" className={map[c]}>
@@ -354,7 +354,7 @@ export function IndexUsageDashboard() {
                       <TableCell className="text-right text-xs">{t.index_count}</TableCell>
                       <TableCell className="text-right text-xs">
                         {t.cold_indexes > 0 ? (
-                          <Badge variant="outline" className="bg-slate-500/15 text-slate-500">
+                          <Badge variant="outline" className="bg-muted/15 text-muted-foreground">
                             {t.cold_indexes}
                           </Badge>
                         ) : (
