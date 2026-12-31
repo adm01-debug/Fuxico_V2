@@ -70,18 +70,20 @@ export function useTrendPrediction() {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-      const { data: emails } = await supabase
+      const { data: emails, error: emailsError } = await supabase
         .from('tracked_emails')
         .select('created_at, delivery_status')
         .eq('user_id', user.id)
         .gte('created_at', thirtyDaysAgo.toISOString())
         .order('created_at');
+      if (emailsError) throw emailsError;
 
-      const { data: events } = await supabase
+      const { data: events, error: eventsError } = await supabase
         .from('tracking_events')
         .select('created_at, event_type, tracking_id')
         .gte('created_at', thirtyDaysAgo.toISOString())
         .order('created_at');
+      if (eventsError) throw eventsError;
 
       // Group by day
       const dailyData: Record<string, TrendDataPoint> = {};

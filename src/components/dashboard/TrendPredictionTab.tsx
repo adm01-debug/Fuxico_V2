@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { TrendingUp, TrendingDown, Minus, Brain, Info } from 'lucide-react';
 import { useTrendPrediction } from '@/hooks/use-trend-prediction';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -50,7 +52,7 @@ function TrendBadge({ trend, metric }: { trend: 'up' | 'down' | 'stable'; metric
 }
 
 function TrendPredictionTabBase() {
-  const { data, isLoading, error } = useTrendPrediction();
+  const { data, isLoading, error, refetch } = useTrendPrediction();
 
   if (isLoading) {
     return (
@@ -67,15 +69,41 @@ function TrendPredictionTabBase() {
     );
   }
 
-  if (error || !data) {
+  if (error) {
     return (
       <Card>
-        <CardContent className="p-8 text-center text-muted-foreground">
-          <Brain className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>
-            Dados insuficientes para gerar previsões. Continue rastreando emails para habilitar esta
-            funcionalidade.
-          </p>
+        <CardContent className="p-8">
+          <EmptyState
+            type="analytics"
+            size="sm"
+            title="Não foi possível carregar as tendências"
+            description="Verifique sua conexão e tente de novo."
+            action={
+              <Button variant="outline" onClick={() => refetch()}>
+                Tentar de novo
+              </Button>
+            }
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  const hasActivity = data.historical.some((d) => d.emails > 0 || d.opens > 0 || d.clicks > 0);
+
+  if (!hasActivity) {
+    return (
+      <Card>
+        <CardContent className="p-8">
+          <EmptyState
+            type="analytics"
+            title="Ainda não há dados para prever"
+            description="A previsão aparece depois dos primeiros dias com e-mails rastreados."
+          />
         </CardContent>
       </Card>
     );

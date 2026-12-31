@@ -1509,7 +1509,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a consulta falhando, "Tentar de novo" aparece e `0,0%` não; com 0 eventos aparece o estado vazio, sem gráfico
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E102 — Mostrar o erro em Relatórios em vez de zeros e lista vazia
 
