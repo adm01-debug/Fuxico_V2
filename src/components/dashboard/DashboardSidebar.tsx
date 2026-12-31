@@ -159,7 +159,7 @@ function NotificationBadge({
         className={cn(
           'flex h-5 min-w-5 items-center justify-center px-2 text-xs font-bold',
           isNew && 'bg-primary text-primary-foreground',
-          isBeta && 'border-violet-500/30 bg-violet-500/20 text-violet-500',
+          isBeta && 'border-accent/30 bg-accent/20 text-accent-strong',
           variant === 'warning' && 'border-warning/30 bg-warning/20 text-warning',
           variant === 'destructive' && 'animate-pulse'
         )}

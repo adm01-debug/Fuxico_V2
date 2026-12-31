@@ -42,7 +42,7 @@ const plans = [
     cta: 'Começar Grátis',
     popular: false,
     icon: Zap,
-    gradient: 'from-slate-500 to-gray-400',
+    gradient: 'from-muted to-muted/60',
     features: [
       { text: '50 emails rastreados/mês', included: true },
       { text: 'Notificações em tempo real', included: true },
@@ -86,7 +86,7 @@ const plans = [
     cta: 'Falar com Vendas',
     popular: false,
     icon: Building2,
-    gradient: 'from-purple-500 to-violet-400',
+    gradient: 'from-accent to-accent-strong',
     features: [
       { text: 'Emails ilimitados', included: true },
       { text: 'Notificações em tempo real', included: true },
