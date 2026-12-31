@@ -352,6 +352,7 @@ function IndexLifecyclePanelBase() {
                             <Button
                               size="sm"
                               variant="outline"
+                              loading={preview.isPending}
                               disabled={preview.isPending || baseline.isPending}
                               onClick={() => preview.mutate(r.index_name)}
                             >
@@ -361,6 +362,7 @@ function IndexLifecyclePanelBase() {
                             <Button
                               size="sm"
                               variant="ghost"
+                              loading={baseline.isPending}
                               disabled={baseline.isPending || !canAct}
                               onClick={() => baseline.mutate(r.index_name)}
                             >
@@ -561,6 +563,7 @@ function IndexLifecyclePanelBase() {
               <Button
                 size="sm"
                 variant="outline"
+                loading={drop.isPending}
                 disabled={drop.isPending || !canAct}
                 onClick={() => previewOf && drop.mutate({ indexName: previewOf, dryRun: true })}
               >

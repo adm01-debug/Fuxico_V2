@@ -443,6 +443,7 @@ export default function PushNotificationsTab() {
               variant="outline"
               size="sm"
               className="gap-2"
+              loading={markAllRead.isPending}
               disabled={stats.unread === 0 || markAllRead.isPending}
               onClick={handleMarkAllRead}
             >

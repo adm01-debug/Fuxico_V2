@@ -252,7 +252,12 @@ function StepCard({
                   Remover
                 </Button>
                 {hasChanges && (
-                  <Button size="sm" onClick={handleSave} disabled={updateStep.isPending}>
+                  <Button
+                    size="sm"
+                    onClick={handleSave}
+                    loading={updateStep.isPending}
+                    disabled={updateStep.isPending}
+                  >
                     <Save className="mr-1 h-4 w-4" />
                     Salvar
                   </Button>
@@ -417,6 +422,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
               </Button>
               <Button
                 onClick={handleAddStep}
+                loading={createStep.isPending}
                 disabled={!newStep.subject || !newStep.body || createStep.isPending}
               >
                 Adicionar Etapa

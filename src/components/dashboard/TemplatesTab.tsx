@@ -437,6 +437,7 @@ function TemplatesTabBase() {
                 variant="outline"
                 className="flex-1"
                 onClick={closeEdit}
+                loading={updateTemplate.isPending}
                 disabled={updateTemplate.isPending}
               >
                 Cancelar
