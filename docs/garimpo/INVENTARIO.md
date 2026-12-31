@@ -100,8 +100,8 @@ estiver ativa. Não bloqueia nenhuma entrega.
 
 - **12** PRs `adm01-debug` fechadas: **A** x10 (G001-G008, G049, G050), **B** x1 (G009), **E** x1 (G010). Nenhuma funcionalidade perdida.
 - **38** PRs Dependabot fechadas: **A** x8 (G011-G018), **E** x21 (G019-G039), **D** x6 (G040-G045), **C** x3 (G046-G048).
-- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`); F4 **12** (`5 A · 5 B · 2 C · 0 D · 0 E`).
-- Total **104** itens: **A** 40 · **E** 38 · **C** 11 · **D** 6 · **B** 9 - soma 104. **0 sem veredito**.
+- Subtotais por fonte, medidos no arquivo: F1 **50** (`18 A · 22 E · 6 D · 3 C · 1 B`); F2 **37** (`17 A · 11 E · 6 C · 0 D · 3 B`); F3 **5** (`0 A · 5 E`); F4 **12** (`5 A · 5 B · 2 C · 0 D · 0 E`); F5 **8** (`7 A · 1 C · 0 D · 0 E · 0 B`).
+- Total **112** itens: **A** 47 · **E** 38 · **C** 12 · **D** 6 · **B** 9 - soma 112. **0 sem veredito**.
 
 Contagem medida com `awk -F'|' '/^\| G0/ {gsub(/ /,"",$5); print $5}'` no próprio arquivo; não é estimativa.
 
@@ -226,3 +226,20 @@ A inspecao manual dos 58 suspeitos achou **3 botoes mortos reais**, todos corrig
 | G102 | `src/App.tsx:86-169` | as 20 rotas | **A** | todas apontam para componente montado; fallback cobre rota desconhecida | nada a fazer |
 | G103 | `src/**` TODO/FIXME/HACK/XXX | 3 ocorrencias | **B** | falso positivo: mascara de MFA `XXXX-XXXX` | nada a fazer |
 | G104 | `supabase/functions/**` TODO | 0 ocorrencias | **A** | nada pendente marcado no back end | nada a fazer |
+
+---
+
+## F5 - Banco de producao (RLS, funcoes e views; medida no projeto `xmyvefffgltlrobazrmg`)
+
+Medicao por leitura (`/database/query/read-only`) e, na G112, por sonda real de escrita via endpoint de escrita. Toda sonda foi removida e a contagem confirmada em `0`.
+
+| # | objeto | o que faz | veredito | evidencia | destino |
+|---|---|---|---|---|---|
+| G105 | `public.entity_versions` policy `Users can insert versions` | permite inserir linha de auditoria | **C** | `with_check = ((auth.uid() = changed_by) OR (changed_by IS NULL))`: qualquer autenticado grava versao com `changed_by` nulo, em qualquer entidade. Trilha de auditoria forjavel | trava propria (aperto de policy) |
+| G106 | `public.document_events` policy `Allow public insert` | registra evento de abertura de documento por link publico | **A** | `with_check` exige `EXISTS` do documento rastreado; nao aceita evento solto | nada a fazer |
+| G107 | `public.tracking_events` policy `Allow public insert` | registro de pixel de abertura | **A** | `with_check` exige `EXISTS` do e-mail rastreado | nada a fazer |
+| G108 | `public.link_click_events` policy `Allow public insert` | registro de clique em link | **A** | `with_check` exige `link_id IS NOT NULL AND link_id <> ''`; nao ha escrita arbitraria alem do proprio evento | nada a fazer |
+| G109 | tabelas de `public` sem RLS | 0 tabelas | **A** | `pg_class relrowsecurity = false` devolveu lista vazia em 142 tabelas | nada a fazer |
+| G110 | funcoes `SECURITY DEFINER` sem `search_path` | 0 funcoes | **A** | `prosecdef AND proconfig NOT LIKE 'search_path=%'` devolveu lista vazia | nada a fazer |
+| G111 | funcoes `SECURITY DEFINER` executaveis por `anon` | 16 funcoes | **A** | as 16 checam `auth.uid()` e levantam `42501` quando nulo; `has_role(NULL,'admin')` medido em `false` | nada a fazer |
+| G112 | view `public.indicadores_360_chaves_publicas` | lista chaves publicas sem expor o hash | **A** | `security_invoker=false`, dono `postgres`, mas o corpo filtra `has_role(auth.uid(),'admin')` e `anon` nao tem SELECT. Prova com dado real (sonda inserida e depois apagada): sem claims `M1::0`, sub inventado `M2::0`, admin real `M3::1`. Sonda removida, `CONF::0` | fica como esta; ressalva: convem `security_invoker=true` numa proxima janela |
