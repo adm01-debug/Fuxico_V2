@@ -220,37 +220,42 @@ export function useAuditStats() {
       today.setHours(0, 0, 0, 0);
 
       // Get sent count
-      const { count: sentCount } = await supabase
+      const { count: sentCount, error: sentError } = await supabase
         .from('email_audit_logs')
         .select('*', { count: 'exact', head: true })
         .eq('direction', 'sent')
         .gte('timestamp', today.toISOString());
+      if (sentError) throw sentError;
 
       // Get received count
-      const { count: receivedCount } = await supabase
+      const { count: receivedCount, error: receivedError } = await supabase
         .from('email_audit_logs')
         .select('*', { count: 'exact', head: true })
         .eq('direction', 'received')
         .gte('timestamp', today.toISOString());
+      if (receivedError) throw receivedError;
 
       // Get external count
-      const { count: externalCount } = await supabase
+      const { count: externalCount, error: externalError } = await supabase
         .from('email_audit_logs')
         .select('*', { count: 'exact', head: true })
         .eq('is_external', true)
         .gte('timestamp', today.toISOString());
+      if (externalError) throw externalError;
 
       // Get unresolved alerts
-      const { count: alertCount } = await supabase
+      const { count: alertCount, error: alertError } = await supabase
         .from('fraud_alerts')
         .select('*', { count: 'exact', head: true })
         .eq('is_resolved', false);
+      if (alertError) throw alertError;
 
       // Get unique users today
-      const { data: uniqueUsers } = await supabase
+      const { data: uniqueUsers, error: usersError } = await supabase
         .from('email_audit_logs')
         .select('user_id')
         .gte('timestamp', today.toISOString());
+      if (usersError) throw usersError;
 
       const userCount = new Set(uniqueUsers?.map((u) => u.user_id)).size;
 

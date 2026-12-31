@@ -1602,7 +1602,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Mostrar erro no painel "E-mails e fraude" em vez de zeros e visto verde: Com fraud_alerts e email_audit_logs respondendo 500, a aba não contém "Nenhum alerta" nem indicador "0".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E108 — Não mostrar valores de fábrica como se fossem as preferências salvas
 

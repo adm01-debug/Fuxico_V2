@@ -30,6 +30,7 @@ import {
 import { toast } from 'sonner';
 import { ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { EmptyState } from '@/components/ui/empty-state';
 
 function AuditTabBase() {
   const { data: isAdmin, isLoading: isLoadingAdmin } = useIsAdmin();
@@ -38,12 +39,26 @@ function AuditTabBase() {
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
 
-  const { data: stats } = useAuditStats();
-  const { data: alerts = [], isLoading: isLoadingAlerts } = useFraudAlerts(showResolved);
-  const { data: logs = [], isLoading: isLoadingLogs } = useEmailAuditLogs({
+  const { data: stats, isError: statsError, refetch: refetchStats } = useAuditStats();
+  const {
+    data: alerts = [],
+    isLoading: isLoadingAlerts,
+    isError: alertsError,
+    refetch: refetchAlerts,
+  } = useFraudAlerts(showResolved);
+  const {
+    data: logs = [],
+    isLoading: isLoadingLogs,
+    isError: logsError,
+    refetch: refetchLogs,
+  } = useEmailAuditLogs({
     direction: directionFilter === 'all' ? undefined : (directionFilter as 'sent' | 'received'),
   });
-  const { data: userActivity = [] } = useUserActivitySummary();
+  const {
+    data: userActivity = [],
+    isError: activityError,
+    refetch: refetchActivity,
+  } = useUserActivitySummary();
   const resolveAlert = useResolveAlert();
 
   const filteredAlerts = alerts.filter((alert) => {
@@ -89,14 +104,14 @@ function AuditTabBase() {
 
   return (
     <div className="space-y-6" role="region" aria-label="Painel de Auditoria de Emails">
-      <AuditStatsCards stats={stats} />
+      <AuditStatsCards stats={stats} isError={statsError} onRetry={() => refetchStats()} />
 
       <Tabs defaultValue="alerts" className="space-y-4">
         <TabsList>
           <TabsTrigger value="alerts" className="gap-2">
             <AlertTriangle className="h-4 w-4" />
             Alertas de Fraude
-            {(stats?.unresolvedAlerts || 0) > 0 && (
+            {!statsError && (stats?.unresolvedAlerts || 0) > 0 && (
               <Badge variant="destructive" className="ml-1">
                 {stats?.unresolvedAlerts}
               </Badge>
@@ -190,6 +205,17 @@ function AuditTabBase() {
                     ),
                   ],
                   [
+                    alertsError,
+                    () => (
+                      <EmptyState
+                        type="search"
+                        title="Não foi possível carregar os alertas"
+                        description="Verifique a conexão e tente de novo."
+                        action={{ label: 'Tentar de novo', onClick: () => refetchAlerts() }}
+                      />
+                    ),
+                  ],
+                  [
                     filteredAlerts.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
@@ -270,6 +296,17 @@ function AuditTabBase() {
                     ),
                   ],
                   [
+                    logsError,
+                    () => (
+                      <EmptyState
+                        type="search"
+                        title="Não foi possível carregar os logs de email"
+                        description="Verifique a conexão e tente de novo."
+                        action={{ label: 'Tentar de novo', onClick: () => refetchLogs() }}
+                      />
+                    ),
+                  ],
+                  [
                     logs.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
@@ -312,12 +349,21 @@ function AuditTabBase() {
               <CardDescription>Resumo de emails por usuário hoje</CardDescription>
             </CardHeader>
             <CardContent>
-              {userActivity.length === 0 ? (
+              {activityError && (
+                <EmptyState
+                  type="search"
+                  title="Não foi possível carregar a atividade por usuário"
+                  description="Verifique a conexão e tente de novo."
+                  action={{ label: 'Tentar de novo', onClick: () => refetchActivity() }}
+                />
+              )}
+              {!activityError && userActivity.length === 0 && (
                 <div className="py-8 text-center text-muted-foreground">
                   <Users className="mx-auto mb-4 h-12 w-12 opacity-50" />
                   <p>Nenhuma atividade registrada hoje</p>
                 </div>
-              ) : (
+              )}
+              {!activityError && userActivity.length > 0 && (
                 <Table aria-label="Tabela de atividade por usuário">
                   <TableHeader>
                     <TableRow>

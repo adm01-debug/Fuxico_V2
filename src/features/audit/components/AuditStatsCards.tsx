@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { ArrowUpRight, ArrowDownLeft, ExternalLink, AlertTriangle, Users } from 'lucide-react';
 
 interface AuditStats {
@@ -9,7 +10,14 @@ interface AuditStats {
   userCount?: number;
 }
 
-export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
+interface AuditStatsCardsProps {
+  stats?: AuditStats | null;
+  isError?: boolean;
+  onRetry?: () => void;
+}
+
+export function AuditStatsCards({ stats, isError = false, onRetry }: AuditStatsCardsProps) {
+  const alertCount = stats?.unresolvedAlerts || 0;
   const cards = [
     {
       title: 'Emails Enviados',
@@ -31,14 +39,33 @@ export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
     },
     {
       title: 'Alertas Pendentes',
-      value: stats?.unresolvedAlerts || 0,
+      value: alertCount,
       icon: AlertTriangle,
       subtitle: 'Não resolvidos',
-      valueClass: 'text-warning-strong',
-      iconClass: 'text-warning-strong',
+      valueClass: alertCount > 0 ? 'text-warning-strong' : '',
+      iconClass: alertCount > 0 ? 'text-warning-strong' : '',
     },
     { title: 'Usuários Ativos', value: stats?.userCount || 0, icon: Users, subtitle: 'Hoje' },
   ];
+
+  const renderValue = (card: (typeof cards)[number]) => {
+    if (isError) {
+      return (
+        <div className="space-y-1">
+          <div className="text-2xl font-bold text-muted-foreground" aria-label="Valor indisponível">
+            —
+          </div>
+          <p className="text-xs text-destructive-strong">Não foi possível carregar</p>
+        </div>
+      );
+    }
+    return (
+      <>
+        <div className={`text-2xl font-bold ${card.valueClass || ''}`}>{card.value}</div>
+        <p className="text-xs text-muted-foreground">{card.subtitle}</p>
+      </>
+    );
+  };
 
   return (
     <div className="grid gap-4 md:grid-cols-5">
@@ -50,13 +77,17 @@ export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
               <CardTitle className="font-medium">{card.title}</CardTitle>
               <Icon className={`h-4 w-4 ${card.iconClass || 'text-muted-foreground'}`} />
             </CardHeader>
-            <CardContent>
-              <div className={`text-2xl font-bold ${card.valueClass || ''}`}>{card.value}</div>
-              <p className="text-xs text-muted-foreground">{card.subtitle}</p>
-            </CardContent>
+            <CardContent>{renderValue(card)}</CardContent>
           </Card>
         );
       })}
+      {isError && onRetry && (
+        <div className="flex items-end md:col-span-5">
+          <Button variant="outline" size="sm" onClick={onRetry}>
+            Tentar de novo
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

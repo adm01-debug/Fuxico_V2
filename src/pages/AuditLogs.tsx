@@ -23,10 +23,12 @@ import {
 
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { AlertCircle, CheckCircle2, Shield, Info, Filter, Mail } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Shield, Info, Mail } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface AuditLogsProps {
   hideTitle?: boolean;
@@ -37,7 +39,12 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
 
-  const { data: logs, isLoading } = useQuery({
+  const {
+    data: logs,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['audit-logs', typeFilter],
     queryFn: async () => {
       let query = supabase.from('audit_logs').select('*').order('created_at', { ascending: false });
@@ -52,6 +59,12 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
     },
     enabled: !!user,
   });
+
+  const hasActiveFilters = searchTerm.trim() !== '' || typeFilter !== 'all';
+  const clearFilters = () => {
+    setSearchTerm('');
+    setTypeFilter('all');
+  };
 
   const filteredLogs = logs?.filter(
     (log) =>
@@ -171,6 +184,15 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                     () => <div className="flex justify-center py-8">Carregando auditoria...</div>,
                   ],
                   [
+                    isError,
+                    () => (
+                      <ErrorState
+                        title="Não foi possível carregar os eventos"
+                        onRetry={() => refetch()}
+                      />
+                    ),
+                  ],
+                  [
                     filteredLogs && filteredLogs.length > 0,
                     () => (
                       <div className="overflow-x-auto rounded-md border">
@@ -215,15 +237,25 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                     ),
                   ],
                 ],
-                () => (
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <Filter className="mb-4 h-12 w-12 text-muted-foreground" />
-                    <h3 className="text-lg font-medium">Nenhum log encontrado</h3>
-                    <p className="text-muted-foreground">
-                      Não existem registros que correspondam aos seus filtros atuais.
-                    </p>
-                  </div>
-                )
+                () => {
+                  if (!hasActiveFilters) {
+                    return (
+                      <EmptyState
+                        type="search"
+                        title="Nenhum evento registrado"
+                        description="Quando houver uma atividade crítica na sua conta, ela aparece aqui."
+                      />
+                    );
+                  }
+                  return (
+                    <EmptyState
+                      type="search"
+                      title="Nenhum evento com esses filtros"
+                      description="Tente outro termo ou limpe os filtros para ver tudo."
+                      action={{ label: 'Limpar filtros', onClick: clearFilters }}
+                    />
+                  );
+                }
               )}
             </CardContent>
           </Card>
