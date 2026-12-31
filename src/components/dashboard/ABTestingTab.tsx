@@ -605,7 +605,7 @@ function ABTestingTabBase() {
       {/* How it works */}
       <Card role="article">
         <CardHeader>
-          <CardTitle className="text-base">Como funciona o Teste A/B</CardTitle>
+          <CardTitle>Como funciona o Teste A/B</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 text-sm md:grid-cols-4">

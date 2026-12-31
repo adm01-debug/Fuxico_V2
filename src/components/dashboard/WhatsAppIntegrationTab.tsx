@@ -176,7 +176,7 @@ export default function WhatsAppIntegrationTab() {
         {/* Configuration */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Settings className="h-4 w-4" />
               Configuração da API
             </CardTitle>
@@ -265,7 +265,7 @@ export default function WhatsAppIntegrationTab() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="flex items-center gap-2">
                 <Zap className="h-4 w-4" />
                 Regras de Automação
               </CardTitle>
@@ -291,7 +291,7 @@ export default function WhatsAppIntegrationTab() {
           {/* Flow Diagram */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Fluxo de Automação</CardTitle>
+              <CardTitle>Fluxo de Automação</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">

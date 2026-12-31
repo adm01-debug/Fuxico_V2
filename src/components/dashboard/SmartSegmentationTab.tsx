@@ -388,7 +388,7 @@ export default function SmartSegmentationTab() {
             {/* Pie Chart */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Distribuição dos Segmentos</CardTitle>
+                <CardTitle>Distribuição dos Segmentos</CardTitle>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={250}>
@@ -424,7 +424,7 @@ export default function SmartSegmentationTab() {
             {/* Recommendations */}
             <Card className="lg:col-span-2">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="h-4 w-4" />
                   Recomendações por Segmento
                 </CardTitle>
@@ -468,7 +468,7 @@ export default function SmartSegmentationTab() {
           {/* Segment Criteria Details */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Critérios de Segmentação</CardTitle>
+              <CardTitle>Critérios de Segmentação</CardTitle>
               <CardDescription>
                 Como os contatos são automaticamente classificados pelo nível do score
               </CardDescription>

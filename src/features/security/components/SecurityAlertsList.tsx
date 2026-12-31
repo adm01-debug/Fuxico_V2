@@ -126,7 +126,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
                 <p className="text-xs font-medium leading-tight sm:text-sm">
                   {getEventTypeLabel(alert.event_type)}
                 </p>
-                <Badge variant={config.badge} className="px-2 py-0.5 text-[10px] sm:text-xs">
+                <Badge variant={config.badge} className="px-2 py-0.5 text-xs sm:text-xs">
                   {alert.severity === 'error' ? 'Crítico' : 'Atenção'}
                 </Badge>
               </div>
@@ -136,7 +136,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
               </p>
 
               {!compact && (
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground sm:gap-3 sm:text-xs">
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-xs">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3 shrink-0" />
                     {formatDistanceToNow(new Date(alert.created_at), {
@@ -160,7 +160,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
               )}
 
               {compact && (
-                <p className="mt-1 text-[10px] text-muted-foreground sm:text-xs">
+                <p className="mt-1 text-xs text-muted-foreground sm:text-xs">
                   {formatDistanceToNow(new Date(alert.created_at), {
                     addSuffix: true,
                     locale: ptBR,

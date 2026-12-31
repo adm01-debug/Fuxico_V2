@@ -200,7 +200,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Países</p>
-                <p className="text-3xl font-bold">{geoStats.length}</p>
+                <p className="text-2xl font-bold tabular-nums">{geoStats.length}</p>
               </div>
               <div className="rounded-lg bg-primary/10 p-3">
                 <Globe className="h-6 w-6 text-primary" />
@@ -214,7 +214,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Aberturas</p>
-                <p className="text-3xl font-bold">{totalOpens}</p>
+                <p className="text-2xl font-bold tabular-nums">{totalOpens}</p>
               </div>
               <div className="rounded-lg bg-accent/10 p-3">
                 <Eye className="h-6 w-6 text-accent" />
@@ -228,7 +228,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Cliques</p>
-                <p className="text-3xl font-bold">{totalClicks}</p>
+                <p className="text-2xl font-bold tabular-nums">{totalClicks}</p>
               </div>
               <div className="rounded-lg bg-success/10 p-3">
                 <MousePointerClick className="h-6 w-6 text-success" />

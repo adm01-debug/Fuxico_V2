@@ -127,7 +127,7 @@ function HealthScoreSnapshotHistoryBase() {
             <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
               {indicatorKeys.map((k) => (
                 <div key={k} className="rounded-md border p-2">
-                  <p className="text-[11px] text-muted-foreground">{LABELS[k] ?? k}</p>
+                  <p className="text-xs text-muted-foreground">{LABELS[k] ?? k}</p>
                   <p className="text-lg font-semibold tabular-nums">
                     {latest.breakdown[k] === null || latest.breakdown[k] === undefined
                       ? '—'

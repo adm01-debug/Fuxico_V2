@@ -281,7 +281,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Chart */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2">
             Atividade nas Últimas 24h
             {isLive && (
               <Badge variant="outline" className="gap-1 text-xs">
@@ -349,7 +349,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Event Feed */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Feed de Eventos ao Vivo</CardTitle>
+          <CardTitle>Feed de Eventos ao Vivo</CardTitle>
           <CardDescription>{events.length} eventos capturados nesta sessão</CardDescription>
         </CardHeader>
         <CardContent>
@@ -379,7 +379,7 @@ export default function RealtimeAnalyticsTab() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="shrink-0 text-[10px]">
+                          <Badge variant="outline" className="shrink-0 text-xs">
                             {config.label}
                           </Badge>
                           <span className="truncate text-sm font-medium">{event.email}</span>
@@ -392,12 +392,12 @@ export default function RealtimeAnalyticsTab() {
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         {event.country && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-xs">
                             {event.country}
                           </Badge>
                         )}
                         {event.device && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-xs">
                             {event.device}
                           </Badge>
                         )}

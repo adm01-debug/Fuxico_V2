@@ -218,7 +218,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                     {getDeviceName(deviceInfo, s.user_agent)}
                   </p>
                   {isCurrentSession && (
-                    <Badge variant="default" className="px-2 py-0.5 text-[10px] sm:text-xs">
+                    <Badge variant="default" className="px-2 py-0.5 text-xs sm:text-xs">
                       <CheckCircle2 className="mr-0.5 h-2.5 w-2.5 sm:mr-1 sm:h-3 sm:w-3" />
                       Atual
                     </Badge>
@@ -226,7 +226,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 </div>
 
                 {!compact && (
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground sm:gap-3 sm:text-xs">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-xs">
                     <span className="flex items-center gap-1">
                       <Globe className="h-3 w-3 shrink-0" />
                       <span className="max-w-[80px] truncate sm:max-w-none">
@@ -250,7 +250,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 )}
 
                 {compact && (
-                  <p className="text-[10px] text-muted-foreground sm:text-xs">
+                  <p className="text-xs text-muted-foreground sm:text-xs">
                     {formatDistanceToNow(new Date(s.last_activity_at), {
                       addSuffix: true,
                       locale: ptBR,

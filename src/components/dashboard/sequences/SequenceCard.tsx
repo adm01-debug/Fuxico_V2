@@ -76,7 +76,7 @@ export const SequenceCard = React.memo(function SequenceCard({
       <CardHeader className="pb-2">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1 space-y-1">
-            <CardTitle className="line-clamp-2 text-lg" title={sequence.name}>
+            <CardTitle className="line-clamp-2" title={sequence.name}>
               {sequence.name}
             </CardTitle>
             {sequence.description && (

@@ -85,7 +85,7 @@ export function PermissionMatrix({
           Object.entries(groupedPermissions).map(([category, perms]) => (
             <Card key={category}>
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2">
                   {CATEGORY_ICONS[category] || <Key className="h-4 w-4" />}
                   <span className="capitalize">
                     {CATEGORIES.find((c) => c.value === category)?.label || category}

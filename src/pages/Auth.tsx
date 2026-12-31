@@ -292,7 +292,7 @@ const Auth = () => {
           )}
           <Card className="border-border/50 bg-card/80 shadow-lg backdrop-blur-xl">
             <CardHeader className="pb-2 text-center">
-              <CardTitle className="font-display text-xl">Bem-vindo</CardTitle>
+              <CardTitle className="font-display">Bem-vindo</CardTitle>
               <CardDescription>Entre para acessar o dashboard</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

@@ -187,7 +187,7 @@ function NotificationCenterBase() {
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               >
                 <Badge
-                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center border-2 border-background bg-destructive p-0 text-[10px] font-bold"
+                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center border-2 border-background bg-destructive p-0 text-xs font-bold"
                   variant="destructive"
                 >
                   {unreadCount > 99 ? '99+' : unreadCount}
@@ -466,15 +466,11 @@ function NotificationCenterBase() {
                               <div className="mt-2 flex items-center gap-2">
                                 <Badge
                                   variant="outline"
-                                  className={cn(
-                                    'px-2 py-0 text-[10px]',
-                                    config.color,
-                                    config.bgColor
-                                  )}
+                                  className={cn('px-2 py-0 text-xs', config.color, config.bgColor)}
                                 >
                                   {config.label}
                                 </Badge>
-                                <span className="text-[10px] text-muted-foreground">
+                                <span className="text-xs text-muted-foreground">
                                   {formatDistanceToNow(new Date(notification.timestamp), {
                                     addSuffix: true,
                                     locale: ptBR,

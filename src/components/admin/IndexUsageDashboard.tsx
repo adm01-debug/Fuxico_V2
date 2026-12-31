@@ -254,7 +254,7 @@ export function IndexUsageDashboard() {
                         </TableCell>
                         <TableCell className="font-mono text-xs">
                           <div>{r.index_name}</div>
-                          <div className="text-[10px] text-muted-foreground">{r.table_name}</div>
+                          <div className="text-xs text-muted-foreground">{r.table_name}</div>
                         </TableCell>
                         <TableCell className="text-right text-xs">
                           {r.period_scans.toLocaleString('pt-BR')}
@@ -304,7 +304,7 @@ export function IndexUsageDashboard() {
                       <TableRow key={`cold-${r.index_name}`}>
                         <TableCell className="font-mono text-xs">
                           <div>{r.index_name}</div>
-                          <div className="text-[10px] text-muted-foreground">{r.table_name}</div>
+                          <div className="text-xs text-muted-foreground">{r.table_name}</div>
                         </TableCell>
                         <TableCell>{classificationBadge(r.classification)}</TableCell>
                         <TableCell className="text-right text-xs">

@@ -183,7 +183,7 @@ function FollowUpTabBase() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card role="article">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Pendentes</CardTitle>
+            <CardTitle className="font-medium">Pendentes</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -194,7 +194,7 @@ function FollowUpTabBase() {
 
         <Card className={stats.due > 0 ? 'border-destructive' : ''}>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Vencidos</CardTitle>
+            <CardTitle className="font-medium">Vencidos</CardTitle>
             <BellRing
               className={`h-4 w-4 ${stats.due > 0 ? 'animate-pulse text-destructive' : 'text-muted-foreground'}`}
             />
@@ -209,7 +209,7 @@ function FollowUpTabBase() {
 
         <Card role="article">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Enviados</CardTitle>
+            <CardTitle className="font-medium">Enviados</CardTitle>
             <CheckCircle className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
@@ -223,7 +223,7 @@ function FollowUpTabBase() {
       {stats.due > 0 && (
         <Card className="border-destructive bg-destructive/10">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-medium">
+            <CardTitle className="flex items-center gap-2 font-medium">
               <BellRing className="h-4 w-4 text-destructive" />
               {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
             </CardTitle>

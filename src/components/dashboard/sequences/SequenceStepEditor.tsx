@@ -151,7 +151,7 @@ function StepCard({
                   <Badge variant="outline" className="font-mono">
                     {index + 1}
                   </Badge>
-                  <CardTitle className="text-base">{step.subject}</CardTitle>
+                  <CardTitle>{step.subject}</CardTitle>
                   {!step.is_active && <Badge variant="secondary">Desativada</Badge>}
                 </div>
                 <div className="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
@@ -334,7 +334,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
       {isAddingStep ? (
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               <Badge variant="outline" className="font-mono">
                 {steps.length + 1}
               </Badge>

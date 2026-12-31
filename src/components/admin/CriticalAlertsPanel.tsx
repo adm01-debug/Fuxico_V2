@@ -393,7 +393,7 @@ export function CriticalAlertsPanel() {
               </Button>
             )}
           </div>
-          <p className="mt-1 text-[11px] text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             Suporta termos livres, "frases exatas", <code>campo:valor</code> (id, event_type,
             severity, description, dispatch_status, error_message, metadata, channels) e exclusão
             com <code>-termo</code>. Executada no servidor (índices GIN/trigram), varrendo todos os
@@ -518,7 +518,7 @@ export function CriticalAlertsPanel() {
                               <Highlight text={a.description} terms={highlightTerms} />
                             </div>
                             {snippet && (
-                              <div className="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                              <div className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                 <Highlight text={snippet} terms={highlightTerms} />
                               </div>
                             )}

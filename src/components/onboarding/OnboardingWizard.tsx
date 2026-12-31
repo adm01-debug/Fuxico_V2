@@ -174,7 +174,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <CardTitle className="text-xl">{currentStepData.title}</CardTitle>
+              <CardTitle>{currentStepData.title}</CardTitle>
               <CardDescription className="mt-1">{currentStepData.description}</CardDescription>
             </motion.div>
           </CardHeader>

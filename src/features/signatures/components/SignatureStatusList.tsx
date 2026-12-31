@@ -169,7 +169,7 @@ export function SignatureStatusList({ documentId }: { documentId?: string }) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="flex items-center gap-2">
           <FileSignature className="h-4 w-4" />
           Assinaturas
         </CardTitle>

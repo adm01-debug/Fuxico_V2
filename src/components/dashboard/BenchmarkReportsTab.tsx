@@ -301,7 +301,7 @@ export default function BenchmarkReportsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Radar de Performance</CardTitle>
+            <CardTitle>Radar de Performance</CardTitle>
             <CardDescription>Comparação visual com a média do setor</CardDescription>
           </CardHeader>
           <CardContent>
@@ -343,7 +343,7 @@ export default function BenchmarkReportsTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Comparativo por Métrica</CardTitle>
+            <CardTitle>Comparativo por Métrica</CardTitle>
             <CardDescription>Suas métricas vs. mercado</CardDescription>
           </CardHeader>
           <CardContent>

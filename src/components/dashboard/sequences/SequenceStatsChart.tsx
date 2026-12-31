@@ -40,7 +40,7 @@ export function SequenceStatsChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">
+        <CardTitle className="font-medium">
           Evolução de Inscrições e Respostas (últimos 30 dias)
         </CardTitle>
       </CardHeader>

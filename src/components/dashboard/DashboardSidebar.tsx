@@ -157,7 +157,7 @@ function NotificationBadge({
           () => 'outline'
         )}
         className={cn(
-          'flex h-5 min-w-5 items-center justify-center px-2 text-[10px] font-bold',
+          'flex h-5 min-w-5 items-center justify-center px-2 text-xs font-bold',
           isNew && 'bg-primary text-primary-foreground',
           isBeta && 'border-violet-500/30 bg-violet-500/20 text-violet-500',
           variant === 'warning' && 'border-warning/30 bg-warning/20 text-warning',
@@ -419,7 +419,7 @@ function CategoryGroup({
                   >
                     <Badge
                       variant="outline"
-                      className="h-4 min-w-4 border-warning/30 bg-warning/20 px-1 text-[9px] text-warning"
+                      className="h-4 min-w-4 border-warning/30 bg-warning/20 px-1 text-xs text-warning"
                     >
                       {totalBadges}
                     </Badge>
@@ -486,7 +486,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
                 <span className="dark:text-neon font-display text-sm font-bold">FUXICO</span>
                 <Sparkles className="h-3 w-3 text-primary" />
               </div>
-              <span className="text-[10px] text-muted-foreground">Email Tracking Pro</span>
+              <span className="text-xs text-muted-foreground">Email Tracking Pro</span>
             </motion.div>
           )}
         </div>
@@ -510,11 +510,11 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
         <div className="flex items-center justify-between px-2 py-2">
           {!isCollapsed && (
             <motion.span
-              className="text-[10px] text-muted-foreground"
+              className="text-xs text-muted-foreground"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <kbd className="rounded bg-muted/50 px-1 py-0.5 font-mono text-[9px] text-muted-foreground">
+              <kbd className="rounded bg-muted/50 px-1 py-0.5 font-mono text-xs text-muted-foreground">
                 ⌘B
               </kbd>{' '}
               colapsar

@@ -64,7 +64,7 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint?:
     <div className="rounded-lg border border-border/60 bg-muted/30 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-lg font-semibold tabular-nums">{value}</p>
-      {hint ? <p className="text-[11px] text-muted-foreground">{hint}</p> : null}
+      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
@@ -86,7 +86,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium">{isClick ? 'Clique' : 'Abertura'}</span>
           {entry.isSelfOpen ? (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               abertura própria
             </Badge>
           ) : null}

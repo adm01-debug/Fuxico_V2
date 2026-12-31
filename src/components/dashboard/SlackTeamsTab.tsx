@@ -181,7 +181,7 @@ export default function SlackTeamsTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Enviar notificacao de teste</CardTitle>
+          <CardTitle>Enviar notificacao de teste</CardTitle>
           <CardDescription>
             Usa o mesmo webhook salvo acima para postar uma mensagem de exemplo no canal.
           </CardDescription>

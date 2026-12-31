@@ -206,7 +206,7 @@ const Pricing = () => {
                   >
                     <plan.icon className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="font-display text-2xl">{plan.name}</CardTitle>
+                  <CardTitle className="font-display">{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
                   <div className="mt-4">
                     <span className="font-display text-4xl font-bold">{plan.price}</span>
