@@ -5,7 +5,6 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -13,10 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { TrendingUp, ArrowUpRight, ArrowDownRight, Target, Award, Download } from 'lucide-react';
+import { TrendingUp, ArrowUpRight, ArrowDownRight, Target, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 import {
   RadarChart,
@@ -46,32 +44,6 @@ interface BenchmarkMetric {
 export default function BenchmarkReportsTab() {
   const [industry, setIndustry] = useState('saas');
   const [period, setPeriod] = useState('30d');
-
-  const handleExport = () => {
-    const csvContent = [
-      ['Métrica', 'Seu Valor', 'Média do Setor', 'Top Performers', 'Status'],
-      ...metrics.map((m) => [
-        m.name,
-        m.yourValue + m.unit,
-        m.industryAvg + m.unit,
-        m.topPerformers + m.unit,
-        m.status,
-      ]),
-    ]
-      .map((e) => e.join(','))
-      .join('\n');
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', `benchmark_${industry}_${period}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success('Relatório CSV exportado com sucesso!');
-  };
 
   const metrics: BenchmarkMetric[] = [
     {
@@ -185,9 +157,6 @@ export default function BenchmarkReportsTab() {
               <SelectItem value="90d">90 dias</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" size="icon" onClick={handleExport} title="Exportar CSV">
-            <Download className="h-4 w-4" />
-          </Button>
         </div>
       </div>
 
