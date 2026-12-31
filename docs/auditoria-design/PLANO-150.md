@@ -1297,7 +1297,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em `tab-polls` com falha de rede aparecem o título de erro e o botão, e clicar refaz a busca.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E088 — Mostrar erro no Início em vez de zeros
 

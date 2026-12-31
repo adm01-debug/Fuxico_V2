@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Dialog,
   DialogContent,
@@ -231,7 +232,13 @@ function VotesDialog({ poll, onOpenChange }: VotesDialogProps) {
 }
 
 function PollsTabBase() {
-  const { data: polls, isLoading, error } = usePolls();
+  const {
+    data: polls,
+    isLoading,
+    error,
+    refetch: refetchPolls,
+    isFetching: isRefetchingPolls,
+  } = usePolls();
   const deletePoll = useDeletePoll();
   const [formOpen, setFormOpen] = useState(false);
   const [pollToDelete, setPollToDelete] = useState<Poll | null>(null);
@@ -264,10 +271,10 @@ function PollsTabBase() {
 
   if (error) {
     return (
-      <EmptyState
-        type="analytics"
+      <ErrorState
         title="Não foi possível carregar as enquetes"
-        description={error instanceof Error ? error.message : 'Tente novamente em instantes.'}
+        onRetry={() => void refetchPolls()}
+        isRetrying={isRefetchingPolls}
       />
     );
   }
