@@ -135,15 +135,15 @@ function UnsubscribeTabBase() {
 
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
               <CardTitle className="flex items-center gap-2">
                 <UserX className="h-5 w-5" />
                 Lista de Exclusão (Unsubscribe)
               </CardTitle>
               <CardDescription>Emails que não devem receber comunicações</CardDescription>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Dialog open={isBulkOpen} onOpenChange={setIsBulkOpen}>
                 <DialogTrigger asChild>
                   <Button variant="outline">

@@ -131,14 +131,14 @@ function SequencesTabBase() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h2 className="text-2xl font-bold">Sequências de Email</h2>
           <p className="text-muted-foreground">
             Crie fluxos de follow-up automatizados baseados em comportamento
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" onClick={handleProcessSequences} disabled={isProcessing}>
             {isProcessing ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />

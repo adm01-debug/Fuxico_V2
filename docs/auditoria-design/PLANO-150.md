@@ -193,7 +193,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Empilhar os cabeçalhos e o relatório no celular (Relatórios): Em 375 px, `document.documentElement.scrollWidth` = 375 com dados normais e extremos; o nome ocupa no máximo 2 linhas
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E011 — Devolver cor às barras e fatias pretas do mapa por país (Geo Analytics)
 

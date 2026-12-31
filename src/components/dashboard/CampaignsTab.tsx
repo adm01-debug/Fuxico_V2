@@ -116,8 +116,8 @@ function CampaignsTabBase() {
   return (
     <div role="region" aria-label="CampaignsTab" className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="rounded-lg bg-primary/10 p-2">
             <FolderOpen className="h-6 w-6 text-primary" />
           </div>
@@ -395,7 +395,7 @@ function CampaignsTabBase() {
 function CampaignsSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Skeleton className="h-10 w-10 rounded-lg" />
           <div className="space-y-2">
