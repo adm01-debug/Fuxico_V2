@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 import { PenLine } from 'lucide-react';
 import { SignatureRequestDialog } from '@/features/signatures/components/SignatureRequestDialog';
@@ -43,7 +43,6 @@ function DocumentsTabBase() {
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [signatureDoc, setSignatureDoc] = useState<{ id: string; fileName: string } | null>(null);
-  const { toast } = useToast();
 
   const getTrackingUrl = (documentId: string) => {
     return `${SUPABASE_URL}/functions/v1/track-document?id=${documentId}`;
@@ -53,7 +52,7 @@ function DocumentsTabBase() {
     const url = getTrackingUrl(documentId);
     await navigator.clipboard.writeText(url);
     setCopiedId(documentId);
-    toast({ title: 'Link copiado!' });
+    toast.success('Link copiado!');
     setTimeout(() => setCopiedId(null), 2000);
   };
 

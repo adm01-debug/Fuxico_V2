@@ -129,8 +129,3 @@ export { useSequenceWebhookLogs } from '@/features/sequences/hooks/useSequenceWe
 export { useDashboardWidgets } from './use-dashboard-widgets';
 
 export { useWhatsAppStats, type WhatsAppStats } from './use-whatsapp-stats';
-
-// =============================================================================
-// TOAST
-// =============================================================================
-export { useToast, toast } from './use-toast';

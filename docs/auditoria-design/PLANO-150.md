@@ -796,7 +796,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Usar um só tipo de aviso no Rastreamento, com texto que diz o que houve: `grep -lE "hooks/use-toast" src/components/dashboard/FollowUpRemindersCard.tsx src/components/dashboard/FollowUpReminderControl.tsx src/components/dashboard/LinksTab.tsx src/components/dashboard/LinkCreateDialog.tsx src/components/dashboard/DocumentsTab.tsx src/components/dashboard/DocumentUploadDialog.tsx src/features/signatures/components/SignatureRequestDialog.tsx src/features/signatures/components/SignatureStatusList.tsx` não devolve arquivo
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E053 — Trocar o verde solto pelos tokens `success`
 
