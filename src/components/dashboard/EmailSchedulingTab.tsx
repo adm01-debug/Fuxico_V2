@@ -14,7 +14,7 @@ import {
   Ban,
   Loader2,
 } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -276,6 +276,7 @@ function EmailSchedulingTabBase() {
 
   const pendingEmails = emails?.filter((e) => e.status === 'pending') || [];
   const sentEmails = emails?.filter((e) => e.status === 'sent') || [];
+  const failedEmails = emails?.filter((e) => e.status === 'failed') || [];
   const cancelledEmails = emails?.filter((e) => e.status === 'cancelled') || [];
 
   return (
@@ -298,44 +299,65 @@ function EmailSchedulingTabBase() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card role="article">
-          <CardContent className="p-6">
+          <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Agendados</p>
                 <p className="text-2xl font-bold tabular-nums">{pendingEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-primary/10 p-3">
-                <Clock className="h-6 w-6 text-primary" />
+              <div className="rounded-lg bg-primary/10 p-2">
+                <Clock className="h-5 w-5 text-primary" />
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Card role="article">
-          <CardContent className="p-6">
+          <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Enviados</p>
                 <p className="text-2xl font-bold tabular-nums">{sentEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-success/10 p-3">
-                <CheckCircle2 className="h-6 w-6 text-success-strong" />
+              <div className="rounded-lg bg-success/10 p-2">
+                <CheckCircle2 className="h-5 w-5 text-success-strong" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="p-6">
+        <Card role="article">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Falharam</p>
+                <p
+                  className={
+                    'text-2xl font-bold tabular-nums' +
+                    (failedEmails.length > 0 ? ' text-destructive-strong' : '')
+                  }
+                >
+                  {failedEmails.length}
+                </p>
+              </div>
+              <div className="rounded-lg bg-destructive/10 p-2">
+                <AlertCircle className="h-5 w-5 text-destructive-strong" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card role="article">
+          <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Cancelados</p>
                 <p className="text-2xl font-bold tabular-nums">{cancelledEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-muted p-3">
-                <XCircle className="h-6 w-6 text-muted-foreground" />
+              <div className="rounded-lg bg-muted p-2">
+                <XCircle className="h-5 w-5 text-muted-foreground" />
               </div>
             </div>
           </CardContent>
@@ -343,12 +365,8 @@ function EmailSchedulingTabBase() {
       </div>
 
       {/* Email List */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Lista de Emails</CardTitle>
-          <CardDescription>Todos os emails agendados, enviados e cancelados</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <Card role="article">
+        <CardContent className="p-0">
           {emails?.length === 0 ? (
             <div className="py-12 text-center">
               <Mail className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
@@ -376,15 +394,24 @@ function EmailSchedulingTabBase() {
                 {emails?.map((email) => (
                   <TableRow key={email.id}>
                     <TableCell>
-                      <div className="font-medium">{email.recipient_email}</div>
-                      {email.sender_email && (
-                        <div className="text-xs text-muted-foreground">
+                      <div className="max-w-xs truncate font-medium" title={email.recipient_email}>
+                        {email.recipient_email}
+                      </div>
+                      {email.sender_email && email.sender_email !== email.recipient_email && (
+                        <div
+                          className="max-w-xs truncate text-xs text-muted-foreground"
+                          title={email.sender_email}
+                        >
                           De: {email.sender_email}
                         </div>
                       )}
                     </TableCell>
-                    <TableCell className="max-w-xs truncate">{email.subject}</TableCell>
                     <TableCell>
+                      <div className="max-w-xs truncate" title={email.subject}>
+                        {email.subject}
+                      </div>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap tabular-nums">
                       <div className="text-sm">
                         {format(new Date(email.scheduled_at), "dd/MM/yyyy 'às' HH:mm", {
                           locale: ptBR,
