@@ -866,7 +866,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px a confirmação tem 16 px de margem de cada lado e 8 px entre os botões; `grep -rnE "max-w-3xl|max-w-xl\"|max-w-\[500px\]" src --include=*.tsx | grep Content` dá 0.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E058 — Trocar o vermelho solto pelos tokens `destructive`
 

@@ -269,7 +269,7 @@ export function MFASettingsPanel() {
                     Desativar MFA
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-lg">
+                <DialogContent className="sm:max-w-lg">
                   <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-lg">
                       <AlertTriangle className="h-5 w-5 shrink-0 text-destructive" />
@@ -325,7 +325,7 @@ export function MFASettingsPanel() {
                   if (!open) setVerifyCode('');
                 }}
               >
-                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-lg">
+                <DialogContent className="sm:max-w-lg">
                   <DialogHeader>
                     <DialogTitle>Configurar App Autenticador</DialogTitle>
                     <DialogDescription className="text-sm">
