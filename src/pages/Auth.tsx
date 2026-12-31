@@ -2,9 +2,8 @@
 // FUXICO - Auth Page (Decomposed)
 // =============================================================================
 
-import { useState, useEffect, useCallback, useMemo, type FormEvent } from 'react';
+import { useState, useEffect, useCallback, type FormEvent } from 'react';
 import { log } from '@/lib/logger';
-import { passwordRequirements } from '@/schemas/password';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
 import {
@@ -15,18 +14,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import { FloatingOrbs, GridPattern } from '@/components/auth/AuthBackgrounds';
 import { AuthHeader } from '@/components/auth/AuthHeader';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { LoginForm } from '@/components/auth/LoginForm';
-import { SignupForm } from '@/components/auth/SignupForm';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, UserPlus } from 'lucide-react';
 
 const formatLockoutTime = (seconds: number): string => {
   if (seconds < 60) return `${seconds} segundos`;
@@ -43,16 +40,12 @@ const formatLockoutTime = (seconds: number): string => {
 const Auth = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
-  const [showSignupPassword, setShowSignupPassword] = useState(false);
-  const [activeTab, setActiveTab] = useState('login');
   const [isLockedOut, setIsLockedOut] = useState(false);
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
   const [failedAttempts, setFailedAttempts] = useState(0);
-  const [isBreached, setIsBreached] = useState<boolean | null>(null);
   const [authReason, setAuthReason] = useState<string | null>(null);
 
   useEffect(() => {
@@ -62,19 +55,7 @@ const Auth = () => {
     }
   }, []);
 
-  const passwordStrength = useMemo(() => {
-    const pwRequirements = passwordRequirements;
-    const passed = pwRequirements.filter((req) => req.test(signupPassword));
-    return {
-      score: passed.length,
-      isValid: passed.length === pwRequirements.length && isBreached !== true,
-      isStrong: passed.length === 5 && isBreached === false,
-      isBreached,
-    };
-  }, [signupPassword, isBreached]);
-
-  const { signInWithGoogle, signInWithEmail, signUpWithEmail, user } = useAuth();
-  const { toast } = useToast();
+  const { signInWithGoogle, signInWithEmail, user } = useAuth();
   const navigate = useNavigate();
 
   // Countdown timer
@@ -133,10 +114,8 @@ const Auth = () => {
     try {
       await signInWithGoogle();
     } catch (error) {
-      toast({
-        title: 'Erro ao entrar com Google',
+      toast.error('Erro ao entrar com Google', {
         description: error instanceof Error ? error.message : 'Tente novamente mais tarde',
-        variant: 'destructive',
       });
     } finally {
       setIsGoogleLoading(false);
@@ -158,18 +137,12 @@ const Auth = () => {
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
-      toast({
-        title: 'Campos obrigatórios',
-        description: 'Preencha email e senha',
-        variant: 'destructive',
-      });
+      toast.error('Campos obrigatórios', { description: 'Preencha email e senha' });
       return;
     }
     if (isLockedOut) {
-      toast({
-        title: 'Conta bloqueada',
+      toast.error('Conta bloqueada', {
         description: `Aguarde ${formatLockoutTime(lockoutSeconds)} para tentar novamente`,
-        variant: 'destructive',
       });
       return;
     }
@@ -185,32 +158,26 @@ const Auth = () => {
           if (result.is_now_locked) {
             setIsLockedOut(true);
             setLockoutSeconds(result.lockout_seconds);
-            toast({
-              title: 'Conta bloqueada temporariamente',
+            toast.error('Conta bloqueada temporariamente', {
               description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.`,
-              variant: 'destructive',
             });
           } else {
             const remaining = 5 - result.total_attempts;
-            toast({
-              title: 'Erro ao entrar',
+            toast.error('Erro ao entrar', {
               description:
                 remaining > 0
                   ? `Email ou senha incorretos. ${remaining} tentativa(s) restante(s).`
                   : 'Email ou senha incorretos.',
-              variant: 'destructive',
             });
           }
         }
       } catch (err) {
         log.warn('Error recording failed login', err);
-        toast({
-          title: 'Erro ao entrar',
+        toast.error('Erro ao entrar', {
           description:
             error.message === 'Invalid login credentials'
               ? 'Email ou senha incorretos'
               : error.message,
-          variant: 'destructive',
         });
       }
     } else {
@@ -221,47 +188,6 @@ const Auth = () => {
         log.warn('Error resetting lockout', err);
       }
       navigate('/');
-    }
-    setIsLoading(false);
-  };
-
-  const handleEmailSignUp = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!email || !signupPassword) {
-      toast({
-        title: 'Campos obrigatórios',
-        description: 'Preencha email e senha',
-        variant: 'destructive',
-      });
-      return;
-    }
-    if (!passwordStrength.isValid) {
-      toast({
-        title: passwordStrength.isBreached ? 'Senha comprometida' : 'Senha muito fraca',
-        description: passwordStrength.isBreached
-          ? 'Esta senha foi encontrada em vazamentos de dados. Escolha outra.'
-          : 'A senha deve atender pelo menos 4 requisitos de segurança',
-        variant: 'destructive',
-      });
-      return;
-    }
-    setIsLoading(true);
-    const { error } = await signUpWithEmail(email, signupPassword);
-    if (error) {
-      toast({
-        title: error.message.includes('already registered')
-          ? 'Email já cadastrado'
-          : 'Erro ao criar conta',
-        description: error.message.includes('already registered')
-          ? 'Este email já possui uma conta. Tente fazer login.'
-          : error.message,
-        variant: 'destructive',
-      });
-    } else {
-      toast({
-        title: 'Conta criada!',
-        description: 'Verifique seu email para confirmar o cadastro.',
-      });
     }
     setIsLoading(false);
   };
@@ -307,62 +233,32 @@ const Auth = () => {
                 </div>
               </div>
 
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 bg-muted/50">
-                  <TabsTrigger
-                    value="login"
-                    className="transition-all data-[state=active]:bg-background data-[state=active]:shadow-sm"
-                  >
-                    Entrar
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="signup"
-                    className="transition-all data-[state=active]:bg-background data-[state=active]:shadow-sm"
-                  >
-                    Criar conta
-                  </TabsTrigger>
-                </TabsList>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeTab}
-                    initial={{ opacity: 0, x: activeTab === 'login' ? -10 : 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: activeTab === 'login' ? 10 : -10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <TabsContent value="login" className="mt-0">
-                      <LoginForm
-                        email={email}
-                        setEmail={setEmail}
-                        password={password}
-                        setPassword={setPassword}
-                        showPassword={showLoginPassword}
-                        setShowPassword={setShowLoginPassword}
-                        isLoading={isLoading}
-                        isLockedOut={isLockedOut}
-                        lockoutSeconds={lockoutSeconds}
-                        failedAttempts={failedAttempts}
-                        onSubmit={handleEmailSignIn}
-                      />
-                    </TabsContent>
-                    <TabsContent value="signup" className="mt-0">
-                      <SignupForm
-                        email={email}
-                        setEmail={setEmail}
-                        password={signupPassword}
-                        setPassword={setSignupPassword}
-                        showPassword={showSignupPassword}
-                        setShowPassword={setShowSignupPassword}
-                        isLoading={isLoading}
-                        isValid={passwordStrength.isValid}
-                        onBreachCheck={setIsBreached}
-                        onSubmit={handleEmailSignUp}
-                      />
-                    </TabsContent>
-                  </motion.div>
-                </AnimatePresence>
-              </Tabs>
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <LoginForm
+                  email={email}
+                  setEmail={setEmail}
+                  password={password}
+                  setPassword={setPassword}
+                  showPassword={showLoginPassword}
+                  setShowPassword={setShowLoginPassword}
+                  isLoading={isLoading}
+                  isLockedOut={isLockedOut}
+                  lockoutSeconds={lockoutSeconds}
+                  failedAttempts={failedAttempts}
+                  onSubmit={handleEmailSignIn}
+                />
+              </motion.div>
+              <div
+                role="note"
+                className="mt-4 flex items-center justify-center gap-2 rounded-md border border-border/50 bg-muted/40 px-3 py-2 text-center text-xs text-muted-foreground"
+              >
+                <UserPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Não tem conta? Peça acesso ao administrador.</span>
+              </div>
             </CardContent>
             <CardFooter className="flex flex-col gap-3 pt-2">
               <Link
@@ -392,7 +288,7 @@ const Auth = () => {
         </motion.div>
 
         <motion.p
-          className="mt-6 text-center text-xs text-muted-foreground"
+          className="mt-4 text-center text-xs text-muted-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}

@@ -77,7 +77,7 @@ export function CreateSequenceDialog({ open, onOpenChange, onSuccess }: CreateSe
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Nova Sequência de Email</DialogTitle>
           <DialogDescription>

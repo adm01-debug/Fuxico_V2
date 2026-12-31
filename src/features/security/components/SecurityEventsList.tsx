@@ -56,18 +56,22 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
     severity: string
   ): { icon: EventConfigIcon; color: string; label: string } => {
     const configs: Record<string, { icon: EventConfigIcon; color: string; label: string }> = {
-      login: { icon: LogIn, color: 'text-green-500', label: 'Login realizado' },
-      logout: { icon: LogOut, color: 'text-blue-500', label: 'Logout realizado' },
-      failed_login: { icon: AlertTriangle, color: 'text-orange-500', label: 'Login falhou' },
-      mfa_enabled: { icon: Shield, color: 'text-green-500', label: 'MFA ativado' },
-      mfa_disabled: { icon: Shield, color: 'text-orange-500', label: 'MFA desativado' },
-      mfa_verified: { icon: Key, color: 'text-green-500', label: 'MFA verificado' },
-      password_change: { icon: Key, color: 'text-blue-500', label: 'Senha alterada' },
-      email_change: { icon: Settings, color: 'text-blue-500', label: 'Email alterado' },
-      new_device: { icon: Monitor, color: 'text-yellow-500', label: 'Novo dispositivo' },
-      session_terminated: { icon: LogOut, color: 'text-orange-500', label: 'Sessão encerrada' },
-      reauthentication: { icon: Key, color: 'text-blue-500', label: 'Reautenticação' },
-      backup_codes_regenerated: { icon: Key, color: 'text-blue-500', label: 'Códigos regenerados' },
+      login: { icon: LogIn, color: 'text-success-strong', label: 'Login realizado' },
+      logout: { icon: LogOut, color: 'text-info-strong', label: 'Logout realizado' },
+      failed_login: { icon: AlertTriangle, color: 'text-warning-strong', label: 'Login falhou' },
+      mfa_enabled: { icon: Shield, color: 'text-success-strong', label: 'MFA ativado' },
+      mfa_disabled: { icon: Shield, color: 'text-warning-strong', label: 'MFA desativado' },
+      mfa_verified: { icon: Key, color: 'text-success-strong', label: 'MFA verificado' },
+      password_change: { icon: Key, color: 'text-info-strong', label: 'Senha alterada' },
+      email_change: { icon: Settings, color: 'text-info-strong', label: 'Email alterado' },
+      new_device: { icon: Monitor, color: 'text-warning-strong', label: 'Novo dispositivo' },
+      session_terminated: { icon: LogOut, color: 'text-warning-strong', label: 'Sessão encerrada' },
+      reauthentication: { icon: Key, color: 'text-info-strong', label: 'Reautenticação' },
+      backup_codes_regenerated: {
+        icon: Key,
+        color: 'text-info-strong',
+        label: 'Códigos regenerados',
+      },
     };
 
     return (
@@ -148,7 +152,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
                 className={`absolute left-0 rounded-full border-2 bg-background p-2 ${matchFirst(
                   [
                     [event.severity === 'error', () => 'border-destructive'],
-                    [event.severity === 'warning', () => 'border-orange-500'],
+                    [event.severity === 'warning', () => 'border-warning/30'],
                   ],
                   () => 'border-border'
                 )}`}

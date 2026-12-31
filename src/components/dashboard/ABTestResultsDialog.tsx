@@ -18,7 +18,7 @@ import {
   Legend,
 } from 'recharts';
 import { Trophy, CheckCircle2, AlertTriangle } from 'lucide-react';
-import { CHART_MOTION } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION } from '@/components/ui/chart';
 
 interface ABTest {
   id: string;
@@ -83,7 +83,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Trophy className="h-5 w-5 text-primary" />
@@ -122,7 +122,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
             {stats.significant ? 'Significativo (95%)' : 'Sem significância'}
           </Badge>
           {test.winner && (
-            <Badge className="bg-yellow-500/20 text-yellow-600">
+            <Badge variant="warning">
               <Trophy className="mr-1 h-4 w-4" /> Vencedor: {test.winner}
             </Badge>
           )}
@@ -146,7 +146,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                 }}
                 formatter={(v) => `${Number(v).toFixed(2)}%`}
               />
-              <Legend />
+              <Legend {...CHART_LEGEND} />
               <Bar
                 dataKey="A"
                 fill="hsl(var(--primary))"

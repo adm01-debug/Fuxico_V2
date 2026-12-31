@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Pagination } from '@/components/ui/pagination';
+
 import {
   Table,
   TableBody,
@@ -10,25 +13,32 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Search, Mail, ExternalLink, Calendar, Loader2 } from 'lucide-react';
+import { Search, Mail, Eye, Percent, MousePointerClick, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BackButton } from '@/components/ui/back-button';
 import { useNavigate } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
 import type { TrackingHistoryItem } from '@/types/tracking-history';
 import { useTrackingMonthlyStats } from '@/hooks/use-tracking-monthly-stats';
 import { useUrlFilters } from '@/hooks/use-url-filters';
 import { TrackingMonthlyChart } from '@/components/dashboard/TrackingMonthlyChart';
+import { cn } from '@/lib/utils';
 
 interface TrackingAnalyticsProps {
   hideTitle?: boolean;
+  embedded?: boolean;
 }
 
-export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyticsProps) {
+const PAGE_SIZE = 20;
+
+export default function TrackingAnalytics({
+  hideTitle = false,
+  embedded = false,
+}: TrackingAnalyticsProps) {
   const [filters, setFilters] = useUrlFilters({ q: '' });
   const searchTerm = filters.q;
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
   const {
     data: monthlyStats,
     isLoading: monthlyLoading,
@@ -71,10 +81,13 @@ export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyti
       item.recipient_email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.subject?.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = (filteredHistory ?? []).slice(pageStart, pageStart + PAGE_SIZE);
+  const total = filteredHistory?.length ?? 0;
 
   return (
-    <div className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-7xl space-y-6">
+    <div className={cn(embedded ? 'space-y-6' : 'mx-auto max-w-[1400px] space-y-6 p-4 md:p-6')}>
+      {!embedded && (
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <BackButton onClick={() => navigate('/dashboard')} />
@@ -90,129 +103,127 @@ export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyti
             </div>
           </div>
         </div>
+      )}
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="font-medium">Total Enviado</CardTitle>
-              <Mail className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{history?.length || 0}</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="font-medium">Taxa de Abertura</CardTitle>
-              <Calendar className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {history?.length
-                  ? Math.round(
-                      (history.filter((i) => i.open_count > 0).length / history.length) * 100
-                    )
-                  : 0}
-                %
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="font-medium">Total Aberturas</CardTitle>
-              <div className="h-4 w-4 rounded-full bg-green-500/20" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {history?.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0) || 0}
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="font-medium">Total Cliques</CardTitle>
-              <ExternalLink className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {history?.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0) || 0}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Card>
-          <CardHeader>
-            <CardTitle>Evolução mensal</CardTitle>
-            <CardDescription>Aberturas, cliques e bounces dos últimos 12 meses.</CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-1">
+            <CardTitle className="font-medium">Total Enviado</CardTitle>
+            <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            <TrackingMonthlyChart
-              data={monthlyStats ?? []}
-              isLoading={monthlyLoading}
-              isError={monthlyError}
-            />
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold tabular-nums">{history?.length || 0}</div>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader>
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <CardTitle>Histórico de Eventos</CardTitle>
-                <CardDescription>
-                  Lista detalhada de todas as interações com seus e-mails.
-                </CardDescription>
-              </div>
-              <div className="relative w-full sm:w-72">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <input
-                  placeholder="Buscar por e-mail ou assunto..."
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-8 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  value={searchTerm}
-                  onChange={(e) => setFilters({ q: e.target.value })}
-                />
-              </div>
-            </div>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-1">
+            <CardTitle className="font-medium">Taxa de Abertura</CardTitle>
+            <Percent className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              </div>
-            ) : (
-              <div className="overflow-x-auto rounded-md border">
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold tabular-nums">
+              {history?.length
+                ? Math.round(
+                    (history.filter((i) => i.open_count > 0).length / history.length) * 100
+                  )
+                : 0}
+              %
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-1">
+            <CardTitle className="font-medium">Total Aberturas</CardTitle>
+            <Eye className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold tabular-nums">
+              {history?.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0) || 0}
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-1">
+            <CardTitle className="font-medium">Total Cliques</CardTitle>
+            <MousePointerClick className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <div className="text-2xl font-bold tabular-nums">
+              {history?.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0) || 0}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <CardTitle>Histórico de Eventos</CardTitle>
+              <CardDescription>
+                Lista detalhada de todas as interações com seus e-mails.
+              </CardDescription>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <input
+                placeholder="Buscar por e-mail ou assunto..."
+                aria-label="Buscar por e-mail ou assunto"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-8 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                value={searchTerm}
+                onChange={(e) => {
+                  setFilters({ q: e.target.value });
+                  setPage(1);
+                }}
+              />
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          ) : (
+            <>
+              <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
                     <TableRow>
                       <TableHead>Destinatário</TableHead>
                       <TableHead>Assunto</TableHead>
                       <TableHead>Data</TableHead>
-                      <TableHead className="text-center">Aberturas</TableHead>
-                      <TableHead className="text-center">Cliques</TableHead>
+                      <TableHead numeric>Aberturas</TableHead>
+                      <TableHead numeric>Cliques</TableHead>
                       <TableHead className="text-right">Última Atividade</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {filteredHistory?.length ? (
-                      filteredHistory.map((item) => (
+                      pageItems.map((item) => (
                         <TableRow key={item.tracking_id}>
-                          <TableCell className="font-medium">{item.recipient_email}</TableCell>
-                          <TableCell className="max-w-[200px] truncate">{item.subject}</TableCell>
-                          <TableCell className="text-sm text-muted-foreground">
+                          <TableCell
+                            className="max-w-xs truncate font-medium"
+                            title={item.recipient_email ?? undefined}
+                          >
+                            {item.recipient_email}
+                          </TableCell>
+                          <TableCell
+                            className="max-w-sm truncate"
+                            title={item.subject ?? undefined}
+                          >
+                            {item.subject}
+                          </TableCell>
+                          <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                             {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
                           </TableCell>
-                          <TableCell className="text-center">
-                            <Badge variant={item.open_count > 0 ? 'default' : 'secondary'}>
-                              {item.open_count}
-                            </Badge>
+                          <TableCell numeric className="text-right tabular-nums">
+                            {item.open_count}
                           </TableCell>
-                          <TableCell className="text-center">
-                            <Badge variant={item.click_count > 0 ? 'default' : 'secondary'}>
-                              {item.click_count}
-                            </Badge>
+                          <TableCell numeric className="text-right tabular-nums">
+                            {item.click_count}
                           </TableCell>
-                          <TableCell className="text-right text-sm text-muted-foreground">
+                          <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
                             {item.last_opened_at
                               ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
                                   locale: ptBR,
@@ -231,10 +242,25 @@ export default function TrackingAnalytics({ hideTitle = false }: TrackingAnalyti
                   </TableBody>
                 </Table>
               </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+              <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
+            </>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Evolução mensal</CardTitle>
+          <CardDescription>Aberturas, cliques e bounces dos últimos 12 meses.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TrackingMonthlyChart
+            data={monthlyStats ?? []}
+            isLoading={monthlyLoading}
+            isError={monthlyError}
+          />
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -17,17 +17,19 @@ export const StreakIndicator = ({ count, label = 'dias seguidos' }: StreakProps)
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       className={`flex items-center gap-2 rounded-full px-3 py-1.5 ${
-        isActive ? 'border border-orange-500/20 bg-orange-500/10' : 'border border-border bg-muted'
+        isActive ? 'border border-warning/20 bg-warning/10' : 'border border-border bg-muted'
       }`}
     >
       <motion.div
         animate={isActive ? { scale: [1, 1.2, 1] } : {}}
         transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
       >
-        <Flame className={`h-4 w-4 ${isActive ? 'text-orange-500' : 'text-muted-foreground'}`} />
+        <Flame
+          className={`h-4 w-4 ${isActive ? 'text-warning-strong' : 'text-muted-foreground'}`}
+        />
       </motion.div>
       <span
-        className={`text-sm font-medium ${isActive ? 'text-orange-600' : 'text-muted-foreground'}`}
+        className={`text-sm font-medium ${isActive ? 'text-warning-strong' : 'text-muted-foreground'}`}
       >
         {count} {label}
       </span>
@@ -69,14 +71,14 @@ export const AchievementBadge = ({
       whileHover={{ scale: 1.02 }}
       className={`relative rounded-lg border-2 p-4 transition-all duration-200 ${
         unlocked
-          ? 'border-yellow-500/30 bg-gradient-to-br from-yellow-500/10 to-orange-500/10'
+          ? 'border-warning/30 bg-gradient-to-br from-warning/10 to-warning/10'
           : 'border-border bg-muted/50 grayscale'
       }`}
     >
       <div className="flex items-center gap-3">
         <div
           className={`rounded-lg p-2 ${
-            unlocked ? 'bg-gradient-to-br from-yellow-500 to-orange-500' : 'bg-muted'
+            unlocked ? 'bg-gradient-to-br from-warning/40 to-warning/40' : 'bg-muted'
           }`}
         >
           <Icon className={`h-5 w-5 ${unlocked ? 'text-white' : 'text-muted-foreground'}`} />
@@ -93,7 +95,7 @@ export const AchievementBadge = ({
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
           >
-            <Badge className="border-0 bg-yellow-500 text-white">✓</Badge>
+            <Badge variant="warning">✓</Badge>
           </motion.div>
         )}
       </div>
@@ -102,7 +104,7 @@ export const AchievementBadge = ({
         <div className="mt-3">
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <motion.div
-              className="h-full bg-gradient-to-r from-yellow-500 to-orange-500"
+              className="h-full bg-gradient-to-r from-warning/40 to-warning/40"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 1, delay: 0.3 }}
@@ -135,34 +137,22 @@ export const LevelProgress = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-lg border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-4"
+      className="flex items-center gap-3 rounded-lg border bg-card px-4 py-2"
     >
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-lg">
-            <span className="font-bold text-white">{level}</span>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">{title}</p>
-            <p className="font-semibold">Explorador</p>
-          </div>
-        </div>
-        <div className="text-right">
-          <p className="text-xs text-muted-foreground">Próximo nível</p>
-          <p className="font-mono text-sm">
-            {currentXP}/{requiredXP} XP
-          </p>
-        </div>
-      </div>
-
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
+      <span className="whitespace-nowrap text-sm font-semibold">
+        {title} {level}
+      </span>
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
         <motion.div
-          className="gradient-primary h-full"
+          className="h-full bg-primary"
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
         />
       </div>
+      <span className="whitespace-nowrap text-xs text-muted-foreground">
+        {currentXP.toLocaleString('pt-BR')} de {requiredXP.toLocaleString('pt-BR')} XP
+      </span>
     </motion.div>
   );
 };
@@ -187,8 +177,8 @@ export const QuickStat = ({ value, label, icon, trend, trendValue }: QuickStatPr
           <span
             className={`text-xs font-medium ${matchFirst(
               [
-                [trend === 'up', () => 'text-green-500'],
-                [trend === 'down', () => 'text-red-500'],
+                [trend === 'up', () => 'text-success-strong'],
+                [trend === 'down', () => 'text-destructive-strong'],
               ],
               () => 'text-muted-foreground'
             )}`}

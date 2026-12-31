@@ -232,18 +232,18 @@ export function useDeliverability() {
   });
 
   const getReputationLevel = (score: number): { level: string; color: string } => {
-    if (score >= 80) return { level: 'Excelente', color: 'text-green-600' };
-    if (score >= 60) return { level: 'Bom', color: 'text-blue-600' };
-    if (score >= 40) return { level: 'Regular', color: 'text-yellow-600' };
-    if (score >= 20) return { level: 'Baixo', color: 'text-orange-600' };
-    return { level: 'Crítico', color: 'text-red-600' };
+    if (score >= 80) return { level: 'Excelente', color: 'text-success-strong' };
+    if (score >= 60) return { level: 'Bom', color: 'text-info-strong' };
+    if (score >= 40) return { level: 'Regular', color: 'text-warning-strong' };
+    if (score >= 20) return { level: 'Baixo', color: 'text-warning-strong' };
+    return { level: 'Crítico', color: 'text-destructive-strong' };
   };
 
   const getDeliveryHealthStatus = (rate: number): { status: string; color: string } => {
-    if (rate >= 95) return { status: 'Saudável', color: 'bg-green-500' };
-    if (rate >= 90) return { status: 'Bom', color: 'bg-blue-500' };
-    if (rate >= 80) return { status: 'Atenção', color: 'bg-yellow-500' };
-    return { status: 'Crítico', color: 'bg-red-500' };
+    if (rate >= 95) return { status: 'Saudável', color: 'bg-success text-success-foreground' };
+    if (rate >= 90) return { status: 'Bom', color: 'bg-info/10' };
+    if (rate >= 80) return { status: 'Atenção', color: 'bg-warning text-warning-foreground' };
+    return { status: 'Crítico', color: 'bg-destructive' };
   };
 
   return {

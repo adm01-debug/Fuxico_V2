@@ -64,9 +64,9 @@ const DEFAULT_SETTINGS: NotificationSettings = {
 const notificationTypeConfig = {
   open: {
     icon: Eye,
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'border-blue-500/20',
+    color: 'text-info-strong',
+    bgColor: 'bg-info/10/10',
+    borderColor: 'border-info/30/20',
     label: 'Abertura',
   },
   click: {
@@ -85,9 +85,9 @@ const notificationTypeConfig = {
   },
   document: {
     icon: FileText,
-    color: 'text-violet-500',
-    bgColor: 'bg-violet-500/10',
-    borderColor: 'border-violet-500/20',
+    color: 'text-accent-strong',
+    bgColor: 'bg-accent/10',
+    borderColor: 'border-accent/20',
     label: 'Documento',
   },
   system: {

@@ -51,15 +51,15 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
       case 'warning':
         return {
           icon: AlertTriangle,
-          color: 'text-orange-500',
-          bgColor: 'bg-orange-500/10',
+          color: 'text-warning-strong',
+          bgColor: 'bg-warning/10',
           badge: 'secondary' as const,
         };
       default:
         return {
           icon: Info,
-          color: 'text-blue-500',
-          bgColor: 'bg-blue-500/10',
+          color: 'text-info-strong',
+          bgColor: 'bg-info/10/10',
           badge: 'outline' as const,
         };
     }
@@ -98,7 +98,7 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
   if (!alerts || alerts.length === 0) {
     return (
       <div className="py-6 text-center text-muted-foreground">
-        <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-green-500" />
+        <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-success-strong" />
         <p>Nenhum alerta de segurança</p>
         <p className="text-sm">Sua conta está segura</p>
       </div>

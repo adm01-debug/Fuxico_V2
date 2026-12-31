@@ -226,7 +226,7 @@ export default function SignDocument() {
 
           {result && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-emerald-600">
+              <div className="flex items-center gap-2 text-sm font-medium text-success-strong">
                 <CheckCircle2 className="h-4 w-4" />
                 Assinatura registrada com sucesso
               </div>

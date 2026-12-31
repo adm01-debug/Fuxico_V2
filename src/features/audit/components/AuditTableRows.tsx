@@ -22,9 +22,9 @@ const alertTypeLabels: Record<string, { label: string; icon: React.ReactNode }> 
 };
 
 const severityColors: Record<string, string> = {
-  low: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  medium: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  high: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+  low: 'bg-info/20 text-info-strong dark:bg-info/10/30 dark:text-info-strong',
+  medium: 'bg-warning text-warning-foreground text-warning-strong  ',
+  high: 'bg-destructive/10 text-destructive-strong',
 };
 
 export function AlertRow({
@@ -67,14 +67,12 @@ export function AlertRow({
       </TableCell>
       <TableCell>
         {alert.is_resolved ? (
-          <Badge variant="outline" className="text-green-600">
+          <Badge variant="success">
             <CheckCircle className="mr-1 h-4 w-4" />
             Resolvido
           </Badge>
         ) : (
-          <Badge variant="outline" className="text-orange-600">
-            Pendente
-          </Badge>
+          <Badge variant="warning">Pendente</Badge>
         )}
       </TableCell>
       <TableCell>
@@ -116,7 +114,7 @@ export function LogRow({ log }: { log: EmailAuditLog }) {
       <TableCell className="max-w-[200px] truncate">{log.subject || '-'}</TableCell>
       <TableCell>
         {log.is_external ? (
-          <Badge variant="outline" className="gap-1 text-orange-600">
+          <Badge variant="warning" className="gap-1">
             <Globe className="h-4 w-4" />
             {log.external_domain}
           </Badge>

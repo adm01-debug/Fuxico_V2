@@ -179,7 +179,7 @@ export function IndexAdvisorPanel() {
                           className={
                             d.severity === 'HIGH'
                               ? 'border-destructive/30 bg-destructive/15 text-destructive'
-                              : 'border-amber-500/30 bg-amber-500/15 text-amber-500'
+                              : 'border-warning/30 bg-warning/15 text-warning-strong'
                           }
                         >
                           {d.severity}
@@ -212,21 +212,14 @@ export function IndexAdvisorPanel() {
                             className={
                               r.high_count > 0
                                 ? 'border-destructive/30 bg-destructive/15 text-destructive'
-                                : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-500'
+                                : 'border-success/30 bg-success/15 text-success-strong'
                             }
                           >
                             {r.high_count}
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Badge
-                            variant="outline"
-                            className={
-                              r.medium_count > 0
-                                ? 'border-amber-500/30 bg-amber-500/15 text-amber-500'
-                                : 'border-emerald-500/30 bg-emerald-500/15 text-emerald-500'
-                            }
-                          >
+                          <Badge variant={r.medium_count > 0 ? 'warning' : 'success'}>
                             {r.medium_count}
                           </Badge>
                         </TableCell>

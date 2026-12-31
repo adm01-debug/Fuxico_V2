@@ -146,8 +146,8 @@ function BounceAlertsTabBase() {
         <Card role="article">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="rounded-full bg-yellow-500/10 p-3">
-                <Bell className="h-6 w-6 text-yellow-500" />
+              <div className="rounded-full bg-warning/10 p-3">
+                <Bell className="h-6 w-6 text-warning-strong" />
               </div>
               <div>
                 <p className="text-2xl font-bold">{unreadCount}</p>
@@ -159,8 +159,8 @@ function BounceAlertsTabBase() {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="rounded-full bg-green-500/10 p-3">
-                <CheckCircle2 className="h-6 w-6 text-green-500" />
+              <div className="rounded-full bg-success/10 p-3">
+                <CheckCircle2 className="h-6 w-6 text-success-strong" />
               </div>
               <div>
                 <p className="text-2xl font-bold">{resolvedAlerts.length}</p>
@@ -182,7 +182,7 @@ function BounceAlertsTabBase() {
         <CardContent>
           {activeAlerts.length === 0 ? (
             <div className="py-8 text-center text-muted-foreground">
-              <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-500" />
+              <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-success-strong" />
               <p>Nenhum alerta ativo</p>
               <p className="text-sm">Todas as taxas de bounce estão dentro dos limites</p>
             </div>
@@ -200,14 +200,14 @@ function BounceAlertsTabBase() {
                       className={`rounded-full p-2 ${
                         alert.alert_type === 'critical_bounce_rate'
                           ? 'bg-destructive/10'
-                          : 'bg-yellow-500/10'
+                          : 'bg-warning/10'
                       }`}
                     >
                       <AlertTriangle
                         className={`h-5 w-5 ${
                           alert.alert_type === 'critical_bounce_rate'
                             ? 'text-destructive'
-                            : 'text-yellow-500'
+                            : 'text-warning-strong'
                         }`}
                       />
                     </div>
@@ -269,7 +269,7 @@ function BounceAlertsTabBase() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-500" />
+              <CheckCircle2 className="h-5 w-5 text-success-strong" />
               Alertas Resolvidos
             </CardTitle>
           </CardHeader>

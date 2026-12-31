@@ -84,21 +84,21 @@ export function createWizardSteps(
               icon={Eye}
               title="Aberturas"
               description="Saiba quando leem"
-              color="from-blue-500/10 to-blue-500/5"
+              color="from-info/10 to-info/5"
               delay={0.5}
             />
             <FeatureCard
               icon={MousePointerClick}
               title="Cliques"
               description="Monitore links"
-              color="from-green-500/10 to-green-500/5"
+              color="from-success to-success"
               delay={0.6}
             />
             <FeatureCard
               icon={Bell}
               title="Alertas"
               description="Em tempo real"
-              color="from-purple-500/10 to-purple-500/5"
+              color="from-accent/10 to-accent/5"
               delay={0.7}
             />
           </div>
@@ -110,7 +110,7 @@ export function createWizardSteps(
       title: 'Como Funciona',
       description: 'Entenda o processo de rastreamento',
       icon: <Zap className="h-8 w-8" />,
-      color: 'from-yellow-500/20 to-yellow-500/5',
+      color: 'from-warning/20 to-warning/5',
       content: (
         <div className="space-y-4">
           {[
@@ -119,21 +119,21 @@ export function createWizardSteps(
               title: 'Crie um rastreamento',
               description: 'Gere um pixel único para cada email',
               icon: <Mail className="h-5 w-5" />,
-              color: 'from-blue-500 to-blue-600',
+              color: 'from-info to-info',
             },
             {
               step: 2,
               title: 'Adicione ao seu email',
               description: 'Insira o pixel ou use nossa extensão',
               icon: <Globe className="h-5 w-5" />,
-              color: 'from-green-500 to-green-600',
+              color: 'from-success to-success',
             },
             {
               step: 3,
               title: 'Receba notificações',
               description: 'Alertas em tempo real quando abrem',
               icon: <Bell className="h-5 w-5" />,
-              color: 'from-purple-500 to-purple-600',
+              color: 'from-accent to-accent-strong',
             },
           ].map((item, index) => (
             <motion.div
@@ -171,7 +171,7 @@ export function createWizardSteps(
       title: 'Preferências de Notificação',
       description: 'Configure como deseja ser notificado',
       icon: <Bell className="h-8 w-8" />,
-      color: 'from-blue-500/20 to-blue-500/5',
+      color: 'from-info/20 to-info/5',
       content: (
         <div className="space-y-3">
           {[
@@ -256,7 +256,7 @@ export function createWizardSteps(
       title: 'Extensão do Chrome',
       description: 'Rastreie emails automaticamente no Gmail',
       icon: <Globe className="h-8 w-8" />,
-      color: 'from-green-500/20 to-green-500/5',
+      color: 'from-success to-success',
       content: (
         <div className="space-y-6 text-center">
           <motion.div
@@ -266,8 +266,8 @@ export function createWizardSteps(
             transition={{ type: 'spring', stiffness: 200 }}
           >
             <div className="relative">
-              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-green-400/20 to-blue-500/20 blur-2xl" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-green-400 to-blue-500 shadow-lg">
+              <div className="absolute -inset-4 rounded-lg bg-gradient-to-r from-success to-info/20 blur-2xl" />
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-lg bg-gradient-to-br from-success to-info shadow-lg">
                 <Globe className="h-12 w-12 text-white" />
               </div>
             </div>
@@ -285,7 +285,7 @@ export function createWizardSteps(
             </p>
           </motion.div>
           <motion.div
-            className="flex items-center justify-center gap-2 rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-green-600"
+            className="flex items-center justify-center gap-2 rounded-lg border border-success/20 bg-success/10 p-3 text-success-strong"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -330,7 +330,7 @@ export function createWizardSteps(
       title: 'Tudo Pronto! 🚀',
       description: 'Você está pronto para começar',
       icon: <Rocket className="h-8 w-8" />,
-      color: 'from-purple-500/20 to-purple-500/5',
+      color: 'from-accent/20 to-accent/5',
       content: (
         <div className="space-y-6 text-center">
           <motion.div
@@ -342,7 +342,7 @@ export function createWizardSteps(
             <div className="relative">
               <CelebrationBurst trigger={true} />
               <motion.div
-                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-purple-600 shadow-lg"
+                className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-lg"
                 animate={{
                   boxShadow: [
                     '0 0 0 0 rgba(var(--primary), 0.4)',
@@ -367,7 +367,7 @@ export function createWizardSteps(
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            <h3 className="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-xl font-semibold text-transparent">
+            <h3 className="bg-gradient-to-r from-primary to-accent bg-clip-text text-xl font-semibold text-transparent">
               Configuração concluída!
             </h3>
             <p className="text-sm text-muted-foreground">
@@ -386,25 +386,25 @@ export function createWizardSteps(
                 icon: Mail,
                 label: 'Emails ilimitados',
                 value: '∞',
-                color: 'from-blue-500/10 to-blue-500/5',
+                color: 'from-info/10 to-info/5',
               },
               {
                 icon: Zap,
                 label: 'Tempo real',
                 value: '⚡',
-                color: 'from-yellow-500/10 to-yellow-500/5',
+                color: 'from-warning/10 to-warning/5',
               },
               {
                 icon: Shield,
                 label: 'Dados seguros',
                 value: '🔒',
-                color: 'from-green-500/10 to-green-500/5',
+                color: 'from-success to-success',
               },
               {
                 icon: BarChart3,
                 label: 'Analytics',
                 value: '📊',
-                color: 'from-purple-500/10 to-purple-500/5',
+                color: 'from-accent/10 to-accent/5',
               },
             ].map((item, index) => (
               <motion.div
@@ -424,9 +424,9 @@ export function createWizardSteps(
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 px-4 py-2"
+            className="inline-flex items-center gap-2 rounded-full border border-warning/20 bg-gradient-to-r from-warning/10 to-warning/10 px-4 py-2"
           >
-            <Star className="h-4 w-4 text-yellow-500" />
+            <Star className="h-4 w-4 text-warning-strong" />
             <span className="text-sm font-medium">+50 XP - Primeira Configuração</span>
           </motion.div>
         </div>

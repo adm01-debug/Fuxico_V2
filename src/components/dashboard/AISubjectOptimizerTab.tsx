@@ -153,8 +153,8 @@ export default function AISubjectOptimizerTab() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="rounded-lg bg-gradient-to-br from-violet-500/20 to-purple-500/20 p-2">
-          <Brain className="h-6 w-6 text-violet-500" />
+        <div className="rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 p-2">
+          <Brain className="h-6 w-6 text-accent-strong" />
         </div>
         <div>
           <h2 className="text-lg font-semibold">Otimizador de Assuntos com IA</h2>
@@ -312,10 +312,10 @@ export default function AISubjectOptimizerTab() {
                               thresholdVariant(
                                 suggestion.score,
                                 [
-                                  [85, 'bg-emerald-500'],
-                                  [75, 'bg-amber-500'],
+                                  [85, 'bg-success text-success-foreground'],
+                                  [75, 'bg-warning text-warning-foreground'],
                                 ],
-                                'bg-orange-500'
+                                'bg-warning text-warning-foreground'
                               )
                             )}
                             initial={{ width: 0 }}
@@ -363,10 +363,10 @@ export default function AISubjectOptimizerTab() {
                             'h-full rounded-full',
                             matchFirst(
                               [
-                                [time.score >= 85, () => 'bg-emerald-500'],
-                                [time.score >= 70, () => 'bg-amber-500'],
+                                [time.score >= 85, () => 'bg-success text-success-foreground'],
+                                [time.score >= 70, () => 'bg-warning text-warning-foreground'],
                               ],
-                              () => 'bg-orange-500'
+                              () => 'bg-warning text-warning-foreground'
                             )
                           )}
                           initial={{ width: 0 }}

@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { Shield, Users, Plus, Search, MoreVertical, Trash2, Edit } from 'lucide-react';
-import { BackButton } from '@/components/ui/back-button';
+import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -160,29 +160,26 @@ export default function Roles() {
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
-      <div className="mx-auto max-w-4xl space-y-6">
-        {/* Header */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
-            <BackButton onClick={() => navigate(-1)} />
-            <div className="min-w-0">
-              <h1 className="text-2xl font-bold">Gerenciamento de Roles</h1>
-              <p className="text-muted-foreground">Gerencie as funções e permissões dos usuários</p>
-            </div>
-          </div>
-          <Button className="w-full sm:w-auto" onClick={() => setShowAddDialog(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Adicionar Role
-          </Button>
-        </div>
+      <div className="mx-auto w-full max-w-[1400px] space-y-6">
+        <NavigationHeader
+          title="Gerenciamento de Roles"
+          description="Gerencie as funções e permissões dos usuários"
+          fallbackPath="/dashboard"
+          actions={
+            <Button className="w-full sm:w-auto" onClick={() => setShowAddDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Adicionar Role
+            </Button>
+          }
+        />
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-red-500/10 p-2">
-                  <Shield className="h-5 w-5 text-red-500" />
+                <div className="rounded-lg bg-destructive/10 p-2">
+                  <Shield className="h-5 w-5 text-destructive-strong" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">
@@ -199,8 +196,8 @@ export default function Roles() {
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-blue-500/10 p-2">
-                  <Users className="h-5 w-5 text-blue-500" />
+                <div className="bg-info/10/10 rounded-lg p-2">
+                  <Users className="h-5 w-5 text-info-strong" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">
@@ -258,7 +255,7 @@ export default function Roles() {
                       <div className="flex min-w-0 flex-1 items-center gap-3">
                         <div
                           className={`h-2 w-2 rounded-full ${
-                            userRole.role === 'admin' ? 'bg-red-500' : 'bg-blue-500'
+                            userRole.role === 'admin' ? 'bg-destructive' : 'bg-info/10'
                           }`}
                         />
                         <div className="min-w-0">

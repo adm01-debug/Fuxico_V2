@@ -42,7 +42,6 @@ import {
   CheckCircle,
   XCircle,
   AlertTriangle,
-  Sparkles,
   Wand2,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
@@ -52,12 +51,17 @@ import { AIFollowUpDialog } from './AIFollowUpDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
+import { Pagination } from '@/components/ui/pagination';
+
+const PAGE_SIZE = 20;
 
 function FollowUpTabBase() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [selectedEmail, setSelectedEmail] = useState('');
   const [reminderDays, setReminderDays] = useState('3');
-  const [filter, setFilter] = useState<'all' | 'pending' | 'sent' | 'cancelled'>('all');
+  const [filter, setFilter] = useState<'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled'>(
+    'all'
+  );
   const [aiDialogOpen, setAiDialogOpen] = useState(false);
   const [selectedEmailForAI, setSelectedEmailForAI] = useState<{
     recipient_email: string;
@@ -65,6 +69,7 @@ function FollowUpTabBase() {
     days_since_sent: number;
     tracking_id: string;
   } | null>(null);
+  const [page, setPage] = useState(1);
 
   const { data: reminders = [], isLoading } = useFollowUpReminders();
   const { data: dueReminders = [] } = useDueReminders();
@@ -73,7 +78,13 @@ function FollowUpTabBase() {
   const updateStatus = useUpdateReminderStatus();
   const deleteReminder = useDeleteReminder();
 
-  const filteredReminders = reminders.filter((r) => filter === 'all' || r.status === filter);
+  const filteredReminders = reminders.filter((r) => {
+    if (filter === 'all') return true;
+    if (filter === 'due') return r.status === 'pending' && r.days_since_sent >= r.reminder_days;
+    return r.status === filter;
+  });
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = filteredReminders.slice(pageStart, pageStart + PAGE_SIZE);
 
   const stats = {
     pending: reminders.filter((r) => r.status === 'pending').length,
@@ -151,7 +162,7 @@ function FollowUpTabBase() {
         );
       case 'sent':
         return (
-          <Badge className="gap-1 bg-green-500">
+          <Badge variant="success" className="gap-1">
             <CheckCircle className="h-4 w-4" /> Enviado
           </Badge>
         );
@@ -163,7 +174,7 @@ function FollowUpTabBase() {
         );
       case 'opened':
         return (
-          <Badge className="gap-1 bg-blue-500">
+          <Badge variant="info" className="gap-1">
             <Mail className="h-4 w-4" /> Aberto
           </Badge>
         );
@@ -180,26 +191,26 @@ function FollowUpTabBase() {
   return (
     <div role="region" aria-label="FollowUpTab" className="space-y-6">
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-3 gap-4">
         <Card role="article">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-center justify-between p-4 pb-2">
             <CardTitle className="font-medium">Pendentes</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.pending}</div>
             <p className="text-xs text-muted-foreground">Aguardando follow-up</p>
           </CardContent>
         </Card>
 
         <Card className={stats.due > 0 ? 'border-destructive' : ''}>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-center justify-between p-4 pb-2">
             <CardTitle className="font-medium">Vencidos</CardTitle>
             <BellRing
-              className={`h-4 w-4 ${stats.due > 0 ? 'animate-pulse text-destructive' : 'text-muted-foreground'}`}
+              className={`h-4 w-4 ${stats.due > 0 ? 'text-destructive' : 'text-muted-foreground'}`}
             />
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 pt-0">
             <div className={`text-2xl font-bold ${stats.due > 0 ? 'text-destructive' : ''}`}>
               {stats.due}
             </div>
@@ -208,69 +219,35 @@ function FollowUpTabBase() {
         </Card>
 
         <Card role="article">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardHeader className="flex flex-row items-center justify-between p-4 pb-2">
             <CardTitle className="font-medium">Enviados</CardTitle>
-            <CheckCircle className="h-4 w-4 text-green-500" />
+            <CheckCircle className="h-4 w-4 text-success-strong" />
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.sent}</div>
             <p className="text-xs text-muted-foreground">Follow-ups realizados</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Due Reminders Alert */}
+      {/* Due Reminders Banner */}
       {stats.due > 0 && (
-        <Card className="border-destructive bg-destructive/10">
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 font-medium">
-              <BellRing className="h-4 w-4 text-destructive" />
-              {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {dueReminders.slice(0, 3).map((reminder) => (
-                <div
-                  key={reminder.id}
-                  className="flex items-center justify-between rounded bg-background p-2"
-                >
-                  <div>
-                    <p className="text-sm font-medium">{reminder.recipient_email}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {reminder.subject || 'Sem assunto'}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="gap-1"
-                      onClick={() => {
-                        setSelectedEmailForAI({
-                          recipient_email: reminder.recipient_email,
-                          subject: reminder.subject || 'Sem assunto',
-                          days_since_sent: Math.floor(
-                            (Date.now() - new Date(reminder.created_at).getTime()) /
-                              (1000 * 60 * 60 * 24)
-                          ),
-                          tracking_id: reminder.tracking_id,
-                        });
-                        setAiDialogOpen(true);
-                      }}
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      IA
-                    </Button>
-                    <Button size="sm" onClick={() => handleMarkAsSent(reminder.id)}>
-                      Marcar Enviado
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="flex items-center justify-between rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3">
+          <p className="flex items-center gap-2 text-sm font-medium">
+            <BellRing className="h-4 w-4 text-destructive" />
+            {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setFilter('due');
+              setPage(1);
+            }}
+          >
+            Ver vencidos
+          </Button>
+        </div>
       )}
 
       {/* Actions */}
@@ -278,7 +255,10 @@ function FollowUpTabBase() {
         <div className="flex gap-2">
           <Select
             value={filter}
-            onValueChange={(v) => setFilter(v as 'all' | 'pending' | 'sent' | 'cancelled')}
+            onValueChange={(v) => {
+              setFilter(v as 'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled');
+              setPage(1);
+            }}
           >
             <SelectTrigger className="w-40">
               <SelectValue placeholder="Filtrar" />
@@ -286,6 +266,8 @@ function FollowUpTabBase() {
             <SelectContent>
               <SelectItem value="all">Todos</SelectItem>
               <SelectItem value="pending">Pendentes</SelectItem>
+              <SelectItem value="due">Vencidos</SelectItem>
+              <SelectItem value="opened">Abertos</SelectItem>
               <SelectItem value="sent">Enviados</SelectItem>
               <SelectItem value="cancelled">Cancelados</SelectItem>
             </SelectContent>
@@ -397,7 +379,7 @@ function FollowUpTabBase() {
                   ],
                 ],
                 () =>
-                  filteredReminders.map((reminder) => (
+                  pageItems.map((reminder) => (
                     <TableRow key={reminder.id}>
                       <TableCell className="font-medium">{reminder.recipient_email}</TableCell>
                       <TableCell className="max-w-[200px] truncate">
@@ -471,6 +453,14 @@ function FollowUpTabBase() {
               )}
             </TableBody>
           </Table>
+          {filteredReminders.length > PAGE_SIZE && (
+            <Pagination
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={filteredReminders.length}
+              onPageChange={setPage}
+            />
+          )}
         </CardContent>
       </Card>
 

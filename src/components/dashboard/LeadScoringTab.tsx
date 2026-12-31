@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { useContactScores, useRecalculateScores, ContactScore } from '@/hooks/use-lead-scoring';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +17,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { toast } from '@/hooks/use-toast';
+import { Pagination } from '@/components/ui/pagination';
+import { toast } from 'sonner';
 import { ContactHistoryDialog } from './ContactHistoryDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import {
@@ -26,10 +27,8 @@ import {
   Flame,
   ThermometerSun,
   Snowflake,
+  ThermometerSnowflake,
   Search,
-  Mail,
-  MousePointerClick,
-  Eye,
   History,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -39,30 +38,30 @@ import { log } from '@/lib/logger';
 const SCORE_CONFIG = {
   hot: {
     icon: Flame,
-    color: 'text-red-500',
-    bg: 'bg-red-500/10',
-    border: 'border-red-500/20',
+    color: 'text-destructive-strong',
+    bg: 'bg-destructive/10',
+    border: 'border-destructive/20',
     label: 'Quente',
   },
   warm: {
     icon: ThermometerSun,
-    color: 'text-orange-500',
-    bg: 'bg-orange-500/10',
-    border: 'border-orange-500/20',
+    color: 'text-warning-strong',
+    bg: 'bg-warning/10',
+    border: 'border-warning/20',
     label: 'Morno',
   },
   cool: {
-    icon: ThermometerSun,
-    color: 'text-blue-400',
-    bg: 'bg-blue-400/10',
-    border: 'border-blue-400/20',
+    icon: Snowflake,
+    color: 'text-info-strong',
+    bg: 'bg-info/10',
+    border: 'border-info/30',
     label: 'Frio',
   },
   cold: {
-    icon: Snowflake,
-    color: 'text-blue-600',
-    bg: 'bg-blue-600/10',
-    border: 'border-blue-600/20',
+    icon: ThermometerSnowflake,
+    color: 'text-info-strong',
+    bg: 'bg-info/10',
+    border: 'border-info/30',
     label: 'Gelado',
   },
 };
@@ -96,32 +95,30 @@ function StatCard({
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <p className="text-2xl font-bold">{value}</p>
+        <p className="text-2xl font-bold tabular-nums">{value}</p>
         <p className="text-xs text-muted-foreground">{label}</p>
       </div>
     </div>
   );
 }
 
+const PAGE_SIZE = 20;
+
 export default function LeadScoringTab() {
   const { data: contacts, isLoading, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
   const [search, setSearch] = useState('');
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
   const handleRecalculate = async () => {
     try {
       const count = await recalculate.mutateAsync();
-      toast({
-        title: 'Scores recalculados',
+      toast.success('Scores recalculados', {
         description: `${count} contatos atualizados com sucesso`,
       });
     } catch (error) {
       log.error('LeadScoringTab: falha ao recalcular scores', error);
-      toast({
-        title: 'Erro ao recalcular',
-        description: 'Não foi possível recalcular os scores',
-        variant: 'destructive',
-      });
+      toast.error('Erro ao recalcular', { description: 'Não foi possível recalcular os scores' });
     }
   };
 
@@ -136,6 +133,9 @@ export default function LeadScoringTab() {
     cold: filteredContacts.filter((c) => c.score_level === 'cold').length,
   };
 
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageItems = filteredContacts.slice(pageStart, pageStart + PAGE_SIZE);
+
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
@@ -146,33 +146,6 @@ export default function LeadScoringTab() {
 
   return (
     <div role="region" aria-label="LeadScoringTab" className="space-y-6">
-      {/* Header */}
-      <div
-        role="region"
-        aria-label="LeadScoringTab"
-        className="flex flex-col justify-between gap-4 sm:flex-row"
-      >
-        <div>
-          <p className="text-sm text-muted-foreground">
-            Pontuação de contatos baseada em engajamento
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => refetch()}>
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Atualizar
-          </Button>
-          <Button onClick={handleRecalculate} disabled={recalculate.isPending}>
-            {recalculate.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCw className="mr-2 h-4 w-4" />
-            )}
-            Recalcular Todos
-          </Button>
-        </div>
-      </div>
-
       {/* Stats Cards */}
       <div
         role="region"
@@ -183,48 +156,59 @@ export default function LeadScoringTab() {
           icon={Flame}
           label="Quentes"
           value={stats.hot}
-          color="bg-red-500/10 text-red-500"
+          color="bg-destructive/10 text-destructive-strong"
         />
         <StatCard
           icon={ThermometerSun}
           label="Mornos"
           value={stats.warm}
-          color="bg-orange-500/10 text-orange-500"
-        />
-        <StatCard
-          icon={ThermometerSun}
-          label="Frios"
-          value={stats.cool}
-          color="bg-blue-400/10 text-blue-400"
+          color="bg-warning/10 text-warning-strong"
         />
         <StatCard
           icon={Snowflake}
+          label="Frios"
+          value={stats.cool}
+          color="bg-info/10 text-info-strong"
+        />
+        <StatCard
+          icon={ThermometerSnowflake}
           label="Gelados"
           value={stats.cold}
-          color="bg-blue-600/10 text-blue-600"
+          color="bg-info/10 text-info-strong"
         />
       </div>
 
-      {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          placeholder="Buscar contato por email..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-8"
-        />
+      {/* Search + ações */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative w-full max-w-sm">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Buscar contato por email..."
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            className="pl-8"
+          />
+        </div>
+        <Button variant="ghost" onClick={() => refetch()}>
+          <RefreshCw className="mr-2 h-4 w-4" />
+          Atualizar
+        </Button>
+        <Button onClick={handleRecalculate} disabled={recalculate.isPending}>
+          {recalculate.isPending ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <RefreshCw className="mr-2 h-4 w-4" />
+          )}
+          Recalcular Todos
+        </Button>
       </div>
 
       {/* Contacts Table */}
       <Card role="article">
-        <CardHeader>
-          <CardTitle>Contatos ({filteredContacts.length})</CardTitle>
-          <CardDescription>
-            Score calculado por: aberturas (40pts) + cliques (40pts) + recência (20pts) - bounces
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="py-2">
           {filteredContacts.length === 0 ? (
             <EmptyState
               type="leads"
@@ -238,27 +222,27 @@ export default function LeadScoringTab() {
                   <TableHead>Contato</TableHead>
                   <TableHead className="whitespace-nowrap">Score</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
-                    <Mail className="inline h-4 w-4" />
+                  <TableHead numeric className="whitespace-nowrap">
+                    Enviados
                   </TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
-                    <Eye className="inline h-4 w-4" />
+                  <TableHead numeric className="whitespace-nowrap">
+                    Aberturas
                   </TableHead>
-                  <TableHead className="whitespace-nowrap text-center">
-                    <MousePointerClick className="inline h-4 w-4" />
+                  <TableHead numeric className="whitespace-nowrap">
+                    Cliques
                   </TableHead>
                   <TableHead className="whitespace-nowrap">Última Interação</TableHead>
                   <TableHead className="whitespace-nowrap text-center">Histórico</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredContacts.map((contact) => (
+                {pageItems.map((contact) => (
                   <TableRow
                     key={contact.id}
                     className="cursor-pointer hover:bg-muted/50"
                     onClick={() => setSelectedContact(contact.email)}
                   >
-                    <TableCell className="w-full max-w-0 font-medium">
+                    <TableCell className="w-full max-w-0 px-3 py-2 font-medium">
                       <span className="block truncate" title={contact.email}>
                         {contact.email}
                       </span>
@@ -272,13 +256,13 @@ export default function LeadScoringTab() {
                     <TableCell>
                       <ScoreBadge level={contact.score_level} />
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.total_emails_sent}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.unique_opens}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-center">
+                    <TableCell numeric className="whitespace-nowrap">
                       {contact.total_clicks}
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
@@ -292,6 +276,7 @@ export default function LeadScoringTab() {
                       <Button
                         variant="ghost"
                         size="icon"
+                        className="h-8 w-8"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedContact(contact.email);
@@ -304,6 +289,19 @@ export default function LeadScoringTab() {
                 ))}
               </TableBody>
             </Table>
+          )}
+          {filteredContacts.length > PAGE_SIZE && (
+            <Pagination
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={filteredContacts.length}
+              onPageChange={setPage}
+            />
+          )}
+          {filteredContacts.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              Score calculado por: aberturas (40pts) + cliques (40pts) + recência (20pts) - bounces
+            </p>
           )}
         </CardContent>
       </Card>

@@ -32,9 +32,10 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Legend,
   ResponsiveContainer,
 } from 'recharts';
-import { CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
+import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 interface RealtimeEvent {
   id: string;
@@ -173,14 +174,14 @@ export default function RealtimeAnalyticsTab() {
       value: liveOpens,
       change: 12,
       icon: Eye,
-      color: 'text-emerald-500',
+      color: 'text-success-strong',
     },
     {
       label: 'Cliques ao Vivo',
       value: liveClicks,
       change: 8,
       icon: MousePointerClick,
-      color: 'text-blue-500',
+      color: 'text-info-strong',
     },
     { label: 'Bounces', value: liveBounces, change: -3, icon: Mail, color: 'text-destructive' },
     {
@@ -188,13 +189,13 @@ export default function RealtimeAnalyticsTab() {
       value: liveOpens > 0 ? Math.round((liveClicks / liveOpens) * 100) : 0,
       change: 5,
       icon: Zap,
-      color: 'text-amber-500',
+      color: 'text-warning-strong',
     },
   ];
 
   const eventTypeConfig = {
-    open: { icon: Eye, color: 'bg-emerald-500/10 text-emerald-500', label: 'Abertura' },
-    click: { icon: MousePointerClick, color: 'bg-blue-500/10 text-blue-500', label: 'Clique' },
+    open: { icon: Eye, color: 'bg-success/10 text-success-strong', label: 'Abertura' },
+    click: { icon: MousePointerClick, color: 'bg-info/10/10 text-info-strong', label: 'Clique' },
     bounce: { icon: Mail, color: 'bg-destructive/10 text-destructive', label: 'Bounce' },
     delivered: { icon: Mail, color: 'bg-primary/10 text-primary', label: 'Entregue' },
   };
@@ -208,7 +209,7 @@ export default function RealtimeAnalyticsTab() {
             <Activity className="h-6 w-6 text-primary" />
             {isLive && (
               <motion.span
-                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-500"
+                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-success text-success-foreground"
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
@@ -250,7 +251,7 @@ export default function RealtimeAnalyticsTab() {
                   <div
                     className={cn(
                       'flex items-center gap-0.5 text-xs font-medium',
-                      metric.change > 0 ? 'text-emerald-500' : 'text-destructive'
+                      metric.change > 0 ? 'text-success-strong' : 'text-destructive'
                     )}
                   >
                     {metric.change > 0 ? (
@@ -286,7 +287,7 @@ export default function RealtimeAnalyticsTab() {
             {isLive && (
               <Badge variant="outline" className="gap-1 text-xs">
                 <motion.span
-                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                  className="h-1.5 w-1.5 rounded-full bg-success text-success-foreground"
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 1, repeat: Infinity }}
                 />
@@ -300,23 +301,24 @@ export default function RealtimeAnalyticsTab() {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="openGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="clickGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(210, 100%, 50%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(210, 100%, 50%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
               <XAxis dataKey="time" className="fill-muted-foreground text-xs" tick={CHART_TICK} />
               <YAxis className="fill-muted-foreground text-xs" tick={CHART_TICK} />
               <Tooltip contentStyle={CHART_TOOLTIP} />
+              <Legend {...CHART_LEGEND} />
               <Area
                 {...CHART_MOTION}
                 type="monotone"
                 dataKey="opens"
-                stroke="hsl(var(--primary))"
+                stroke="hsl(var(--chart-1))"
                 fill="url(#openGradient)"
                 strokeWidth={2}
                 name="Aberturas"
@@ -325,7 +327,7 @@ export default function RealtimeAnalyticsTab() {
                 {...CHART_MOTION}
                 type="monotone"
                 dataKey="clicks"
-                stroke="hsl(210, 100%, 50%)"
+                stroke="hsl(var(--chart-2))"
                 fill="url(#clickGradient)"
                 strokeWidth={2}
                 name="Cliques"
@@ -361,7 +363,7 @@ export default function RealtimeAnalyticsTab() {
                       animate={{ opacity: 1, x: 0, height: 'auto' }}
                       exit={{ opacity: 0, x: 20 }}
                       transition={{ duration: 0.3 }}
-                      className="flex items-center gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/50"
+                      className="flex items-center gap-3 rounded-lg border bg-card p-3"
                     >
                       <div className={cn('rounded-lg p-2', config.color)}>
                         <EventIcon className="h-4 w-4" />

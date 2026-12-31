@@ -88,7 +88,12 @@ function AuditTabBase() {
   }
 
   return (
-    <div className="space-y-6" role="region" aria-label="Painel de Auditoria de Emails">
+    <div
+      className="space-y-6"
+      role="region"
+      aria-label="Painel de Auditoria de Emails"
+      id="audit-emails"
+    >
       <AuditStatsCards stats={stats} />
 
       <Tabs defaultValue="alerts" className="space-y-4">
@@ -193,7 +198,7 @@ function AuditTabBase() {
                     filteredAlerts.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
-                        <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-500" />
+                        <CheckCircle className="mx-auto mb-4 h-12 w-12 text-success-strong" />
                         <p>
                           Nenhum alerta {showResolved ? '' : 'pendente'}{' '}
                           {severityFilter !== 'all' || typeFilter !== 'all'
@@ -322,9 +327,9 @@ function AuditTabBase() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Usuário</TableHead>
-                      <TableHead className="text-center">Enviados</TableHead>
-                      <TableHead className="text-center">Recebidos</TableHead>
-                      <TableHead className="text-center">Total</TableHead>
+                      <TableHead numeric>Enviados</TableHead>
+                      <TableHead numeric>Recebidos</TableHead>
+                      <TableHead numeric>Total</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

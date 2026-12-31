@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from '@/lib/theme';
 import ErrorBoundary from '@/components/ErrorBoundary';
@@ -73,7 +72,6 @@ const App = () => {
             <AccessibilityProvider>
               <AuthProvider>
                 <TooltipProvider>
-                  <Toaster />
                   <Sonner />
                   <NotificationBadgeManager />
                   <AccessibilityManager />
@@ -154,7 +152,20 @@ const App = () => {
                               path="/audit"
                               element={
                                 <PrivateRoute>
-                                  <AuditLogs />
+                                  <div className="mx-auto max-w-[1400px] space-y-6 p-4 md:p-6">
+                                    <div className="flex flex-col gap-2">
+                                      <Link
+                                        to="/"
+                                        className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+                                      >
+                                        Voltar ao painel
+                                      </Link>
+                                      <h1 className="text-xl font-semibold md:text-2xl">
+                                        Auditoria de segurança
+                                      </h1>
+                                    </div>
+                                    <AuditLogs />
+                                  </div>
                                 </PrivateRoute>
                               }
                             />

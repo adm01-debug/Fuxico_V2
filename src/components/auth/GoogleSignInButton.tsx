@@ -11,7 +11,8 @@ export const GoogleSignInButton = ({ isLoading, onClick }: GoogleSignInButtonPro
   <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
     <Button
       variant="outline"
-      className="h-12 w-full gap-3 border-border/50 bg-background/50 transition-all duration-200 hover:border-primary/30 hover:bg-background/80"
+      size="lg"
+      className="h-10 w-full gap-3 border-border/50 bg-background/50 transition-all duration-200 hover:border-primary/30 hover:bg-background/80"
       onClick={onClick}
       disabled={isLoading}
     >

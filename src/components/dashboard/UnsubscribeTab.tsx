@@ -63,10 +63,10 @@ function UnsubscribeTabBase() {
   );
 
   const sourceLabels: Record<string, { label: string; color: string }> = {
-    manual: { label: 'Manual', color: 'bg-blue-500/10 text-blue-600' },
-    link: { label: 'Link', color: 'bg-green-500/10 text-green-600' },
-    bounce: { label: 'Bounce', color: 'bg-orange-500/10 text-orange-600' },
-    complaint: { label: 'Reclamação', color: 'bg-red-500/10 text-red-600' },
+    manual: { label: 'Manual', color: 'bg-info/10/10 text-info-strong' },
+    link: { label: 'Link', color: 'bg-success/10 text-success-strong' },
+    bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
+    complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
 
   if (isLoading) {
@@ -106,7 +106,7 @@ function UnsubscribeTabBase() {
         </Card>
         <Card role="article">
           <CardContent className="p-4 text-center">
-            <Mail className="mx-auto mb-2 h-8 w-8 text-blue-500" />
+            <Mail className="mx-auto mb-2 h-8 w-8 text-info-strong" />
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'manual').length}
             </p>
@@ -115,7 +115,7 @@ function UnsubscribeTabBase() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <AlertTriangle className="mx-auto mb-2 h-8 w-8 text-orange-500" />
+            <AlertTriangle className="mx-auto mb-2 h-8 w-8 text-warning-strong" />
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'bounce').length}
             </p>
@@ -124,7 +124,7 @@ function UnsubscribeTabBase() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <UserX className="mx-auto mb-2 h-8 w-8 text-green-500" />
+            <UserX className="mx-auto mb-2 h-8 w-8 text-success-strong" />
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'link').length}
             </p>

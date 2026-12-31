@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Check, Copy, Loader2, Plus, Trash2 } from 'lucide-react';
 import {
   buildSignUrl,
@@ -45,7 +45,6 @@ export function SignatureRequestDialog({
   onOpenChange,
   document,
 }: SignatureRequestDialogProps) {
-  const { toast } = useToast();
   const createRequest = useCreateSignatureRequest();
   const [signers, setSigners] = useState<SignerField[]>([emptySigner()]);
   const [message, setMessage] = useState('');
@@ -89,9 +88,7 @@ export function SignatureRequestDialog({
 
     const filled = signers.filter((signer) => signer.name.trim() && signer.email.trim());
     if (!filled.length) {
-      toast({
-        variant: 'destructive',
-        title: 'Informe ao menos um signatário',
+      toast.error('Informe ao menos um signatário', {
         description: 'Cada signatário precisa de nome e e-mail.',
       });
       return;
@@ -99,9 +96,7 @@ export function SignatureRequestDialog({
 
     const invalidEmail = filled.find((signer) => !isValidEmail(signer.email.trim()));
     if (invalidEmail) {
-      toast({
-        variant: 'destructive',
-        title: 'E-mail inválido',
+      toast.error('E-mail inválido', {
         description: 'Revise o e-mail de ' + invalidEmail.name.trim() + '.',
       });
       return;
@@ -127,17 +122,12 @@ export function SignatureRequestDialog({
       {
         onSuccess: (created) => {
           setLinks(created);
-          toast({
-            title: 'Solicitação criada',
+          toast.success('Solicitação criada', {
             description: 'Envie o link de assinatura para cada signatário.',
           });
         },
         onError: (error: Error) => {
-          toast({
-            variant: 'destructive',
-            title: 'Falha ao criar solicitação',
-            description: error.message,
-          });
+          toast.error('Falha ao criar solicitação', { description: error.message });
         },
       }
     );
@@ -148,13 +138,13 @@ export function SignatureRequestDialog({
     if (!url) return;
     await navigator.clipboard.writeText(url);
     setCopiedToken(link.token);
-    toast({ title: 'Link copiado!', description: 'Envie para ' + link.email });
+    toast.success('Link copiado!', { description: 'Envie para ' + link.email });
     setTimeout(() => setCopiedToken(null), 2000);
   };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[85vh] max-w-xl overflow-y-auto">
+      <DialogContent className="max-h-[85vh] max-w-lg overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Solicitar assinatura</DialogTitle>
           <DialogDescription>

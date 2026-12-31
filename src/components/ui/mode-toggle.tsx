@@ -39,21 +39,21 @@ const themeConfig: {
     label: 'Modo Claro',
     shortLabel: 'Claro',
     icon: <Sun className="h-4 w-4" />,
-    gradient: 'from-amber-400 to-orange-500',
+    gradient: 'from-warning/40 to-warning/40',
   },
   {
     value: 'dark',
     label: 'Modo Escuro',
     shortLabel: 'Escuro',
     icon: <Moon className="h-4 w-4" />,
-    gradient: 'from-indigo-500 to-purple-600',
+    gradient: 'from-accent to-accent-strong',
   },
   {
     value: 'system',
     label: 'Sistema',
     shortLabel: 'Auto',
     icon: <Monitor className="h-4 w-4" />,
-    gradient: 'from-cyan-400 to-blue-500',
+    gradient: 'from-info to-info',
   },
 ];
 
@@ -104,7 +104,7 @@ function AnimatedThemeIcon({
                     transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
                     className="absolute -right-1 -top-1"
                   >
-                    <Sparkles className="h-2 w-2 text-yellow-300" />
+                    <Sparkles className="h-2 w-2 text-warning-strong" />
                   </motion.div>
                 </motion.div>
               ),
@@ -192,8 +192,8 @@ export function ModeToggle({
               className={cn(
                 'absolute inset-0 rounded-full bg-gradient-to-r',
                 resolvedTheme === 'dark'
-                  ? 'from-indigo-500 to-purple-600'
-                  : 'from-amber-400 to-orange-500'
+                  ? 'from-accent to-accent-strong'
+                  : 'from-warning/40 to-warning/40'
               )}
             />
           </Button>

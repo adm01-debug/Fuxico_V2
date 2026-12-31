@@ -71,8 +71,8 @@ interface StaleArchive {
   age_hours: number | string;
 }
 
-const AMBER = 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400';
-const GREEN = 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
+const AMBER = 'border-warning/30 bg-warning/10 text-warning-strong ';
+const GREEN = 'border-success/30 bg-success/10 text-success-strong';
 const RED = 'border-destructive/30 bg-destructive/10 text-destructive';
 
 function ErrorBox({ label, error }: { label: string; error: unknown }) {
@@ -213,7 +213,7 @@ export function SecurityPosturePanel() {
                     orphanTotal === 0,
                     () => (
                       <div className="flex items-center gap-2 rounded-md border p-3 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <CheckCircle2 className="h-4 w-4 text-success-strong" />
                         Nenhum registro órfão encontrado.
                       </div>
                     ),
@@ -291,7 +291,7 @@ export function SecurityPosturePanel() {
                   [
                     baselineOnly,
                     () => (
-                      <div className="flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
+                      <div className="flex items-center gap-2 rounded-md border border-warning/30 bg-warning/5 p-3 text-sm text-warning-strong">
                         <AlertTriangle className="h-4 w-4" />
                         Só existe um snapshot de schema: não há com o que comparar ainda.
                       </div>
@@ -301,7 +301,7 @@ export function SecurityPosturePanel() {
                     driftTotal === 0,
                     () => (
                       <div className="flex items-center gap-2 rounded-md border p-3 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <CheckCircle2 className="h-4 w-4 text-success-strong" />
                         Nenhuma alteração entre os dois últimos snapshots.
                       </div>
                     ),
@@ -380,9 +380,12 @@ export function SecurityPosturePanel() {
                       pickFirst(
                         [
                           [(poolData?.utilization_pct ?? 0) >= 80, 'bg-destructive'],
-                          [(poolData?.utilization_pct ?? 0) >= 60, 'bg-amber-500'],
+                          [
+                            (poolData?.utilization_pct ?? 0) >= 60,
+                            'bg-warning text-warning-foreground',
+                          ],
                         ],
-                        'bg-emerald-500'
+                        'bg-success text-success-foreground'
                       )
                     )}
                     style={{ width: `${Math.min(100, poolData?.utilization_pct ?? 0)}%` }}
@@ -430,7 +433,7 @@ export function SecurityPosturePanel() {
                   [
                     signingData?.last_rotation === null || signingData?.last_rotation === undefined,
                     () => (
-                      <div className="flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
+                      <div className="flex items-center gap-2 rounded-md border border-warning/30 bg-warning/5 p-3 text-sm text-warning-strong">
                         <AlertTriangle className="h-4 w-4" />
                         Sem registro de rotação em <code>auth.audit_log_entries</code> — idade
                         indeterminada.

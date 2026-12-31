@@ -692,7 +692,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "loading" src/components/ui/button.tsx` ≥ 3; varredura de Button com `isPending` em `disabled` sem `loading=` dá 0; a largura do botão não muda ao enviar.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E046 — Corrigir o vão duplo entre ícone e texto do botão
 
@@ -706,7 +706,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: A distância medida entre a borda do ícone e o início do texto é 8 px em "Nova Campanha", "Gerar nova chave" e "Copiar link"
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E047 — Trocar a caixa de seleção redonda por quadrada
 
@@ -720,7 +720,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Raio calculado da caixa = 4 px; na captura do modal de relatório as 8 métricas são quadradas.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E032
-- Status: [ ]
+- Status: [x]
 
 ### E048 — Trocar o realce roxo de menus, busca e linhas de lista por cinza
 
@@ -737,7 +737,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Suavizar o realce roxo das linhas de lista: `grep -rn "hover:bg-accent" src/components/dashboard` dá 0.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E049 — Criar os selos de sucesso, alerta e informação
 
@@ -751,7 +751,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A4 "<Badge" src --include=*.tsx | grep -cE "(green|emerald|red|amber|yellow|blue|orange|purple)-[0-9]"` = 0; "Ativa" tem o mesmo fundo calculado em Campanhas e em API & Zapier
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E026, E027
-- Status: [ ]
+- Status: [x]
 
 ### E050 — Ligar os gráficos às cores do sistema
 
@@ -765,7 +765,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "#[0-9a-fA-F]{6}|hsl\([0-9]" src/components/dashboard src/components/admin src/features` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E051 — Colocar a legenda dos gráficos em um único formato e nomear todas as séries
 
@@ -779,7 +779,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rn "<Legend />" src/components` = 0; em Tempo Real e Tendências a legenda lista todas as séries; Aberturas e Cliques têm matizes diferentes
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E041, E050
-- Status: [ ]
+- Status: [x]
 
 ### E052 — Unificar os avisos em uma única biblioteca
 
@@ -796,7 +796,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Usar um só tipo de aviso no Rastreamento, com texto que diz o que houve: `grep -lE "hooks/use-toast" src/components/dashboard/FollowUpRemindersCard.tsx src/components/dashboard/FollowUpReminderControl.tsx src/components/dashboard/LinksTab.tsx src/components/dashboard/LinkCreateDialog.tsx src/components/dashboard/DocumentsTab.tsx src/components/dashboard/DocumentUploadDialog.tsx src/features/signatures/components/SignatureRequestDialog.tsx src/features/signatures/components/SignatureStatusList.tsx` não devolve arquivo
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E053 — Trocar o verde solto pelos tokens `success`
 
@@ -810,7 +810,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(green|emerald|teal|lime)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E054 — Trocar o amarelo e laranja solto pelos tokens `warning`
 
@@ -824,7 +824,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(amber|yellow|orange)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E055 — Retirar as alturas escritas à mão nos botões
 
@@ -838,7 +838,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A6 "<Button" src --include=*.tsx | grep -cE "[^-]h-(9|11|12)[^0-9]|min-h-\[44px\]"` = 0; nas abas, os botões com texto medem 32 ou 40 px
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E056 — Alinhar números à direita com algarismos de mesma largura
 
@@ -852,7 +852,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "text-center\">" src/components/dashboard/CampaignsTab.tsx` dá 0 nos cabeçalhos numéricos; os dígitos da coluna Aberturas terminam no mesmo x.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E057 — Padronizar largura, margem e rodapé dos modais
 
@@ -866,7 +866,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px a confirmação tem 16 px de margem de cada lado e 8 px entre os botões; `grep -rnE "max-w-3xl|max-w-xl\"|max-w-\[500px\]" src --include=*.tsx | grep Content` dá 0.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E058 — Trocar o vermelho solto pelos tokens `destructive`
 
@@ -880,7 +880,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(red|rose)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E059 — Trocar o azul solto pelos tokens `info`
 
@@ -894,7 +894,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(blue|sky|cyan)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E060 — Trocar o roxo, rosa e cinza solto pelos tokens `accent` e `muted`
 
@@ -908,7 +908,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "(bg|text|border|from|to|via|ring|fill|stroke)-(violet|purple|indigo|fuchsia|pink|slate|gray)-[0-9]{2,3}" src --include=*.tsx --include=*.ts --exclude-dir=__tests__ --exclude-dir=landing` = 0
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
@@ -924,7 +924,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "setDetailId(email.tracking_id)" src/components/dashboard/EmailTable.tsx` = 2; com 12 e-mails, clicar em uma linha abre o painel lateral com o assunto daquele e-mail e fechar o painel volta à lista
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E062 — Colocar busca, filtros e contagem dos e-mails em uma linha só
 
@@ -938,7 +938,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 sem filtro ativo a barra mede até 72 px; com filtro ativo, até 112 px
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E063 — Recolher o cartão "Lembretes vencidos" para a lista de e-mails aparecer
 
@@ -952,7 +952,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 com 12 lembretes o cartão fechado mede até 56 px; aberto, até 320 px; o botão tem `aria-expanded`
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E062
-- Status: [ ]
+- Status: [x]
 
 ### E064 — Encurtar o topo do Acompanhamento e dar caminho para todos os vencidos
 
@@ -966,7 +966,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 com 12 vencidos, primeira linha em y ≤ 430 e ≥ 6 linhas visíveis; `Ver vencidos` lista 12 linhas; 1 botão primário no conteúdo
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E065 — Compactar a linha da lista de e-mails para 56 px
 
@@ -980,7 +980,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 cada linha mede de 52 a 60 px; `grep -cE "whileHover|hover-lift|initial=" src/components/dashboard/EmailTable.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E003, E025
-- Status: [ ]
+- Status: [x]
 
 ### E066 — Compactar o topo do Agendamento e contar os envios que falharam
 
@@ -994,7 +994,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 a 1ª linha da tabela começa até y=330 e aparecem 7 ou mais linhas; cartões até 96 px; no cenário extremo a tela não rola para o lado
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E067 — Aproximar a lista do Histórico: largura única e tabela antes do gráfico
 
@@ -1008,7 +1008,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 na aba, a 1ª linha da tabela começa até y=430 e aparecem 7 ou mais; em 1920 a aba usa a largura toda; `grep -c "max-w-7xl" src/pages/TrackingAnalytics.tsx` = 0
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E068 — Trazer a tabela de contatos para a primeira dobra em Pontuação de leads
 
@@ -1022,7 +1022,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, primeira linha da tabela em y ≤ 340 e pelo menos 8 linhas visíveis; nenhum `th` sem texto
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E069 — Compactar o topo de Sequências para a lista aparecer mais cedo
 
@@ -1036,7 +1036,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 sem execuções registradas, o primeiro card de sequência começa em y ≤ 640
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E070 — Fazer o login caber na tela sem rolar
 
@@ -1050,7 +1050,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, `document.documentElement.scrollHeight` = 768 na aba Entrar; campos, abas e botões medem 40 px de altura no mouse.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E071 — Refinar a tabela de Links: endereço legível, cliques em coluna e linha menor
 
@@ -1064,7 +1064,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 com 12 links a linha mede até 57 px e aparecem 8 ou mais; `grep -c "<Badge" src/components/dashboard/LinksTab.tsx` = 0; 123456789 aparece como 123.456.789
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E072 — Refinar a tabela de Documentos: destinatário contido e contagens em coluna
 
@@ -1078,7 +1078,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 com o cenário extremo a tela não rola para o lado; `grep -cE "cursor-pointer|text-red-500|h-8 w-8" src/components/dashboard/DocumentsTab.tsx` = 0; linha até 57 px
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E073 — Subir os números do Início para a primeira dobra
 
@@ -1092,7 +1092,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 o topo do 1º número fica em y <= 320; `grep -n "Visão Geral" src/components/dashboard/DashboardHome.tsx` = 0; altura da linha de nível <= 48 px
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E007, E037
-- Status: [ ]
+- Status: [x]
 
 ### E074 — Enxugar a lista de Assinaturas abaixo dos documentos
 
@@ -1106,7 +1106,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com 12 pedidos de 1 signatário, cada pedido mede até 96 px e o bloco fechado até 620 px em 1366
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E075 — Paginar em 20 todas as listas longas com um componente só
 
@@ -1125,7 +1125,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Paginar os eventos de segurança: Com 200 eventos: 50 linhas no DOM, rodapé "1–50 de 200", "Próxima" mostra "51–100 de 200" e a busca encontra registro que está na página 3.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar mais campanhas por tela, com nome e data em uma linha
 
@@ -1139,7 +1139,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, primeira linha em y ≤ 340 e ≥ 6 linhas visíveis; com nome de 100 caracteres a linha mede ≤ 60 px
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E077 — Ajustar o formulário Criar Novo Rastreamento ao padrão
 
@@ -1153,7 +1153,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -n "h-11" src/components/dashboard/CreateTrackingDialog.tsx` = 0; em 375 "Criar rastreamento" vem antes de "Cancelar"; enviar "abc" em links mostra a mensagem e não chama a API
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E002
-- Status: [ ]
+- Status: [x]
 
 ## Onda 6 — Demais telas
 
@@ -1169,7 +1169,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768 cada item tem <= 76 px e pelo menos 6 aparecem; nenhum título de item acima de 14 px; `grep -c "h-\[500px\]" src/components/dashboard/NotificationHistoryTab.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E079 — Ajustar a abertura da página inicial à primeira tela
 
@@ -1183,7 +1183,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 o topo da moldura "app.fuxico…" fica em y < 700; subtítulo com no máximo 2 linhas; as 5 iniciais inteiras; `grep -nE "text-(6|7|8)xl|text-\[10px\]|h-14" src/components/landing/HeroSection.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E080 — Reorganizar Entregabilidade: faixa compacta de indicadores e tabela de domínios antes das verificações
 
@@ -1197,7 +1197,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768: 1ª linha da tabela com topo <= 420 px e pelo menos 5 linhas visíveis; faixa de indicadores <= 96 px de altura; `grep -c "text-3xl\|max-w-md\|<Progress" src/components/dashboard/DeliverabilityTab.tsx` = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E081 — Alinhar a Auditoria à largura e à escala das outras abas
 
@@ -1211,7 +1211,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366x768 na aba: 1 só h1 no documento, 1ª linha com topo <= 360 px e >= 8 linhas de 44 px; em 1920 a tabela vai até a mesma margem direita da aba Usuários; em /audit o título tem pelo menos 16 px acima.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E082 — Usar o mesmo cabeçalho e a mesma largura nas 6 páginas avulsas
 
@@ -1225,7 +1225,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: grep -E "max-w-(2xl|4xl|6xl)" nos contêineres das 6 páginas = 0; cada página tem exatamente 1 h1; abrir a URL direto e clicar em Voltar leva a /dashboard.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E083 — Encurtar o formulário de Webhooks para o histórico aparecer sem rolar tanto
 
@@ -1748,7 +1748,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a função respondendo 500: toast de erro, 0 sugestões na tela e botão "Tentar de novo"; `grep -n "geradas localmente" src/components/dashboard/AISubjectOptimizerTab.tsx` = 0
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E118 — Dar resposta às verificações de DNS, de lista de bloqueio e de devolução
 

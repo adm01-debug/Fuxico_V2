@@ -129,67 +129,44 @@ function SequencesTabBase() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <p className="text-sm text-muted-foreground">
-            Crie fluxos de follow-up automatizados baseados em comportamento
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={handleProcessSequences} disabled={isProcessing}>
-            {isProcessing ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <Play className="mr-2 h-4 w-4" />
-            )}
-            Processar Agora
-          </Button>
-          <Button onClick={() => setIsCreateDialogOpen(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Nova Sequência
-          </Button>
-        </div>
-      </div>
-
+    <div className="space-y-4">
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-primary/10 p-2">
                 <Users className="h-5 w-5 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total Inscritos</p>
-                <p className="text-2xl font-bold">{stats.totalEnrolled}</p>
+                <p className="text-2xl font-bold tabular-nums">{stats.totalEnrolled}</p>
               </div>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-blue-500/10 p-2">
-                <Send className="h-5 w-5 text-blue-500" />
+              <div className="rounded-lg bg-info/10 p-2">
+                <Send className="h-5 w-5 text-info-strong" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Emails Completos</p>
-                <p className="text-2xl font-bold">{stats.totalCompleted}</p>
+                <p className="text-2xl font-bold tabular-nums">{stats.totalCompleted}</p>
               </div>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-green-500/10 p-2">
-                <MessageSquare className="h-5 w-5 text-green-500" />
+              <div className="rounded-lg bg-success/10 p-2">
+                <MessageSquare className="h-5 w-5 text-success-strong" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Taxa de Resposta</p>
-                <p className="text-2xl font-bold">{stats.replyRate.toFixed(1)}%</p>
+                <p className="text-2xl font-bold tabular-nums">{stats.replyRate.toFixed(1)}%</p>
               </div>
             </div>
           </CardContent>
@@ -202,9 +179,9 @@ function SequencesTabBase() {
       {/* Webhook Execution Logs */}
       <SequenceWebhookLogs />
 
-      {/* Filters */}
-      <div className="flex items-center gap-4">
-        <div className="relative max-w-sm flex-1">
+      {/* Filters + ações */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-[200px] max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Buscar sequências..."
@@ -225,6 +202,20 @@ function SequencesTabBase() {
             <SelectItem value="archived">Arquivada</SelectItem>
           </SelectContent>
         </Select>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Button variant="outline" onClick={handleProcessSequences} disabled={isProcessing}>
+            {isProcessing ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <Play className="mr-2 h-4 w-4" />
+            )}
+            Processar Agora
+          </Button>
+          <Button onClick={() => setIsCreateDialogOpen(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            Nova Sequência
+          </Button>
+        </div>
       </div>
 
       {/* Sequences Grid */}

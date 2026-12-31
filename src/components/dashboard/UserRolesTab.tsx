@@ -96,7 +96,7 @@ export function UserRolesTab() {
   const getRoleBadge = (role: 'admin' | 'user' | null) => {
     if (role === 'admin') {
       return (
-        <Badge className="gap-1 bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400">
+        <Badge variant="info" className="gap-1">
           <ShieldCheck className="h-4 w-4" />
           Admin
         </Badge>
@@ -104,7 +104,7 @@ export function UserRolesTab() {
     }
     if (role === 'user') {
       return (
-        <Badge className="gap-1 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+        <Badge variant="info" className="gap-1">
           <User className="h-4 w-4" />
           Usuário
         </Badge>
@@ -266,7 +266,7 @@ export function UserRolesTab() {
                   Você está prestes a atribuir o role <strong>{confirmAction.newRole}</strong> para{' '}
                   <strong>{confirmAction.user.email}</strong>.
                   {confirmAction.newRole === 'admin' && (
-                    <span className="mt-2 block text-orange-600">
+                    <span className="mt-2 block text-warning-strong">
                       Administradores têm acesso completo ao painel de auditoria e gerenciamento de
                       roles.
                     </span>

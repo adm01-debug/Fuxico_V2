@@ -26,25 +26,25 @@ const TYPE_STYLES: Record<
   { card: string; icon: typeof Info; iconClass: string; label: string; badge: string }
 > = {
   warning: {
-    card: 'border-amber-500/40 bg-amber-500/5',
+    card: 'border-warning/40 bg-warning/5',
     icon: AlertTriangle,
-    iconClass: 'text-amber-600',
+    iconClass: 'text-warning-strong',
     label: 'Atenção',
-    badge: 'border-amber-500/40 text-amber-700',
+    badge: 'border-warning/40 text-warning-strong',
   },
   info: {
-    card: 'border-sky-500/40 bg-sky-500/5',
+    card: 'border-info/30/40 bg-info/10/5',
     icon: Info,
-    iconClass: 'text-sky-600',
+    iconClass: 'text-info-strong',
     label: 'Observação',
-    badge: 'border-sky-500/40 text-sky-700',
+    badge: 'border-info/30/40 text-info-strong',
   },
   success: {
-    card: 'border-emerald-500/40 bg-emerald-500/5',
+    card: 'border-success/40 bg-success/5',
     icon: CheckCircle2,
-    iconClass: 'text-emerald-600',
+    iconClass: 'text-success-strong',
     label: 'Ponto forte',
-    badge: 'border-emerald-500/40 text-emerald-700',
+    badge: 'border-success/40 text-success-strong',
   },
 };
 
@@ -148,8 +148,9 @@ function InsightsTabBase() {
               size="sm"
               onClick={handleRefresh}
               disabled={refresh.isPending}
+              loading={refresh.isPending}
             >
-              <RefreshCw className={`mr-2 h-4 w-4 ${refresh.isPending ? 'animate-spin' : ''}`} />
+              <RefreshCw className="mr-2 h-4 w-4" />
               Tentar novamente
             </Button>
           </CardContent>

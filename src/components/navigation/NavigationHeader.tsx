@@ -59,14 +59,14 @@ export function NavigationHeader({
             size="icon"
             aria-label="Voltar para a página anterior"
             onClick={handleBack}
-            className="h-9 w-9 shrink-0 transition-transform active:scale-95"
+            className="h-8 w-8 shrink-0 transition-transform active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Button>
         )}
         {(title || description) && (
           <div className="flex flex-col">
-            {title && <h1 className="text-lg font-semibold leading-tight sm:text-xl">{title}</h1>}
+            {title && <h1 className="text-xl font-semibold leading-tight md:text-2xl">{title}</h1>}
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
         )}

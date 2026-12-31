@@ -50,8 +50,8 @@ export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
             <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
           </linearGradient>
           <linearGradient id="colorClicks" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0} />
+            <stop offset="5%" stopColor="hsl(var(--chart-3))" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="hsl(var(--chart-3))" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -73,7 +73,7 @@ export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
           type="monotone"
           dataKey="clicks"
           name="Cliques"
-          stroke="hsl(142, 76%, 36%)"
+          stroke="hsl(var(--chart-3))"
           fillOpacity={1}
           fill="url(#colorClicks)"
         />

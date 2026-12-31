@@ -133,8 +133,8 @@ export default function PasswordResetRequestsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-orange-500/10 p-2">
-              <KeyRound className="h-5 w-5 text-orange-500" />
+            <div className="rounded-lg bg-warning/10 p-2">
+              <KeyRound className="h-5 w-5 text-warning-strong" />
             </div>
             <div>
               <CardTitle className="flex items-center gap-2">

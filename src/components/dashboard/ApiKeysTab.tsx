@@ -30,7 +30,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { EmptyState } from '@/components/ui/empty-state';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
@@ -82,10 +82,10 @@ export default function ApiKeysTab() {
       await navigator.clipboard.writeText(value);
       setCopiedValue(value);
       window.setTimeout(() => setCopiedValue(null), 2000);
-      toast({ title: `${label} copiado` });
+      toast.success(`${label} copiado`);
     } catch (error) {
       log.error('ApiKeysTab: falha ao copiar', error);
-      toast({ title: 'Nao foi possivel copiar', variant: 'destructive' });
+      toast.error('Nao foi possivel copiar');
     }
   };
 
@@ -94,16 +94,13 @@ export default function ApiKeysTab() {
       const created = await createApiKey.mutateAsync({ name: newKeyName });
       setCreatedKey(created);
       setNewKeyName('');
-      toast({
-        title: 'Chave criada',
+      toast.success('Chave criada', {
         description: 'Copie a chave agora e guarde em local seguro.',
       });
     } catch (error) {
       log.error('ApiKeysTab: falha ao criar chave', error);
-      toast({
-        title: 'Erro ao criar chave',
+      toast.error('Erro ao criar chave', {
         description: 'Verifique sua conexao e tente novamente.',
-        variant: 'destructive',
       });
     }
   };
@@ -111,29 +108,24 @@ export default function ApiKeysTab() {
   const handleToggle = async (key: ApiKey, isActive: boolean) => {
     try {
       await setActive.mutateAsync({ id: key.id, isActive });
-      toast({
-        title: isActive ? 'Chave reativada' : 'Chave desativada',
+      toast.success(isActive ? 'Chave reativada' : 'Chave desativada', {
         description: isActive
           ? 'A chave volta a aceitar chamadas do Zapier.'
           : 'Chamadas com esta chave serao recusadas.',
       });
     } catch (error) {
       log.error('ApiKeysTab: falha ao alterar chave', error);
-      toast({ title: 'Erro ao alterar a chave', variant: 'destructive' });
+      toast.error('Erro ao alterar a chave');
     }
   };
 
   const handleTest = async (key: ApiKey) => {
     const result = await testApiKey.mutateAsync(key.key);
     if (result.success) {
-      toast({ title: 'Chave valida', description: 'O webhook respondeu 200 OK.' });
+      toast.success('Chave valida', { description: 'O webhook respondeu 200 OK.' });
       queryClient.invalidateQueries({ queryKey: API_KEYS_QUERY_KEY });
     } else {
-      toast({
-        title: 'Chave recusada',
-        description: `O webhook respondeu HTTP ${result.status}.`,
-        variant: 'destructive',
-      });
+      toast.error('Chave recusada', { description: `O webhook respondeu HTTP ${result.status}.` });
     }
   };
 
@@ -179,9 +171,9 @@ export default function ApiKeysTab() {
           </div>
 
           {createdKey ? (
-            <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-4">
+            <div className="rounded-lg border border-success/30 bg-success/10 p-4">
               <div className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-green-600" />
+                <Check className="h-4 w-4 text-success-strong" />
                 <p className="text-sm font-medium">Chave criada com sucesso</p>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -288,14 +280,7 @@ export default function ApiKeysTab() {
                             {formatDate(key.last_used_at)}
                           </TableCell>
                           <TableCell>
-                            <Badge
-                              variant="outline"
-                              className={
-                                key.is_active
-                                  ? 'border-green-500/30 bg-green-500/10 text-green-600'
-                                  : 'border-red-500/30 bg-red-500/10 text-red-600'
-                              }
-                            >
+                            <Badge variant={key.is_active ? 'success' : 'destructive'}>
                               {key.is_active ? 'Ativa' : 'Desativada'}
                             </Badge>
                           </TableCell>

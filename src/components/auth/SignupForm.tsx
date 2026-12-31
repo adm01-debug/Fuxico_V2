@@ -44,7 +44,7 @@ export const SignupForm = ({
           placeholder="seu@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-11 border-border/50 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+          className="h-10 border-border/50 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
       </div>
     </div>
@@ -60,7 +60,7 @@ export const SignupForm = ({
           placeholder="Crie uma senha forte"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="h-11 border-border/50 bg-background/50 pl-10 pr-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+          className="h-10 border-border/50 bg-background/50 pl-10 pr-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
         <Button
           type="button"
@@ -83,7 +83,8 @@ export const SignupForm = ({
     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
       <Button
         type="submit"
-        className="h-11 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+        size="touch"
+        className="h-10 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
         disabled={isLoading || !isValid}
       >
         {isLoading ? (

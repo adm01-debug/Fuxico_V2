@@ -2,7 +2,6 @@ import { memo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -89,18 +88,18 @@ function DeliverabilityTabBase() {
       case 'critical':
         return <Badge variant="destructive">Crítico</Badge>;
       case 'high':
-        return <Badge className="bg-orange-500">Alto</Badge>;
+        return <Badge variant="destructive">Alto</Badge>;
       case 'medium':
-        return <Badge className="bg-yellow-500">Médio</Badge>;
+        return <Badge variant="warning">Médio</Badge>;
       default:
-        return <Badge className="bg-green-500">Baixo</Badge>;
+        return <Badge variant="success">Baixo</Badge>;
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-muted-foreground">
             Acompanhe a reputação dos seus domínios e taxa de entrega
@@ -114,52 +113,48 @@ function DeliverabilityTabBase() {
             disabled={isSavingSnapshot || domains.length === 0}
             title="Grava as métricas atuais de cada domínio no histórico"
           >
-            <Save className="mr-2 h-4 w-4" />
+            <Save className="h-4 w-4" />
             {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
           </Button>
           <Button onClick={() => refetch()} variant="outline" size="sm">
-            <RefreshCw className="mr-2 h-4 w-4" />
+            <RefreshCw className="h-4 w-4" />
             Atualizar
           </Button>
         </div>
       </div>
-
       {/* Métricas Gerais */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Shield className="h-4 w-4" />
+          <CardContent className="px-4 py-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Shield className="h-3.5 w-3.5" />
               Score de Reputação
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className={`text-3xl font-bold ${reputationInfo.color}`}>
+            </p>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className={`text-2xl font-semibold tabular-nums ${reputationInfo.color}`}>
                 {totals?.reputationScore || 0}
               </span>
-              <span className="text-muted-foreground">/100</span>
+              <span className="text-sm text-muted-foreground">/100</span>
+              <span className={`ml-auto text-xs ${reputationInfo.color}`}>
+                {reputationInfo.level}
+              </span>
             </div>
-            <p className={`text-sm ${reputationInfo.color}`}>{reputationInfo.level}</p>
-            <Progress value={totals?.reputationScore || 0} className="mt-2 h-2" />
           </CardContent>
         </Card>
 
         <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Mail className="h-4 w-4" />
+          <CardContent className="px-4 py-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Mail className="h-3.5 w-3.5" />
               Taxa de Entrega
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold tabular-nums">
+            </p>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl font-semibold tabular-nums">
                 {totals?.deliveryRate.toFixed(1) || 0}%
               </span>
-              <Badge className={healthStatus.color}>{healthStatus.status}</Badge>
+              <Badge className={`ml-auto ${healthStatus.color}`}>{healthStatus.status}</Badge>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {totals?.totalDelivered.toLocaleString() || 0} de{' '}
               {totals?.totalSent.toLocaleString() || 0} entregues
             </p>
@@ -167,229 +162,230 @@ function DeliverabilityTabBase() {
         </Card>
 
         <Card role="article">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4" />
+          <CardContent className="px-4 py-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <AlertTriangle className="h-3.5 w-3.5" />
               Taxa de Bounce
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
+            </p>
+            <div className="mt-1 flex items-baseline gap-2">
               <span
-                className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-red-600' : 'text-green-600'}`}
+                className={`text-2xl font-semibold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
               >
                 {totals?.bounceRate.toFixed(1) || 0}%
               </span>
               {(totals?.bounceRate || 0) > 5 ? (
-                <TrendingUp className="h-4 w-4 text-red-600" />
+                <TrendingUp className="h-4 w-4 text-destructive-strong" />
               ) : (
-                <TrendingDown className="h-4 w-4 text-green-600" />
+                <TrendingDown className="h-4 w-4 text-success-strong" />
               )}
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {totals?.totalBounced.toLocaleString() || 0} bounces
             </p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-2">
-              <Activity className="h-4 w-4" />
+        <Card role="article">
+          <CardContent className="px-4 py-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Activity className="h-3.5 w-3.5" />
               Taxa de Abertura
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold tabular-nums">
+            </p>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl font-semibold tabular-nums">
                 {totals?.openRate.toFixed(1) || 0}%
               </span>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {totals?.totalOpened.toLocaleString() || 0} aberturas
             </p>
           </CardContent>
         </Card>
       </div>
-
-      {/* Blacklist Detection - NEW */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5" />
-            Verificação de Blacklist (DNSBL)
-          </CardTitle>
-          <CardDescription>
-            Verifique se seu domínio está em listas negras de email (Spamhaus, Barracuda, SpamCop,
-            etc.)
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              placeholder="Digite o domínio (ex: empresa.com)"
-              value={blacklistDomain}
-              onChange={(e) => setBlacklistDomain(e.target.value)}
-              className="max-w-md"
-              onKeyDown={(e) => e.key === 'Enter' && handleCheckBlacklist()}
-            />
-            <Button onClick={handleCheckBlacklist} disabled={isCheckingBlacklist}>
-              {isCheckingBlacklist ? (
-                <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Search className="mr-2 h-4 w-4" />
-              )}
-              Verificar Blacklists
-            </Button>
-          </div>
-
-          {isCheckingBlacklist && (
-            <div className="flex items-center justify-center gap-3 rounded-lg border p-6">
-              <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
-              <span className="text-muted-foreground">
-                Verificando {BLACKLIST_COUNT} blacklists...
-              </span>
+      {/* Verificações de DNS e Blacklist */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ShieldAlert className="h-5 w-5" />
+              Verificação de Blacklist (DNSBL)
+            </CardTitle>
+            <CardDescription>
+              Verifique se seu domínio está em listas negras de email (Spamhaus, Barracuda, SpamCop,
+              etc.)
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Digite o domínio (ex: empresa.com)"
+                value={blacklistDomain}
+                onChange={(e) => setBlacklistDomain(e.target.value)}
+                className="flex-1"
+                onKeyDown={(e) => e.key === 'Enter' && handleCheckBlacklist()}
+              />
+              <Button
+                variant="outline"
+                onClick={handleCheckBlacklist}
+                disabled={isCheckingBlacklist}
+              >
+                {isCheckingBlacklist ? (
+                  <RefreshCw className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Search className="h-4 w-4" />
+                )}
+                Verificar Blacklists
+              </Button>
             </div>
-          )}
 
-          {blacklistResult && !isCheckingBlacklist && (
-            <div className="space-y-4 rounded-lg border p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {blacklistResult.listed ? (
-                    <ShieldAlert className="h-6 w-6 text-red-600" />
-                  ) : (
-                    <ShieldCheck className="h-6 w-6 text-green-600" />
-                  )}
-                  <div>
-                    <h4 className="text-lg font-semibold">{blacklistResult.domain}</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Verificado em {new Date(blacklistResult.checkedAt).toLocaleString('pt-BR')}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {getRiskBadge(blacklistResult.riskLevel)}
-                  <span className="text-sm text-muted-foreground">
-                    {blacklistResult.totalListed}/{blacklistResult.totalChecked} listas
-                  </span>
-                </div>
+            {isCheckingBlacklist && (
+              <div className="flex items-center justify-center gap-3 rounded-lg border p-6">
+                <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
+                <span className="text-muted-foreground">
+                  Verificando {BLACKLIST_COUNT} blacklists...
+                </span>
               </div>
+            )}
 
-              {/* Blacklist Results Grid */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {blacklistResult.results.map((result) => (
-                  <div
-                    key={result.host}
-                    className={`flex items-center gap-2 rounded-lg border p-3 ${
-                      result.listed
-                        ? 'border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950'
-                        : 'border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950'
-                    }`}
-                  >
-                    {result.listed ? (
-                      <XCircle className="h-4 w-4 shrink-0 text-red-600" />
+            {blacklistResult && !isCheckingBlacklist && (
+              <div className="space-y-4 rounded-lg border p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {blacklistResult.listed ? (
+                      <ShieldAlert className="h-6 w-6 text-destructive-strong" />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-green-600" />
+                      <ShieldCheck className="h-6 w-6 text-success-strong" />
                     )}
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{result.blacklist}</p>
-                      <p className="truncate text-xs text-muted-foreground">{result.host}</p>
+                    <div>
+                      <h4 className="text-lg font-semibold">{blacklistResult.domain}</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Verificado em {new Date(blacklistResult.checkedAt).toLocaleString('pt-BR')}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                  <div className="flex items-center gap-2">
+                    {getRiskBadge(blacklistResult.riskLevel)}
+                    <span className="text-sm text-muted-foreground">
+                      {blacklistResult.totalListed}/{blacklistResult.totalChecked} listas
+                    </span>
+                  </div>
+                </div>
 
-              {/* Recommendations */}
-              {blacklistResult.recommendations.length > 0 && (
-                <div className="mt-3 space-y-1 rounded-lg bg-muted/50 p-3">
-                  <p className="text-sm font-medium">Recomendações:</p>
-                  {blacklistResult.recommendations.map((rec, i) => (
-                    <p key={i} className="text-sm text-muted-foreground">
-                      {rec}
-                    </p>
+                {/* Blacklist Results Grid */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {blacklistResult.results.map((result) => (
+                    <div
+                      key={result.host}
+                      className={`flex items-center gap-2 rounded-lg border p-3 ${
+                        result.listed
+                          ? 'border-destructive/30 bg-destructive/10'
+                          : 'border-success bg-success text-success-foreground'
+                      }`}
+                    >
+                      {result.listed ? (
+                        <XCircle className="h-4 w-4 shrink-0 text-destructive-strong" />
+                      ) : (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-success-strong" />
+                      )}
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium">{result.blacklist}</p>
+                        <p className="truncate text-xs text-muted-foreground">{result.host}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
-              )}
-            </div>
-          )}
-        </CardContent>
-      </Card>
 
-      {/* Verificação de DNS */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Globe className="h-5 w-5" />
-            Verificar Configuração DNS
-          </CardTitle>
-          <CardDescription>
-            Verifique se SPF, DKIM e DMARC estão configurados corretamente
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              placeholder="Digite o domínio (ex: empresa.com)"
-              value={domainToCheck}
-              onChange={(e) => setDomainToCheck(e.target.value)}
-              className="max-w-md"
-              onKeyDown={(e) => e.key === 'Enter' && handleCheckDNS()}
-            />
-            <Button onClick={handleCheckDNS} disabled={isCheckingDNS}>
-              {isCheckingDNS ? (
-                <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Shield className="mr-2 h-4 w-4" />
-              )}
-              Verificar DNS
-            </Button>
-          </div>
-
-          {dnsResult && (
-            <div className="space-y-3 rounded-lg border p-4">
-              <h4 className="font-medium">Resultados para {dnsResult.domain}</h4>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="flex items-center gap-2">
-                  {dnsResult.dns.spf ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
-                  )}
-                  <span>SPF</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  {dnsResult.dns.dkim ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
-                  )}
-                  <span>DKIM</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  {dnsResult.dns.dmarc ? (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
-                  ) : (
-                    <XCircle className="h-5 w-5 text-red-600" />
-                  )}
-                  <span>DMARC</span>
-                </div>
+                {/* Recommendations */}
+                {blacklistResult.recommendations.length > 0 && (
+                  <div className="mt-3 space-y-1 rounded-lg bg-muted/50 p-3">
+                    <p className="text-sm font-medium">Recomendações:</p>
+                    {blacklistResult.recommendations.map((rec, i) => (
+                      <p key={i} className="text-sm text-muted-foreground">
+                        {rec}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
-              {dnsResult.recommendations.length > 0 && (
-                <div className="mt-3 space-y-1">
-                  <p className="text-sm font-medium">Recomendações:</p>
-                  {dnsResult.recommendations.map((rec, i) => (
-                    <p key={i} className="text-sm text-muted-foreground">
-                      • {rec}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+            )}
+          </CardContent>
+        </Card>
 
+        {/* Verificação de DNS */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="h-5 w-5" />
+              Verificar Configuração DNS
+            </CardTitle>
+            <CardDescription>
+              Verifique se SPF, DKIM e DMARC estão configurados corretamente
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Digite o domínio (ex: empresa.com)"
+                value={domainToCheck}
+                onChange={(e) => setDomainToCheck(e.target.value)}
+                className="flex-1"
+                onKeyDown={(e) => e.key === 'Enter' && handleCheckDNS()}
+              />
+              <Button variant="outline" onClick={handleCheckDNS} disabled={isCheckingDNS}>
+                {isCheckingDNS ? (
+                  <RefreshCw className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Shield className="h-4 w-4" />
+                )}
+                Verificar DNS
+              </Button>
+            </div>
+
+            {dnsResult && (
+              <div className="space-y-3 rounded-lg border p-4">
+                <h4 className="font-medium">Resultados para {dnsResult.domain}</h4>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="flex items-center gap-2">
+                    {dnsResult.dns.spf ? (
+                      <CheckCircle2 className="h-5 w-5 text-success-strong" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-destructive-strong" />
+                    )}
+                    <span>SPF</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {dnsResult.dns.dkim ? (
+                      <CheckCircle2 className="h-5 w-5 text-success-strong" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-destructive-strong" />
+                    )}
+                    <span>DKIM</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {dnsResult.dns.dmarc ? (
+                      <CheckCircle2 className="h-5 w-5 text-success-strong" />
+                    ) : (
+                      <XCircle className="h-5 w-5 text-destructive-strong" />
+                    )}
+                    <span>DMARC</span>
+                  </div>
+                </div>
+                {dnsResult.recommendations.length > 0 && (
+                  <div className="mt-3 space-y-1">
+                    <p className="text-sm font-medium">Recomendações:</p>
+                    {dnsResult.recommendations.map((rec, i) => (
+                      <p key={i} className="text-sm text-muted-foreground">
+                        • {rec}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+      @@VERIF@@
       {/* Tabela de Domínios */}
       <Card>
         <CardHeader>
@@ -435,7 +431,9 @@ function DeliverabilityTabBase() {
                         <td className="px-2 py-3 text-right">
                           <span
                             className={
-                              domain.delivery_rate >= 90 ? 'text-green-600' : 'text-yellow-600'
+                              domain.delivery_rate >= 90
+                                ? 'text-success-strong'
+                                : 'text-warning-strong'
                             }
                           >
                             {Number(domain.delivery_rate).toFixed(1)}%
@@ -443,7 +441,11 @@ function DeliverabilityTabBase() {
                         </td>
                         <td className="px-2 py-3 text-right">
                           <span
-                            className={domain.bounce_rate <= 2 ? 'text-green-600' : 'text-red-600'}
+                            className={
+                              domain.bounce_rate <= 2
+                                ? 'text-success-strong'
+                                : 'text-destructive-strong'
+                            }
                           >
                             {Number(domain.bounce_rate).toFixed(1)}%
                           </span>
@@ -462,7 +464,6 @@ function DeliverabilityTabBase() {
           )}
         </CardContent>
       </Card>
-
       {/* Histórico gravado em deliverability_logs */}
       <Card>
         <CardHeader>

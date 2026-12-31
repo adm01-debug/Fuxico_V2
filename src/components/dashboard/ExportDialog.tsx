@@ -147,15 +147,17 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
         <DialogFooter className="flex-col gap-2 sm:flex-row">
           <Button
             variant="outline"
+            size="touch"
             onClick={() => setOpen(false)}
-            className="h-11 w-full sm:w-auto"
+            className="w-full sm:w-auto"
           >
             Cancelar
           </Button>
           <Button
             onClick={handleExport}
+            size="touch"
             disabled={isExporting}
-            className="h-11 w-full gap-2 sm:w-auto"
+            className="w-full gap-2 sm:w-auto"
           >
             {isExporting ? (
               <>

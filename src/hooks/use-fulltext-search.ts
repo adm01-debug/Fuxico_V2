@@ -118,7 +118,7 @@ export function useFulltextSearch({
       const regex = new RegExp(`(${escapedTerm})`, 'gi');
       // Escape HTML entities to prevent XSS when used with dangerouslySetInnerHTML
       const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return escaped.replace(regex, '<mark class="bg-yellow-200 dark:bg-yellow-800">$1</mark>');
+      return escaped.replace(regex, '<mark class="bg-warning text-warning-foreground ">$1</mark>');
     },
     [debouncedTerm, minChars]
   );

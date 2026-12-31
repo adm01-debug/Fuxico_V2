@@ -106,11 +106,11 @@ function ReportsTabBase() {
               <p className="text-xs text-muted-foreground">Emails rastreados</p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-green-600">{stats?.totalOpens || 0}</p>
+              <p className="text-2xl font-bold text-success-strong">{stats?.totalOpens || 0}</p>
               <p className="text-xs text-muted-foreground">Aberturas registradas</p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-blue-600">{stats?.totalClicks || 0}</p>
+              <p className="text-2xl font-bold text-info-strong">{stats?.totalClicks || 0}</p>
               <p className="text-xs text-muted-foreground">Cliques registrados</p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4">
@@ -261,7 +261,7 @@ function ReportsTabBase() {
               <p className="text-xs text-muted-foreground">Relatórios configurados</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold text-green-600">
+              <p className="text-2xl font-bold text-success-strong">
                 {reports?.filter((r) => r.enabled).length || 0}
               </p>
               <p className="text-xs text-muted-foreground">Ativos</p>

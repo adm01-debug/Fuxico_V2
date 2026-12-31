@@ -62,28 +62,28 @@ const NOTIFICATION_TYPES: {
     label: 'Email aberto',
     description: 'Quando um destinatário abre seu email',
     icon: Eye,
-    color: 'text-emerald-500',
+    color: 'text-success-strong',
   },
   {
     key: 'notify_on_click',
     label: 'Link clicado',
     description: 'Quando um link rastreado é clicado',
     icon: MousePointerClick,
-    color: 'text-blue-500',
+    color: 'text-info-strong',
   },
   {
     key: 'notify_on_document_view',
     label: 'Documento visualizado',
     description: 'Quando alguém abre um documento compartilhado',
     icon: FileText,
-    color: 'text-violet-500',
+    color: 'text-accent-strong',
   },
   {
     key: 'notify_on_document_download',
     label: 'Documento baixado',
     description: 'Quando alguém baixa um documento compartilhado',
     icon: Download,
-    color: 'text-amber-500',
+    color: 'text-warning-strong',
   },
 ];
 
@@ -266,8 +266,8 @@ export default function PushNotificationsTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 p-2">
-            <BellRing className="h-6 w-6 text-indigo-500" />
+          <div className="rounded-lg bg-gradient-to-br from-accent/20 to-accent/5 p-2">
+            <BellRing className="h-6 w-6 text-accent-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Push Notifications</h2>
@@ -336,7 +336,7 @@ export default function PushNotificationsTab() {
                 [
                   permission === 'granted',
                   () => (
-                    <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 p-4 text-sm text-emerald-500">
+                    <div className="flex items-center gap-2 rounded-lg bg-success/10 p-4 text-sm text-success-strong">
                       <CheckCircle2 className="h-4 w-4" />
                       Notificações do navegador permitidas
                     </div>
@@ -409,10 +409,7 @@ export default function PushNotificationsTab() {
               </div>
             ) : (
               NOTIFICATION_TYPES.map((type) => (
-                <div
-                  key={type.key}
-                  className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent/50"
-                >
+                <div key={type.key} className="flex items-center gap-3 rounded-lg border p-3">
                   <div className="rounded-lg bg-muted p-2">
                     <type.icon className={cn('h-4 w-4', type.color)} />
                   </div>
@@ -446,6 +443,7 @@ export default function PushNotificationsTab() {
               variant="outline"
               size="sm"
               className="gap-2"
+              loading={markAllRead.isPending}
               disabled={stats.unread === 0 || markAllRead.isPending}
               onClick={handleMarkAllRead}
             >

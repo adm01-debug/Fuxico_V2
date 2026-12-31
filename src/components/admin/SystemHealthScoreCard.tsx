@@ -14,10 +14,10 @@ interface HealthResult {
 }
 
 function gradeColor(grade: string) {
-  if (grade.startsWith('A')) return 'bg-green-500/20 text-green-600';
-  if (grade === 'B') return 'bg-blue-500/20 text-blue-600';
-  if (grade === 'C') return 'bg-yellow-500/20 text-yellow-600';
-  return 'bg-red-500/20 text-red-600';
+  if (grade.startsWith('A')) return 'bg-success/20 text-success-strong';
+  if (grade === 'B') return 'bg-info/10/20 text-info-strong';
+  if (grade === 'C') return 'bg-warning/20 text-warning-strong';
+  return 'bg-destructive/20 text-destructive-strong';
 }
 
 const LABELS: Record<string, string> = {

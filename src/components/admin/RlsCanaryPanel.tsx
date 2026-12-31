@@ -54,26 +54,9 @@ function StateBadge({ state }: { state: RowState }) {
           </Badge>
         ),
       ],
-      [
-        state === 'skipped',
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            NÃO EXECUTADO
-          </Badge>
-        ),
-      ],
+      [state === 'skipped', () => <Badge variant="warning">NÃO EXECUTADO</Badge>],
     ],
-    () => (
-      <Badge
-        variant="outline"
-        className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-      >
-        OK
-      </Badge>
-    )
+    () => <Badge variant="success">OK</Badge>
   );
 }
 
@@ -91,37 +74,10 @@ function OverallBadge({ ok, failed, skipped }: { ok: number; failed: number; ski
           </Badge>
         ),
       ],
-      [
-        skipped > 0 && ok === 0,
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            SEM COBERTURA
-          </Badge>
-        ),
-      ],
-      [
-        skipped > 0,
-        () => (
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-          >
-            PARCIAL
-          </Badge>
-        ),
-      ],
+      [skipped > 0 && ok === 0, () => <Badge variant="warning">SEM COBERTURA</Badge>],
+      [skipped > 0, () => <Badge variant="warning">PARCIAL</Badge>],
     ],
-    () => (
-      <Badge
-        variant="outline"
-        className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-      >
-        OK
-      </Badge>
-    )
+    () => <Badge variant="success">OK</Badge>
   );
 }
 
@@ -208,17 +164,18 @@ export function RlsCanaryPanel() {
               <div className="flex flex-wrap items-center gap-2">
                 <OverallBadge ok={okCount} failed={failedCount} skipped={skippedCount} />
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {okCount} testados
+                  <CheckCircle2 className="h-4 w-4 text-success-strong" /> {okCount} testados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <MinusCircle className="h-4 w-4 text-amber-500" /> {skippedCount} não executados
+                  <MinusCircle className="h-4 w-4 text-warning-strong" /> {skippedCount} não
+                  executados
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   <XCircle className="h-4 w-4 text-destructive" /> {failedCount} falhas
                 </span>
               </div>
               {skippedCount > 0 && (
-                <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-700 dark:text-amber-400">
+                <div className="rounded-md border border-warning/30 bg-warning/5 p-3 text-xs text-warning-strong">
                   Testes marcados como NÃO EXECUTADO não provam que a RLS está correta: o canary não
                   conseguiu montar o cenário (dados de teste ausentes ou tabela vazia).
                 </div>

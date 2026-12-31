@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -27,37 +27,53 @@ import { AlertCircle, CheckCircle2, Shield, Info, Filter, Mail } from 'lucide-re
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
+import { Pagination } from '@/components/ui/pagination';
 
-interface AuditLogsProps {
-  hideTitle?: boolean;
-}
+const PAGE_SIZE = 20;
 
-export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
+export default function AuditLogs() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedTerm, setDebouncedTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
+  const [page, setPage] = useState(1);
 
-  const { data: logs, isLoading } = useQuery({
-    queryKey: ['audit-logs', typeFilter],
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedTerm(searchTerm), 300);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  const { data: logsPage, isLoading } = useQuery({
+    queryKey: ['audit-logs', typeFilter, page, debouncedTerm],
     queryFn: async () => {
-      let query = supabase.from('audit_logs').select('*').order('created_at', { ascending: false });
+      const from = (page - 1) * PAGE_SIZE;
+      const to = from + PAGE_SIZE - 1;
+      let query = supabase
+        .from('audit_logs')
+        .select('*', { count: 'exact' })
+        .order('created_at', { ascending: false });
 
       if (typeFilter !== 'all') {
         query = query.eq('event_type', typeFilter);
       }
 
-      const { data, error } = await query;
+      const term = debouncedTerm.trim();
+      if (term) {
+        const safe = term.replace(/[,()%"]/g, '');
+        if (safe) {
+          query = query.or(`description.ilike.%${safe}%,event_type.ilike.%${safe}%`);
+        }
+      }
+
+      const { data, error, count } = await query.range(from, to);
       if (error) throw error;
-      return data;
+      return { rows: data ?? [], count: count ?? 0 };
     },
     enabled: !!user,
   });
 
-  const filteredLogs = logs?.filter(
-    (log) =>
-      log.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      log.event_type.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const rows = logsPage?.rows ?? [];
+  const total = logsPage?.count ?? 0;
 
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
@@ -70,7 +86,7 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
         );
       case 'warning':
         return (
-          <Badge variant="outline" className="gap-1 border-yellow-600 text-yellow-600">
+          <Badge variant="warning" className="gap-1">
             <AlertCircle className="h-4 w-4" /> Aviso
           </Badge>
         );
@@ -82,7 +98,7 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
         );
       case 'success':
         return (
-          <Badge variant="outline" className="gap-1 border-green-600 text-green-600">
+          <Badge variant="success" className="gap-1">
             <CheckCircle2 className="h-4 w-4" /> Sucesso
           </Badge>
         );
@@ -103,13 +119,8 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col gap-2">
-        {!hideTitle && (
-          <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
-            <Shield className="h-8 w-8 text-primary" /> Auditoria de Segurança
-          </h1>
-        )}
         <p className="text-sm text-muted-foreground">
           Acompanhe tentativas de autenticação, erros de sistema e eventos de segurança.
         </p>
@@ -134,13 +145,22 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
               <Input
                 placeholder="Filtrar por descrição ou tipo..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setPage(1);
+                }}
                 className="max-w-sm"
               />
             </div>
             <div className="w-full space-y-2 md:w-[200px]">
               <label className="text-sm font-medium">Tipo de Evento</label>
-              <Select value={typeFilter} onValueChange={setTypeFilter}>
+              <Select
+                value={typeFilter}
+                onValueChange={(value) => {
+                  setTypeFilter(value);
+                  setPage(1);
+                }}
+              >
                 <SelectTrigger>
                   <SelectValue placeholder="Todos os tipos" />
                 </SelectTrigger>
@@ -159,9 +179,6 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
           <Card>
             <CardHeader>
               <CardTitle>Histórico de Eventos</CardTitle>
-              <CardDescription>
-                Registros detalhados de atividades críticas na sua conta.
-              </CardDescription>
             </CardHeader>
             <CardContent>
               {matchFirst(
@@ -171,46 +188,65 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                     () => <div className="flex justify-center py-8">Carregando auditoria...</div>,
                   ],
                   [
-                    filteredLogs && filteredLogs.length > 0,
+                    rows.length > 0,
                     () => (
-                      <div className="overflow-x-auto rounded-md border">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Data/Hora</TableHead>
-                              <TableHead>Evento</TableHead>
-                              <TableHead>Status</TableHead>
-                              <TableHead>Descrição</TableHead>
-                              <TableHead>IP</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {(filteredLogs ?? []).map((log) => (
-                              <TableRow key={log.id}>
-                                <TableCell className="whitespace-nowrap font-medium">
-                                  {log.created_at
-                                    ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
-                                        locale: ptBR,
-                                      })
-                                    : 'N/A'}
-                                </TableCell>
-                                <TableCell className="whitespace-nowrap">
-                                  {getEventTypeLabel(log.event_type)}
-                                </TableCell>
-                                <TableCell>{getSeverityBadge(log.severity || 'info')}</TableCell>
-                                <TableCell
-                                  className="max-w-[300px] truncate"
-                                  title={log.description || ''}
-                                >
-                                  {log.description}
-                                </TableCell>
-                                <TableCell className="text-xs text-muted-foreground">
-                                  {log.ip_address || 'Sistema'}
-                                </TableCell>
+                      <div>
+                        <div className="overflow-x-auto rounded-md border">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead>Data/Hora</TableHead>
+                                <TableHead>Evento</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Descrição</TableHead>
+                                <TableHead>IP</TableHead>
                               </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
+                            </TableHeader>
+                            <TableBody>
+                              {rows.map((log) => (
+                                <TableRow key={log.id}>
+                                  <TableCell
+                                    className="whitespace-nowrap px-3 py-2 font-medium"
+                                    title={
+                                      log.created_at
+                                        ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
+                                            locale: ptBR,
+                                          })
+                                        : undefined
+                                    }
+                                  >
+                                    {log.created_at
+                                      ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', {
+                                          locale: ptBR,
+                                        })
+                                      : 'N/A'}
+                                  </TableCell>
+                                  <TableCell className="whitespace-nowrap px-3 py-2">
+                                    {getEventTypeLabel(log.event_type)}
+                                  </TableCell>
+                                  <TableCell className="px-3 py-2">
+                                    {getSeverityBadge(log.severity || 'info')}
+                                  </TableCell>
+                                  <TableCell
+                                    className="max-w-[300px] truncate px-3 py-2"
+                                    title={log.description || ''}
+                                  >
+                                    {log.description}
+                                  </TableCell>
+                                  <TableCell className="px-3 py-2 text-xs text-muted-foreground">
+                                    {log.ip_address || 'Sistema'}
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </div>
+                        <Pagination
+                          page={page}
+                          pageSize={PAGE_SIZE}
+                          total={total}
+                          onPageChange={setPage}
+                        />
                       </div>
                     ),
                   ],

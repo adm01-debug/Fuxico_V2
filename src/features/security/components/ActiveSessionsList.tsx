@@ -169,7 +169,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 <span className="sm:hidden">Encerrar outras</span>
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-lg">
+            <AlertDialogContent className="sm:max-w-lg">
               <AlertDialogHeader>
                 <AlertDialogTitle className="text-lg">Encerrar outras sessões?</AlertDialogTitle>
                 <AlertDialogDescription className="text-sm">

@@ -69,10 +69,10 @@ function formatBytes(bytes: number | null | undefined): string {
 
 function classificationBadge(c: RankingRow['classification']) {
   const map: Record<RankingRow['classification'], string> = {
-    hot: 'bg-red-500/15 text-red-500 border-red-500/30',
-    warm: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
-    cool: 'bg-sky-500/15 text-sky-500 border-sky-500/30',
-    cold: 'bg-slate-500/15 text-slate-500 border-slate-500/30',
+    hot: 'bg-destructive/15 text-destructive-strong border-destructive/30',
+    warm: 'bg-warning/15 text-warning-strong border-warning/30',
+    cool: 'bg-info/10/15 text-info-strong border-info/30/30',
+    cold: 'bg-muted/15 text-muted-foreground border-muted/30',
   };
   return (
     <Badge variant="outline" className={map[c]}>
@@ -134,16 +134,16 @@ export function IndexUsageDashboard() {
 
   // Paleta de cores para as linhas do gráfico
   const palette = [
-    'hsl(var(--primary))',
-    '#f97316',
-    '#22c55e',
-    '#eab308',
-    '#a855f7',
-    '#06b6d4',
-    '#ef4444',
-    '#10b981',
-    '#ec4899',
-    '#6366f1',
+    'hsl(var(--chart-1))',
+    'hsl(var(--chart-2))',
+    'hsl(var(--chart-3))',
+    'hsl(var(--chart-4))',
+    'hsl(var(--chart-5))',
+    'hsl(var(--chart-1) / 0.7)',
+    'hsl(var(--chart-2) / 0.7)',
+    'hsl(var(--chart-3) / 0.7)',
+    'hsl(var(--chart-4) / 0.7)',
+    'hsl(var(--chart-5) / 0.7)',
   ];
 
   return (
@@ -223,7 +223,7 @@ export function IndexUsageDashboard() {
           {/* Mais utilizados */}
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <Flame className="h-4 w-4 text-red-500" />
+              <Flame className="h-4 w-4 text-destructive-strong" />
               <h3 className="text-sm font-semibold">Mais utilizados</h3>
             </div>
             {ranking.isLoading ? (
@@ -276,7 +276,7 @@ export function IndexUsageDashboard() {
           {/* Menos utilizados */}
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <Snowflake className="h-4 w-4 text-sky-500" />
+              <Snowflake className="h-4 w-4 text-info-strong" />
               <h3 className="text-sm font-semibold">Menos utilizados (candidatos a drop)</h3>
             </div>
             {ranking.isLoading ? (
@@ -354,7 +354,7 @@ export function IndexUsageDashboard() {
                       <TableCell className="text-right text-xs">{t.index_count}</TableCell>
                       <TableCell className="text-right text-xs">
                         {t.cold_indexes > 0 ? (
-                          <Badge variant="outline" className="bg-slate-500/15 text-slate-500">
+                          <Badge variant="outline" className="bg-muted/15 text-muted-foreground">
                             {t.cold_indexes}
                           </Badge>
                         ) : (

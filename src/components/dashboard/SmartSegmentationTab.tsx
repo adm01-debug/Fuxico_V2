@@ -24,7 +24,7 @@ import { matchFirst } from '@/lib/variant';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TableSkeleton } from '@/components/ui/skeletons';
-import { toast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useIsAdmin } from '@/hooks';
 import {
   useContactScores,
@@ -144,8 +144,8 @@ export default function SmartSegmentationTab() {
         name: 'Engajados (Hot)',
         description: 'Contatos altamente engajados que abrem e clicam regularmente',
         icon: Flame,
-        color: 'text-red-500',
-        bgColor: 'bg-red-500/10',
+        color: 'text-destructive-strong',
+        bgColor: 'bg-destructive/10',
         criteria: ['Score "hot"', 'Engajamento alto', 'Interação recente'],
       }),
       build({
@@ -154,8 +154,8 @@ export default function SmartSegmentationTab() {
         name: 'Interessados (Warm)',
         description: 'Contatos com engajamento moderado, potencial para conversão',
         icon: TrendingUp,
-        color: 'text-amber-500',
-        bgColor: 'bg-amber-500/10',
+        color: 'text-warning-strong',
+        bgColor: 'bg-warning/10',
         criteria: ['Score "warm"', 'Engajamento moderado', 'Interação parcial'],
       }),
       build({
@@ -164,8 +164,8 @@ export default function SmartSegmentationTab() {
         name: 'Frios (Cool)',
         description: 'Contatos com baixo engajamento, precisam de reengajamento',
         icon: Snowflake,
-        color: 'text-blue-500',
-        bgColor: 'bg-blue-500/10',
+        color: 'text-info-strong',
+        bgColor: 'bg-info/10/10',
         criteria: ['Score "cool"', 'Engajamento baixo', 'Poucas interações'],
       }),
       build({
@@ -190,11 +190,11 @@ export default function SmartSegmentationTab() {
           value: s.count,
           color: matchFirst(
             [
-              [s.id === 'hot', () => '#ef4444'],
-              [s.id === 'warm', () => '#f59e0b'],
-              [s.id === 'cool', () => '#3b82f6'],
+              [s.id === 'hot', () => 'hsl(var(--chart-5))'],
+              [s.id === 'warm', () => 'hsl(var(--chart-4))'],
+              [s.id === 'cool', () => 'hsl(var(--chart-1))'],
             ],
-            () => '#6b7280'
+            () => 'hsl(var(--muted-foreground))'
           ),
         })),
     [segments]
@@ -234,15 +234,12 @@ export default function SmartSegmentationTab() {
   const handleRecalculate = useCallback(async () => {
     try {
       const processed = await recalculate.mutateAsync();
-      toast({
-        title: 'Segmentação recalculada',
+      toast.success('Segmentação recalculada', {
         description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
       });
     } catch (error) {
-      toast({
-        title: 'Não foi possível recalcular',
+      toast.error('Não foi possível recalcular', {
         description: error instanceof Error ? error.message : 'Tente novamente em instantes.',
-        variant: 'destructive',
       });
     }
   }, [recalculate]);
@@ -251,8 +248,8 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
@@ -268,8 +265,8 @@ export default function SmartSegmentationTab() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
@@ -296,8 +293,8 @@ export default function SmartSegmentationTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 p-2">
-            <Users className="h-6 w-6 text-cyan-500" />
+          <div className="rounded-lg bg-gradient-to-br from-info/20 to-info/20 p-2">
+            <Users className="h-6 w-6 text-info-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Segmentação Inteligente</h2>
@@ -431,7 +428,7 @@ export default function SmartSegmentationTab() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent/50"
+                      className="flex items-center gap-3 rounded-lg border p-3"
                     >
                       <Badge
                         variant={matchFirst(

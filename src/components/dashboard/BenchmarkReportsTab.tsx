@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/select';
 import { TrendingUp, ArrowUpRight, ArrowDownRight, Target, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 import {
   RadarChart,
@@ -139,8 +138,8 @@ export default function BenchmarkReportsTab() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-2">
-            <Award className="h-6 w-6 text-amber-500" />
+          <div className="rounded-lg bg-gradient-to-br from-warning/20 to-warning/20 p-2">
+            <Award className="h-6 w-6 text-warning-strong" />
           </div>
           <div>
             <h2 className="text-lg font-semibold">Relatórios Comparativos</h2>
@@ -199,11 +198,14 @@ export default function BenchmarkReportsTab() {
               <Badge variant="outline" className="gap-2 px-4 py-2 text-lg">
                 {matchFirst(
                   [
-                    [overallScore >= 80, () => <Award className="h-5 w-5 text-amber-500" />],
-                    [overallScore >= 60, () => <TrendingUp className="h-5 w-5 text-emerald-500" />],
+                    [overallScore >= 80, () => <Award className="h-5 w-5 text-warning-strong" />],
+                    [
+                      overallScore >= 60,
+                      () => <TrendingUp className="h-5 w-5 text-success-strong" />,
+                    ],
                   ],
                   () => (
-                    <Target className="h-5 w-5 text-orange-500" />
+                    <Target className="h-5 w-5 text-warning-strong" />
                   )
                 )}
                 {matchFirst(
@@ -244,13 +246,7 @@ export default function BenchmarkReportsTab() {
                 <CardContent className="p-4">
                   <div className="mb-3 flex items-center justify-between">
                     <span className="text-sm font-medium">{metric.name}</span>
-                    <Badge
-                      variant={isGood ? 'default' : 'destructive'}
-                      className={cn(
-                        'gap-1 text-xs',
-                        isGood && 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500'
-                      )}
-                    >
+                    <Badge variant={isGood ? 'success' : 'destructive'} className="gap-1 text-xs">
                       {isGood ? (
                         <ArrowUpRight className="h-4 w-4" />
                       ) : (
@@ -364,7 +360,7 @@ export default function BenchmarkReportsTab() {
                 <Bar
                   {...CHART_MOTION}
                   dataKey="Top Performers"
-                  fill="hsl(45, 100%, 50%)"
+                  fill="hsl(var(--chart-4))"
                   opacity={0.7}
                   radius={[4, 4, 0, 0]}
                 />

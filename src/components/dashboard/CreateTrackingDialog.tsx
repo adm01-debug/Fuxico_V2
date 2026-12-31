@@ -19,11 +19,32 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Plus, Copy, Check, Loader2 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useUserPreferences } from '@/hooks/use-user-preferences';
 import { useCreateReminder } from '@/hooks/use-follow-up-reminders';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDialog';
+
+// Devolve a mensagem de erro do primeiro link invalido (ou null quando todos servem).
+function findInvalidLink(raw: string): string | null {
+  const lines = raw
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  for (let i = 0; i < lines.length; i += 1) {
+    let ok = false;
+    try {
+      const url = new URL(lines[i]);
+      ok = url.protocol === 'http:' || url.protocol === 'https:';
+    } catch {
+      // URL invalida: cai no erro abaixo
+    }
+    if (!ok) {
+      return `Linha ${i + 1} não é um link válido. Use https://…`;
+    }
+  }
+  return null;
+}
 
 interface CreateTrackingDialogProps {
   open?: boolean;
@@ -48,8 +69,8 @@ function CreateTrackingDialogBase({
   const [links, setLinks] = useState('');
   const [result, setResult] = useState<CreateTrackingResponse | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [linksError, setLinksError] = useState<string | null>(null);
 
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const { preferences } = useUserPreferences();
   const createReminder = useCreateReminder();
@@ -68,24 +89,29 @@ function CreateTrackingDialogBase({
         });
       }
 
-      toast({
-        title: 'Rastreamento criado!',
+      toast.success('Rastreamento criado!', {
         description: preferences?.auto_reminder_enabled
           ? `Pixel gerado e lembrete de ${preferences.auto_reminder_days} dias criado.`
           : 'O pixel de rastreamento foi gerado com sucesso.',
       });
     },
     onError: () => {
-      toast({
-        title: 'Erro',
-        description: 'Não foi possível criar o rastreamento.',
-        variant: 'destructive',
-      });
+      toast.error(
+        'Não foi possível criar o rastreamento. Seus dados continuam aqui: tente de novo.'
+      );
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const invalidLink = findInvalidLink(links);
+    if (invalidLink) {
+      setLinksError(invalidLink);
+      setLinks('');
+      return;
+    }
+    setLinksError(null);
 
     const data: CreateTrackingRequest = {
       recipientEmail,
@@ -108,6 +134,7 @@ function CreateTrackingDialogBase({
     setSubject('');
     setLinks('');
     setResult(null);
+    setLinksError(null);
   };
 
   const guard = useUnsavedChanges({
@@ -140,7 +167,7 @@ function CreateTrackingDialogBase({
         {!result ? (
           <form role="form" aria-label="Formulário de novo rastreamento" onSubmit={handleSubmit}>
             <DialogHeader>
-              <DialogTitle id="dialog-title" className="text-lg sm:text-xl">
+              <DialogTitle id="dialog-title" className="text-lg">
                 Criar Novo Rastreamento
               </DialogTitle>
               <DialogDescription className="text-sm">
@@ -151,7 +178,7 @@ function CreateTrackingDialogBase({
             <div className="space-y-4 py-4">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium">
-                  Email do Destinatário *
+                  E-mail do destinatário *
                 </Label>
                 <Input
                   id="email"
@@ -160,58 +187,74 @@ function CreateTrackingDialogBase({
                   value={recipientEmail}
                   onChange={(e) => setRecipientEmail(e.target.value)}
                   required
-                  className="h-11"
+                  className="h-10"
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="subject" className="text-sm font-medium">
-                  Assunto do Email
+                  Assunto do e-mail
                 </Label>
                 <Input
                   id="subject"
                   placeholder="Assunto do email"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="h-11"
+                  className="h-10"
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="links" className="text-sm font-medium">
-                  Links para Rastrear
+                  Links para rastrear (opcional)
                 </Label>
                 <p className="text-xs text-muted-foreground">Um link por linha</p>
                 <Textarea
                   id="links"
                   placeholder="https://exemplo.com/pagina1&#10;https://exemplo.com/pagina2"
                   value={links}
-                  onChange={(e) => setLinks(e.target.value)}
+                  onChange={(e) => {
+                    setLinks(e.target.value);
+                    if (linksError) setLinksError(null);
+                  }}
                   rows={3}
+                  aria-invalid={linksError ? true : undefined}
+                  aria-describedby={linksError ? 'links-error' : undefined}
                   className="min-h-[80px]"
                 />
+                {linksError && (
+                  <p id="links-error" role="alert" className="text-xs text-destructive-strong">
+                    {linksError}
+                  </p>
+                )}
               </div>
             </div>
 
-            <DialogFooter className="flex-col gap-2 sm:flex-row">
+            <DialogFooter className="flex-col-reverse gap-2 sm:flex-row">
               <Button
                 type="button"
                 variant="outline"
+                size="touch"
                 onClick={handleClose}
-                className="h-11 w-full sm:w-auto"
+                className="w-full sm:w-auto"
               >
                 Cancelar
               </Button>
-              <Button type="submit" disabled={mutation.isPending} className="h-11 w-full sm:w-auto">
+              <Button
+                type="submit"
+                size="touch"
+                disabled={mutation.isPending}
+                className="w-full sm:w-auto"
+              >
                 {mutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Criar Rastreamento
+                {mutation.isPending ? 'Criando…' : 'Criar rastreamento'}
               </Button>
             </DialogFooter>
           </form>
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle id="dialog-title" className="text-lg sm:text-xl">
+              <DialogTitle id="dialog-title" className="text-lg">
                 Rastreamento Criado!
               </DialogTitle>
               <DialogDescription className="text-sm">
@@ -226,14 +269,14 @@ function CreateTrackingDialogBase({
                   <Input
                     value={result.trackingId}
                     readOnly
-                    className="h-11 font-mono text-xs sm:text-sm"
+                    className="h-10 font-mono text-xs sm:text-sm"
                   />
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon"
+                    size="icon-sm"
                     onClick={() => handleCopy(result.trackingId, 'id')}
-                    className="h-11 w-11 shrink-0"
+                    className="shrink-0"
                   >
                     {copied === 'id' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
@@ -253,9 +296,9 @@ function CreateTrackingDialogBase({
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon"
+                    size="icon-sm"
                     onClick={() => handleCopy(result.pixelHtml, 'html')}
-                    className="h-11 w-11 shrink-0 self-start"
+                    className="shrink-0 self-start"
                   >
                     {copied === 'html' ? (
                       <Check className="h-4 w-4" />
@@ -298,7 +341,7 @@ function CreateTrackingDialogBase({
             </div>
 
             <DialogFooter>
-              <Button onClick={handleClose} className="h-11 w-full sm:w-auto">
+              <Button size="touch" onClick={handleClose} className="w-full sm:w-auto">
                 Fechar
               </Button>
             </DialogFooter>

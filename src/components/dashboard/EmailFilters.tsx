@@ -161,7 +161,7 @@ function EmailFiltersBaseComponent({
 
   const statusOptions = [
     { value: 'all', label: 'Todos', icon: null },
-    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-green-500" /> },
+    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-success-strong" /> },
     {
       value: 'not-opened',
       label: 'Não abertos',
@@ -189,18 +189,91 @@ function EmailFiltersBaseComponent({
     { value: 'recipient', label: 'Destinatário' },
   ];
 
+  const currentSortOption = sortOptions.find((o) => o.value === filters.sortBy) ?? sortOptions[0];
+  const sortSummary =
+    filters.sortBy === 'date'
+      ? filters.sortOrder === 'desc'
+        ? 'Ordenar: Mais recentes'
+        : 'Ordenar: Mais antigas'
+      : `Ordenar: ${currentSortOption.label} ${filters.sortOrder === 'desc' ? '↓' : '↑'}`;
+
+  const activeFilterBadges = (
+    <>
+      {filters.search && (
+        <Badge variant="secondary" className="max-w-[150px] gap-1 text-xs">
+          <span className="truncate">"{filters.search}"</span>
+          <button
+            onClick={() => {
+              setSearchValue('');
+              onFiltersChange({ ...filters, search: '' });
+            }}
+            className="rounded p-0.5 hover:bg-background/50"
+            aria-label="Remover filtro de busca"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </Badge>
+      )}
+
+      {filters.status !== 'all' && (
+        <Badge variant="secondary" className="gap-1 text-xs">
+          {statusOptions.find((o) => o.value === filters.status)?.label}
+          <button
+            onClick={() => onFiltersChange({ ...filters, status: 'all' })}
+            className="rounded p-0.5 hover:bg-background/50"
+            aria-label="Remover filtro de status"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </Badge>
+      )}
+
+      {filters.period !== 'all' && (
+        <Badge variant="secondary" className="gap-1 text-xs">
+          {periodOptions.find((o) => o.value === filters.period)?.label}
+          <button
+            onClick={() =>
+              onFiltersChange({
+                ...filters,
+                period: 'all',
+                dateRange: { from: undefined, to: undefined },
+              })
+            }
+            className="rounded p-0.5 hover:bg-background/50"
+            aria-label="Remover filtro de período"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </Badge>
+      )}
+
+      {filters.minOpens > 0 && (
+        <Badge variant="secondary" className="gap-1 text-xs">
+          Min. {filters.minOpens}
+          <button
+            onClick={() => onFiltersChange({ ...filters, minOpens: 0 })}
+            className="rounded p-0.5 hover:bg-background/50"
+            aria-label="Remover filtro de aberturas mínimas"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </Badge>
+      )}
+    </>
+  );
+
   return (
     <div role="search" aria-label="Filtros de email" className="space-y-3 sm:space-y-4">
-      {/* Search and main filters row - Stack on mobile, row on desktop */}
-      <div className="flex flex-col gap-3">
-        {/* Search input - Full width */}
-        <div className="relative">
+      {/* Search and main filters row - Stack on mobile, single row on desktop */}
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+        {/* Search input - Full width on mobile, flexible on desktop */}
+        <div className="relative lg:max-w-sm lg:flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Buscar por destinatário ou assunto..."
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            className="h-11 pl-8 pr-8"
+            className="h-10 pl-8 pr-8"
           />
           {searchValue && (
             <button
@@ -216,7 +289,7 @@ function EmailFiltersBaseComponent({
         </div>
 
         {/* Filter row - Horizontal scroll on mobile */}
-        <div className="scrollbar-thin -mb-1 flex gap-2 overflow-x-auto pb-1">
+        <div className="scrollbar-thin -mb-1 flex gap-2 overflow-x-auto pb-1 lg:mb-0 lg:pb-0">
           {/* Status filter */}
           <Select
             value={filters.status}
@@ -264,7 +337,8 @@ function EmailFiltersBaseComponent({
                   <Button
                     key={option.value}
                     variant={filters.period === option.value ? 'secondary' : 'ghost'}
-                    className="min-h-[44px] w-full justify-start"
+                    size="touch"
+                    className="w-full justify-start"
                     onClick={() => {
                       if (option.value !== 'custom') {
                         onFiltersChange({
@@ -311,7 +385,7 @@ function EmailFiltersBaseComponent({
                 className="h-10 shrink-0 px-3"
               >
                 <ArrowUpDown className="h-4 w-4 sm:mr-2" />
-                <span className="hidden sm:inline">Ordenar</span>
+                <span className="hidden sm:inline">{sortSummary}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -371,10 +445,7 @@ function EmailFiltersBaseComponent({
                 </div>
               )}
               {savedFilters.map((saved) => (
-                <div
-                  key={saved.id}
-                  className="flex items-center gap-1 rounded px-2 hover:bg-accent"
-                >
+                <div key={saved.id} className="flex items-center gap-1 rounded px-2 hover:bg-muted">
                   <button
                     type="button"
                     onClick={() => applySavedFilter(saved)}
@@ -384,7 +455,7 @@ function EmailFiltersBaseComponent({
                     <span className="truncate">{saved.name}</span>
                     {saved.is_default && (
                       <Star
-                        className="h-4 w-4 shrink-0 fill-yellow-400 text-yellow-500"
+                        className="h-4 w-4 shrink-0 fill-warning text-warning-strong"
                         aria-label="Filtro padrão"
                       />
                     )}
@@ -420,80 +491,13 @@ function EmailFiltersBaseComponent({
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      </div>
 
-      {/* Active filters and results count - Stack on mobile */}
-      <div className="flex flex-col-reverse justify-between gap-2 sm:flex-row sm:items-center">
-        {/* Active filter badges */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2">
           {hasActiveFilters && (
-            <>
+            <div className="flex min-w-0 flex-wrap items-center gap-2 lg:shrink-0">
               <span className="hidden text-xs text-muted-foreground sm:inline sm:text-sm">
                 Filtros:
               </span>
-
-              {filters.search && (
-                <Badge variant="secondary" className="max-w-[150px] gap-1 text-xs">
-                  <span className="truncate">"{filters.search}"</span>
-                  <button
-                    onClick={() => {
-                      setSearchValue('');
-                      onFiltersChange({ ...filters, search: '' });
-                    }}
-                    className="rounded p-0.5 hover:bg-background/50"
-                    aria-label="Remover filtro de busca"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </Badge>
-              )}
-
-              {filters.status !== 'all' && (
-                <Badge variant="secondary" className="gap-1 text-xs">
-                  {statusOptions.find((o) => o.value === filters.status)?.label}
-                  <button
-                    onClick={() => onFiltersChange({ ...filters, status: 'all' })}
-                    className="rounded p-0.5 hover:bg-background/50"
-                    aria-label="Remover filtro de status"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </Badge>
-              )}
-
-              {filters.period !== 'all' && (
-                <Badge variant="secondary" className="gap-1 text-xs">
-                  {periodOptions.find((o) => o.value === filters.period)?.label}
-                  <button
-                    onClick={() =>
-                      onFiltersChange({
-                        ...filters,
-                        period: 'all',
-                        dateRange: { from: undefined, to: undefined },
-                      })
-                    }
-                    className="rounded p-0.5 hover:bg-background/50"
-                    aria-label="Remover filtro de período"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </Badge>
-              )}
-
-              {filters.minOpens > 0 && (
-                <Badge variant="secondary" className="gap-1 text-xs">
-                  Min. {filters.minOpens}
-                  <button
-                    onClick={() => onFiltersChange({ ...filters, minOpens: 0 })}
-                    className="rounded p-0.5 hover:bg-background/50"
-                    aria-label="Remover filtro de aberturas mínimas"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </Badge>
-              )}
-
+              {activeFilterBadges}
               <Button
                 variant="ghost"
                 size="sm"
@@ -502,21 +506,21 @@ function EmailFiltersBaseComponent({
               >
                 Limpar
               </Button>
-            </>
+            </div>
           )}
-        </div>
 
-        {/* Results count */}
-        <div className="shrink-0 text-xs text-muted-foreground sm:text-sm">
-          {hasActiveFilters ? (
-            <span>
-              <strong>{filteredCount}</strong>/<strong>{totalCount}</strong> emails
-            </span>
-          ) : (
-            <span>
-              <strong>{totalCount}</strong> email{totalCount !== 1 ? 's' : ''}
-            </span>
-          )}
+          {/* Results count */}
+          <div className="shrink-0 text-xs tabular-nums text-muted-foreground lg:ml-auto lg:text-sm">
+            {hasActiveFilters ? (
+              <span>
+                <strong>{filteredCount}</strong>/<strong>{totalCount}</strong> emails
+              </span>
+            ) : (
+              <span>
+                <strong>{totalCount}</strong> email{totalCount !== 1 ? 's' : ''}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

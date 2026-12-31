@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
 import { useUserPreferences } from '@/hooks/use-user-preferences';
 import { log } from '@/lib/logger';
@@ -48,7 +48,6 @@ function showDesktopNotification(title: string, body: string) {
 }
 
 export function useRealtimeNotifications() {
-  const { toast } = useToast();
   const { user } = useAuth();
   const { preferences } = useUserPreferences();
   const hasRequestedPermission = useRef(false);
@@ -87,7 +86,7 @@ export function useRealtimeNotifications() {
         const title = '📧 Email Aberto!';
         const description = `${email.recipient_email} abriu "${email.subject || 'Sem assunto'}"`;
 
-        toast({ title, description });
+        toast.info(title, { description });
 
         // Update internal notification center state
         try {
@@ -117,7 +116,7 @@ export function useRealtimeNotifications() {
         }
       }
     },
-    [user, toast, preferences]
+    [user, preferences]
   );
 
   const showClickNotification = useCallback(
@@ -143,7 +142,7 @@ export function useRealtimeNotifications() {
         const title = '🔗 Link Clicado!';
         const description = `${email.recipient_email} clicou em um link`;
 
-        toast({ title, description });
+        toast.info(title, { description });
 
         // Update internal notification center state
         try {
@@ -173,7 +172,7 @@ export function useRealtimeNotifications() {
         }
       }
     },
-    [user, toast, preferences]
+    [user, preferences]
   );
 
   const showFraudAlertNotification = useCallback(
@@ -191,18 +190,18 @@ export function useRealtimeNotifications() {
       const title = `${severityEmoji} Alerta de Fraude Detectado!`;
       const description = `${alert.user_email}: ${alert.description}`;
 
-      toast({
-        title,
-        description,
-        variant: alert.severity === 'high' ? 'destructive' : 'default',
-      });
+      if (alert.severity === 'high') {
+        toast.error(title, { description });
+      } else {
+        toast.info(title, { description });
+      }
 
       // Show desktop notification if enabled
       if (preferences?.desktop_enabled) {
         showDesktopNotification(title, description);
       }
     },
-    [toast, preferences]
+    [preferences]
   );
 
   useEffect(() => {

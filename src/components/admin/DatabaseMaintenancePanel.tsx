@@ -71,7 +71,7 @@ function sevCls(severity: string) {
   if (s === 'critical' || s === 'high')
     return 'bg-destructive/15 text-destructive border-destructive/30';
   if (s === 'medium' || s === 'warning')
-    return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+    return 'bg-warning/15 text-warning-strong  border-warning/30';
   return 'bg-muted text-muted-foreground';
 }
 
@@ -80,7 +80,7 @@ function CheckRow({ ok, label, detail }: { ok: boolean; label: string; detail?: 
     <div className="flex items-center justify-between rounded-md border p-3">
       <div className="flex items-center gap-2">
         {ok ? (
-          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+          <CheckCircle2 className="h-4 w-4 text-success-strong" />
         ) : (
           <AlertTriangle className="h-4 w-4 text-destructive" />
         )}
@@ -88,16 +88,7 @@ function CheckRow({ ok, label, detail }: { ok: boolean; label: string; detail?: 
       </div>
       <div className="flex items-center gap-2">
         {detail && <span className="font-mono text-xs text-muted-foreground">{detail}</span>}
-        <Badge
-          variant="outline"
-          className={
-            ok
-              ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-              : 'border-destructive/30 text-destructive'
-          }
-        >
-          {ok ? 'OK' : 'ATENÇÃO'}
-        </Badge>
+        <Badge variant={ok ? 'success' : 'destructive'}>{ok ? 'OK' : 'ATENÇÃO'}</Badge>
       </div>
     </div>
   );
@@ -216,14 +207,7 @@ function DatabaseMaintenancePanelBase() {
             () => (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <Badge
-                    variant="outline"
-                    className={
-                      h?.status === 'healthy'
-                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                        : 'border-destructive/30 bg-destructive/10 text-destructive'
-                    }
-                  >
+                  <Badge variant={h?.status === 'healthy' ? 'success' : 'destructive'}>
                     {h?.status === 'healthy' ? 'SAUDÁVEL' : 'DEGRADADO'}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
@@ -291,14 +275,7 @@ function DatabaseMaintenancePanelBase() {
             () => (
               <>
                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <Badge
-                    variant="outline"
-                    className={
-                      violations === 0
-                        ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                        : 'border-destructive/30 text-destructive'
-                    }
-                  >
+                  <Badge variant={violations === 0 ? 'success' : 'destructive'}>
                     {violations === 0 ? 'Sem violações' : `${violations} violações`}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
@@ -381,7 +358,7 @@ function DatabaseMaintenancePanelBase() {
                 (locks.data ?? []).length === 0,
                 () => (
                   <div className="flex items-center gap-2 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                    <CheckCircle2 className="h-4 w-4 text-success-strong" />
                     Nenhuma query bloqueada neste momento.
                   </div>
                 ),

@@ -97,15 +97,15 @@ export function MetricCard({
 
   const trendColor = matchFirst(
     [
-      [trend === 'up', () => 'text-emerald-500'],
-      [trend === 'down', () => 'text-red-500'],
+      [trend === 'up', () => 'text-success-strong'],
+      [trend === 'down', () => 'text-destructive-strong'],
     ],
     () => 'text-muted-foreground'
   );
   const trendBg = matchFirst(
     [
-      [trend === 'up', () => 'bg-emerald-500/10'],
-      [trend === 'down', () => 'bg-red-500/10'],
+      [trend === 'up', () => 'bg-success/10'],
+      [trend === 'down', () => 'bg-destructive/10'],
     ],
     () => 'bg-muted'
   );
@@ -125,8 +125,8 @@ export function MetricCard({
               data={sparklineData}
               color={matchFirst(
                 [
-                  [trend === 'up', () => 'hsl(142, 76%, 36%)'],
-                  [trend === 'down', () => 'hsl(0, 84%, 60%)'],
+                  [trend === 'up', () => 'hsl(var(--chart-3))'],
+                  [trend === 'down', () => 'hsl(var(--chart-5))'],
                 ],
                 () => 'hsl(var(--primary))'
               )}

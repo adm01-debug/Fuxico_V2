@@ -48,11 +48,11 @@ import {
 } from '@/components/ui/alert-dialog';
 
 const severityConfig = {
-  info: { icon: Info, color: 'text-blue-500', bg: 'bg-blue-500/10', badge: 'default' as const },
+  info: { icon: Info, color: 'text-info-strong', bg: 'bg-info/10/10', badge: 'default' as const },
   warning: {
     icon: AlertTriangle,
-    color: 'text-yellow-500',
-    bg: 'bg-yellow-500/10',
+    color: 'text-warning-strong',
+    bg: 'bg-warning/10',
     badge: 'secondary' as const,
   },
   critical: {
@@ -63,8 +63,8 @@ const severityConfig = {
   },
   success: {
     icon: CheckCircle,
-    color: 'text-green-500',
-    bg: 'bg-green-500/10',
+    color: 'text-success-strong',
+    bg: 'bg-success/10',
     badge: 'default' as const,
   },
 };
@@ -93,23 +93,23 @@ function NotificationCard({
 
   return (
     <div
-      className={`rounded-lg border p-4 transition-colors ${
+      className={`rounded-lg border px-3 py-2 transition-colors ${
         notification.is_read ? 'bg-muted/30' : 'border-primary/20 bg-card'
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className={`rounded-full p-2 ${severity.bg}`}>
+        <div className={`rounded-full p-1 ${severity.bg}`}>
           <SeverityIcon className={`h-4 w-4 ${severity.color}`} />
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
-            <h4
-              className={`truncate font-medium ${notification.is_read ? 'text-muted-foreground' : ''}`}
+            <p
+              className={`truncate text-sm ${notification.is_read ? 'font-medium text-muted-foreground' : 'font-semibold'}`}
               title={notification.title}
             >
               {notification.title}
-            </h4>
+            </p>
             {!notification.is_read && (
               <Badge variant="default" className="h-5 text-xs">
                 Novo
@@ -117,14 +117,14 @@ function NotificationCard({
             )}
           </div>
 
-          <p className="mb-2 line-clamp-2 text-sm text-muted-foreground">{notification.message}</p>
+          <p className="line-clamp-1 text-xs text-muted-foreground">{notification.message}</p>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <TypeIcon className="h-4 w-4" />
-              <span>{type.label}</span>
+          <div className="mt-1 flex items-center justify-between">
+            <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+              <TypeIcon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{type.label}</span>
               <span>•</span>
-              <span>
+              <span className="truncate">
                 {formatDistanceToNow(new Date(notification.created_at), {
                   addSuffix: true,
                   locale: ptBR,
@@ -132,17 +132,23 @@ function NotificationCard({
               </span>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               {!notification.is_read && (
-                <Button variant="ghost" size="sm" onClick={onMarkAsRead} title="Marcar como lida">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8"
+                  onClick={onMarkAsRead}
+                  title="Marcar como lida"
+                >
                   <Check className="h-4 w-4" />
                 </Button>
               )}
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
+                className="h-8 w-8 text-destructive hover:text-destructive"
                 onClick={onDelete}
-                className="text-destructive hover:text-destructive"
                 title="Excluir"
               >
                 <Trash2 className="h-4 w-4" />
@@ -309,11 +315,7 @@ export default function NotificationHistoryTab() {
             {/* Date Range Filter */}
             <Popover>
               <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9 justify-start text-left font-normal"
-                >
+                <Button variant="outline" size="sm" className="justify-start text-left font-normal">
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {matchFirst<ReactNode>(
                     [
@@ -352,7 +354,7 @@ export default function NotificationHistoryTab() {
 
             {/* Clear Filters */}
             {hasActiveFilters && (
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="h-9">
+              <Button variant="ghost" size="sm" onClick={clearFilters}>
                 <X className="mr-1 h-4 w-4" />
                 Limpar filtros
               </Button>
@@ -397,13 +399,8 @@ export default function NotificationHistoryTab() {
               ],
             ],
             () => (
-              <div
-                className="max-h-[500px] overflow-y-auto pr-4"
-                tabIndex={0}
-                role="region"
-                aria-label="Histórico de notificações"
-              >
-                <div className="space-y-3">
+              <div role="region" aria-label="Histórico de notificações">
+                <div className="space-y-2">
                   {filteredNotifications.map((notification) => (
                     <NotificationCard
                       key={notification.id}
@@ -413,6 +410,11 @@ export default function NotificationHistoryTab() {
                     />
                   ))}
                 </div>
+                {filteredNotifications.length >= 50 && (
+                  <p className="mt-3 text-center text-xs text-muted-foreground">
+                    Mostrando as 50 notificações mais recentes
+                  </p>
+                )}
               </div>
             )
           )}

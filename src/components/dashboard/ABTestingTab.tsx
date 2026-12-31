@@ -226,9 +226,7 @@ function ABTestingTabBase() {
 
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2">
-                      <Badge variant="outline" className="bg-blue-500/10 text-blue-600">
-                        A
-                      </Badge>
+                      <Badge variant="info">A</Badge>
                       Variante A - Assunto
                     </Label>
                     <Input
@@ -242,9 +240,7 @@ function ABTestingTabBase() {
 
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2">
-                      <Badge variant="outline" className="bg-purple-500/10 text-purple-600">
-                        B
-                      </Badge>
+                      <Badge variant="info">B</Badge>
                       Variante B - Assunto
                     </Label>
                     <Input
@@ -429,7 +425,7 @@ function ABTestingTabBase() {
                             {statusLabels[test.status]?.label}
                           </Badge>
                           {test.winner && (
-                            <Badge className="bg-yellow-500/20 text-yellow-600">
+                            <Badge variant="warning">
                               <Trophy className="mr-1 h-4 w-4" />
                               Vencedor: {test.winner}
                             </Badge>
@@ -501,20 +497,20 @@ function ABTestingTabBase() {
                       <div
                         className={`rounded-lg border-2 p-4 ${pickFirst(
                           [
-                            [test.winner === 'A', 'border-green-500 bg-green-500/5'],
+                            [test.winner === 'A', 'border-success bg-success/5'],
                             [
                               suggestedWinner === 'A' && !test.winner,
-                              'border-blue-500/50 bg-blue-500/5',
+                              'border-info/30/50 bg-info/10/5',
                             ],
                           ],
                           'border-border bg-muted/30'
                         )}`}
                       >
                         <div className="mb-2 flex items-center justify-between">
-                          <Badge variant="outline" className="bg-blue-500/10 text-blue-600">
-                            Variante A
-                          </Badge>
-                          {test.winner === 'A' && <Trophy className="h-4 w-4 text-yellow-500" />}
+                          <Badge variant="info">Variante A</Badge>
+                          {test.winner === 'A' && (
+                            <Trophy className="h-4 w-4 text-warning-strong" />
+                          )}
                         </div>
                         <p className="mb-3 line-clamp-2 text-sm font-medium">
                           "{test.variant_a_subject}"
@@ -536,20 +532,20 @@ function ABTestingTabBase() {
                       <div
                         className={`rounded-lg border-2 p-4 ${pickFirst(
                           [
-                            [test.winner === 'B', 'border-green-500 bg-green-500/5'],
+                            [test.winner === 'B', 'border-success bg-success/5'],
                             [
                               suggestedWinner === 'B' && !test.winner,
-                              'border-purple-500/50 bg-purple-500/5',
+                              'border-accent/50 bg-accent/5',
                             ],
                           ],
                           'border-border bg-muted/30'
                         )}`}
                       >
                         <div className="mb-2 flex items-center justify-between">
-                          <Badge variant="outline" className="bg-purple-500/10 text-purple-600">
-                            Variante B
-                          </Badge>
-                          {test.winner === 'B' && <Trophy className="h-4 w-4 text-yellow-500" />}
+                          <Badge variant="info">Variante B</Badge>
+                          {test.winner === 'B' && (
+                            <Trophy className="h-4 w-4 text-warning-strong" />
+                          )}
                         </div>
                         <p className="mb-3 line-clamp-2 text-sm font-medium">
                           "{test.variant_b_subject}"
