@@ -27,7 +27,7 @@ const emailStatusBadgeVariants = cva(
         replied: 'bg-email-replied/10 text-email-replied border border-email-replied/20',
       },
       size: {
-        sm: 'text-[10px] px-2 py-0.5',
+        sm: 'text-xs px-2 py-0.5',
         default: 'text-xs px-2.5 py-0.5',
         lg: 'text-sm px-3 py-1',
       },
@@ -132,7 +132,7 @@ const engagementBadgeVariants = cva(
         cold: 'bg-engagement-cold/10 text-engagement-cold border border-engagement-cold/20',
       },
       size: {
-        sm: 'text-[10px] px-2 py-0.5',
+        sm: 'text-xs px-2 py-0.5',
         default: 'text-xs px-2.5 py-0.5',
         lg: 'text-sm px-3 py-1',
       },

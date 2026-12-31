@@ -238,7 +238,7 @@ function TrendPredictionTabBase() {
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
                   <p className="text-xs text-green-600">{p.predictedOpens} abr</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>
-                    <Badge variant="outline" className="mt-1 cursor-help text-[10px]">
+                    <Badge variant="outline" className="mt-1 cursor-help text-xs">
                       {p.confidence}%
                     </Badge>
                   </TooltipWrapper>

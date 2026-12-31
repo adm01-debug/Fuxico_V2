@@ -324,7 +324,7 @@ function UnsubscribeTabBase() {
       {/* Info card */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Como usar a lista de exclusão</CardTitle>
+          <CardTitle>Como usar a lista de exclusão</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p>

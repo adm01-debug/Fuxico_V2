@@ -122,19 +122,17 @@ function NotificationRow({
           <p className={cn('text-sm', unread ? 'font-semibold' : 'font-medium')}>
             {notification.title}
           </p>
-          {unread && <Badge className="shrink-0 text-[10px]">Nova</Badge>}
+          {unread && <Badge className="shrink-0 text-xs">Nova</Badge>}
         </div>
         <p className="text-xs text-muted-foreground">{notification.body}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[11px] text-muted-foreground">
-            {timeAgo(notification.created_at)}
-          </span>
+          <span className="text-xs text-muted-foreground">{timeAgo(notification.created_at)}</span>
           {notification.url && (
             <a
               href={notification.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
             >
               Abrir <ExternalLink className="h-3 w-3" />
             </a>
@@ -143,7 +141,7 @@ function NotificationRow({
             <Button
               variant="ghost"
               size="sm"
-              className="h-6 px-2 text-[11px]"
+              className="h-6 px-2 text-xs"
               disabled={marking}
               onClick={() => onMarkRead(notification.id)}
             >

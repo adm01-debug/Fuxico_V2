@@ -20,7 +20,7 @@ export const FooterSection = ({ onNavigatePricing, onOpenDemo }: FooterSectionPr
             />
             <div>
               <span className="font-display text-lg font-bold">FUXICO</span>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
                 Email Tracking Profissional
               </p>
             </div>

@@ -155,7 +155,9 @@ function DeliverabilityTabBase() {
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold">{totals?.deliveryRate.toFixed(1) || 0}%</span>
+              <span className="text-2xl font-bold tabular-nums">
+                {totals?.deliveryRate.toFixed(1) || 0}%
+              </span>
               <Badge className={healthStatus.color}>{healthStatus.status}</Badge>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -175,7 +177,7 @@ function DeliverabilityTabBase() {
           <CardContent>
             <div className="flex items-baseline gap-2">
               <span
-                className={`text-3xl font-bold ${(totals?.bounceRate || 0) > 5 ? 'text-red-600' : 'text-green-600'}`}
+                className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-red-600' : 'text-green-600'}`}
               >
                 {totals?.bounceRate.toFixed(1) || 0}%
               </span>
@@ -200,7 +202,9 @@ function DeliverabilityTabBase() {
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold">{totals?.openRate.toFixed(1) || 0}%</span>
+              <span className="text-2xl font-bold tabular-nums">
+                {totals?.openRate.toFixed(1) || 0}%
+              </span>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
               {totals?.totalOpened.toLocaleString() || 0} aberturas

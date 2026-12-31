@@ -73,7 +73,7 @@ const HeroMockup = () => {
                   <m.icon className="h-4 w-4 text-white" />
                 </div>
                 <div className="text-lg font-bold sm:text-xl">{m.val}</div>
-                <div className="text-[10px] text-muted-foreground sm:text-xs">{m.label}</div>
+                <div className="text-xs text-muted-foreground sm:text-xs">{m.label}</div>
               </motion.div>
             ))}
           </div>
@@ -121,7 +121,7 @@ const HeroMockup = () => {
                   <span className="text-xs font-medium">{item.email}</span>
                   <span className="ml-1 text-xs text-muted-foreground">{item.action}</span>
                 </div>
-                <span className="text-[10px] text-muted-foreground">{item.time}</span>
+                <span className="text-xs text-muted-foreground">{item.time}</span>
               </motion.div>
             ))}
           </div>
@@ -219,7 +219,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 + i * 0.1, type: 'spring' }}
-                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-primary to-accent text-[10px] font-bold text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-primary to-accent text-xs font-bold text-white"
               >
                 {initials}
               </motion.div>

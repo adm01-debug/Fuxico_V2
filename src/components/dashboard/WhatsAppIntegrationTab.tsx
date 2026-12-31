@@ -291,7 +291,7 @@ export default function WhatsAppIntegrationTab() {
           {/* Flow Diagram */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Fluxo de Automação</CardTitle>
+              <CardTitle>Fluxo de Automação</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">

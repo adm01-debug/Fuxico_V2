@@ -341,7 +341,7 @@ export default function DashboardLayout() {
                   >
                     <Search className="h-4 w-4 flex-shrink-0" />
                     <span className="truncate text-sm">Buscar...</span>
-                    <kbd className="ml-auto hidden rounded bg-muted px-2 py-0.5 text-[10px] lg:inline">
+                    <kbd className="ml-auto hidden rounded bg-muted px-2 py-0.5 text-xs lg:inline">
                       Alt+F
                     </kbd>
                   </Button>

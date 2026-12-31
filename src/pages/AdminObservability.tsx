@@ -211,7 +211,7 @@ export default function AdminObservability() {
             <CardDescription className="flex items-center gap-2">
               <Database className="h-4 w-4" /> Tamanho do banco
             </CardDescription>
-            <CardTitle className="text-2xl">
+            <CardTitle>
               {opsDashboard.isLoading ? (
                 <Skeleton className="h-8 w-24" />
               ) : (
@@ -225,7 +225,7 @@ export default function AdminObservability() {
             <CardDescription className="flex items-center gap-2">
               <Server className="h-4 w-4" /> Conexões ativas
             </CardDescription>
-            <CardTitle className="text-2xl">
+            <CardTitle>
               {opsDashboard.isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
@@ -242,7 +242,7 @@ export default function AdminObservability() {
             <CardDescription className="flex items-center gap-2">
               <Clock className="h-4 w-4" /> Cron jobs (fuxico-*)
             </CardDescription>
-            <CardTitle className="text-2xl">
+            <CardTitle>
               {cronStatus.isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
@@ -261,7 +261,7 @@ export default function AdminObservability() {
             <CardDescription className="flex items-center gap-2">
               <TrendingDown className="h-4 w-4" /> Regressões (24h, ≥50%)
             </CardDescription>
-            <CardTitle className="text-2xl">
+            <CardTitle>
               {regressions.isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
@@ -288,7 +288,7 @@ export default function AdminObservability() {
           {dsarSla.isLoading ? (
             <Skeleton className="h-9 w-24" />
           ) : (
-            <p className="text-3xl font-semibold">{dsarSla.data ?? 0}</p>
+            <p className="text-2xl font-semibold tabular-nums">{dsarSla.data ?? 0}</p>
           )}
         </CardContent>
       </Card>

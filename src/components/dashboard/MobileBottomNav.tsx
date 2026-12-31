@@ -135,7 +135,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
                         >
                           <item.icon className="h-5 w-5" />
                         </div>
-                        <span className="text-center text-[10px] font-medium leading-tight">
+                        <span className="text-center text-xs font-medium leading-tight">
                           {item.label}
                         </span>
                       </motion.button>
@@ -173,10 +173,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
                   />
                 </div>
                 <span
-                  className={cn(
-                    'text-[10px] font-medium transition-all',
-                    isActive && 'font-semibold'
-                  )}
+                  className={cn('text-xs font-medium transition-all', isActive && 'font-semibold')}
                 >
                   {item.label}
                 </span>
@@ -215,7 +212,7 @@ export function MobileBottomNav({ activeTab, onTabChange }: MobileBottomNavProps
             </div>
             <span
               className={cn(
-                'text-[10px] font-medium transition-all',
+                'text-xs font-medium transition-all',
                 (isMoreOpen || isActiveInMore) && 'font-semibold'
               )}
             >

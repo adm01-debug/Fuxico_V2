@@ -280,7 +280,7 @@ export default function Settings() {
         {/* Notification Channels */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 sm:text-lg">
+            <CardTitle className="sm: flex items-center gap-2">
               <Bell className="h-5 w-5 shrink-0" />
               Canais de Notificação
             </CardTitle>
@@ -524,7 +524,7 @@ export default function Settings() {
         {/* Event Types */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 sm:text-lg">
+            <CardTitle className="sm: flex items-center gap-2">
               <FileText className="h-5 w-5 shrink-0" />
               Tipos de Evento
             </CardTitle>
@@ -587,7 +587,7 @@ export default function Settings() {
         {/* Auto Reminder Settings */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 sm:text-lg">
+            <CardTitle className="sm: flex items-center gap-2">
               <Clock className="h-5 w-5 shrink-0" />
               Lembretes Automáticos
             </CardTitle>
@@ -648,7 +648,7 @@ export default function Settings() {
         {/* Accessibility Settings */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 sm:text-lg">
+            <CardTitle className="sm: flex items-center gap-2">
               <Type className="h-5 w-5 shrink-0" />
               Acessibilidade
             </CardTitle>
@@ -690,7 +690,7 @@ export default function Settings() {
         {/* Google Integration */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="flex items-center gap-2 sm:text-lg">
+            <CardTitle className="sm: flex items-center gap-2">
               <Link2 className="h-5 w-5 shrink-0" />
               Integração Gmail
             </CardTitle>
@@ -712,7 +712,7 @@ export default function Settings() {
         {/* Account Section */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="text-base sm:text-lg">Conta</CardTitle>
+            <CardTitle className="sm:">Conta</CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
             <Button variant="destructive" onClick={signOut} className="w-full sm:w-auto">
@@ -724,9 +724,7 @@ export default function Settings() {
         {/* LGPD & Data Management */}
         <Card className="border-destructive/20">
           <CardHeader className="p-4 sm:p-6">
-            <CardTitle className="text-base text-destructive sm:text-lg">
-              Privacidade & LGPD
-            </CardTitle>
+            <CardTitle className="sm: text-destructive">Privacidade & LGPD</CardTitle>
             <CardDescription className="text-xs sm:text-sm">
               Gerencie seus dados pessoais e direitos de privacidade
             </CardDescription>

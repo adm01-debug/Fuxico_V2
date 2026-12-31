@@ -308,7 +308,7 @@ function EmailSchedulingTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Agendados</p>
-                <p className="text-3xl font-bold">{pendingEmails.length}</p>
+                <p className="text-2xl font-bold tabular-nums">{pendingEmails.length}</p>
               </div>
               <div className="rounded-lg bg-primary/10 p-3">
                 <Clock className="h-6 w-6 text-primary" />
@@ -322,7 +322,7 @@ function EmailSchedulingTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Enviados</p>
-                <p className="text-3xl font-bold">{sentEmails.length}</p>
+                <p className="text-2xl font-bold tabular-nums">{sentEmails.length}</p>
               </div>
               <div className="rounded-lg bg-green-500/10 p-3">
                 <CheckCircle2 className="h-6 w-6 text-green-500" />
@@ -336,7 +336,7 @@ function EmailSchedulingTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Cancelados</p>
-                <p className="text-3xl font-bold">{cancelledEmails.length}</p>
+                <p className="text-2xl font-bold tabular-nums">{cancelledEmails.length}</p>
               </div>
               <div className="rounded-lg bg-muted p-3">
                 <XCircle className="h-6 w-6 text-muted-foreground" />

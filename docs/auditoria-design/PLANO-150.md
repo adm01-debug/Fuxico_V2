@@ -564,7 +564,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "<CardTitle[^>]*text-(xs|sm|base|lg|xl|2xl)" src --include=*.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E037 — Deixar um único título de página por tela
 
@@ -592,7 +592,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 px, nenhum texto acima de 32 px nas rotas de trabalho e no máximo 1 acima de 24 px por tela
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E039 — Trocar os textos de 9, 10 e 11 px por 12 px
 
@@ -606,7 +606,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "text-\[[0-9.]+(px|rem)\]" src --include=*.tsx` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E040 — Levar os ícones ao lado de texto para 16 px
 

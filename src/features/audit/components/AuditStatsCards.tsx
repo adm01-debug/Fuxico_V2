@@ -47,7 +47,7 @@ export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
         return (
           <Card key={card.title} role="article">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
+              <CardTitle className="font-medium">{card.title}</CardTitle>
               <Icon className={`h-4 w-4 ${card.iconClass || 'text-muted-foreground'}`} />
             </CardHeader>
             <CardContent>

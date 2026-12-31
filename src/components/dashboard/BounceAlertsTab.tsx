@@ -82,7 +82,7 @@ function BounceAlertsTabBase() {
       {showSettings && (
         <Card role="article">
           <CardHeader>
-            <CardTitle className="text-lg">Configuração de Limites</CardTitle>
+            <CardTitle>Configuração de Limites</CardTitle>
             <CardDescription>
               Defina os limites de taxa de bounce para gerar alertas
             </CardDescription>
