@@ -4,7 +4,6 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { log } from '@/lib/logger';
-import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { StreakIndicator, LevelProgress } from '@/components/ui/gamification';
@@ -17,7 +16,6 @@ import {
   TrendingUp,
   RefreshCw,
   Zap,
-  Flame,
 } from 'lucide-react';
 import { QuickActions } from './QuickActions';
 import { useDashboardWidgets } from '@/hooks/use-dashboard-widgets';
@@ -255,53 +253,28 @@ export default function DashboardHome({
     <div className="space-y-6">
       {showConfetti && <Confetti trigger={showConfetti} />}
 
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <div>
-            <h2 className="flex items-center gap-2 text-xl font-bold md:text-2xl">
-              Visão Geral
-              {streak >= 3 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="text-warning-strong"
-                >
-                  <Flame className="h-5 w-5" />
-                </motion.span>
-              )}
-            </h2>
-            <p className="text-muted-foreground">Acompanhe suas métricas e eventos em tempo real</p>
-          </div>
+      {/* Nível, sequência e atualizar numa única linha: os números vêm primeiro */}
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="min-w-[240px] flex-1">
+          <LevelProgress
+            level={currentLevel}
+            currentXP={currentLevelXP}
+            requiredXP={xpForNextLevel}
+            title="Nível"
+          />
         </div>
-        <div className="flex items-center gap-3">
-          <StreakIndicator count={streak} />
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            className="gap-2"
-          >
-            <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">Atualizar</span>
-          </Button>
-        </div>
+        <StreakIndicator count={streak} />
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleRefresh}
+          disabled={isRefreshing}
+          className="gap-2"
+        >
+          <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+          <span className="hidden sm:inline">Atualizar</span>
+        </Button>
       </div>
-
-      {/* Level */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
-        <LevelProgress
-          level={currentLevel}
-          currentXP={currentLevelXP}
-          requiredXP={xpForNextLevel}
-          title="Seu Nível"
-        />
-      </motion.div>
 
       {/* Metrics */}
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-tour="stats-cards">

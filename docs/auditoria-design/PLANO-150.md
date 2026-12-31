@@ -1092,7 +1092,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 o topo do 1º número fica em y <= 320; `grep -n "Visão Geral" src/components/dashboard/DashboardHome.tsx` = 0; altura da linha de nível <= 48 px
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E007, E037
-- Status: [ ]
+- Status: [x]
 
 ### E074 — Enxugar a lista de Assinaturas abaixo dos documentos
 

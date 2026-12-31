@@ -137,34 +137,22 @@ export const LevelProgress = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-lg border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 p-4"
+      className="flex items-center gap-3 rounded-lg border bg-card px-4 py-2"
     >
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-lg">
-            <span className="font-bold text-white">{level}</span>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">{title}</p>
-            <p className="font-semibold">Explorador</p>
-          </div>
-        </div>
-        <div className="text-right">
-          <p className="text-xs text-muted-foreground">Próximo nível</p>
-          <p className="font-mono text-sm">
-            {currentXP}/{requiredXP} XP
-          </p>
-        </div>
-      </div>
-
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
+      <span className="whitespace-nowrap text-sm font-semibold">
+        {title} {level}
+      </span>
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
         <motion.div
-          className="gradient-primary h-full"
+          className="h-full bg-primary"
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
         />
       </div>
+      <span className="whitespace-nowrap text-xs text-muted-foreground">
+        {currentXP.toLocaleString('pt-BR')} de {requiredXP.toLocaleString('pt-BR')} XP
+      </span>
     </motion.div>
   );
 };
