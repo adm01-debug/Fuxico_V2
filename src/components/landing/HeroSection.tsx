@@ -139,7 +139,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) => (
-  <section className="container relative mx-auto px-4 pb-8 pt-12 sm:px-6 sm:pt-20 md:pt-28">
+  <section className="container relative mx-auto px-4 pb-8 pt-12 sm:px-6 md:pt-16">
     <motion.div
       className="mx-auto max-w-5xl text-center"
       initial="hidden"
@@ -161,7 +161,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
       {/* Heading */}
       <motion.h1
         variants={fadeInUp}
-        className="mb-6 font-display text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl md:text-7xl lg:text-8xl"
+        className="mb-4 font-display text-4xl font-bold leading-[1.05] tracking-tighter md:text-5xl"
       >
         Saiba quando seus
         <br />
@@ -171,15 +171,12 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
       {/* Subtitle */}
       <motion.p
         variants={fadeInUp}
-        className="mx-auto mb-8 max-w-3xl text-balance px-2 text-base leading-relaxed text-muted-foreground sm:mb-10 sm:text-xl md:text-2xl"
+        className="mx-auto mb-8 max-w-2xl text-balance px-2 text-base leading-relaxed text-muted-foreground md:text-lg"
       >
         Rastreie aberturas, cliques e visualizações de forma{' '}
         <span className="font-semibold text-foreground">invisível</span> e{' '}
-        <span className="font-semibold text-foreground">precisa</span>.{' '}
-        <span className="hidden sm:inline">
-          <br />
-        </span>
-        Perfeito para vendas, follow-ups e comunicação empresarial.
+        <span className="font-semibold text-foreground">precisa</span>. Perfeito para vendas,
+        follow-ups e comunicação empresarial.
       </motion.p>
 
       {/* CTA Buttons */}
@@ -190,7 +187,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
         <Button
           size="lg"
           onClick={onNavigateAuth}
-          className="gradient-primary hover-lift press-effect group w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="gradient-primary hover-lift press-effect group h-12 w-full rounded-lg border-0 px-8 text-base text-white shadow-glow transition-all duration-200 hover:shadow-glow sm:w-auto"
         >
           <Mail className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
           Começar Agora — É Grátis
@@ -199,7 +196,7 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
           size="lg"
           variant="outline"
           onClick={onOpenDemo}
-          className="hover-lift w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+          className="hover-lift h-12 w-full gap-2 rounded-lg border-2 px-8 text-base transition-all duration-200 hover:bg-secondary/80 sm:w-auto"
         >
           <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
           Ver Demo
@@ -209,10 +206,10 @@ export const HeroSection = ({ onNavigateAuth, onOpenDemo }: HeroSectionProps) =>
       {/* Social proof */}
       <motion.div
         variants={fadeInUp}
-        className="mt-8 flex flex-col items-center justify-center gap-3 text-xs text-muted-foreground sm:mt-10 sm:flex-row sm:gap-6 sm:text-sm"
+        className="mt-6 flex flex-col items-center justify-center gap-3 text-xs text-muted-foreground sm:flex-row sm:gap-6 sm:text-sm"
       >
         <div className="flex items-center gap-3">
-          <div className="flex -space-x-2.5">
+          <div className="flex -space-x-1">
             {['CS', 'AS', 'PO', 'MR', 'JL'].map((initials, i) => (
               <motion.div
                 key={i}

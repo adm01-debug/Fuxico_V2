@@ -1183,7 +1183,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 o topo da moldura "app.fuxico…" fica em y < 700; subtítulo com no máximo 2 linhas; as 5 iniciais inteiras; `grep -nE "text-(6|7|8)xl|text-\[10px\]|h-14" src/components/landing/HeroSection.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E025
-- Status: [ ]
+- Status: [x]
 
 ### E080 — Reorganizar Entregabilidade: faixa compacta de indicadores e tabela de domínios antes das verificações
 
