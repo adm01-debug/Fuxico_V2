@@ -239,20 +239,19 @@ export default function LeadScoringTab() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Contato</TableHead>
-                  <TableHead>Score</TableHead>
-                  <TableHead>Nível</TableHead>
-                  <TableHead className="text-center">
-                    <Mail className="inline h-4 w-4" />
+                  <TableHead className="whitespace-nowrap">Score</TableHead>
+                  <TableHead className="whitespace-nowrap">Nível</TableHead>
+                  <TableHead className="whitespace-nowrap text-center">
                     <Mail className="inline h-4 w-4" />
                   </TableHead>
-                  <TableHead className="text-center">
+                  <TableHead className="whitespace-nowrap text-center">
                     <Eye className="inline h-4 w-4" />
                   </TableHead>
-                  <TableHead className="text-center">
+                  <TableHead className="whitespace-nowrap text-center">
                     <MousePointerClick className="inline h-4 w-4" />
                   </TableHead>
-                  <TableHead>Última Interação</TableHead>
-                  <TableHead className="text-center">Histórico</TableHead>
+                  <TableHead className="whitespace-nowrap">Última Interação</TableHead>
+                  <TableHead className="whitespace-nowrap text-center">Histórico</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -262,8 +261,12 @@ export default function LeadScoringTab() {
                     className="cursor-pointer hover:bg-muted/50"
                     onClick={() => setSelectedContact(contact.email)}
                   >
-                    <TableCell className="font-medium">{contact.email}</TableCell>
-                    <TableCell>
+                    <TableCell className="w-full max-w-0 font-medium">
+                      <span className="block truncate" title={contact.email}>
+                        {contact.email}
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <Progress value={contact.engagement_score} className="h-2 w-16" />
                         <span className="text-sm font-medium">{contact.engagement_score}</span>
@@ -272,10 +275,16 @@ export default function LeadScoringTab() {
                     <TableCell>
                       <ScoreBadge level={contact.score_level} />
                     </TableCell>
-                    <TableCell className="text-center">{contact.total_emails_sent}</TableCell>
-                    <TableCell className="text-center">{contact.unique_opens}</TableCell>
-                    <TableCell className="text-center">{contact.total_clicks}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="whitespace-nowrap text-center">
+                      {contact.total_emails_sent}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-center">
+                      {contact.unique_opens}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-center">
+                      {contact.total_clicks}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                       {contact.last_interaction_at
                         ? format(new Date(contact.last_interaction_at), 'dd/MM/yyyy', {
                             locale: ptBR,

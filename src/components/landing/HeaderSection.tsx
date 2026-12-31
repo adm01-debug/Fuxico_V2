@@ -10,15 +10,15 @@ interface HeaderSectionProps {
 
 export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
   <motion.header className="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-2xl">
-    <div className="container mx-auto px-6 py-4">
+    <div className="container mx-auto px-4 py-4 sm:px-6">
       <div className="flex items-center justify-between">
         <motion.div
-          className="flex items-center gap-3"
+          className="flex items-center gap-2 sm:gap-3"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="group relative">
+          <div className="group relative shrink-0">
             <img
               src={logoImg}
               alt="FUXICO"
@@ -27,8 +27,8 @@ export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary to-accent opacity-30 blur transition-opacity duration-300 group-hover:opacity-60" />
           </div>
           <div>
-            <span className="font-display text-2xl font-bold tracking-tight">FUXICO</span>
-            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+            <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">FUXICO</span>
+            <p className="hidden text-xs uppercase tracking-widest text-muted-foreground sm:block">
               Email Tracking Pro
             </p>
           </div>
@@ -53,7 +53,7 @@ export const HeaderSection = ({ onNavigateAuth }: HeaderSectionProps) => (
           >
             <span className="hidden sm:inline">Começar Grátis</span>
             <span className="sm:hidden">Iniciar</span>
-            <ArrowRight className="ml-1 h-4 w-4 sm:ml-2" />
+            <ArrowRight className="ml-2 hidden h-4 w-4 sm:block" />
           </Button>
         </motion.div>
       </div>

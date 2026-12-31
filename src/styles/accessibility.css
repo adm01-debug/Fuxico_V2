@@ -348,12 +348,6 @@ table[role='grid'] [role='row']:focus-within {
 }
 
 /* Button state indicators */
-button[aria-pressed='true'],
-[role='button'][aria-pressed='true'] {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
-
 button[aria-expanded='true'],
 [role='button'][aria-expanded='true'] {
   border-color: hsl(var(--primary));

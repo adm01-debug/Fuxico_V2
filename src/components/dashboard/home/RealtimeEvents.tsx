@@ -54,7 +54,12 @@ export function RealtimeEvents({ events, isLoading }: RealtimeEventsProps) {
   }
 
   return (
-    <ScrollArea className="h-[320px]">
+    <div
+      className="max-h-[320px] overflow-y-auto"
+      tabIndex={0}
+      role="region"
+      aria-label="Últimos eventos"
+    >
       <div className="space-y-2 pr-4">
         {events.map((event) => {
           const config = EVENT_CONFIG[event.type] || { icon: Mail, color: '', label: 'Evento' };
@@ -62,9 +67,9 @@ export function RealtimeEvents({ events, isLoading }: RealtimeEventsProps) {
           return (
             <div
               key={event.id}
-              className="flex items-center gap-3 rounded-lg bg-muted/30 p-3 transition-colors hover:bg-muted/50 xl:gap-4 xl:p-4"
+              className="flex items-center gap-3 rounded-lg bg-muted/30 p-3 transition-colors hover:bg-muted/50"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background">
                 <Icon className={`h-4 w-4 ${config.color}`} />
               </div>
               <div className="min-w-0 flex-1">
@@ -73,7 +78,7 @@ export function RealtimeEvents({ events, isLoading }: RealtimeEventsProps) {
                   <p className="truncate text-xs text-muted-foreground">{event.subject}</p>
                 )}
               </div>
-              <div className="flex flex-col items-end gap-1">
+              <div className="flex shrink-0 flex-col items-end gap-1 whitespace-nowrap">
                 <Badge variant="outline" className="text-xs">
                   {config.label}
                 </Badge>
@@ -88,6 +93,6 @@ export function RealtimeEvents({ events, isLoading }: RealtimeEventsProps) {
           );
         })}
       </div>
-    </ScrollArea>
+    </div>
   );
 }

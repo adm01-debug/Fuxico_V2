@@ -107,6 +107,7 @@ function NotificationCard({
           <div className="mb-1 flex items-center gap-2">
             <h4
               className={`truncate font-medium ${notification.is_read ? 'text-muted-foreground' : ''}`}
+              title={notification.title}
             >
               {notification.title}
             </h4>
@@ -397,7 +398,7 @@ export default function NotificationHistoryTab() {
               ],
             ],
             () => (
-              <ScrollArea className="h-[500px] pr-4">
+              <div className="max-h-[500px] overflow-y-auto pr-4" tabIndex={0} role="region" aria-label="Histórico de notificações">
                 <div className="space-y-3">
                   {filteredNotifications.map((notification) => (
                     <NotificationCard
@@ -408,7 +409,7 @@ export default function NotificationHistoryTab() {
                     />
                   ))}
                 </div>
-              </ScrollArea>
+              </div>
             )
           )}
         </CardContent>
