@@ -1106,7 +1106,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com 12 pedidos de 1 signatário, cada pedido mede até 96 px e o bloco fechado até 620 px em 1366
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E075 — Paginar em 20 todas as listas longas com um componente só
 
