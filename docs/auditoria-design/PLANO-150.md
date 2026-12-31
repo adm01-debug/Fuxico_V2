@@ -1661,7 +1661,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Clicar em "Cancelar solicitação" abre um diálogo com o nome do documento e nenhuma chamada de rede sai antes da confirmação
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E110
-- Status: [ ]
+- Status: [x]
 
 ### E112 — Confirmar antes de Processar agora disparar e-mails das sequências
 

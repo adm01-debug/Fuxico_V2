@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +18,9 @@ import {
   type SignatureRequestStatus,
   type SignatureSignerStatus,
 } from '../hooks/use-signatures';
+
+const SIGNATURE_CANCEL_ACTION_LABEL = 'Cancelar solicitação';
+const SIGNATURE_CANCEL_CONFIRM_LABEL = 'Confirmar cancelamento';
 
 const REQUEST_BADGE_VARIANT: Record<
   SignatureRequestStatus,
@@ -43,6 +47,7 @@ const SIGNER_BADGE_VARIANT: Record<
 function RequestCard({ request }: { request: SignatureRequest }) {
   const cancelRequest = useCancelSignatureRequest();
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const signedCount = request.signers.filter((signer) => signer.status === 'signed').length;
   const canCancel = request.status === 'sent' || request.status === 'in_progress';
@@ -123,13 +128,10 @@ function RequestCard({ request }: { request: SignatureRequest }) {
               variant="ghost"
               size="sm"
               loading={cancelRequest.isPending}
+              loadingText="Cancelando..."
               disabled={cancelRequest.isPending}
-              onClick={() =>
-                cancelRequest.mutate(request.id, {
-                  onSuccess: () => toast.success('Solicitação cancelada'),
-                  onError: () => toast.error('Não foi possível cancelar'),
-                })
-              }
+              aria-label={SIGNATURE_CANCEL_ACTION_LABEL}
+              onClick={() => setConfirmOpen(true)}
             >
               {cancelRequest.isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -140,6 +142,23 @@ function RequestCard({ request }: { request: SignatureRequest }) {
             </Button>
           </div>
         )}
+        <ConfirmDialog
+          open={confirmOpen}
+          onOpenChange={setConfirmOpen}
+          title={`Cancelar a solicitação de ${request.documentName}?`}
+          description={`Os links enviados a ${request.signers.length} signatário(s) deixam de funcionar. Não dá para desfazer.`}
+          confirmLabel={SIGNATURE_CANCEL_CONFIRM_LABEL}
+          cancelLabel="Voltar"
+          onConfirm={async () => {
+            try {
+              await cancelRequest.mutateAsync(request.id);
+              toast.success('Solicitação cancelada');
+            } catch {
+              toast.error('Não foi possível cancelar');
+              throw new Error('cancel-failed');
+            }
+          }}
+        />
       </CardContent>
     </Card>
   );
