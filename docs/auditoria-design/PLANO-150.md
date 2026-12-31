@@ -1064,7 +1064,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 com 12 links a linha mede até 57 px e aparecem 8 ou mais; `grep -c "<Badge" src/components/dashboard/LinksTab.tsx` = 0; 123456789 aparece como 123.456.789
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E037, E044
-- Status: [ ]
+- Status: [x]
 
 ### E072 — Refinar a tabela de Documentos: destinatário contido e contagens em coluna
 
