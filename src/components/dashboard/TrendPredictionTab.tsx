@@ -154,8 +154,8 @@ function TrendPredictionTabBase() {
                     <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorOpens" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#22c55e" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
+                    <stop offset="5%" stopColor="hsl(var(--chart-3))" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="hsl(var(--chart-3))" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -180,7 +180,7 @@ function TrendPredictionTabBase() {
                   {...CHART_MOTION}
                   type="monotone"
                   dataKey="opens"
-                  stroke="#22c55e"
+                  stroke="hsl(var(--chart-3))"
                   fill="url(#colorOpens)"
                   name="Aberturas"
                 />
@@ -188,7 +188,7 @@ function TrendPredictionTabBase() {
                   {...CHART_MOTION}
                   type="monotone"
                   dataKey="clicks"
-                  stroke="#3b82f6"
+                  stroke="hsl(var(--chart-1))"
                   fill="transparent"
                   strokeDasharray="4 2"
                   name="Cliques"
