@@ -45,7 +45,10 @@ export function useUnsavedChanges({
 
   /** Chame no fechamento do dialog. Retorna `true` se pode fechar na hora. */
   const confirmClose = useCallback((onDiscard?: () => void) => {
-    if (!whenRef.current) return true;
+    if (!whenRef.current) {
+      onDiscard?.();
+      return true;
+    }
     onDiscardRef.current = onDiscard ?? (() => undefined);
     setIsBlocked(true);
     return false;

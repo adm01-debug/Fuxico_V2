@@ -95,7 +95,11 @@ export function SecurityDashboard() {
                 <CardDescription>Últimas 3 sessões ativas</CardDescription>
               </CardHeader>
               <CardContent>
-                <ActiveSessionsList limit={3} compact />
+                <ActiveSessionsList
+                  limit={3}
+                  compact
+                  onViewAll={() => setActiveTab('sessions')}
+                />
               </CardContent>
             </Card>
 
@@ -108,7 +112,7 @@ export function SecurityDashboard() {
                 <CardDescription>Últimos alertas de segurança</CardDescription>
               </CardHeader>
               <CardContent>
-                <SecurityAlertsList limit={3} compact />
+                <SecurityAlertsList limit={3} compact onViewAll={() => setActiveTab('alerts')} />
               </CardContent>
             </Card>
           </div>

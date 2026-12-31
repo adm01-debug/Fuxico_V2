@@ -34,13 +34,7 @@ import {
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useWhatsAppConfig, type WhatsAppConfig } from '@/hooks/use-whatsapp-config';
-
-interface WhatsAppStats {
-  messagesSent: number;
-  delivered: number;
-  read: number;
-  replied: number;
-}
+import { useWhatsAppStats } from '@/hooks/use-whatsapp-stats';
 
 export default function WhatsAppIntegrationTab() {
   const { config: remoteConfig, isLoading, updateConfig, isUpdating } = useWhatsAppConfig();
@@ -55,12 +49,7 @@ export default function WhatsAppIntegrationTab() {
 
   const config = localConfig || remoteConfig;
 
-  const [stats] = useState<WhatsAppStats>({
-    messagesSent: 156,
-    delivered: 148,
-    read: 124,
-    replied: 67,
-  });
+  const { data: stats, isLoading: isLoadingStats } = useWhatsAppStats();
 
   const handleSave = () => {
     if (localConfig) {
@@ -76,11 +65,35 @@ export default function WhatsAppIntegrationTab() {
     }
   };
 
+  // Sem dado real na base o valor e "—" (traco), nunca um numero inventado.
+  const formatStat = (value: number | undefined) =>
+    isLoadingStats || value === undefined ? '—' : String(value);
+
   const statsItems = [
-    { label: 'Mensagens Enviadas', value: stats.messagesSent, icon: Send, color: 'text-blue-500' },
-    { label: 'Entregues', value: stats.delivered, icon: CheckCircle2, color: 'text-emerald-500' },
-    { label: 'Lidas', value: stats.read, icon: MessageCircle, color: 'text-violet-500' },
-    { label: 'Respondidas', value: stats.replied, icon: Users, color: 'text-amber-500' },
+    {
+      label: 'Mensagens Enviadas',
+      value: formatStat(stats?.messagesSent),
+      icon: Send,
+      color: 'text-blue-500',
+    },
+    {
+      label: 'Entregues',
+      value: formatStat(stats?.delivered),
+      icon: CheckCircle2,
+      color: 'text-emerald-500',
+    },
+    {
+      label: 'Lidas',
+      value: formatStat(stats?.read),
+      icon: MessageCircle,
+      color: 'text-violet-500',
+    },
+    {
+      label: 'Respondidas',
+      value: formatStat(stats?.replied),
+      icon: Users,
+      color: 'text-amber-500',
+    },
   ];
 
   if (isLoading && !localConfig) {

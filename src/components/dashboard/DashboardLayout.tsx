@@ -9,6 +9,7 @@ import { useOnboardingTour } from '@/hooks/use-onboarding-tour';
 import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { useKeyboardShortcutsDialog } from '@/hooks/use-keyboard-shortcuts-dialog';
+import { toast } from 'sonner';
 import { GlobalSearchDialog } from './GlobalSearchDialog';
 import { useGlobalSearch } from '@/hooks/use-global-search';
 import { CreateTrackingDialog } from './CreateTrackingDialog';
@@ -232,7 +233,16 @@ export default function DashboardLayout() {
   const handleWizardComplete = useCallback(() => {
     setHasSeenWizard(true);
     setShowWizard(false);
-  }, [setHasSeenWizard]);
+    if (!hasCompletedTour('dashboard')) {
+      toast('Quer conhecer o painel?', {
+        duration: 10000,
+        action: {
+          label: 'Fazer o tour',
+          onClick: () => startTour('dashboard'),
+        },
+      });
+    }
+  }, [setHasSeenWizard, hasCompletedTour, startTour]);
 
   const handleWizardSkip = useCallback(() => {
     setHasSeenWizard(true);
@@ -422,6 +432,7 @@ export default function DashboardLayout() {
                     <ActiveComponent
                       onNavigate={handleTabChange}
                       onCreateTracking={handleCreateTracking}
+                      onOpenShortcuts={() => setShortcutsOpen(true)}
                     />
                   ) : (
                     <ActiveComponent />

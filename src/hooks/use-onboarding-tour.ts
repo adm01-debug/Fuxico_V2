@@ -1,7 +1,5 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
-import { supabase } from '@/integrations/supabase/client';
-import { log } from '@/lib/logger';
 
 /** Estado do tour guiado (execução, passo atual e identificador). */
 export interface TourState {
@@ -62,26 +60,8 @@ export function useOnboardingTour() {
     [completedTours]
   );
 
-  // Auto-start tour for new users
-  useEffect(() => {
-    const checkNewUser = async () => {
-      try {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
-        if (user && !hasCompletedTour('dashboard')) {
-          // Wait for page to render
-          setTimeout(() => {
-            startTour('dashboard');
-          }, 1500);
-        }
-      } catch (error) {
-        log.error('Error checking new user for tour:', error);
-      }
-    };
-
-    checkNewUser();
-  }, [hasCompletedTour, startTour]);
+  // O tour nao comeca sozinho: e oferecido depois do assistente de boas-vindas
+  // e continua disponivel no cabecalho (botao "Tour").
 
   return {
     tourState,

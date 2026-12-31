@@ -46,9 +46,14 @@ import { matchFirst } from '@/lib/variant';
 interface DashboardHomeProps {
   onNavigate?: (tabId: string) => void;
   onCreateTracking?: () => void;
+  onOpenShortcuts?: () => void;
 }
 
-export default function DashboardHome({ onNavigate, onCreateTracking }: DashboardHomeProps) {
+export default function DashboardHome({
+  onNavigate,
+  onCreateTracking,
+  onOpenShortcuts,
+}: DashboardHomeProps) {
   const [realtimeEvents, setRealtimeEvents] = useState<RealtimeEvent[]>([]);
   const [bounceAlerts, setBounceAlerts] = useState<BounceAlert[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -384,6 +389,7 @@ export default function DashboardHome({ onNavigate, onCreateTracking }: Dashboar
             <QuickActions
               onNavigate={(tabId) => onNavigate?.(tabId)}
               onCreateTracking={onCreateTracking}
+              onOpenShortcuts={onOpenShortcuts}
             />
           </CardContent>
         </Card>

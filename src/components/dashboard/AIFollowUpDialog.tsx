@@ -118,7 +118,7 @@ function AIFollowUpDialogBase({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
+      <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
@@ -130,18 +130,18 @@ function AIFollowUpDialogBase({
           {/* Email Info */}
           <Card className="bg-muted/50">
             <CardContent className="pt-4">
-              <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4">
                 <div>
                   <span className="text-muted-foreground">Destinatário:</span>
-                  <p className="font-medium">{email.recipient_email}</p>
+                  <p className="font-medium break-all">{email.recipient_email}</p>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Dias sem resposta:</span>
                   <p className="font-medium">{email.days_since_sent} dias</p>
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <span className="text-muted-foreground">Assunto original:</span>
-                  <p className="font-medium">{email.subject || 'Sem assunto'}</p>
+                  <p className="font-medium break-words">{email.subject || 'Sem assunto'}</p>
                 </div>
               </div>
             </CardContent>

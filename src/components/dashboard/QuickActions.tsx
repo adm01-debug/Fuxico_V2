@@ -43,6 +43,7 @@ interface QuickAction {
 interface QuickActionsProps {
   onNavigate: (tabId: TabId) => void;
   onCreateTracking?: () => void;
+  onOpenShortcuts?: () => void;
 }
 
 // Animation variants
@@ -208,7 +209,11 @@ function ActionCard({
   );
 }
 
-export function QuickActions({ onNavigate, onCreateTracking }: QuickActionsProps) {
+export function QuickActions({
+  onNavigate,
+  onCreateTracking,
+  onOpenShortcuts,
+}: QuickActionsProps) {
   const [hoveredAction, setHoveredAction] = useState<string | null>(null);
 
   const handleAction = useCallback(
@@ -302,7 +307,13 @@ export function QuickActions({ onNavigate, onCreateTracking }: QuickActionsProps
             </div>
           </div>
           <TooltipWrapper content="Ver todos os atalhos" shortcut="?">
-            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-lg">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 rounded-lg"
+              onClick={onOpenShortcuts}
+              aria-label="Ver todos os atalhos de teclado"
+            >
               <Keyboard className="h-4 w-4 text-muted-foreground" />
             </Button>
           </TooltipWrapper>
