@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, Mail, FileText, TrendingUp, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useTrackingStats } from '@/features/tracking/hooks/use-tracking';
+import { useTrackedEmails, useTrackingStats } from '@/features/tracking/hooks/use-tracking';
 import { useScheduledReports } from '@/hooks/use-scheduled-reports';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -15,10 +15,30 @@ import { CreateReportDialog } from './reports/CreateReportDialog';
 import { metricOptions } from './reports/report-metric-options';
 import { Plus } from 'lucide-react';
 
+type LoadStatus = 'loading' | 'error' | 'ready';
+
+function getLoadStatus(loading: boolean, failed: boolean): LoadStatus {
+  if (loading) return 'loading';
+  if (failed) return 'error';
+  return 'ready';
+}
+
+function StatValue({ status, value, tone }: { status: LoadStatus; value: number; tone: string }) {
+  if (status === 'loading') {
+    return <Skeleton className="mx-auto h-8 w-16" aria-label="Carregando" />;
+  }
+  if (status === 'error') {
+    return <p className="text-2xl font-bold">—</p>;
+  }
+  return <p className={`text-2xl font-bold ${tone}`}>{value}</p>;
+}
+
 function ReportsTabBase() {
   const {
     reports = [],
     isLoading,
+    error,
+    refetch,
     createReport,
     toggleEnabled,
     addRecipient,
@@ -67,7 +87,63 @@ function ReportsTabBase() {
     csv: { label: 'CSV', icon: <TrendingUp className="h-4 w-4" /> },
   };
 
-  const { data: stats } = useTrackingStats();
+  const {
+    data: stats,
+    isLoading: isStatsLoading,
+    isError: isStatsError,
+    refetch: refetchStats,
+  } = useTrackingStats();
+  const {
+    data: emails,
+    isLoading: isEmailsLoading,
+    isError: isEmailsError,
+  } = useTrackedEmails({ limit: 100 });
+
+  const statsStatus = getLoadStatus(isStatsLoading, isStatsError);
+  const overviewCards = [
+    {
+      key: 'emails',
+      label: 'Emails rastreados',
+      tone: 'text-primary',
+      value: stats?.totalEmails ?? 0,
+    },
+    {
+      key: 'opens',
+      label: 'Aberturas registradas',
+      tone: 'text-success-strong',
+      value: stats?.totalOpens ?? 0,
+    },
+    {
+      key: 'clicks',
+      label: 'Cliques registrados',
+      tone: 'text-info-strong',
+      value: stats?.totalClicks ?? 0,
+    },
+    { key: 'records', label: 'Registros no período', tone: '', value: stats?.totalEmails ?? 0 },
+  ];
+  const reportsStatus = getLoadStatus(isLoading, Boolean(error));
+  const quickStats = [
+    { key: 'total', label: 'Relatórios configurados', tone: 'text-primary', value: reports.length },
+    {
+      key: 'active',
+      label: 'Ativos',
+      tone: 'text-success-strong',
+      value: reports.filter((r) => r.enabled).length,
+    },
+    {
+      key: 'recipients',
+      label: 'Destinatários',
+      tone: '',
+      value: reports.reduce((acc, r) => acc + (r.recipients?.length || 0), 0),
+    },
+    {
+      key: 'sent',
+      label: 'Já enviados',
+      tone: '',
+      value: reports.filter((r) => r.last_sent_at).length,
+    },
+  ];
+  const canExport = !isEmailsLoading && !isEmailsError && Array.isArray(emails);
 
   if (isLoading) {
     return (
@@ -101,23 +177,23 @@ function ReportsTabBase() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 text-center md:grid-cols-4">
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-primary">{stats?.totalEmails || 0}</p>
-              <p className="text-xs text-muted-foreground">Emails rastreados</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-success-strong">{stats?.totalOpens || 0}</p>
-              <p className="text-xs text-muted-foreground">Aberturas registradas</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-info-strong">{stats?.totalClicks || 0}</p>
-              <p className="text-xs text-muted-foreground">Cliques registrados</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold">{stats?.totalEmails || 0}</p>
-              <p className="text-xs text-muted-foreground">Registros no período</p>
-            </div>
+            {overviewCards.map((card) => (
+              <div key={card.key} className="rounded-lg bg-muted/50 p-4">
+                <StatValue status={statsStatus} value={card.value} tone={card.tone} />
+                {statsStatus === 'error' && (
+                  <p className="text-xs text-destructive-strong">Não carregou</p>
+                )}
+                <p className="text-xs text-muted-foreground">{card.label}</p>
+              </div>
+            ))}
           </div>
+          {statsStatus === 'error' && (
+            <div className="mt-4 flex justify-end">
+              <Button variant="outline" size="sm" onClick={() => refetchStats()}>
+                Tentar de novo
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -140,15 +216,15 @@ function ReportsTabBase() {
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          {!reports || reports.length === 0 ? (
+          {reportsStatus === 'error' ? (
             <EmptyState
-              type="reports"
-              title="Nenhum relatório agendado"
-              description="Configure relatórios automáticos para receber métricas importantes diretamente no seu email."
+              type="analytics"
+              size="sm"
+              title="Não foi possível carregar os relatórios"
+              description="Verifique a conexão e tente de novo."
               action={
-                <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
-                  <Plus className="h-4 w-4" />
-                  Agendar Relatório
+                <Button variant="outline" onClick={() => refetch()}>
+                  Tentar de novo
                 </Button>
               }
             />
@@ -246,39 +322,68 @@ function ReportsTabBase() {
               </Card>
             ))
           )}
+          {reportsStatus === 'ready' && reports.length === 0 && (
+            <EmptyState
+              type="reports"
+              title="Nenhum relatório agendado"
+              description="Configure relatórios automáticos para receber métricas importantes diretamente no seu email."
+              action={
+                <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Agendar Relatório
+                </Button>
+              }
+            />
+          )}
         </CardContent>
       </Card>
 
       {/* Quick Stats */}
       <Card role="article">
         <CardHeader>
-          <CardTitle>Estatísticas Rápidas</CardTitle>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <CardTitle>Estatísticas Rápidas</CardTitle>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={!canExport}
+              title={!canExport ? 'Os dados ainda não foram carregados' : undefined}
+              onClick={() => {
+                if (!canExport || !Array.isArray(emails)) return;
+                const blob = new Blob([JSON.stringify(emails, null, 2)], {
+                  type: 'application/json',
+                });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `rastreamento-emails-${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Exportar dados
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-primary">{reports?.length || 0}</p>
-              <p className="text-xs text-muted-foreground">Relatórios configurados</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-success-strong">
-                {reports?.filter((r) => r.enabled).length || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Ativos</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold">
-                {reports?.reduce((acc, r) => acc + (r.recipients?.length || 0), 0) || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Destinatários</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold">
-                {reports?.filter((r) => r.last_sent_at).length || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Já enviados</p>
-            </div>
+            {quickStats.map((item) => (
+              <div key={item.key} className="text-center">
+                <StatValue status={reportsStatus} value={item.value} tone={item.tone} />
+                {reportsStatus === 'error' && (
+                  <p className="text-xs text-destructive-strong">Não carregou</p>
+                )}
+                <p className="text-xs text-muted-foreground">{item.label}</p>
+              </div>
+            ))}
           </div>
+          {reportsStatus === 'error' && (
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" size="sm" onClick={() => refetch()}>
+                Tentar de novo
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

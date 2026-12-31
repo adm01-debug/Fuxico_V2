@@ -1523,7 +1523,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com as 3 buscas falhando: 0 ocorrências de "Nenhum relatório agendado" e do número 0 nos cartões; "Tentar de novo" visível; exportar desabilitado
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E103 — Mostrar erro em vez de tela em branco no WhatsApp
 
