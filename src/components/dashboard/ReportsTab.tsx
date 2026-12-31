@@ -5,14 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, Mail, FileText, TrendingUp, Download, Trash2 } from 'lucide-react';
+import { Calendar, Clock, Mail, FileText, TrendingUp, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { ExportDialog } from './ExportDialog';
-import {
-  useTrackedEmails,
-  useTrackingStats,
-  type TrackedEmailWithStats,
-} from '@/features/tracking/hooks/use-tracking';
+import { useTrackingStats } from '@/features/tracking/hooks/use-tracking';
 import { useScheduledReports } from '@/hooks/use-scheduled-reports';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -60,17 +55,6 @@ function ReportsTabBase() {
     removeRecipient.mutate({ id: reportId, email });
   };
 
-  const downloadReport = (report: (typeof reports)[0]) => {
-    toast.info('Gerando relatório...', { description: 'O download iniciará em instantes' });
-    setTimeout(
-      () =>
-        toast.success('Relatório gerado!', {
-          description: `${report.name}.${report.format === 'email' ? 'html' : report.format}`,
-        }),
-      2000
-    );
-  };
-
   const typeLabels: Record<string, { label: string; icon: React.ReactNode }> = {
     daily: { label: 'Diário', icon: <Clock className="h-4 w-4" /> },
     weekly: { label: 'Semanal', icon: <Calendar className="h-4 w-4" /> },
@@ -83,23 +67,7 @@ function ReportsTabBase() {
     csv: { label: 'CSV', icon: <TrendingUp className="h-4 w-4" /> },
   };
 
-  const { data: emails } = useTrackedEmails();
   const { data: stats } = useTrackingStats();
-
-  const exportData = (emails || []).map((email) => {
-    const emailWithStats = email as TrackedEmailWithStats;
-    return {
-      id: email.id,
-      tracking_id: email.tracking_id,
-      destinatario: email.recipient_email,
-      assunto: email.subject || '',
-      remetente: email.sender_email || '',
-      status: email.delivery_status || 'sent',
-      data_envio: email.created_at,
-      aberturas: emailWithStats.open_count || 0,
-      cliques: emailWithStats.click_count || 0,
-    };
-  });
 
   if (isLoading) {
     return (
@@ -123,27 +91,19 @@ function ReportsTabBase() {
 
   return (
     <div className="space-y-6">
-      {/* Export Section */}
+      {/* Visão Geral */}
       <Card role="article">
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Exportar Dados</CardTitle>
-              <CardDescription>Exporte seus dados de rastreamento em CSV ou JSON</CardDescription>
-            </div>
-            <ExportDialog data={exportData}>
-              <Button className="gap-2">
-                <Download className="h-4 w-4" />
-                Exportar Dados
-              </Button>
-            </ExportDialog>
+          <div>
+            <CardTitle>Visão Geral</CardTitle>
+            <CardDescription>Resumo dos dados de rastreamento</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 text-center md:grid-cols-4">
             <div className="rounded-lg bg-muted/50 p-4">
               <p className="text-2xl font-bold text-primary">{stats?.totalEmails || 0}</p>
-              <p className="text-xs text-muted-foreground">Emails para exportar</p>
+              <p className="text-xs text-muted-foreground">Emails rastreados</p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4">
               <p className="text-2xl font-bold text-green-600">{stats?.totalOpens || 0}</p>
@@ -154,8 +114,8 @@ function ReportsTabBase() {
               <p className="text-xs text-muted-foreground">Cliques registrados</p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold">{exportData.length}</p>
-              <p className="text-xs text-muted-foreground">Registros disponíveis</p>
+              <p className="text-2xl font-bold">{stats?.totalEmails || 0}</p>
+              <p className="text-xs text-muted-foreground">Registros no período</p>
             </div>
           </div>
         </CardContent>
@@ -215,10 +175,6 @@ function ReportsTabBase() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button variant="outline" size="sm" onClick={() => downloadReport(report)}>
-                        <Download className="mr-1 h-4 w-4" />
-                        Gerar Agora
-                      </Button>
                       <Button
                         variant="ghost"
                         size="icon"

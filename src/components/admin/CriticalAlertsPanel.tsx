@@ -30,7 +30,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { AlertTriangle, Download, Filter, Link2, RefreshCw, Search } from 'lucide-react';
+import { AlertTriangle, Filter, Link2, RefreshCw, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 
@@ -73,43 +73,6 @@ const DISPATCH_STYLES: Record<string, string> = {
   pending: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
   skipped: 'bg-muted text-muted-foreground border-border',
 };
-
-const CSV_COLUMNS: Array<{ key: keyof AlertRow; label: string }> = [
-  { key: 'created_at', label: 'created_at' },
-  { key: 'event_type', label: 'event_type' },
-  { key: 'severity', label: 'severity' },
-  { key: 'description', label: 'description' },
-  { key: 'dispatch_status', label: 'dispatch_status' },
-  { key: 'dispatched_at', label: 'dispatched_at' },
-  { key: 'admin_count', label: 'admin_count' },
-  { key: 'channels', label: 'channels' },
-  { key: 'error_message', label: 'error_message' },
-  { key: 'id', label: 'id' },
-  { key: 'metadata', label: 'metadata' },
-];
-
-// CSV injection guard: prefixa fórmulas com apóstrofo
-function sanitizeCsvCell(value: unknown): string {
-  if (value === null || value === undefined) return '';
-  let s = typeof value === 'string' ? value : JSON.stringify(value);
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  if (/[",\n\r]/.test(s)) s = `"${s.replace(/"/g, '""')}"`;
-  return s;
-}
-
-function toCsv(rows: AlertRow[]): string {
-  const header = CSV_COLUMNS.map((c) => c.label).join(',');
-  const body = rows
-    .map((r) =>
-      CSV_COLUMNS.map((c) => {
-        const v = r[c.key];
-        if (Array.isArray(v)) return sanitizeCsvCell(v.join('|'));
-        return sanitizeCsvCell(v);
-      }).join(',')
-    )
-    .join('\n');
-  return `${header}\n${body}\n`;
-}
 
 /** Parser de busca avançada: termos livres, "frases", campo:valor e -exclusão. */
 type ParsedQuery = {
@@ -182,18 +145,6 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
       )}
     </>
   );
-}
-
-function downloadCsv(filename: string, csv: string): void {
-  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 export function CriticalAlertsPanel() {
@@ -317,40 +268,6 @@ export function CriticalAlertsPanel() {
     return `${start > 0 ? '…' : ''}${json.slice(start, end)}${end < json.length ? '…' : ''}`;
   };
 
-  const handleExportCsv = async (): Promise<void> => {
-    const HARD_CAP = 5000;
-    const cap = Math.min(total, HARD_CAP);
-    if (cap === 0) {
-      toast.warning('Nada para exportar no filtro atual.');
-      return;
-    }
-    try {
-      const chunkSize = 500;
-      const acc: AlertRow[] = [];
-      for (let offset = 0; offset < cap; offset += chunkSize) {
-        const limit = Math.min(chunkSize, cap - offset);
-        const rows = await adminRpc<AlertRow[]>('admin_list_critical_alerts', {
-          _hours: hours,
-          _event_types: eventType.trim() ? [eventType.trim()] : null,
-          _severities: severities,
-          _dispatch_status: dispatch === 'all' ? null : dispatch,
-          _search: search.trim() || null,
-          _limit: limit,
-          _offset: offset,
-        });
-        acc.push(...rows);
-        if (rows.length < limit) break;
-      }
-      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-      const filename = `critical-alerts_${hours}h_${stamp}.csv`;
-      downloadCsv(filename, toCsv(acc));
-      const truncated = total > HARD_CAP ? ` (truncado em ${HARD_CAP} de ${total})` : '';
-      toast.success(`Exportado: ${acc.length} evento(s) → ${filename}${truncated}`);
-    } catch (e) {
-      toast.error(`Falha na exportação: ${e instanceof Error ? e.message : 'erro'}`);
-    }
-  };
-
   return (
     <Card>
       <CardHeader>
@@ -366,15 +283,6 @@ export function CriticalAlertsPanel() {
             </CardDescription>
           </div>
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportCsv}
-              disabled={alerts.isLoading || (alerts.data ?? []).length === 0}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Exportar CSV
-            </Button>
             <Button
               variant="outline"
               size="sm"

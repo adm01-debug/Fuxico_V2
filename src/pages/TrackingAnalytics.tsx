@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -11,16 +10,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Search, Download, Mail, ExternalLink, Calendar, Loader2 } from 'lucide-react';
+import { Search, Mail, ExternalLink, Calendar, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import Papa from 'papaparse';
-import { jsPDF } from 'jspdf';
-import 'jspdf-autotable';
 import { BackButton } from '@/components/ui/back-button';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
-import type { AutoTableOptions, TrackingHistoryItem } from '@/types/tracking-history';
+import type { TrackingHistoryItem } from '@/types/tracking-history';
 import { useTrackingMonthlyStats } from '@/hooks/use-tracking-monthly-stats';
 import { useUrlFilters } from '@/hooks/use-url-filters';
 import { TrackingMonthlyChart } from '@/components/dashboard/TrackingMonthlyChart';
@@ -72,45 +68,6 @@ export default function TrackingAnalytics() {
       item.subject?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const exportCSV = () => {
-    if (!filteredHistory) return;
-    const csv = Papa.unparse(filteredHistory);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', `tracking_history_${format(new Date(), 'yyyy-MM-dd')}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const exportPDF = () => {
-    if (!filteredHistory) return;
-    // `jspdf-autotable` estende o protótipo em runtime sem publicar tipos.
-    const doc = new jsPDF() as jsPDF & {
-      autoTable: (options: AutoTableOptions) => void;
-    };
-    doc.text('Histórico de Rastreamento de E-mails', 14, 15);
-
-    const tableData = filteredHistory.map((item) => [
-      item.recipient_email ?? '—',
-      item.subject ?? '(sem assunto)',
-      format(new Date(item.sent_at), 'dd/MM/yyyy HH:mm'),
-      item.open_count,
-      item.click_count,
-    ]);
-
-    doc.autoTable({
-      head: [['Destinatário', 'Assunto', 'Enviado em', 'Aberturas', 'Cliques']],
-      body: tableData,
-      startY: 25,
-    });
-
-    doc.save(`tracking_history_${format(new Date(), 'yyyy-MM-dd')}.pdf`);
-  };
-
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-6">
@@ -123,26 +80,6 @@ export default function TrackingAnalytics() {
               </h1>
               <p className="text-muted-foreground">Monitore aberturas e cliques em tempo real.</p>
             </div>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={exportCSV}
-              disabled={!filteredHistory?.length}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={exportPDF}
-              disabled={!filteredHistory?.length}
-            >
-              <Download className="mr-2 h-4 w-4" />
-              PDF
-            </Button>
           </div>
         </div>
 
