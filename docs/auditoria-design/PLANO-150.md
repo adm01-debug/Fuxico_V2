@@ -62,7 +62,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px, `document.documentElement.scrollWidth - innerWidth` = 0 nas 36 abas
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E002 — Fechar o modal "Criar Novo Rastreamento" quando não há nada digitado
 
@@ -76,7 +76,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Abrir "Novo" vazio e apertar Esc: `document.querySelectorAll("[role=dialog]").length` = 0; idem para X e "Cancelar"; com texto digitado, aparece a pergunta de descarte
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E003 — Devolver a cor legível à linha de e-mail selecionada
 
@@ -90,7 +90,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "aria-pressed" src/styles/accessibility.css` = 0; endereço da linha selecionada com contraste ≥ 4,5:1
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E004 — Fechar só a camada aberta quando a pessoa aperta Esc
 
@@ -132,7 +132,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com localStorage limpo, 5 s após abrir há só o assistente na tela, em 375 e 1366
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E007 — Igualar a grade de números do Início a 4 colunas e segurar valores grandes
 
@@ -160,7 +160,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366 px com e-mail de 80 caracteres, `document.documentElement.scrollWidth - innerWidth` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E009 — Desfazer a sobreposição do e-mail do cliente no modal de sugestão por IA no celular
 
@@ -174,7 +174,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px, com e-mail de 80 caracteres, nenhum texto do bloco cruza outro e `scrollWidth` do modal = `clientWidth`
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E010 — Empilhar título e botões no celular em Engajamento, Perfis e Relatórios
 
@@ -207,7 +207,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "(bg|text)-chart-" src/components/dashboard/GeoAnalyticsTab.tsx` = 0; no claro e no escuro nenhum `path` ou `rect` de `.recharts-pie, .recharts-bar` tem `fill` calculado `rgb(0, 0, 0)`
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E012 — Alinhar os números da tabela de regiões ao cabeçalho certo (Geo Analytics)
 
@@ -221,7 +221,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -n "Collapsible" src/components/dashboard/GeoAnalyticsTab.tsx` = 0; para cada coluna, a borda direita de `th` e `td` difere no máximo 1 px; clicar no país mostra as cidades nas mesmas colunas
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E013 — Impedir que título longo alargue o histórico de notificações
 
@@ -235,7 +235,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com o título de 90+ caracteres da massa "extreme", document.documentElement.scrollWidth <= innerWidth em 1366 e em 375, e os 2 botões do cabeçalho ficam visíveis; `grep -c ScrollArea src/components/dashboard/NotificationHistoryTab.tsx` = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E014 — Impedir que o logo do cabeçalho público seja esmagado no celular
 
@@ -249,7 +249,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375×812, em / e /privacy, `document.querySelector('header img').getBoundingClientRect().width` = 40, altura do header menor que 80 px e scrollWidth da página = 375.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E015 — Mostrar inteiros o selo e a hora em Atividade em Tempo Real
 
@@ -263,7 +263,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375, 1366 e 1920 o selo e a hora de todas as linhas têm right <= right do card; e-mail de 80 caracteres termina em reticências; axe `scrollable-region-focusable` = 0 nessa lista
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E016 — Parar de deformar chaves, caixas e links no toque
 
