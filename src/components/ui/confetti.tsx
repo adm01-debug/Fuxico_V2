@@ -226,7 +226,7 @@ export const PulseRing = ({ show, color = 'primary' }: { show: boolean; color?: 
     primary: 'bg-primary/30',
     success: 'bg-success/30',
     warning: 'bg-warning/30',
-    destructive: 'bg-red-500/30',
+    destructive: 'bg-destructive/30',
   };
 
   return (

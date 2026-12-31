@@ -39,9 +39,9 @@ import { log } from '@/lib/logger';
 const SCORE_CONFIG = {
   hot: {
     icon: Flame,
-    color: 'text-red-500',
-    bg: 'bg-red-500/10',
-    border: 'border-red-500/20',
+    color: 'text-destructive-strong',
+    bg: 'bg-destructive/10',
+    border: 'border-destructive/20',
     label: 'Quente',
   },
   warm: {
@@ -178,7 +178,7 @@ export default function LeadScoringTab() {
           icon={Flame}
           label="Quentes"
           value={stats.hot}
-          color="bg-red-500/10 text-red-500"
+          color="bg-destructive/10 text-destructive-strong"
         />
         <StatCard
           icon={ThermometerSun}

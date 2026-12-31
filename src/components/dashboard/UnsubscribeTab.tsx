@@ -66,7 +66,7 @@ function UnsubscribeTabBase() {
     manual: { label: 'Manual', color: 'bg-blue-500/10 text-blue-600' },
     link: { label: 'Link', color: 'bg-success/10 text-success-strong' },
     bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
-    complaint: { label: 'Reclamação', color: 'bg-red-500/10 text-red-600' },
+    complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
 
   if (isLoading) {

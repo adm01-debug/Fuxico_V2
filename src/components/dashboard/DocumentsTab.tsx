@@ -107,7 +107,7 @@ function DocumentsTabBase() {
                 <TableRow key={doc.id} className="cursor-pointer hover:bg-muted/50">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <FileText className="h-8 w-8 text-red-500" />
+                      <FileText className="h-8 w-8 text-destructive-strong" />
                       <div>
                         <p className="max-w-[200px] truncate font-medium">{doc.file_name}</p>
                         {doc.description && (

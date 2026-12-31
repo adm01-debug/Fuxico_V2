@@ -144,8 +144,8 @@ export default function SmartSegmentationTab() {
         name: 'Engajados (Hot)',
         description: 'Contatos altamente engajados que abrem e clicam regularmente',
         icon: Flame,
-        color: 'text-red-500',
-        bgColor: 'bg-red-500/10',
+        color: 'text-destructive-strong',
+        bgColor: 'bg-destructive/10',
         criteria: ['Score "hot"', 'Engajamento alto', 'Interação recente'],
       }),
       build({

@@ -209,7 +209,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Filter className="h-12 w-12 text-indigo-500" />
         </IllustrationBox>
         <motion.div
-          className="absolute right-2 top-2 h-4 w-4 rounded-full bg-red-500/50"
+          className="absolute right-2 top-2 h-4 w-4 rounded-full bg-destructive/50"
           animate={{ scale: [1, 0, 1] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         />
@@ -245,21 +245,21 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum lead qualificado',
     description: 'Envie emails rastreados para gerar pontuação de leads automaticamente.',
     actionLabel: 'Criar Rastreamento',
-    gradient: 'from-rose-500 to-pink-400',
+    gradient: 'from-destructive to-destructive/70',
     illustration: (
       <div className="relative">
         <IllustrationBox
-          gradient="from-rose-500/20 to-pink-400/20"
+          gradient="from-destructive/20 to-destructive/10"
           animate={{ scale: [1, 1.1, 1] }}
         >
-          <Target className="h-12 w-12 text-rose-500" />
+          <Target className="h-12 w-12 text-destructive-strong" />
         </IllustrationBox>
         <motion.div
           className="absolute -bottom-2 right-0"
           animate={{ rotate: 360 }}
           transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
         >
-          <Award className="h-6 w-6 text-pink-500" />
+          <Award className="h-6 w-6 text-accent-strong" />
         </motion.div>
       </div>
     ),
@@ -300,7 +300,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Globe className="h-12 w-12 text-sky-500" />
         </IllustrationBox>
         <motion.div
-          className="absolute right-1 top-1 h-4 w-4 rounded-full bg-red-500"
+          className="absolute right-1 top-1 h-4 w-4 rounded-full bg-destructive"
           animate={{ opacity: [0, 1, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         />
@@ -333,10 +333,10 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
     title: 'Nenhum teste A/B criado',
     description: 'Compare assuntos diferentes para descobrir qual tem melhor performance.',
     actionLabel: 'Criar Teste',
-    gradient: 'from-fuchsia-500 to-pink-400',
+    gradient: 'from-accent to-accent/70',
     illustration: (
       <div className="relative">
-        <IllustrationBox gradient="from-fuchsia-500/20 to-pink-400/20">
+        <IllustrationBox gradient="from-accent/20 to-accent/10">
           <FlaskConical className="h-12 w-12 text-fuchsia-500" />
         </IllustrationBox>
         <motion.div
@@ -444,7 +444,7 @@ export const emptyStateConfigs: Record<EmptyStateType, EmptyStateConfig> = {
           <Users className="h-12 w-12 text-slate-500" />
         </IllustrationBox>
         <motion.div
-          className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-red-500/20"
+          className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-destructive/20"
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
