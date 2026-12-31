@@ -12,7 +12,7 @@ export const GoogleSignInButton = ({ isLoading, onClick }: GoogleSignInButtonPro
     <Button
       variant="outline"
       size="lg"
-      className="w-full gap-3 border-border/50 bg-background/50 transition-all duration-200 hover:border-primary/30 hover:bg-background/80"
+      className="h-10 w-full gap-3 border-border/50 bg-background/50 transition-all duration-200 hover:border-primary/30 hover:bg-background/80"
       onClick={onClick}
       disabled={isLoading}
     >

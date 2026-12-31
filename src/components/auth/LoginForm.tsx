@@ -58,7 +58,7 @@ export const LoginForm = ({
           placeholder="seu@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-11 border-border/50 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+          className="h-10 border-border/50 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
       </div>
     </div>
@@ -74,7 +74,7 @@ export const LoginForm = ({
           placeholder="••••••••"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="h-11 border-border/50 bg-background/50 pl-10 pr-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+          className="h-10 border-border/50 bg-background/50 pl-10 pr-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
         <Button
           type="button"
@@ -130,7 +130,7 @@ export const LoginForm = ({
       <Button
         type="submit"
         size="touch"
-        className="w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+        className="h-10 w-full bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
         disabled={isLoading || isLockedOut}
       >
         {matchFirst(

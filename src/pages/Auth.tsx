@@ -288,7 +288,7 @@ const Auth = () => {
         </motion.div>
 
         <motion.p
-          className="mt-6 text-center text-xs text-muted-foreground"
+          className="mt-4 text-center text-xs text-muted-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
