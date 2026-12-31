@@ -177,7 +177,7 @@ function IndexRestorePanelBase() {
                           disabled={restore.isPending || !user?.id}
                           onClick={() => setConfirming(r)}
                         >
-                          <RotateCcw className="mr-1 h-3 w-3" />
+                          <RotateCcw className="mr-1 h-4 w-4" />
                           Restaurar
                         </Button>
                       </TableCell>

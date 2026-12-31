@@ -62,7 +62,7 @@ function getStatusBadge(status: string, scheduledAt: string) {
   if (isOverdue) {
     return (
       <Badge variant="destructive" className="gap-1">
-        <AlertCircle className="h-3 w-3" />
+        <AlertCircle className="h-4 w-4" />
         Atrasado
       </Badge>
     );
@@ -72,28 +72,28 @@ function getStatusBadge(status: string, scheduledAt: string) {
     case 'pending':
       return (
         <Badge variant="secondary" className="gap-1">
-          <Clock className="h-3 w-3" />
+          <Clock className="h-4 w-4" />
           Agendado
         </Badge>
       );
     case 'sent':
       return (
         <Badge className="gap-1 bg-green-500">
-          <CheckCircle2 className="h-3 w-3" />
+          <CheckCircle2 className="h-4 w-4" />
           Enviado
         </Badge>
       );
     case 'cancelled':
       return (
         <Badge variant="outline" className="gap-1">
-          <XCircle className="h-3 w-3" />
+          <XCircle className="h-4 w-4" />
           Cancelado
         </Badge>
       );
     case 'failed':
       return (
         <Badge variant="destructive" className="gap-1">
-          <AlertCircle className="h-3 w-3" />
+          <AlertCircle className="h-4 w-4" />
           Falhou
         </Badge>
       );

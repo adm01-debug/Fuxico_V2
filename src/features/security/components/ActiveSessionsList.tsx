@@ -228,19 +228,19 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
                 {!compact && (
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-xs">
                     <span className="flex items-center gap-1">
-                      <Globe className="h-3 w-3 shrink-0" />
+                      <Globe className="h-4 w-4 shrink-0" />
                       <span className="max-w-[80px] truncate sm:max-w-none">
                         {getBrowserName(s.user_agent)}
                       </span>
                     </span>
                     {s.ip_address && (
                       <span className="flex hidden items-center gap-1 xs:flex">
-                        <MapPin className="h-3 w-3 shrink-0" />
+                        <MapPin className="h-4 w-4 shrink-0" />
                         <span className="max-w-[100px] truncate">{s.ip_address}</span>
                       </span>
                     )}
                     <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3 shrink-0" />
+                      <Clock className="h-4 w-4 shrink-0" />
                       {formatDistanceToNow(new Date(s.last_activity_at), {
                         addSuffix: true,
                         locale: ptBR,

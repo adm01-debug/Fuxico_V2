@@ -222,7 +222,7 @@ function TrendPredictionTabBase() {
             <div className="mb-3 flex items-center gap-2">
               <h4 className="text-sm font-medium">Previsões para os Próximos 7 Dias</h4>
               <TooltipWrapper content="Previsões geradas via regressão linear baseada nos últimos 30 dias de interações.">
-                <Info className="h-3.5 w-3.5 cursor-help text-muted-foreground" />
+                <Info className="h-4 w-4 cursor-help text-muted-foreground" />
               </TooltipWrapper>
             </div>
             <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-7">

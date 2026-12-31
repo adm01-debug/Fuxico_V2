@@ -85,7 +85,7 @@ function SequenceWebhookLogsBase() {
                           variant="default"
                           className="border-green-500/20 bg-green-500/10 text-green-600"
                         >
-                          <CheckCircle className="mr-1 h-3 w-3" />
+                          <CheckCircle className="mr-1 h-4 w-4" />
                           Sucesso
                         </Badge>
                       ) : (
@@ -93,7 +93,7 @@ function SequenceWebhookLogsBase() {
                           variant="destructive"
                           className="border-red-500/20 bg-red-500/10 text-red-600"
                         >
-                          <XCircle className="mr-1 h-3 w-3" />
+                          <XCircle className="mr-1 h-4 w-4" />
                           Erro
                         </Badge>
                       )}
@@ -123,7 +123,7 @@ function SequenceWebhookLogsBase() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Clock className="h-3 w-3" />
+                        <Clock className="h-4 w-4" />
                         <span
                           title={format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
                             locale: ptBR,

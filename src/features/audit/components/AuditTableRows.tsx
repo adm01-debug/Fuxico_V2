@@ -68,7 +68,7 @@ export function AlertRow({
       <TableCell>
         {alert.is_resolved ? (
           <Badge variant="outline" className="text-green-600">
-            <CheckCircle className="mr-1 h-3 w-3" />
+            <CheckCircle className="mr-1 h-4 w-4" />
             Resolvido
           </Badge>
         ) : (
@@ -101,12 +101,12 @@ export function LogRow({ log }: { log: EmailAuditLog }) {
       <TableCell>
         {log.direction === 'sent' ? (
           <Badge variant="outline" className="gap-1">
-            <ArrowUpRight className="h-3 w-3" />
+            <ArrowUpRight className="h-4 w-4" />
             Enviado
           </Badge>
         ) : (
           <Badge variant="secondary" className="gap-1">
-            <ArrowDownLeft className="h-3 w-3" />
+            <ArrowDownLeft className="h-4 w-4" />
             Recebido
           </Badge>
         )}
@@ -117,7 +117,7 @@ export function LogRow({ log }: { log: EmailAuditLog }) {
       <TableCell>
         {log.is_external ? (
           <Badge variant="outline" className="gap-1 text-orange-600">
-            <Globe className="h-3 w-3" />
+            <Globe className="h-4 w-4" />
             {log.external_domain}
           </Badge>
         ) : (

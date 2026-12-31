@@ -308,7 +308,7 @@ export function CriticalAlertsPanel() {
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           <div>
             <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
-              <Filter className="h-3 w-3" /> Janela (h)
+              <Filter className="h-4 w-4" /> Janela (h)
             </label>
             <Input
               type="number"
@@ -379,7 +379,7 @@ export function CriticalAlertsPanel() {
         {/* Busca textual avançada */}
         <div>
           <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
-            <Search className="h-3 w-3" /> Busca avançada (metadata, descrição, erro)
+            <Search className="h-4 w-4" /> Busca avançada (metadata, descrição, erro)
           </label>
           <div className="flex gap-2">
             <Input
@@ -533,7 +533,7 @@ export function CriticalAlertsPanel() {
                           </TableCell>
                           <TableCell className="text-right">{a.admin_count}</TableCell>
                           <TableCell className="text-right">
-                            <Search className="h-3.5 w-3.5 text-muted-foreground" />
+                            <Search className="h-4 w-4 text-muted-foreground" />
                           </TableCell>
                         </TableRow>
                       );

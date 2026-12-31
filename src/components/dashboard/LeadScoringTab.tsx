@@ -73,7 +73,7 @@ function ScoreBadge({ level }: { level: ContactScore['score_level'] }) {
 
   return (
     <Badge variant="outline" className={`${config.bg} ${config.color} ${config.border}`}>
-      <Icon className="mr-1 h-3 w-3" />
+      <Icon className="mr-1 h-4 w-4" />
       {config.label}
     </Badge>
   );

@@ -239,7 +239,7 @@ function AIFollowUpDialogBase({
                 <TabsList className="grid w-full grid-cols-3">
                   {result.suggestions.map((suggestion, i) => (
                     <TabsTrigger key={i} value={String(i)} className="gap-2">
-                      <Zap className="h-3 w-3" />
+                      <Zap className="h-4 w-4" />
                       Opção {i + 1}
                       <Badge
                         variant="outline"
@@ -274,7 +274,7 @@ function AIFollowUpDialogBase({
                               variant="ghost"
                               onClick={() => handleCopySubject(suggestion.subject)}
                             >
-                              <Copy className="mr-1 h-3 w-3" />
+                              <Copy className="mr-1 h-4 w-4" />
                               Copiar
                             </Button>
                           </div>
@@ -291,7 +291,7 @@ function AIFollowUpDialogBase({
                               variant="ghost"
                               onClick={() => handleCopyBody(suggestion.body)}
                             >
-                              <Copy className="mr-1 h-3 w-3" />
+                              <Copy className="mr-1 h-4 w-4" />
                               Copiar
                             </Button>
                           </div>

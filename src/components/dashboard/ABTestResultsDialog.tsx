@@ -114,16 +114,16 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={stats.significant ? 'default' : 'secondary'} className="gap-1">
             {stats.significant ? (
-              <CheckCircle2 className="h-3 w-3" />
+              <CheckCircle2 className="h-4 w-4" />
             ) : (
-              <AlertTriangle className="h-3 w-3" />
+              <AlertTriangle className="h-4 w-4" />
             )}
             Z = {stats.z.toFixed(2)} ·{' '}
             {stats.significant ? 'Significativo (95%)' : 'Sem significância'}
           </Badge>
           {test.winner && (
             <Badge className="bg-yellow-500/20 text-yellow-600">
-              <Trophy className="mr-1 h-3 w-3" /> Vencedor: {test.winner}
+              <Trophy className="mr-1 h-4 w-4" /> Vencedor: {test.winner}
             </Badge>
           )}
           {test.winner_promoted_at && (

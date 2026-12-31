@@ -61,21 +61,21 @@ const statusConfig: Record<
     icon: React.ReactNode;
   }
 > = {
-  active: { label: 'Ativo', variant: 'default', icon: <Play className="h-3 w-3" /> },
-  paused: { label: 'Pausado', variant: 'outline', icon: <Pause className="h-3 w-3" /> },
-  completed: { label: 'Completo', variant: 'secondary', icon: <CheckCircle className="h-3 w-3" /> },
-  replied: { label: 'Respondeu', variant: 'default', icon: <MessageSquare className="h-3 w-3" /> },
+  active: { label: 'Ativo', variant: 'default', icon: <Play className="h-4 w-4" /> },
+  paused: { label: 'Pausado', variant: 'outline', icon: <Pause className="h-4 w-4" /> },
+  completed: { label: 'Completo', variant: 'secondary', icon: <CheckCircle className="h-4 w-4" /> },
+  replied: { label: 'Respondeu', variant: 'default', icon: <MessageSquare className="h-4 w-4" /> },
   bounced: {
     label: 'Bounced',
     variant: 'destructive',
-    icon: <AlertTriangle className="h-3 w-3" />,
+    icon: <AlertTriangle className="h-4 w-4" />,
   },
   unsubscribed: {
     label: 'Descadastrou',
     variant: 'destructive',
-    icon: <XCircle className="h-3 w-3" />,
+    icon: <XCircle className="h-4 w-4" />,
   },
-  cancelled: { label: 'Cancelado', variant: 'secondary', icon: <XCircle className="h-3 w-3" /> },
+  cancelled: { label: 'Cancelado', variant: 'secondary', icon: <XCircle className="h-4 w-4" /> },
 };
 
 export function SequenceEnrollments({
@@ -200,7 +200,7 @@ export function SequenceEnrollments({
                     <TableCell>
                       {enrollment.next_step_at && enrollment.status === 'active' ? (
                         <div className="flex items-center gap-1 text-sm">
-                          <Clock className="h-3 w-3 text-muted-foreground" />
+                          <Clock className="h-4 w-4 text-muted-foreground" />
                           {format(new Date(enrollment.next_step_at), 'dd/MM HH:mm')}
                         </div>
                       ) : (

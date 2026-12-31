@@ -484,7 +484,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
             >
               <div className="flex items-center gap-2">
                 <span className="dark:text-neon font-display text-sm font-bold">FUXICO</span>
-                <Sparkles className="h-3 w-3 text-primary" />
+                <Sparkles className="h-4 w-4 text-primary" />
               </div>
               <span className="text-xs text-muted-foreground">Email Tracking Pro</span>
             </motion.div>

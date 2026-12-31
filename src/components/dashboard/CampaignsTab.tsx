@@ -276,11 +276,11 @@ function CampaignsTabBase() {
                       <Badge variant={campaign.status === 'active' ? 'default' : 'secondary'}>
                         {campaign.status === 'active' ? (
                           <>
-                            <CheckCircle className="mr-1 h-3 w-3" /> Ativa
+                            <CheckCircle className="mr-1 h-4 w-4" /> Ativa
                           </>
                         ) : (
                           <>
-                            <Archive className="mr-1 h-3 w-3" /> Arquivada
+                            <Archive className="mr-1 h-4 w-4" /> Arquivada
                           </>
                         )}
                       </Badge>

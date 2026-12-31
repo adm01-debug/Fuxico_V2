@@ -43,10 +43,10 @@ const StepIndicator = ({
               [index === currentStep, () => 'h-3 w-10 bg-primary'],
               [
                 index < currentStep,
-                () => 'h-3 w-3 cursor-pointer bg-primary/60 hover:bg-primary/80',
+                () => 'h-4 w-4 cursor-pointer bg-primary/60 hover:bg-primary/80',
               ],
             ],
-            () => 'h-3 w-3 bg-muted-foreground/20'
+            () => 'h-4 w-4 bg-muted-foreground/20'
           )
         )}
         whileHover={index < currentStep ? { scale: 1.2 } : {}}
@@ -145,7 +145,7 @@ export function OnboardingWizard({ onComplete, onSkip }: OnboardingWizardProps) 
           <CardHeader className="pb-2 text-center">
             <div className="mb-4 flex items-center justify-between">
               <Badge variant="secondary" className="gap-1 text-xs">
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-4 w-4" />
                 Passo {currentStep + 1} de {steps.length}
               </Badge>
               <Button

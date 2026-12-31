@@ -355,7 +355,7 @@ function IndexLifecyclePanelBase() {
                               disabled={preview.isPending || baseline.isPending}
                               onClick={() => preview.mutate(r.index_name)}
                             >
-                              <Search className="mr-1 h-3 w-3" />
+                              <Search className="mr-1 h-4 w-4" />
                               Analisar
                             </Button>
                             <Button
@@ -364,7 +364,7 @@ function IndexLifecyclePanelBase() {
                               disabled={baseline.isPending || !canAct}
                               onClick={() => baseline.mutate(r.index_name)}
                             >
-                              <BarChart3 className="mr-1 h-3 w-3" />
+                              <BarChart3 className="mr-1 h-4 w-4" />
                               Baseline
                             </Button>
                           </div>

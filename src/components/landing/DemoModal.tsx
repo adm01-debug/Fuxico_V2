@@ -245,7 +245,7 @@ export const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
         <DialogHeader>
           <div className="mb-2 flex items-center gap-2">
             <Badge variant="outline" className="text-xs">
-              <Play className="mr-1 h-3 w-3" />
+              <Play className="mr-1 h-4 w-4" />
               Demo Interativo
             </Badge>
             <Badge variant="secondary" className="text-xs">

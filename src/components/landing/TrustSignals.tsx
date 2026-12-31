@@ -111,7 +111,7 @@ export const SecurityBadges = () => {
           whileHover={{ scale: 1.05 }}
           className="flex items-center gap-2 rounded-full border border-border/50 bg-muted/50 px-3 py-1.5 text-xs text-muted-foreground"
         >
-          <badge.icon className="h-3.5 w-3.5" />
+          <badge.icon className="h-4 w-4" />
           {badge.label}
         </motion.div>
       ))}

@@ -122,7 +122,7 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
           <TableRow key={`${country.country}-${city.city}-${idx}`} className="bg-muted/30">
             <TableCell className="pl-12">
               <div className="flex items-center gap-2">
-                <MapPin className="h-3 w-3 text-muted-foreground" />
+                <MapPin className="h-4 w-4 text-muted-foreground" />
                 <span className="text-sm">{city.city}</span>
               </div>
             </TableCell>

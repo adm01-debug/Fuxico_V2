@@ -144,9 +144,9 @@ export default function WhatsAppIntegrationTab() {
         </div>
         <Badge variant={config.enabled ? 'default' : 'secondary'} className="gap-1">
           {config.enabled ? (
-            <CheckCircle2 className="h-3 w-3" />
+            <CheckCircle2 className="h-4 w-4" />
           ) : (
-            <AlertTriangle className="h-3 w-3" />
+            <AlertTriangle className="h-4 w-4" />
           )}
           {config.enabled ? 'Ativo' : 'Inativo'}
         </Badge>

@@ -156,7 +156,7 @@ function StepCard({
                 </div>
                 <div className="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
+                    <Clock className="h-4 w-4" />
                     {step.delay_days}d {step.delay_hours}h após anterior
                   </span>
                   <span className="flex items-center gap-1">

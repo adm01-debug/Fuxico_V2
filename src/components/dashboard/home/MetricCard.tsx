@@ -146,8 +146,8 @@ export function MetricCard({
                 trendColor
               )}
             >
-              {trend === 'up' && <ArrowUpRight className="h-3 w-3" />}
-              {trend === 'down' && <ArrowDownRight className="h-3 w-3" />}
+              {trend === 'up' && <ArrowUpRight className="h-4 w-4" />}
+              {trend === 'down' && <ArrowDownRight className="h-4 w-4" />}
               {change > 0 ? '+' : ''}
               {change}%
             </span>

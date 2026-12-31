@@ -161,16 +161,16 @@ function EmailFiltersBaseComponent({
 
   const statusOptions = [
     { value: 'all', label: 'Todos', icon: null },
-    { value: 'opened', label: 'Abertos', icon: <Eye className="h-3 w-3 text-green-500" /> },
+    { value: 'opened', label: 'Abertos', icon: <Eye className="h-4 w-4 text-green-500" /> },
     {
       value: 'not-opened',
       label: 'Não abertos',
-      icon: <Eye className="h-3 w-3 text-muted-foreground" />,
+      icon: <Eye className="h-4 w-4 text-muted-foreground" />,
     },
     {
       value: 'clicked',
       label: 'Com cliques',
-      icon: <MousePointerClick className="h-3 w-3 text-primary" />,
+      icon: <MousePointerClick className="h-4 w-4 text-primary" />,
     },
   ];
 
@@ -384,7 +384,7 @@ function EmailFiltersBaseComponent({
                     <span className="truncate">{saved.name}</span>
                     {saved.is_default && (
                       <Star
-                        className="h-3.5 w-3.5 shrink-0 fill-yellow-400 text-yellow-500"
+                        className="h-4 w-4 shrink-0 fill-yellow-400 text-yellow-500"
                         aria-label="Filtro padrão"
                       />
                     )}
@@ -396,7 +396,7 @@ function EmailFiltersBaseComponent({
                     onClick={() => void setDefault(saved.id)}
                     className="rounded p-1 text-muted-foreground hover:text-foreground disabled:opacity-50"
                   >
-                    <Star className="h-3.5 w-3.5" />
+                    <Star className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
@@ -405,7 +405,7 @@ function EmailFiltersBaseComponent({
                     onClick={() => void deleteFilter(saved.id)}
                     className="rounded p-1 text-muted-foreground hover:text-destructive disabled:opacity-50"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               ))}
@@ -444,7 +444,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de busca"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -457,7 +457,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de status"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -476,7 +476,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de período"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}
@@ -489,7 +489,7 @@ function EmailFiltersBaseComponent({
                     className="rounded p-0.5 hover:bg-background/50"
                     aria-label="Remover filtro de aberturas mínimas"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 </Badge>
               )}

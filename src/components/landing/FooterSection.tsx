@@ -57,7 +57,7 @@ export const FooterSection = ({ onNavigatePricing, onOpenDemo }: FooterSectionPr
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 transition-colors hover:text-primary"
               >
-                Extensão Chrome <ExternalLink className="h-3 w-3" />
+                Extensão Chrome <ExternalLink className="h-4 w-4" />
               </a>
             </li>
           </ul>

@@ -353,7 +353,7 @@ export default function WebhookTab() {
                             variant="default"
                             className="border-green-500/20 bg-green-500/10 text-green-600"
                           >
-                            <CheckCircle className="mr-1 h-3 w-3" />
+                            <CheckCircle className="mr-1 h-4 w-4" />
                             Sucesso
                           </Badge>
                         ) : (
@@ -361,7 +361,7 @@ export default function WebhookTab() {
                             variant="destructive"
                             className="border-red-500/20 bg-red-500/10 text-red-600"
                           >
-                            <XCircle className="mr-1 h-3 w-3" />
+                            <XCircle className="mr-1 h-4 w-4" />
                             Falhou
                           </Badge>
                         )}

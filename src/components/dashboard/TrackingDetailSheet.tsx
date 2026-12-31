@@ -80,7 +80,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
         className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-muted"
         aria-hidden="true"
       >
-        <Icon className="h-3.5 w-3.5" />
+        <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -96,7 +96,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
         </p>
         {place ? (
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="h-3 w-3" aria-hidden="true" />
+            <MapPin className="h-4 w-4" aria-hidden="true" />
             {place}
           </p>
         ) : null}
@@ -107,7 +107,7 @@ function TimelineRow({ entry }: { entry: TrackingTimelineEntry }) {
             rel="noopener noreferrer"
             className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-xs text-primary underline underline-offset-2"
           >
-            <ExternalLink className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
+            <ExternalLink className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
             <span className="truncate">{entry.linkUrl}</span>
           </a>
         ) : null}

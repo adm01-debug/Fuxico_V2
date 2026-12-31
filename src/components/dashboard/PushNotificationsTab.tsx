@@ -134,7 +134,7 @@ function NotificationRow({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
             >
-              Abrir <ExternalLink className="h-3 w-3" />
+              Abrir <ExternalLink className="h-4 w-4" />
             </a>
           )}
           {unread && (
@@ -277,7 +277,7 @@ export default function PushNotificationsTab() {
           </div>
         </div>
         <Badge variant={isActive ? 'default' : 'secondary'} className="gap-1">
-          {isActive ? <CheckCircle2 className="h-3 w-3" /> : <BellOff className="h-3 w-3" />}
+          {isActive ? <CheckCircle2 className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
           {isActive ? 'Ativo' : 'Inativo'}
         </Badge>
       </div>

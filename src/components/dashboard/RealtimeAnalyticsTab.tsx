@@ -208,7 +208,7 @@ export default function RealtimeAnalyticsTab() {
             <Activity className="h-6 w-6 text-primary" />
             {isLive && (
               <motion.span
-                className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-emerald-500"
+                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-500"
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
@@ -224,7 +224,7 @@ export default function RealtimeAnalyticsTab() {
 
         <div className="flex items-center gap-2">
           <Badge variant={connected ? 'default' : 'secondary'} className="gap-1">
-            {connected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
+            {connected ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
             {connected ? 'Conectado' : 'Desconectado'}
           </Badge>
           <Button variant="outline" size="sm" onClick={() => setIsLive(!isLive)} className="gap-2">
@@ -254,9 +254,9 @@ export default function RealtimeAnalyticsTab() {
                     )}
                   >
                     {metric.change > 0 ? (
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRight className="h-4 w-4" />
                     ) : (
-                      <ArrowDownRight className="h-3 w-3" />
+                      <ArrowDownRight className="h-4 w-4" />
                     )}
                     {Math.abs(metric.change)}%
                   </div>
@@ -402,7 +402,7 @@ export default function RealtimeAnalyticsTab() {
                           </Badge>
                         )}
                         <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-4 w-4" />
                           {event.timestamp.toLocaleTimeString('pt-BR', {
                             hour: '2-digit',
                             minute: '2-digit',

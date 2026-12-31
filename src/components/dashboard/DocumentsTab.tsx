@@ -136,13 +136,13 @@ function DocumentsTabBase() {
                       variant={doc.views > 0 ? 'default' : 'secondary'}
                       data-tour="docs-views-badge"
                     >
-                      <Eye className="mr-1 h-3 w-3" />
+                      <Eye className="mr-1 h-4 w-4" />
                       {doc.views}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center">
                     <Badge variant="outline">
-                      <Download className="mr-1 h-3 w-3" />
+                      <Download className="mr-1 h-4 w-4" />
                       {doc.downloads}
                     </Badge>
                   </TableCell>
@@ -284,7 +284,7 @@ function DocumentEventsDialog({
                             <div className="mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground">
                               {event.country && (
                                 <span className="flex items-center gap-1">
-                                  <Globe className="h-3 w-3" />
+                                  <Globe className="h-4 w-4" />
                                   {event.city ? `${event.city}, ` : ''}
                                   {event.country}
                                 </span>
@@ -306,7 +306,7 @@ function DocumentEventsDialog({
                           </div>
                         </div>
                         <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-4 w-4" />
                           {formatDistanceToNow(new Date(event.created_at), {
                             addSuffix: true,
                             locale: ptBR,

@@ -252,9 +252,9 @@ export default function BenchmarkReportsTab() {
                       )}
                     >
                       {isGood ? (
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="h-4 w-4" />
                       ) : (
-                        <ArrowDownRight className="h-3 w-3" />
+                        <ArrowDownRight className="h-4 w-4" />
                       )}
                       {diff > 0 ? '+' : ''}
                       {diff}%

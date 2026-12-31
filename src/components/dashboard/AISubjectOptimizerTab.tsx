@@ -283,13 +283,13 @@ export default function AISubjectOptimizerTab() {
                             </p>
                             <div className="flex items-center gap-4 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
-                                <Lightbulb className="h-3 w-3" />
+                                <Lightbulb className="h-4 w-4" />
                                 {suggestion.reason}
                               </span>
                             </div>
                             {suggestion.bestTime && (
                               <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                                <Clock className="h-3 w-3" />
+                                <Clock className="h-4 w-4" />
                                 Melhor horário: {suggestion.bestTime}
                               </div>
                             )}
