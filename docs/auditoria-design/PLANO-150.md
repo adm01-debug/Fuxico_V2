@@ -1022,7 +1022,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768, primeira linha da tabela em y ≤ 340 e pelo menos 8 linhas visíveis; nenhum `th` sem texto
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E037
-- Status: [ ]
+- Status: [x]
 
 ### E069 — Compactar o topo de Sequências para a lista aparecer mais cedo
 

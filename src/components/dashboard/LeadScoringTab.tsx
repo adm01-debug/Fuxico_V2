@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { useContactScores, useRecalculateScores, ContactScore } from '@/hooks/use-lead-scoring';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -26,10 +26,8 @@ import {
   Flame,
   ThermometerSun,
   Snowflake,
+  ThermometerSnowflake,
   Search,
-  Mail,
-  MousePointerClick,
-  Eye,
   History,
 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -52,17 +50,17 @@ const SCORE_CONFIG = {
     label: 'Morno',
   },
   cool: {
-    icon: ThermometerSun,
+    icon: Snowflake,
     color: 'text-info-strong',
-    bg: 'bg-info/10/10',
-    border: 'border-info/30/20',
+    bg: 'bg-info/10',
+    border: 'border-info/30',
     label: 'Frio',
   },
   cold: {
-    icon: Snowflake,
+    icon: ThermometerSnowflake,
     color: 'text-info-strong',
-    bg: 'bg-info/10/10',
-    border: 'border-info/30/20',
+    bg: 'bg-info/10',
+    border: 'border-info/30',
     label: 'Gelado',
   },
 };
@@ -96,7 +94,7 @@ function StatCard({
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <p className="text-2xl font-bold">{value}</p>
+        <p className="text-2xl font-bold tabular-nums">{value}</p>
         <p className="text-xs text-muted-foreground">{label}</p>
       </div>
     </div>
@@ -141,33 +139,6 @@ export default function LeadScoringTab() {
 
   return (
     <div role="region" aria-label="LeadScoringTab" className="space-y-6">
-      {/* Header */}
-      <div
-        role="region"
-        aria-label="LeadScoringTab"
-        className="flex flex-col justify-between gap-4 sm:flex-row"
-      >
-        <div>
-          <p className="text-sm text-muted-foreground">
-            Pontuação de contatos baseada em engajamento
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => refetch()}>
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Atualizar
-          </Button>
-          <Button onClick={handleRecalculate} disabled={recalculate.isPending}>
-            {recalculate.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <RefreshCw className="mr-2 h-4 w-4" />
-            )}
-            Recalcular Todos
-          </Button>
-        </div>
-      </div>
-
       {/* Stats Cards */}
       <div
         role="region"
@@ -187,39 +158,47 @@ export default function LeadScoringTab() {
           color="bg-warning/10 text-warning-strong"
         />
         <StatCard
-          icon={ThermometerSun}
+          icon={Snowflake}
           label="Frios"
           value={stats.cool}
-          color="bg-info/10/10 text-info-strong"
+          color="bg-info/10 text-info-strong"
         />
         <StatCard
-          icon={Snowflake}
+          icon={ThermometerSnowflake}
           label="Gelados"
           value={stats.cold}
-          color="bg-info/10/10 text-info-strong"
+          color="bg-info/10 text-info-strong"
         />
       </div>
 
-      {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          placeholder="Buscar contato por email..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-8"
-        />
+      {/* Search + ações */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative w-full max-w-sm">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Buscar contato por email..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-8"
+          />
+        </div>
+        <Button variant="ghost" onClick={() => refetch()}>
+          <RefreshCw className="mr-2 h-4 w-4" />
+          Atualizar
+        </Button>
+        <Button onClick={handleRecalculate} disabled={recalculate.isPending}>
+          {recalculate.isPending ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <RefreshCw className="mr-2 h-4 w-4" />
+          )}
+          Recalcular Todos
+        </Button>
       </div>
 
       {/* Contacts Table */}
       <Card role="article">
-        <CardHeader>
-          <CardTitle>Contatos ({filteredContacts.length})</CardTitle>
-          <CardDescription>
-            Score calculado por: aberturas (40pts) + cliques (40pts) + recência (20pts) - bounces
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="py-2">
           {filteredContacts.length === 0 ? (
             <EmptyState
               type="leads"
@@ -234,13 +213,13 @@ export default function LeadScoringTab() {
                   <TableHead className="whitespace-nowrap">Score</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
                   <TableHead numeric className="whitespace-nowrap">
-                    <Mail className="inline h-4 w-4" />
+                    Enviados
                   </TableHead>
                   <TableHead numeric className="whitespace-nowrap">
-                    <Eye className="inline h-4 w-4" />
+                    Aberturas
                   </TableHead>
                   <TableHead numeric className="whitespace-nowrap">
-                    <MousePointerClick className="inline h-4 w-4" />
+                    Cliques
                   </TableHead>
                   <TableHead className="whitespace-nowrap">Última Interação</TableHead>
                   <TableHead className="whitespace-nowrap text-center">Histórico</TableHead>
@@ -253,7 +232,7 @@ export default function LeadScoringTab() {
                     className="cursor-pointer hover:bg-muted/50"
                     onClick={() => setSelectedContact(contact.email)}
                   >
-                    <TableCell className="w-full max-w-0 font-medium">
+                    <TableCell className="w-full max-w-0 px-3 py-2 font-medium">
                       <span className="block truncate" title={contact.email}>
                         {contact.email}
                       </span>
@@ -287,6 +266,7 @@ export default function LeadScoringTab() {
                       <Button
                         variant="ghost"
                         size="icon"
+                        className="h-8 w-8"
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedContact(contact.email);
@@ -299,6 +279,11 @@ export default function LeadScoringTab() {
                 ))}
               </TableBody>
             </Table>
+          )}
+          {filteredContacts.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              Score calculado por: aberturas (40pts) + cliques (40pts) + recência (20pts) - bounces
+            </p>
           )}
         </CardContent>
       </Card>
