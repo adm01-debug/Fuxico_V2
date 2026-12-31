@@ -1153,7 +1153,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -n "h-11" src/components/dashboard/CreateTrackingDialog.tsx` = 0; em 375 "Criar rastreamento" vem antes de "Cancelar"; enviar "abc" em links mostra a mensagem e não chama a API
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E002
-- Status: [ ]
+- Status: [x]
 
 ## Onda 6 — Demais telas
 
