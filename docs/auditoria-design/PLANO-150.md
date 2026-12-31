@@ -1370,7 +1370,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a consulta respondendo 500, as duas abas mostram o aviso de erro e nenhum botão Salvar; "Tentar de novo" refaz a consulta.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E093 — Tirar os números inventados do painel de WhatsApp
 
