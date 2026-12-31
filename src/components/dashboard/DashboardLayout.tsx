@@ -432,7 +432,9 @@ export default function DashboardLayout() {
                       onCreateTracking={handleCreateTracking}
                       onOpenShortcuts={() => setShortcutsOpen(true)}
                     />
-                  ) : activeTab === 'audit' || activeTab === 'tracking_history' ? (
+                  ) : activeTab === 'tracking_history' ? (
+                    <ActiveComponent embedded />
+                  ) : activeTab === 'audit' ? (
                     <ActiveComponent hideTitle />
                   ) : (
                     <ActiveComponent />

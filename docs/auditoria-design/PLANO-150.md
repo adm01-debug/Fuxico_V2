@@ -1008,7 +1008,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 1366×768 na aba, a 1ª linha da tabela começa até y=430 e aparecem 7 ou mais; em 1920 a aba usa a largura toda; `grep -c "max-w-7xl" src/pages/TrackingAnalytics.tsx` = 0
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E037, E038
-- Status: [ ]
+- Status: [x]
 
 ### E068 — Trazer a tabela de contatos para a primeira dobra em Pontuação de leads
 
