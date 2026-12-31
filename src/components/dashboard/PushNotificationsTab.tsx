@@ -83,7 +83,7 @@ const NOTIFICATION_TYPES: {
     label: 'Documento baixado',
     description: 'Quando alguém baixa um documento compartilhado',
     icon: Download,
-    color: 'text-amber-500',
+    color: 'text-warning-strong',
   },
 ];
 

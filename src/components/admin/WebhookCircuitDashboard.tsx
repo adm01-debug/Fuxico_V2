@@ -35,7 +35,7 @@ interface CircuitRow {
 function stateBadge(state: CircuitRow['state']) {
   const map: Record<CircuitRow['state'], { label: string; cls: string }> = {
     open: { label: 'OPEN', cls: 'bg-destructive/15 text-destructive border-destructive/30' },
-    half_open: { label: 'HALF-OPEN', cls: 'bg-amber-500/15 text-amber-500 border-amber-500/30' },
+    half_open: { label: 'HALF-OPEN', cls: 'bg-warning/15 text-warning-strong border-warning/30' },
     closed: { label: 'CLOSED', cls: 'bg-success/15 text-success-strong border-success/30' },
   };
   const { label, cls } = map[state] ?? map.closed;
@@ -124,9 +124,9 @@ function WebhookCircuitDashboardBase() {
               {isLoading ? <Skeleton className="h-7 w-10" /> : summary.open}
             </p>
           </div>
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
-            <p className="text-xs text-amber-600 dark:text-amber-400">Half-Open</p>
-            <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">
+          <div className="rounded-lg border border-warning/30 bg-warning/5 p-3">
+            <p className="text-xs text-warning-strong">Half-Open</p>
+            <p className="text-2xl font-bold text-warning-strong">
               {isLoading ? <Skeleton className="h-7 w-10" /> : summary.half}
             </p>
           </div>

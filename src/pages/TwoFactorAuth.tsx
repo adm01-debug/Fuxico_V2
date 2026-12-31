@@ -354,8 +354,8 @@ export default function TwoFactorAuth() {
                 Copiar Todos os Códigos
               </Button>
 
-              <div className="rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4">
-                <p className="text-sm text-yellow-600 dark:text-yellow-500">
+              <div className="rounded-lg border border-warning/20 bg-warning/10 p-4">
+                <p className="text-sm text-warning-strong">
                   <strong>Importante:</strong> Cada código só pode ser usado uma vez. Guarde-os em
                   um local seguro e não compartilhe com ninguém.
                 </p>

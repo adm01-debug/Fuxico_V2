@@ -71,7 +71,7 @@ function sevCls(severity: string) {
   if (s === 'critical' || s === 'high')
     return 'bg-destructive/15 text-destructive border-destructive/30';
   if (s === 'medium' || s === 'warning')
-    return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
+    return 'bg-warning/15 text-warning-strong  border-warning/30';
   return 'bg-muted text-muted-foreground';
 }
 

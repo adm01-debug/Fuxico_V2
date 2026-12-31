@@ -266,7 +266,7 @@ export function UserRolesTab() {
                   Você está prestes a atribuir o role <strong>{confirmAction.newRole}</strong> para{' '}
                   <strong>{confirmAction.user.email}</strong>.
                   {confirmAction.newRole === 'admin' && (
-                    <span className="mt-2 block text-orange-600">
+                    <span className="mt-2 block text-warning-strong">
                       Administradores têm acesso completo ao painel de auditoria e gerenciamento de
                       roles.
                     </span>

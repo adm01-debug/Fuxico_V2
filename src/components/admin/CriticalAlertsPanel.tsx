@@ -63,14 +63,14 @@ const SEVERITY_STYLES: Record<string, string> = {
   critical: 'bg-destructive/15 text-destructive border-destructive/30',
   high: 'bg-destructive/10 text-destructive border-destructive/20',
   error: 'bg-destructive/10 text-destructive border-destructive/20',
-  warning: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+  warning: 'bg-warning/15 text-warning-strong border-warning/30',
   info: 'bg-muted text-muted-foreground border-border',
 };
 
 const DISPATCH_STYLES: Record<string, string> = {
   sent: 'bg-success/15 text-success-strong border-success/30',
   failed: 'bg-destructive/15 text-destructive border-destructive/30',
-  pending: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+  pending: 'bg-warning/15 text-warning-strong border-warning/30',
   skipped: 'bg-muted text-muted-foreground border-border',
 };
 
@@ -136,7 +136,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     <>
       {parts.map((part, i) =>
         valid.some((t) => part.toLowerCase() === t.toLowerCase()) ? (
-          <mark key={`${part}-${i}`} className="rounded bg-amber-500/30 px-0.5 text-foreground">
+          <mark key={`${part}-${i}`} className="rounded bg-warning/30 px-0.5 text-foreground">
             {part}
           </mark>
         ) : (
@@ -442,7 +442,9 @@ export function CriticalAlertsPanel() {
                         <TableCell className="text-right font-semibold">{r.total}</TableCell>
                         <TableCell className="text-right text-success-strong">{r.sent}</TableCell>
                         <TableCell className="text-right text-destructive">{r.failed}</TableCell>
-                        <TableCell className="text-right text-amber-500">{r.pending}</TableCell>
+                        <TableCell className="text-right text-warning-strong">
+                          {r.pending}
+                        </TableCell>
                         <TableCell className="text-xs text-muted-foreground">
                           {new Date(r.last_seen).toLocaleString('pt-BR')}
                         </TableCell>

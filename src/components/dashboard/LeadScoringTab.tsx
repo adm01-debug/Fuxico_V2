@@ -46,9 +46,9 @@ const SCORE_CONFIG = {
   },
   warm: {
     icon: ThermometerSun,
-    color: 'text-orange-500',
-    bg: 'bg-orange-500/10',
-    border: 'border-orange-500/20',
+    color: 'text-warning-strong',
+    bg: 'bg-warning/10',
+    border: 'border-warning/20',
     label: 'Morno',
   },
   cool: {
@@ -184,7 +184,7 @@ export default function LeadScoringTab() {
           icon={ThermometerSun}
           label="Mornos"
           value={stats.warm}
-          color="bg-orange-500/10 text-orange-500"
+          color="bg-warning/10 text-warning-strong"
         />
         <StatCard
           icon={ThermometerSun}

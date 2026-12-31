@@ -227,7 +227,7 @@ function CampaignsTabBase() {
                 <p className="text-sm text-muted-foreground">Total Cliques</p>
                 <p className="text-2xl font-bold">{totals.clicks}</p>
               </div>
-              <div className="rounded-full bg-orange-500/10 p-3 text-orange-500">
+              <div className="rounded-full bg-warning/10 p-3 text-warning-strong">
                 <MousePointerClick className="h-5 w-5" />
               </div>
             </div>

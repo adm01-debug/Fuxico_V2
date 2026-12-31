@@ -56,7 +56,7 @@ import type {
 function sevBadge(sev: Severity) {
   const map: Record<Severity, string> = {
     ok: 'bg-success/15 text-success-strong border-success/30',
-    warning: 'bg-amber-500/15 text-amber-500 border-amber-500/30',
+    warning: 'bg-warning/15 text-warning-strong border-warning/30',
     critical: 'bg-destructive/15 text-destructive border-destructive/30',
   };
   return (

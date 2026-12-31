@@ -154,8 +154,8 @@ export default function SmartSegmentationTab() {
         name: 'Interessados (Warm)',
         description: 'Contatos com engajamento moderado, potencial para conversão',
         icon: TrendingUp,
-        color: 'text-amber-500',
-        bgColor: 'bg-amber-500/10',
+        color: 'text-warning-strong',
+        bgColor: 'bg-warning/10',
         criteria: ['Score "warm"', 'Engajamento moderado', 'Interação parcial'],
       }),
       build({

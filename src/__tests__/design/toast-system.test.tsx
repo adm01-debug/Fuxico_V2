@@ -43,8 +43,9 @@ describe('Sonner Component', () => {
     expect(sonnerContent).toContain('destructive');
   });
 
-  it('should style warning toasts with yellow', () => {
-    expect(sonnerContent).toContain('yellow-500');
+  it('should style warning toasts with the warning token', () => {
+    expect(sonnerContent).toContain('border-warning/30');
+    expect(sonnerContent).toContain('bg-warning/10');
   });
 
   it('should style info toasts with blue', () => {
