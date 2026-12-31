@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -28,6 +27,7 @@ import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
 import { cn } from '@/lib/utils';
 import { matchFirst, pickFirst } from '@/lib/variant';
+import { PanelState } from '@/components/admin/PanelState';
 
 interface PoolStats {
   active: number;
@@ -75,30 +75,25 @@ const AMBER = 'border-warning/30 bg-warning/10 text-warning-strong ';
 const GREEN = 'border-success/30 bg-success/10 text-success-strong';
 const RED = 'border-destructive/30 bg-destructive/10 text-destructive';
 
-function ErrorBox({ label, error }: { label: string; error: unknown }) {
-  return (
-    <div className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
-      <AlertTriangle className="h-4 w-4" />
-      {label}: {error instanceof Error ? error.message : 'erro desconhecido'}
-    </div>
-  );
-}
-
 function QueryBody({
   query,
   label,
   children,
 }: {
-  query: { isError: boolean; error: unknown; isLoading: boolean };
+  query: {
+    isError: boolean;
+    error: unknown;
+    isLoading: boolean;
+    isFetching?: boolean;
+    refetch?: () => unknown;
+  };
   label: string;
   children: () => ReactNode;
 }) {
-  return matchFirst<ReactNode>(
-    [
-      [query.isError, () => <ErrorBox label={label} error={query.error} />],
-      [query.isLoading, () => <Skeleton className="h-24 w-full" />],
-    ],
-    children
+  return (
+    <PanelState query={query} label={label} minHeight="h-24">
+      {children}
+    </PanelState>
   );
 }
 

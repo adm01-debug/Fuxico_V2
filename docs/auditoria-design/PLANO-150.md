@@ -1453,7 +1453,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Tratar erro nos 4 painéis de Observabilidade que ainda não tratam: Com as RPCs em 500, os 4 painéis mostram aviso; "Calculando…" some em até 15 s.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E087
-- Status: [ ]
+- Status: [x]
 
 ### E098 — Mostrar erro com "Tentar de novo" na lista de e-mails, sem virar lista vazia
 

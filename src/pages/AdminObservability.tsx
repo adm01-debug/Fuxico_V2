@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
+import { PanelState } from '@/components/admin/PanelState';
 import {
   Table,
   TableBody,
@@ -81,6 +82,130 @@ function cronSeverity(job: CronStatusRow): Severity {
 function bloatSeverity(pct: number): Severity {
   if (pct >= 30) return 'critical';
   return pct >= 15 ? 'warning' : 'ok';
+}
+
+type OverviewCardsProps = {
+  opsDashboard: {
+    isLoading: boolean;
+    isError: boolean;
+    data?: {
+      database?: { total_size?: string | null } | null;
+      connections?: {
+        active?: number | null;
+        total?: number | null;
+        idle?: number | null;
+        idle_in_tx?: number | null;
+      } | null;
+    } | null;
+  };
+  cronStatus: {
+    isLoading: boolean;
+    isError: boolean;
+    data?: Array<{ last_status?: string | null }> | null;
+  };
+  regressions: { isLoading: boolean; isError: boolean; data?: unknown[] | null };
+};
+
+function OverviewCards({ opsDashboard, cronStatus, regressions }: OverviewCardsProps) {
+  const ops = opsDashboard.data;
+  const conn = ops?.connections;
+  return (
+    <>
+      {/* Overview cards */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-2">
+              <Database className="h-4 w-4" /> Tamanho do banco
+            </CardDescription>
+            <CardTitle>
+              {opsDashboard.isLoading ? (
+                <Skeleton className="h-8 w-24" />
+              ) : opsDashboard.isError ? (
+                <span className="text-base font-normal text-muted-foreground">—</span>
+              ) : (
+                (ops?.database?.total_size ?? '—')
+              )}
+            </CardTitle>
+          </CardHeader>
+          {opsDashboard.isError && (
+            <CardContent className="text-xs text-muted-foreground">
+              Não foi possível carregar
+            </CardContent>
+          )}
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-2">
+              <Server className="h-4 w-4" /> Conexões ativas
+            </CardDescription>
+            <CardTitle>
+              {opsDashboard.isLoading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : opsDashboard.isError ? (
+                <span className="text-base font-normal text-muted-foreground">—</span>
+              ) : (
+                `${conn?.active ?? 0}/${conn?.total ?? 0}`
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {opsDashboard.isError
+              ? 'Não foi possível carregar'
+              : `idle: ${conn?.idle ?? 0} · idle_in_tx: ${conn?.idle_in_tx ?? 0}`}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-2">
+              <Clock className="h-4 w-4" /> Cron jobs (fuxico-*)
+            </CardDescription>
+            <CardTitle>
+              {cronStatus.isLoading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : cronStatus.isError ? (
+                <span className="text-base font-normal text-muted-foreground">—</span>
+              ) : (
+                (cronStatus.data?.length ?? 0)
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {cronStatus.isError ? (
+              'Não foi possível carregar'
+            ) : (
+              <>
+                falhas recentes:{' '}
+                {cronStatus.data?.filter((c) => c.last_status && c.last_status !== 'succeeded')
+                  .length ?? 0}
+              </>
+            )}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-2">
+              <TrendingDown className="h-4 w-4" /> Regressões (24h, ≥50%)
+            </CardDescription>
+            <CardTitle>
+              {regressions.isLoading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : regressions.isError ? (
+                <span className="text-base font-normal text-muted-foreground">—</span>
+              ) : (
+                (regressions.data?.length ?? 0)
+              )}
+            </CardTitle>
+          </CardHeader>
+          {regressions.isError && (
+            <CardContent className="text-xs text-muted-foreground">
+              Não foi possível carregar
+            </CardContent>
+          )}
+        </Card>
+      </div>
+    </>
+  );
 }
 
 export default function AdminObservability() {
@@ -178,9 +303,7 @@ export default function AdminObservability() {
     );
   }
 
-  const ops = opsDashboard.data;
-  const conn = ops?.connections;
-  const strag = ops?.default_partition_stragglers;
+  const strag = opsDashboard.data?.default_partition_stragglers;
 
   return (
     <div className="min-h-screen bg-background">
@@ -197,80 +320,18 @@ export default function AdminObservability() {
           }
         />
 
-        {/* Overview cards */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-2">
-                <Database className="h-4 w-4" /> Tamanho do banco
-              </CardDescription>
-              <CardTitle>
-                {opsDashboard.isLoading ? (
-                  <Skeleton className="h-8 w-24" />
-                ) : (
-                  (ops?.database?.total_size ?? '—')
-                )}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-2">
-                <Server className="h-4 w-4" /> Conexões ativas
-              </CardDescription>
-              <CardTitle>
-                {opsDashboard.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  `${conn?.active ?? 0}/${conn?.total ?? 0}`
-                )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">
-              idle: {conn?.idle ?? 0} · idle_in_tx: {conn?.idle_in_tx ?? 0}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-2">
-                <Clock className="h-4 w-4" /> Cron jobs (fuxico-*)
-              </CardDescription>
-              <CardTitle>
-                {cronStatus.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  (cronStatus.data?.length ?? 0)
-                )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">
-              falhas recentes:{' '}
-              {cronStatus.data?.filter((c) => c.last_status && c.last_status !== 'succeeded')
-                .length ?? 0}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-2">
-                <TrendingDown className="h-4 w-4" /> Regressões (24h, ≥50%)
-              </CardDescription>
-              <CardTitle>
-                {regressions.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  (regressions.data?.length ?? 0)
-                )}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-        </div>
+        <OverviewCards
+          opsDashboard={opsDashboard}
+          cronStatus={cronStatus}
+          regressions={regressions}
+        />
 
         {/* Compliance LGPD */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ShieldAlert className="h-5 w-5" /> DSAR fora do prazo (LGPD)
-              {!dsarSla.isLoading && sevBadge(dsarSla.data ? 'critical' : 'ok')}
+              {!dsarSla.isLoading && !dsarSla.isError && sevBadge(dsarSla.data ? 'critical' : 'ok')}
             </CardTitle>
             <CardDescription>
               Solicitações de exportação ou exclusão de dados pessoais cujo prazo legal de 15 dias
@@ -278,7 +339,15 @@ export default function AdminObservability() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {dsarSla.isLoading ? (
+            {dsarSla.isError ? (
+              <PanelState
+                query={dsarSla}
+                title="Não foi possível carregar as pendências de LGPD"
+                minHeight="h-9"
+              >
+                {() => null}
+              </PanelState>
+            ) : dsarSla.isLoading ? (
               <Skeleton className="h-9 w-24" />
             ) : (
               <p className="text-2xl font-semibold tabular-nums">{dsarSla.data ?? 0}</p>
@@ -297,7 +366,15 @@ export default function AdminObservability() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {sanity.isLoading ? (
+            {sanity.isError ? (
+              <PanelState
+                query={sanity}
+                title="Não foi possível carregar o sanity check"
+                minHeight="h-24"
+              >
+                {() => null}
+              </PanelState>
+            ) : sanity.isLoading ? (
               <Skeleton className="h-24 w-full" />
             ) : (
               <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
@@ -351,7 +428,15 @@ export default function AdminObservability() {
             <CardDescription>Status consolidado de todos os jobs fuxico-*</CardDescription>
           </CardHeader>
           <CardContent>
-            {cronStatus.isLoading ? (
+            {cronStatus.isError ? (
+              <PanelState
+                query={cronStatus}
+                title="Não foi possível carregar os cron jobs"
+                minHeight="h-40"
+              >
+                {() => null}
+              </PanelState>
+            ) : cronStatus.isLoading ? (
               <Skeleton className="h-40 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -407,52 +492,63 @@ export default function AdminObservability() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {matchFirst(
-              [
-                [regressions.isLoading, () => <Skeleton className="h-40 w-full" />],
-                [
-                  (regressions.data ?? []).length === 0,
-                  () => (
-                    <p className="py-6 text-center text-sm text-muted-foreground">
-                      ✨ Nenhuma regressão detectada.
-                    </p>
-                  ),
-                ],
-              ],
-              () => (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Query</TableHead>
-                        <TableHead className="text-right">Atual (ms)</TableHead>
-                        <TableHead className="text-right">Baseline (ms)</TableHead>
-                        <TableHead className="text-right">Δ %</TableHead>
-                        <TableHead className="text-right">Chamadas</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(regressions.data ?? []).map((r) => (
-                        <TableRow key={r.queryid}>
-                          <TableCell className="max-w-md truncate font-mono text-xs">
-                            {r.query_text}
-                          </TableCell>
-                          <TableCell className="text-right">{r.current_mean_ms}</TableCell>
-                          <TableCell className="text-right text-muted-foreground">
-                            {r.baseline_mean_ms}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            {sevBadge(r.regression_pct >= 200 ? 'critical' : 'warning')}
-                            <span className="ml-2 font-semibold">+{r.regression_pct}%</span>
-                          </TableCell>
-                          <TableCell className="text-right">{r.current_calls}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )
+            {regressions.isError && (
+              <PanelState
+                query={regressions}
+                title="Não foi possível carregar as regressões de queries"
+                minHeight="h-40"
+              >
+                {() => null}
+              </PanelState>
             )}
+            {!regressions.isError &&
+              matchFirst(
+                [
+                  [regressions.isError, () => null],
+                  [regressions.isLoading, () => <Skeleton className="h-40 w-full" />],
+                  [
+                    (regressions.data ?? []).length === 0,
+                    () => (
+                      <p className="py-6 text-center text-sm text-muted-foreground">
+                        ✨ Nenhuma regressão detectada.
+                      </p>
+                    ),
+                  ],
+                ],
+                () => (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Query</TableHead>
+                          <TableHead className="text-right">Atual (ms)</TableHead>
+                          <TableHead className="text-right">Baseline (ms)</TableHead>
+                          <TableHead className="text-right">Δ %</TableHead>
+                          <TableHead className="text-right">Chamadas</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {(regressions.data ?? []).map((r) => (
+                          <TableRow key={r.queryid}>
+                            <TableCell className="max-w-md truncate font-mono text-xs">
+                              {r.query_text}
+                            </TableCell>
+                            <TableCell className="text-right">{r.current_mean_ms}</TableCell>
+                            <TableCell className="text-right text-muted-foreground">
+                              {r.baseline_mean_ms}
+                            </TableCell>
+                            <TableCell className="text-right">
+                              {sevBadge(r.regression_pct >= 200 ? 'critical' : 'warning')}
+                              <span className="ml-2 font-semibold">+{r.regression_pct}%</span>
+                            </TableCell>
+                            <TableCell className="text-right">{r.current_calls}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )
+              )}
           </CardContent>
         </Card>
 
@@ -465,7 +561,15 @@ export default function AdminObservability() {
             <CardDescription>Top 50 tabelas com maior número de dead tuples.</CardDescription>
           </CardHeader>
           <CardContent>
-            {bloat.isLoading ? (
+            {bloat.isError ? (
+              <PanelState
+                query={bloat}
+                title="Não foi possível carregar o bloat de tabelas"
+                minHeight="h-40"
+              >
+                {() => null}
+              </PanelState>
+            ) : bloat.isLoading ? (
               <Skeleton className="h-40 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -512,31 +616,41 @@ export default function AdminObservability() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {strag &&
-                Object.entries(strag).map(([k, v]) => {
-                  const n = Number(v ?? 0);
-                  const sev: Severity = matchFirst(
-                    [
-                      [n === 0, () => 'ok'],
-                      [n < 100, () => 'warning'],
-                    ],
-                    () => 'critical'
-                  );
-                  return (
-                    <div
-                      key={k}
-                      className="flex items-center justify-between rounded-md border p-3"
-                    >
-                      <span className="font-mono text-xs">{k}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold">{n}</span>
-                        {sevBadge(sev)}
+            {opsDashboard.isError ? (
+              <PanelState
+                query={opsDashboard}
+                title="Não foi possível carregar as partições default"
+                minHeight="h-24"
+              >
+                {() => null}
+              </PanelState>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                {strag &&
+                  Object.entries(strag).map(([k, v]) => {
+                    const n = Number(v ?? 0);
+                    const sev: Severity = matchFirst(
+                      [
+                        [n === 0, () => 'ok'],
+                        [n < 100, () => 'warning'],
+                      ],
+                      () => 'critical'
+                    );
+                    return (
+                      <div
+                        key={k}
+                        className="flex items-center justify-between rounded-md border p-3"
+                      >
+                        <span className="font-mono text-xs">{k}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold">{n}</span>
+                          {sevBadge(sev)}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-            </div>
+                    );
+                  })}
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -552,69 +666,80 @@ export default function AdminObservability() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {matchFirst(
-              [
-                [dlq.isLoading, () => <Skeleton className="h-24 w-full" />],
-                [
-                  !dlq.data || dlq.data.length === 0,
-                  () => (
-                    <p className="text-sm text-muted-foreground">Nenhuma falha registrada. 🎉</p>
-                  ),
-                ],
-              ],
-              () => (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Job</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Tentativas</TableHead>
-                        <TableHead>Erro</TableHead>
-                        <TableHead>Quando</TableHead>
-                        <TableHead>Ação</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(dlq.data ?? []).map((f) => (
-                        <TableRow key={f.id}>
-                          <TableCell className="font-mono text-xs">{f.job_name}</TableCell>
-                          <TableCell>
-                            <Badge
-                              variant={
-                                f.status_code && f.status_code < 500 ? 'secondary' : 'destructive'
-                              }
-                            >
-                              {f.status_code ?? 'ERR'}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right">{f.attempts}</TableCell>
-                          <TableCell
-                            className="max-w-md truncate text-xs"
-                            title={f.error_message ?? undefined}
-                          >
-                            {f.error_message ?? '—'}
-                          </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {new Date(f.created_at).toLocaleString('pt-BR')}
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={!!f.replayed_at}
-                              onClick={() => handleReplay(f.id)}
-                            >
-                              {f.replayed_at ? 'Reprocessado' : 'Reprocessar'}
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )
+            {dlq.isError && (
+              <PanelState
+                query={dlq}
+                title="Não foi possível carregar a Dead Letter Queue"
+                minHeight="h-24"
+              >
+                {() => null}
+              </PanelState>
             )}
+            {!dlq.isError &&
+              matchFirst(
+                [
+                  [dlq.isError, () => null],
+                  [dlq.isLoading, () => <Skeleton className="h-24 w-full" />],
+                  [
+                    !dlq.data || dlq.data.length === 0,
+                    () => (
+                      <p className="text-sm text-muted-foreground">Nenhuma falha registrada. 🎉</p>
+                    ),
+                  ],
+                ],
+                () => (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Job</TableHead>
+                          <TableHead>Status</TableHead>
+                          <TableHead>Tentativas</TableHead>
+                          <TableHead>Erro</TableHead>
+                          <TableHead>Quando</TableHead>
+                          <TableHead>Ação</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {(dlq.data ?? []).map((f) => (
+                          <TableRow key={f.id}>
+                            <TableCell className="font-mono text-xs">{f.job_name}</TableCell>
+                            <TableCell>
+                              <Badge
+                                variant={
+                                  f.status_code && f.status_code < 500 ? 'secondary' : 'destructive'
+                                }
+                              >
+                                {f.status_code ?? 'ERR'}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-right">{f.attempts}</TableCell>
+                            <TableCell
+                              className="max-w-md truncate text-xs"
+                              title={f.error_message ?? undefined}
+                            >
+                              {f.error_message ?? '—'}
+                            </TableCell>
+                            <TableCell className="text-xs text-muted-foreground">
+                              {new Date(f.created_at).toLocaleString('pt-BR')}
+                            </TableCell>
+                            <TableCell>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                disabled={!!f.replayed_at}
+                                onClick={() => handleReplay(f.id)}
+                              >
+                                {f.replayed_at ? 'Reprocessado' : 'Reprocessar'}
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )
+              )}
           </CardContent>
         </Card>
 

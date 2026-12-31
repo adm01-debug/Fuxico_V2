@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { PanelState } from '@/components/admin/PanelState';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 type TrendRow = {
@@ -181,6 +182,7 @@ export function IndexUsageDashboard() {
           </div>
           {matchFirst(
             [
+              [trend.isError, () => null],
               [trend.isLoading, () => <Skeleton className="h-72 w-full" />],
               [
                 chartData.data.length === 0,
@@ -216,6 +218,15 @@ export function IndexUsageDashboard() {
               </div>
             )
           )}
+          {trend.isError && (
+            <PanelState
+              query={trend}
+              title="Não foi possível carregar a tendência de uso"
+              minHeight="h-72"
+            >
+              {() => null}
+            </PanelState>
+          )}
         </div>
 
         {/* Rankings lado a lado */}
@@ -226,7 +237,15 @@ export function IndexUsageDashboard() {
               <Flame className="h-4 w-4 text-destructive-strong" />
               <h3 className="text-sm font-semibold">Mais utilizados</h3>
             </div>
-            {ranking.isLoading ? (
+            {ranking.isError ? (
+              <PanelState
+                query={ranking}
+                title="Não foi possível carregar os índices mais usados"
+                minHeight="h-64"
+              >
+                {() => null}
+              </PanelState>
+            ) : ranking.isLoading ? (
               <Skeleton className="h-64 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -279,7 +298,15 @@ export function IndexUsageDashboard() {
               <Snowflake className="h-4 w-4 text-info-strong" />
               <h3 className="text-sm font-semibold">Menos utilizados (candidatos a drop)</h3>
             </div>
-            {ranking.isLoading ? (
+            {ranking.isError ? (
+              <PanelState
+                query={ranking}
+                title="Não foi possível carregar os índices ociosos"
+                minHeight="h-64"
+              >
+                {() => null}
+              </PanelState>
+            ) : ranking.isLoading ? (
               <Skeleton className="h-64 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -331,7 +358,15 @@ export function IndexUsageDashboard() {
             <LayoutList className="h-4 w-4" />
             <h3 className="text-sm font-semibold">Consumo por tabela</h3>
           </div>
-          {byTable.isLoading ? (
+          {byTable.isError ? (
+            <PanelState
+              query={byTable}
+              title="Não foi possível carregar o consumo por tabela"
+              minHeight="h-48"
+            >
+              {() => null}
+            </PanelState>
+          ) : byTable.isLoading ? (
             <Skeleton className="h-48 w-full" />
           ) : (
             <div className="overflow-x-auto">

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Activity, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { ErrorState } from '@/components/ui/error-state';
 
 interface HealthResult {
   score: number;
@@ -38,12 +39,15 @@ const LABELS: Record<string, string> = {
 function SystemHealthScoreCardBase() {
   const [data, setData] = useState<HealthResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
+    setError(null);
     const { data: result, error } = await supabase.rpc('admin_system_health_score');
     setLoading(false);
     if (error) {
+      setError(error.message);
       toast.error('Falha ao carregar health score', { description: error.message });
       return;
     }
@@ -66,7 +70,14 @@ function SystemHealthScoreCardBase() {
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
-        {data ? (
+        {error ? (
+          <ErrorState
+            title="Não foi possível carregar o health score"
+            description={error}
+            onRetry={load}
+            isRetrying={loading}
+          />
+        ) : data ? (
           <>
             <div className="flex items-baseline gap-3">
               <span className="text-4xl font-bold tabular-nums">{data.score.toFixed(1)}</span>

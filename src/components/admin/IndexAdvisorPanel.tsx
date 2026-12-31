@@ -26,6 +26,7 @@ import {
 import { Lightbulb, Play, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
+import { PanelState } from '@/components/admin/PanelState';
 
 type Run = {
   id: string;
@@ -91,9 +92,11 @@ export function IndexAdvisorPanel() {
 
   const latest = runs.data?.[0];
   const hasRuns = !!runs.data && runs.data.length > 0;
-  const cleanupLabel = lastCleanup.data
-    ? `Última limpeza: ${new Date(lastCleanup.data.ran_at).toLocaleString('pt-BR')} · ${lastCleanup.data.deleted_count} removidos`
-    : 'Última limpeza: nunca';
+  const cleanupLabel = lastCleanup.isError
+    ? 'Última limpeza: indisponível'
+    : lastCleanup.data
+      ? `Última limpeza: ${new Date(lastCleanup.data.ran_at).toLocaleString('pt-BR')} · ${lastCleanup.data.deleted_count} removidos`
+      : 'Última limpeza: nunca';
 
   return (
     <Card>
@@ -146,6 +149,7 @@ export function IndexAdvisorPanel() {
       <CardContent className="space-y-4">
         {matchFirst(
           [
+            [runs.isError, () => null],
             [runs.isLoading, () => <Skeleton className="h-40 w-full" />],
             [
               !hasRuns,
@@ -230,6 +234,15 @@ export function IndexAdvisorPanel() {
               </div>
             </>
           )
+        )}
+        {runs.isError && (
+          <PanelState
+            query={runs}
+            title="Não foi possível carregar o histórico do Index Advisor"
+            minHeight="h-40"
+          >
+            {() => null}
+          </PanelState>
         )}
       </CardContent>
     </Card>

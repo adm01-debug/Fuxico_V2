@@ -33,6 +33,7 @@ import {
 import { AlertTriangle, Filter, Link2, RefreshCw, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
+import { PanelState } from '@/components/admin/PanelState';
 
 type AlertRow = {
   id: string;
@@ -404,64 +405,73 @@ export function CriticalAlertsPanel() {
         {/* Sumário por tipo */}
         <div>
           <h3 className="mb-2 text-sm font-semibold">
-            Sumário ({hours}h) — {summary.data?.length ?? 0} tipos
+            Sumário ({hours}h) —{' '}
+            {summary.isError ? 'indisponível' : `${summary.data?.length ?? 0} tipos`}
           </h3>
-          {matchFirst(
-            [
-              [summary.isLoading, () => <Skeleton className="h-24 w-full" />],
-              [
-                (summary.data ?? []).length === 0,
-                () => (
-                  <p className="py-4 text-sm text-muted-foreground">Nenhum alerta no período. 🎉</p>
-                ),
-              ],
-            ],
-            () => (
-              <div className="overflow-x-auto rounded-md border">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Evento</TableHead>
-                      <TableHead>Severidade</TableHead>
-                      <TableHead className="text-right">Total</TableHead>
-                      <TableHead className="text-right">Enviados</TableHead>
-                      <TableHead className="text-right">Falhas</TableHead>
-                      <TableHead className="text-right">Pendentes</TableHead>
-                      <TableHead>Último</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {(summary.data ?? []).map((r) => (
-                      <TableRow key={`${r.event_type}:${r.severity}`}>
-                        <TableCell className="font-mono text-xs">{r.event_type}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className={SEVERITY_STYLES[r.severity] ?? ''}>
-                            {r.severity}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-right font-semibold">{r.total}</TableCell>
-                        <TableCell className="text-right text-success-strong">{r.sent}</TableCell>
-                        <TableCell className="text-right text-destructive">{r.failed}</TableCell>
-                        <TableCell className="text-right text-warning-strong">
-                          {r.pending}
-                        </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
-                          {new Date(r.last_seen).toLocaleString('pt-BR')}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )
+          {summary.isError && (
+            <PanelState query={summary} title="Não foi possível carregar o sumário">
+              {() => null}
+            </PanelState>
           )}
+          {!summary.isError &&
+            matchFirst(
+              [
+                [summary.isLoading, () => <Skeleton className="h-24 w-full" />],
+                [
+                  (summary.data ?? []).length === 0,
+                  () => (
+                    <p className="py-4 text-sm text-muted-foreground">
+                      Nenhum alerta no período. 🎉
+                    </p>
+                  ),
+                ],
+              ],
+              () => (
+                <div className="overflow-x-auto rounded-md border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Evento</TableHead>
+                        <TableHead>Severidade</TableHead>
+                        <TableHead className="text-right">Total</TableHead>
+                        <TableHead className="text-right">Enviados</TableHead>
+                        <TableHead className="text-right">Falhas</TableHead>
+                        <TableHead className="text-right">Pendentes</TableHead>
+                        <TableHead>Último</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {(summary.data ?? []).map((r) => (
+                        <TableRow key={`${r.event_type}:${r.severity}`}>
+                          <TableCell className="font-mono text-xs">{r.event_type}</TableCell>
+                          <TableCell>
+                            <Badge variant="outline" className={SEVERITY_STYLES[r.severity] ?? ''}>
+                              {r.severity}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-right font-semibold">{r.total}</TableCell>
+                          <TableCell className="text-right text-success-strong">{r.sent}</TableCell>
+                          <TableCell className="text-right text-destructive">{r.failed}</TableCell>
+                          <TableCell className="text-right text-warning-strong">
+                            {r.pending}
+                          </TableCell>
+                          <TableCell className="text-xs text-muted-foreground">
+                            {new Date(r.last_seen).toLocaleString('pt-BR')}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )
+            )}
         </div>
 
         {/* Lista de eventos */}
         <div>
           <h3 className="mb-2 text-sm font-semibold">
-            Eventos ({total} no filtro atual)
-            {search.trim() && (
+            Eventos {alerts.isError ? '(indisponível)' : `(${total} no filtro atual)`}
+            {!alerts.isError && search.trim() && (
               <span className="ml-2 font-normal text-muted-foreground">
                 — busca aplicada em todo o período ({total} correspondência(s))
               </span>
@@ -469,6 +479,7 @@ export function CriticalAlertsPanel() {
           </h3>
           {matchFirst(
             [
+              [alerts.isError, () => null],
               [alerts.isLoading, () => <Skeleton className="h-40 w-full" />],
               [
                 visibleRows.length === 0,
@@ -546,8 +557,18 @@ export function CriticalAlertsPanel() {
             )
           )}
 
+          {alerts.isError && (
+            <PanelState
+              query={alerts}
+              title="Não foi possível carregar os eventos"
+              minHeight="h-40"
+            >
+              {() => null}
+            </PanelState>
+          )}
+
           {/* Paginação server-side */}
-          {total > 0 && (
+          {!alerts.isError && total > 0 && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="text-muted-foreground">
                 Página <span className="font-semibold text-foreground">{page + 1}</span> de{' '}
