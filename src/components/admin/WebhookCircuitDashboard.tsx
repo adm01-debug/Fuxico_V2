@@ -203,7 +203,6 @@ function WebhookCircuitDashboardBase() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          loading={resetMutation.isPending}
                           disabled={row.state === 'closed' || resetMutation.isPending}
                           onClick={() => resetMutation.mutate(row.webhook_id)}
                         >

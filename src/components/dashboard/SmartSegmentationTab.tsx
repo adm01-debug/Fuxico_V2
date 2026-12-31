@@ -431,7 +431,7 @@ export default function SmartSegmentationTab() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="flex items-center gap-3 rounded-lg border p-3"
+                      className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent/50"
                     >
                       <Badge
                         variant={matchFirst(

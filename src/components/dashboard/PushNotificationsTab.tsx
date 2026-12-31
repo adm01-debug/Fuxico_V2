@@ -409,7 +409,10 @@ export default function PushNotificationsTab() {
               </div>
             ) : (
               NOTIFICATION_TYPES.map((type) => (
-                <div key={type.key} className="flex items-center gap-3 rounded-lg border p-3">
+                <div
+                  key={type.key}
+                  className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent/50"
+                >
                   <div className="rounded-lg bg-muted p-2">
                     <type.icon className={cn('h-4 w-4', type.color)} />
                   </div>
@@ -443,7 +446,6 @@ export default function PushNotificationsTab() {
               variant="outline"
               size="sm"
               className="gap-2"
-              loading={markAllRead.isPending}
               disabled={stats.unread === 0 || markAllRead.isPending}
               onClick={handleMarkAllRead}
             >

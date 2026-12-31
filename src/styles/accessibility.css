@@ -350,8 +350,7 @@ table[role='grid'] [role='row']:focus-within {
 [role='menuitem']:focus,
 [role='menuitemcheckbox']:focus,
 [role='menuitemradio']:focus {
-  background-color: hsl(var(--muted));
-  color: hsl(var(--foreground));
+  background-color: hsl(var(--accent));
   outline: none;
 }
 

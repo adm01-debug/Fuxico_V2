@@ -692,7 +692,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -c "loading" src/components/ui/button.tsx` ≥ 3; varredura de Button com `isPending` em `disabled` sem `loading=` dá 0; a largura do botão não muda ao enviar.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E046 — Corrigir o vão duplo entre ícone e texto do botão
 
@@ -706,7 +706,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: A distância medida entre a borda do ícone e o início do texto é 8 px em "Nova Campanha", "Gerar nova chave" e "Copiar link"
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E047 — Trocar a caixa de seleção redonda por quadrada
 
@@ -720,7 +720,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Raio calculado da caixa = 4 px; na captura do modal de relatório as 8 métricas são quadradas.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E032
-- Status: [x]
+- Status: [ ]
 
 ### E048 — Trocar o realce roxo de menus, busca e linhas de lista por cinza
 
@@ -737,7 +737,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Suavizar o realce roxo das linhas de lista: `grep -rn "hover:bg-accent" src/components/dashboard` dá 0.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E049 — Criar os selos de sucesso, alerta e informação
 
@@ -751,7 +751,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE -A4 "<Badge" src --include=*.tsx | grep -cE "(green|emerald|red|amber|yellow|blue|orange|purple)-[0-9]"` = 0; "Ativa" tem o mesmo fundo calculado em Campanhas e em API & Zapier
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E026, E027
-- Status: [x]
+- Status: [ ]
 
 ### E050 — Ligar os gráficos às cores do sistema
 

@@ -361,7 +361,7 @@ export default function RealtimeAnalyticsTab() {
                       animate={{ opacity: 1, x: 0, height: 'auto' }}
                       exit={{ opacity: 0, x: 20 }}
                       transition={{ duration: 0.3 }}
-                      className="flex items-center gap-3 rounded-lg border bg-card p-3"
+                      className="flex items-center gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/50"
                     >
                       <div className={cn('rounded-lg p-2', config.color)}>
                         <EventIcon className="h-4 w-4" />

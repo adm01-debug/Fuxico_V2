@@ -89,7 +89,12 @@ function CheckRow({ ok, label, detail }: { ok: boolean; label: string; detail?: 
       <div className="flex items-center gap-2">
         {detail && <span className="font-mono text-xs text-muted-foreground">{detail}</span>}
         <Badge
-          variant={ok ? 'success' : 'destructive'}
+          variant="outline"
+          className={
+            ok
+              ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+              : 'border-destructive/30 text-destructive'
+          }
         >
           {ok ? 'OK' : 'ATENÇÃO'}
         </Badge>
@@ -212,7 +217,12 @@ function DatabaseMaintenancePanelBase() {
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <Badge
-                    variant={h?.status === 'healthy' ? 'success' : 'destructive'}
+                    variant="outline"
+                    className={
+                      h?.status === 'healthy'
+                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                        : 'border-destructive/30 bg-destructive/10 text-destructive'
+                    }
                   >
                     {h?.status === 'healthy' ? 'SAUDÁVEL' : 'DEGRADADO'}
                   </Badge>
@@ -282,7 +292,12 @@ function DatabaseMaintenancePanelBase() {
               <>
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <Badge
-                    variant={violations === 0 ? 'success' : 'destructive'}
+                    variant="outline"
+                    className={
+                      violations === 0
+                        ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                        : 'border-destructive/30 text-destructive'
+                    }
                   >
                     {violations === 0 ? 'Sem violações' : `${violations} violações`}
                   </Badge>

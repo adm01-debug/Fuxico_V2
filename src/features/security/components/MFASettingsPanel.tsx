@@ -456,7 +456,6 @@ export function MFASettingsPanel() {
                     variant="outline"
                     className="h-10 flex-1"
                     onClick={regenerateBackupCodes}
-                    loading={generate.isPending}
                     disabled={generate.isPending}
                   >
                     <RefreshCw className="h-4 w-4 sm:mr-2" />

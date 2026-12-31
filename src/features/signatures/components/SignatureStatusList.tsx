@@ -123,7 +123,6 @@ function RequestCard({ request }: { request: SignatureRequest }) {
             <Button
               variant="ghost"
               size="sm"
-              loading={cancelRequest.isPending}
               disabled={cancelRequest.isPending}
               onClick={() =>
                 cancelRequest.mutate(request.id, {

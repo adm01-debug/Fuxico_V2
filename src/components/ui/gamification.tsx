@@ -93,7 +93,7 @@ export const AchievementBadge = ({
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
           >
-            <Badge variant="warning">✓</Badge>
+            <Badge className="border-0 bg-yellow-500 text-white">✓</Badge>
           </motion.div>
         )}
       </div>

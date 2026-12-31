@@ -352,7 +352,6 @@ function IndexLifecyclePanelBase() {
                             <Button
                               size="sm"
                               variant="outline"
-                              loading={preview.isPending}
                               disabled={preview.isPending || baseline.isPending}
                               onClick={() => preview.mutate(r.index_name)}
                             >
@@ -362,7 +361,6 @@ function IndexLifecyclePanelBase() {
                             <Button
                               size="sm"
                               variant="ghost"
-                              loading={baseline.isPending}
                               disabled={baseline.isPending || !canAct}
                               onClick={() => baseline.mutate(r.index_name)}
                             >
@@ -466,12 +464,13 @@ function IndexLifecyclePanelBase() {
           {post.data && (
             <div className="flex flex-wrap items-center gap-2 rounded-md border p-3 text-sm">
               <Badge
-                variant={
+                variant="outline"
+                className={
                   post.data.verdict === 'improved'
-                    ? 'success'
+                    ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
                     : post.data.verdict === 'regressed'
-                      ? 'destructive'
-                      : 'outline'
+                      ? 'border-destructive/30 text-destructive'
+                      : ''
                 }
               >
                 {VERDICT_LABELS[post.data.verdict ?? ''] ?? post.data.verdict ?? '—'}
@@ -526,7 +525,14 @@ function IndexLifecyclePanelBase() {
             <AlertDialogDescription asChild>
               <div className="space-y-3 text-left">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant={(activePreview ?? previewData)?.safe ? 'success' : 'destructive'}>
+                  <Badge
+                    variant="outline"
+                    className={
+                      (activePreview ?? previewData)?.safe
+                        ? 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                        : 'border-destructive/30 text-destructive'
+                    }
+                  >
                     {(activePreview ?? previewData)?.safe ? 'SEGURO' : 'BLOQUEADO'}
                   </Badge>
                   {(activePreview ?? previewData)?.reason && (
@@ -555,7 +561,6 @@ function IndexLifecyclePanelBase() {
               <Button
                 size="sm"
                 variant="outline"
-                loading={drop.isPending}
                 disabled={drop.isPending || !canAct}
                 onClick={() => previewOf && drop.mutate({ indexName: previewOf, dryRun: true })}
               >

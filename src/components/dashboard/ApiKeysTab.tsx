@@ -288,7 +288,14 @@ export default function ApiKeysTab() {
                             {formatDate(key.last_used_at)}
                           </TableCell>
                           <TableCell>
-                            <Badge variant={key.is_active ? 'success' : 'destructive'}>
+                            <Badge
+                              variant="outline"
+                              className={
+                                key.is_active
+                                  ? 'border-green-500/30 bg-green-500/10 text-green-600'
+                                  : 'border-red-500/30 bg-red-500/10 text-red-600'
+                              }
+                            >
                               {key.is_active ? 'Ativa' : 'Desativada'}
                             </Badge>
                           </TableCell>

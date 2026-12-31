@@ -254,7 +254,9 @@ export function LockedAccountsPanel() {
                           : '-'}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="success">Expirado</Badge>
+                        <Badge variant="outline" className="text-green-600">
+                          Expirado
+                        </Badge>
                       </TableCell>
                     </TableRow>
                   ))}

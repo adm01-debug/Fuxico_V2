@@ -81,12 +81,18 @@ function SequenceWebhookLogsBase() {
                   <TableRow key={log.id}>
                     <TableCell>
                       {log.success ? (
-                        <Badge variant="success">
+                        <Badge
+                          variant="default"
+                          className="border-green-500/20 bg-green-500/10 text-green-600"
+                        >
                           <CheckCircle className="mr-1 h-4 w-4" />
                           Sucesso
                         </Badge>
                       ) : (
-                        <Badge variant="destructive">
+                        <Badge
+                          variant="destructive"
+                          className="border-red-500/20 bg-red-500/10 text-red-600"
+                        >
                           <XCircle className="mr-1 h-4 w-4" />
                           Erro
                         </Badge>

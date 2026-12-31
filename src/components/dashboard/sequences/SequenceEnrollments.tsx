@@ -301,11 +301,7 @@ export function SequenceEnrollments({
               <Button type="button" variant="outline" onClick={() => setIsEnrollDialogOpen(false)}>
                 Cancelar
               </Button>
-              <Button
-                type="submit"
-                loading={enrollContact.isPending}
-                disabled={!newContactEmail || enrollContact.isPending}
-              >
+              <Button type="submit" disabled={!newContactEmail || enrollContact.isPending}>
                 <UserPlus className="mr-2 h-4 w-4" />
                 Inscrever
               </Button>

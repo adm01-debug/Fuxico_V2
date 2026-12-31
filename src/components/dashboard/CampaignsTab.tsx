@@ -169,7 +169,6 @@ function CampaignsTabBase() {
               </Button>
               <Button
                 onClick={handleCreate}
-                loading={createCampaign.isPending}
                 disabled={createCampaign.isPending || !formData.name.trim()}
               >
                 Criar Campanha
@@ -382,7 +381,6 @@ function CampaignsTabBase() {
             <Button
               onClick={handleUpdate}
               disabled={updateCampaign.isPending || !formData.name.trim()}
-              loading={updateCampaign.isPending}
             >
               Salvar Alterações
             </Button>
