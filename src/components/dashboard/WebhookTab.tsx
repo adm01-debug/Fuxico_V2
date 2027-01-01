@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { useState, useEffect } from 'react';
+import { plural } from '@/lib/br-formats';
 import {
   useWebhookConfig,
   useWebhookLogs,
@@ -143,7 +144,7 @@ export default function WebhookTab() {
       toast.success(result.enqueued > 0 ? 'Falhas reenfileiradas' : 'Nada para reenviar', {
         description:
           result.enqueued > 0
-            ? `${result.enqueued} envio(s) na fila. O reenvio roda a cada 2 minutos.`
+            ? `${result.enqueued} ${plural(result.enqueued, 'envio', 'envios')} na fila. O reenvio roda a cada 2 minutos.`
             : 'Nenhuma falha nas últimas 24h para reenviar.',
       });
       refetchLogs();

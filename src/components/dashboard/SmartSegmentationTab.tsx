@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { useCallback, useMemo } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -235,7 +236,7 @@ export default function SmartSegmentationTab() {
     try {
       const processed = await recalculate.mutateAsync();
       toast.success('Segmentação recalculada', {
-        description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
+        description: `${processed} ${plural(processed, 'contato reclassificado', 'contatos reclassificados')} com base nos eventos registrados.`,
       });
     } catch (error) {
       toast.error('Não foi possível recalcular', {
@@ -302,7 +303,7 @@ export default function SmartSegmentationTab() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            {totalContacts} contato(s)
+            {totalContacts} {plural(totalContacts, 'contato', 'contatos')}
           </Badge>
           {!isLoadingRole && isAdmin && (
             <Button
@@ -438,7 +439,7 @@ export default function SmartSegmentationTab() {
                         <p className="text-sm">{rec.action}</p>
                       </div>
                       <Badge variant="outline" className="shrink-0 text-xs">
-                        {rec.count} contato(s)
+                        {rec.count} {plural(rec.count, 'contato', 'contatos')}
                       </Badge>
                     </motion.div>
                   ))}

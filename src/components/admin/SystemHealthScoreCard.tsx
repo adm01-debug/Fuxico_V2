@@ -87,7 +87,7 @@ function SystemHealthScoreCardBase() {
         ) : data ? (
           <>
             <div className="flex items-baseline gap-3">
-              <span className="text-4xl font-bold tabular-nums">{data.score.toFixed(1)}</span>
+              <span className="text-4xl font-bold tabular-nums">{data.score.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}</span>
               <span className="text-muted-foreground">/ 10</span>
               <Badge className={gradeColor(data.grade)}>Nota {data.grade}</Badge>
             </div>

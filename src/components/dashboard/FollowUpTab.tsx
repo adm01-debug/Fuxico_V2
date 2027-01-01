@@ -1,4 +1,5 @@
 import { memo, useState, type ReactNode } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -416,7 +417,7 @@ function FollowUpTabBase() {
                         })}
                       </TableCell>
                       <TableCell className="hidden whitespace-nowrap md:table-cell">
-                        {reminder.reminder_days} dias
+                        {reminder.reminder_days} {plural(reminder.reminder_days, 'dia', 'dias')}
                       </TableCell>
                       <TableCell>
                         {getStatusBadge(

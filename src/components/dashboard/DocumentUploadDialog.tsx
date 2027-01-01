@@ -1,4 +1,5 @@
 import { log } from '@/lib/logger';
+import { formatBytes } from '@/lib/br-formats';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -114,7 +115,7 @@ export function DocumentUploadDialog() {
             </div>
             {file && (
               <p className="text-sm text-muted-foreground">
-                {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                {file.name} ({formatBytes(file.size)})
               </p>
             )}
           </div>

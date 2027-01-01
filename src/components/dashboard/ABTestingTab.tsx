@@ -1,4 +1,5 @@
 import { useState, memo } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -60,7 +61,7 @@ function SegmentPreviewLine({
 
   const total = data?.length ?? 0;
 
-  let message = `${total} contato(s) elegíveis hoje. O disparo envia para no máximo 200 por rodada.`;
+  let message = `${total} ${plural(total, 'contato elegível', 'contatos elegíveis')} hoje. O disparo envia para no máximo 200 por rodada.`;
   if (isLoading) message = 'Calculando o público elegível...';
   else if (isError) message = 'Não foi possível calcular o público agora.';
   else if (total === 0)

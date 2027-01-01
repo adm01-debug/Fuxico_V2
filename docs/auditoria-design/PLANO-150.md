@@ -2186,7 +2186,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Formatar números, percentuais e plurais nas telas de Engajamento: `grep -rnE "(voto|enquete|contato|link|reescrito)\(s\)|\} dias" src/components/dashboard/{PollsTab,ABTestingTab,TemplatesTab,FollowUpTab,AIFollowUpDialog}.tsx` = 0; com 1284 inscritos a tela mostra `1.284`
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E144 — Mostrar só o essencial das 4 tabelas de Rastreamento no celular
 

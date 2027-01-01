@@ -1,4 +1,5 @@
 import { useState, memo } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -141,7 +142,7 @@ function AIFollowUpDialogBase({
                 </div>
                 <div>
                   <span className="text-muted-foreground">Dias sem resposta:</span>
-                  <p className="font-medium">{email.days_since_sent} dias</p>
+                  <p className="font-medium">{email.days_since_sent} {plural(email.days_since_sent, 'dia', 'dias')}</p>
                 </div>
                 <div className="sm:col-span-2">
                   <span className="text-muted-foreground">Assunto original:</span>

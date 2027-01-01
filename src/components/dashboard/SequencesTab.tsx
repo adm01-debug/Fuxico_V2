@@ -30,6 +30,7 @@ import { SequenceWebhookLogs } from './sequences/SequenceWebhookLogs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ConfirmDialog } from './ConfirmDialog';
 import { matchFirst } from '@/lib/variant';
+import { pct } from '@/lib/br-formats';
 
 function SequencesTabBase() {
   const [selectedSequenceId, setSelectedSequenceId] = useState<string | null>(null);
@@ -204,7 +205,7 @@ function SequencesTabBase() {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Taxa de Resposta</p>
-                    <p className="text-2xl font-bold">{stats.replyRate.toFixed(1)}%</p>
+                    <p className="text-2xl font-bold">{pct(stats.replyRate)}</p>
                   </div>
                 </div>
               </CardContent>

@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -81,7 +82,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
               <Badge variant={expired ? 'destructive' : POLL_STATUS_VARIANTS[poll.status]}>
                 {expired ? 'Expirada' : POLL_STATUS_LABELS[poll.status]}
               </Badge>
-              <span>{total} voto(s)</span>
+              <span>{total} {plural(total, 'voto', 'votos')}</span>
               <span>·</span>
               <span>
                 criada{' '}
@@ -306,7 +307,7 @@ function PollsTabBase() {
             Enquetes
           </h2>
           <p className="text-sm text-muted-foreground">
-            {polls.length} enquete(s) · quem recebe o link vota sem criar conta
+            {polls.length} {plural(polls.length, 'enquete', 'enquetes')} → quem recebe o link vota sem criar conta
           </p>
         </div>
         <Button type="button" onClick={() => setFormOpen(true)}>

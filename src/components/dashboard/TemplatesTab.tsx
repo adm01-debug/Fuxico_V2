@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
@@ -146,7 +147,7 @@ function TemplatesTabBase() {
       setCopyTemplate(null);
       setCopyEmail('');
       toast.success('Modelo copiado. Cole no seu e-mail.', {
-        description: `Pixel /api/public/track/open.gif + ${links.length} link(s) reescrito(s).`,
+        description: `Pixel /api/public/track/open.gif + ${links.length} ${plural(links.length, 'link reescrito', 'links reescritos')}.`,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Falha ao preparar tracking';
@@ -346,7 +347,7 @@ function TemplatesTabBase() {
                             {template.body.slice(0, 150)}...
                           </p>
                           <p className="mt-2 text-xs text-muted-foreground">
-                            Usado {template.usage_count}x
+                            Usado {template.usage_count} {plural(template.usage_count, 'vez', 'vezes')}
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-2">
