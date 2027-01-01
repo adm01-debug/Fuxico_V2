@@ -90,13 +90,13 @@ function LinksTabBase() {
   } else {
     listContent = (
       <Card role="article" data-tour="links-table">
-        <Table aria-label="Lista de links rastreados">
+        <Table className="[&_td]:align-top" aria-label="Lista de links rastreados">
           <TableHeader>
             <TableRow>
               <TableHead>Link</TableHead>
-              <TableHead>URL Original</TableHead>
+              <TableHead className="hidden md:table-cell">URL Original</TableHead>
               <TableHead numeric>Cliques</TableHead>
-              <TableHead>Último Clique</TableHead>
+              <TableHead className="hidden md:table-cell">Último Clique</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -105,7 +105,7 @@ function LinksTabBase() {
               <TableRow key={link.id} className="hover:bg-muted/50">
                 <TableCell>
                   <div>
-                    <p className="font-medium">{link.title || link.link_id}</p>
+                    <p className="max-w-[150px] truncate font-medium md:max-w-xs">{link.title || link.link_id}</p>
                     {link.description && (
                       <p className="max-w-[200px] truncate text-sm text-muted-foreground">
                         {link.description}
@@ -113,12 +113,12 @@ function LinksTabBase() {
                     )}
                   </div>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden md:table-cell">
                   <a
                     href={link.original_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex max-w-[250px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary"
+                    className="flex max-w-[150px] items-center gap-1 truncate text-sm text-muted-foreground hover:text-primary md:max-w-xs"
                   >
                     {link.original_url}
                     <ExternalLink className="h-4 w-4 flex-shrink-0" />
@@ -130,7 +130,7 @@ function LinksTabBase() {
                     {link.click_count}
                   </Badge>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden md:table-cell">
                   {link.last_clicked ? (
                     <span className="text-sm text-muted-foreground">
                       {formatDistanceToNow(new Date(link.last_clicked), {
@@ -143,7 +143,7 @@ function LinksTabBase() {
                   )}
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-end gap-1 sm:gap-2">
                     <TooltipWrapper content="Copiar link">
                       <Button
                         variant="outline"

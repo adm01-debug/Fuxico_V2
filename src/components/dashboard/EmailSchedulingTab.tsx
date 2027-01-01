@@ -292,13 +292,13 @@ function EmailSchedulingTabBase() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card role="article">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
+          <CardContent className="p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-sm text-muted-foreground">Agendados</p>
-                <p className="text-2xl font-bold tabular-nums">{pendingEmails.length}</p>
+                <p className="text-xs text-muted-foreground sm:text-sm">Agendados</p>
+                <p className="text-xl font-bold tabular-nums sm:text-2xl">{pendingEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-primary/10 p-2">
+              <div className="hidden shrink-0 rounded-lg bg-primary/10 p-2 sm:block">
                 <Clock className="h-5 w-5 text-primary" />
               </div>
             </div>
@@ -306,13 +306,13 @@ function EmailSchedulingTabBase() {
         </Card>
 
         <Card role="article">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
+          <CardContent className="p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-sm text-muted-foreground">Enviados</p>
-                <p className="text-2xl font-bold tabular-nums">{sentEmails.length}</p>
+                <p className="text-xs text-muted-foreground sm:text-sm">Enviados</p>
+                <p className="text-xl font-bold tabular-nums sm:text-2xl">{sentEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-success/10 p-2">
+              <div className="hidden shrink-0 rounded-lg bg-success/10 p-2 sm:block">
                 <CheckCircle2 className="h-5 w-5 text-success-strong" />
               </div>
             </div>
@@ -320,20 +320,20 @@ function EmailSchedulingTabBase() {
         </Card>
 
         <Card role="article">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
+          <CardContent className="p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-sm text-muted-foreground">Falharam</p>
+                <p className="text-xs text-muted-foreground sm:text-sm">Falharam</p>
                 <p
                   className={
-                    'text-2xl font-bold tabular-nums' +
+                    'text-xl font-bold tabular-nums sm:text-2xl' +
                     (failedEmails.length > 0 ? ' text-destructive-strong' : '')
                   }
                 >
                   {failedEmails.length}
                 </p>
               </div>
-              <div className="rounded-lg bg-destructive/10 p-2">
+              <div className="hidden shrink-0 rounded-lg bg-destructive/10 p-2 sm:block">
                 <AlertCircle className="h-5 w-5 text-destructive-strong" />
               </div>
             </div>
@@ -341,13 +341,13 @@ function EmailSchedulingTabBase() {
         </Card>
 
         <Card role="article">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
+          <CardContent className="p-3 sm:p-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-sm text-muted-foreground">Cancelados</p>
-                <p className="text-2xl font-bold tabular-nums">{cancelledEmails.length}</p>
+                <p className="text-xs text-muted-foreground sm:text-sm">Cancelados</p>
+                <p className="text-xl font-bold tabular-nums sm:text-2xl">{cancelledEmails.length}</p>
               </div>
-              <div className="rounded-lg bg-muted p-2">
+              <div className="hidden shrink-0 rounded-lg bg-muted p-2 sm:block">
                 <XCircle className="h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -375,8 +375,8 @@ function EmailSchedulingTabBase() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Destinatário</TableHead>
-                  <TableHead>Assunto</TableHead>
-                  <TableHead>Agendado para</TableHead>
+                  <TableHead className="hidden md:table-cell">Assunto</TableHead>
+                  <TableHead className="hidden md:table-cell">Agendado para</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
@@ -396,13 +396,19 @@ function EmailSchedulingTabBase() {
                           De: {email.sender_email}
                         </div>
                       )}
+                      <div className="max-w-[150px] truncate text-xs text-muted-foreground md:hidden">{email.subject}</div>
+                      <div className="whitespace-nowrap text-xs text-muted-foreground tabular-nums md:hidden">
+                        {format(new Date(email.scheduled_at), "dd/MM/yyyy '\u00e0s' HH:mm", {
+                          locale: ptBR,
+                        })}
+                      </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden md:table-cell">
                       <div className="max-w-xs truncate" title={email.subject}>
                         {email.subject}
                       </div>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap tabular-nums">
+                    <TableCell className="hidden whitespace-nowrap tabular-nums md:table-cell">
                       <div className="text-sm">
                         {format(new Date(email.scheduled_at), "dd/MM/yyyy 'às' HH:mm", {
                           locale: ptBR,
@@ -417,7 +423,7 @@ function EmailSchedulingTabBase() {
                     </TableCell>
                     <TableCell>{getStatusBadge(email.status, email.scheduled_at)}</TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-end gap-1 sm:gap-2">
                         {email.status === 'pending' && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>

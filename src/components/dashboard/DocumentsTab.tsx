@@ -95,14 +95,14 @@ function DocumentsTabBase() {
   } else {
     listContent = (
       <Card role="article" data-tour="docs-table">
-        <Table aria-label="Lista de documentos rastreados">
+        <Table className="[&_td]:align-top" aria-label="Lista de documentos rastreados">
           <TableHeader>
             <TableRow>
               <TableHead>Documento</TableHead>
-              <TableHead>Destinatário</TableHead>
+              <TableHead className="hidden md:table-cell">Destinatário</TableHead>
               <TableHead numeric>Visualizações</TableHead>
-              <TableHead numeric>Downloads</TableHead>
-              <TableHead>Última visualização</TableHead>
+              <TableHead numeric className="hidden md:table-cell">Downloads</TableHead>
+              <TableHead className="hidden md:table-cell">Última visualização</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -114,6 +114,9 @@ function DocumentsTabBase() {
                     <FileText className="h-8 w-8 text-destructive-strong" />
                     <div>
                       <p className="max-w-[200px] truncate font-medium">{doc.file_name}</p>
+                      <p className="max-w-[130px] truncate text-xs text-muted-foreground md:hidden">
+                        {doc.recipient_name || doc.recipient_email || '—'}
+                      </p>
                       {doc.description && (
                         <p className="max-w-[200px] truncate text-sm text-muted-foreground">
                           {doc.description}
@@ -122,7 +125,7 @@ function DocumentsTabBase() {
                     </div>
                   </div>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden md:table-cell">
                   {doc.recipient_name || doc.recipient_email ? (
                     <div>
                       {doc.recipient_name && <p className="font-medium">{doc.recipient_name}</p>}
@@ -143,13 +146,13 @@ function DocumentsTabBase() {
                     {doc.views}
                   </Badge>
                 </TableCell>
-                <TableCell numeric>
+                <TableCell numeric className="hidden md:table-cell">
                   <Badge variant="outline">
                     <Download className="mr-1 h-4 w-4" />
                     {doc.downloads}
                   </Badge>
                 </TableCell>
-                <TableCell>
+                <TableCell className="hidden md:table-cell">
                   {doc.last_viewed ? (
                     <span className="text-sm text-muted-foreground">
                       {formatDistanceToNow(new Date(doc.last_viewed), {
@@ -162,7 +165,7 @@ function DocumentsTabBase() {
                   )}
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-end gap-1 sm:gap-2">
                     <TooltipWrapper content="Copiar link">
                       <Button
                         variant="outline"
