@@ -3,10 +3,10 @@
 // Arquivo: scripts/db/formato-migration.mjs
 //
 // Recebe o texto que o operador digita no campo `arquivo` do workflow
-// (sem pasta e sem .sql, so o nome, ou o caminho completo) e devolve o alvo
-// canonico: versao, nome e `supabase/migrations/<versao>_<slug>.sql`.
-// Recusa qualquer coisa fora da pasta oficial, com `..`, fora do padrao do nome
-// ou arquivo que nao existe.
+// (`<versao>_<slug>`, `<versao>_<slug>.sql` ou `supabase/migrations/<versao>_<slug>.sql`)
+// e devolve o alvo canonico: versao, nome, caminho relativo e absoluto.
+// Recusa: `..`, outra pasta, nome fora do padrao `<14 digitos>_<slug>` e arquivo
+// que nao existe.
 // =============================================================================
 
 import { existsSync } from 'node:fs';
@@ -18,8 +18,6 @@ export const NOME_MIGRATION = /^(\d{14})_([A-Za-z0-9._-]+)\.sql$/;
 
 /**
  * Devolve `{versao, slug, nome, relativo, abs}` ou `{erro}` (nunca lanca).
- * Formatos aceitos: `<versao>_<slug>`, `<versao>_<slug>.sql`,
- * `supabase/migrations/<versao>_<slug>.sql`.
  */
 export function normalizarMigration(entrada, raiz = RAIZ) {
   const alvo = String(entrada ?? '').trim().replace(/\\/g, '/');
@@ -27,48 +25,48 @@ export function normalizarMigration(entrada, raiz = RAIZ) {
   if (alvo.includes('..') || alvo.startsWith('/') || /^[a-z]:/i.test(alvo)) {
     return { erro: `caminho recusado -- "${entrada}" sai da pasta do projeto.` };
   }
-  const nome = path.posix.basename(alvo);
+
+  let nome = alvo;
   if (alvo.includes('/')) {
     const pasta = path.posix.dirname(alvo);
-    const sufixo = alvo.endsWith('.sql') ? '.sql' : '';
-    if (pasta !== DIR_MIGRATIONS || !NOME_MIGRATION.test(nome) || !alvo.endsWith(sufixo) || !alvo.endsWith('.sql')) {
-      return {
-        erro: `caminho recusado -- "${entrada}": so ${DIR_MIGRATIONS}/<versao>_<slug>.sql ou o nome <versao>_<slug> (sem pasta e sem .sql).`,
-      };
+    const base = path.posix.basename(alvo);
+    if (pasta !== DIR_MIGRATIONS || !base.endsWith('.sql')) {
+      return { erro: `caminho recusado -- "${entrada}": so ${DIR_MIGRATIONS}/<versao>_<slug>.sql ou o nome <versao>_<slug> (sem pasta e sem .sql).` };
     }
+    nome = base;
+  } else if (!alvo.endsWith('.sql')) {
+    nome = `${alvo}.sql`;
   }
-  const comExtensao = NOME_MIGRATION.test(nome) ? nome : `${nome}.sql`;
-  const m = NOME_MIGRATION.exec(comExtensao);
-  if (!m) {
-    return { erro: `nome recusado -- "${entrada}" fora do padrao <14 digitos>_<slug>.` };
-  }
-  const relativo = `${DIR_MIGRATIONS}/${comExtensao}`;
-  const abs = path.join(raiz, DIR_MIGRATIONS, comExtensao);
+
+  const m = NOME_MIGRATION.exec(nome);
+  if (!m) return { erro: `nome recusado -- "${entrada}" fora do padrao <14 digitos>_<slug>.` };
+
+  const relativo = `${DIR_MIGRATIONS}/${nome}`;
+  const abs = path.join(raiz, DIR_MIGRATIONS, nome);
   if (!existsSync(abs)) return { erro: `arquivo nao existe -- ${relativo}` };
-  return { versao: m[1], slug: m[2], nome: comExtensao.replace(/\.sql$/, ''), relativo, abs };
+
+  return { versao: m[1], slug: m[2], nome, relativo, abs };
 }
 
-/** SQL sem comentarios, para procurar objetos. */
+/** SQL sem comentarios (bloco e linha), para procurar objetos. */
 export function semComentario(sql) {
-  return sql.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/--[^\n]*/g, ' ');
+  return String(sql).replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/--[^\n]*/g, ' ');
 }
 
-function corpoDa(sql) {
-  // Tira o que e texto de funcao/DO: quem executa DDL ali e dinamico e nao pode ser medido estaticamente.
-  return semComentario(sql)
-    .replace(/\$([A-Za-z_]*)\$[\s\S]*?\$\1\$/g, ' ')
-    .replace(/'(?:[^']|'')*'/g, "''");
+/** SQL sem comentarios e sem literais de texto (o que sobra e o DDL estatico). */
+function corpoEstatico(sql) {
+  return semComentario(sql).replace(/'(?:[^']|'')*'/g, "''");
 }
 
 /**
- * Objetos que a migration cria ou altera, com o extra que identifica cada um:
+ * Objetos que a migration cria ou altera, com o `extra` que identifica cada um:
  * funcao, tabela, visao, coluna (tabela+campo), policy (nome+tabela),
- * gatilho (nome+tabela) e trava/constraint (tabela+nome).
- * Mesma lista para os dois programas: o que conta como "existe" nunca diverge.
+ * gatilho (nome+tabela) e trava/constraint (nome+tabela).
+ * Mesma lista para os dois programas: "existe" nunca diverge entre eles.
  */
 export function objetosDa(sql) {
   const limpo = semComentario(sql);
-  const corpo = corpoDa(sql);
+  const corpo = corpoEstatico(sql);
   const alvos = [];
   const vistos = new Set();
   const add = (tipo, nome, extra = '') => {
@@ -94,20 +92,13 @@ export function objetosDa(sql) {
   for (const m of limpo.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER\s+([a-zA-Z_]\w*)\s+[\s\S]{0,400}?\bON\s+([a-zA-Z_"][\w."]*)/gi)) {
     add('gatilho', m[1], semPublic(m[2]));
   }
-  for (const m of limpo.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:CONSTRAINT\s+)?TRIGGER\s+([a-zA-Z_]\w*)\s+[\s\S]{0,400}?\bON\s+([a-zA-Z_"][\w."]*)/gi)) {
-    add('gatilho', m[1], semPublic(m[2]));
-  }
 
-  // ALTER TABLE [IF EXISTS] [ONLY] tabela <acoes>; -- cada acao ADD COLUMN / ADD CONSTRAINT, inclusive varias no mesmo ALTER.
+  // ALTER TABLE [IF EXISTS] [ONLY] tabela <acoes>; -- todo ADD COLUMN e ADD CONSTRAINT da lista de acoes.
   for (const m of corpo.matchAll(/\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?([a-zA-Z_"][\w."]*)\s+([\s\S]*?);/gi)) {
     const tabela = semPublic(m[1]);
     const acoes = m[2];
-    for (const c of acoes.matchAll(/\bADD\s+(?:COLUMN\s+)?(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_]\w*)\b/gi)) {
-      // `ADD <x>` pode ser COLUMN (campo) ou CONSTRAINT (trava): as duas palavras sao reconhecidas pelo nome.
-      const palavra = c[0].toUpperCase();
-      if (/\bADD\s+COLUMN\b/.test(palavra) || /\bADD\s+IF\s+NOT\s+EXISTS\b/.test(palavra)) {
-        add('coluna', tabela, c[1]);
-      }
+    for (const c of acoes.matchAll(/\bADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_]\w*)/gi)) {
+      add('coluna', tabela, c[1]);
     }
     for (const c of acoes.matchAll(/\bADD\s+CONSTRAINT\s+(?:IF\s+NOT\s+EXISTS\s+)?"?([a-zA-Z_]\w*)"?/gi)) {
       add('constraint', c[1], tabela);
@@ -117,8 +108,8 @@ export function objetosDa(sql) {
 }
 
 /**
- * Uma consulta so que devolve `existe` por objeto. O `extra` identifica o alvo
- * dentro da tabela/policy/gatilho/policy/constraint.
+ * Uma consulta so que devolve `existe` por objeto. `extra` identifica o alvo
+ * dentro da tabela (campo, policy, gatilho, constraint).
  */
 export function sqlDeExiste(alvos) {
   const q = (texto) => `'${String(texto).replace(/'/g, "''")}'`;
@@ -132,7 +123,7 @@ export function sqlDeExiste(alvos) {
           WHERE ns.nspname = 'public' AND p.proname = ${n})) AS existe`;
     }
     if (tipo === 'tabela' || tipo === 'visao') {
-      const rel = tipo === 'tabela' ? `'r','p','f'` : `'v','m'`;
+      const rel = tipo === 'tabela' ? "'r','p','f'" : "'v','m'";
       return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
         (EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace ns ON ns.oid = c.relnamespace
           WHERE ns.nspname = 'public' AND c.relname = ${n} AND c.relkind IN (${rel}))) AS existe`;
