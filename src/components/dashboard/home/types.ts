@@ -19,10 +19,9 @@ export interface BounceAlert {
 export interface MetricCardProps {
   title: string;
   value: number | string;
-  change?: number;
-  changeLabel?: string;
+  hint?: string;
   icon: React.ReactNode;
-  trend?: 'up' | 'down' | 'neutral';
+  tone?: 'up' | 'down' | 'neutral';
   isLoading?: boolean;
   className?: string;
   gradient?: string;

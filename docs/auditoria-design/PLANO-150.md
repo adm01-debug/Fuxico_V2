@@ -1816,7 +1816,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "ArrowUpRight|ArrowDownRight|toFixed" src/components/dashboard/home/MetricCard.tsx src/components/dashboard/DashboardHome.tsx` = 0; a tela mostra "62,5% de abertura" e "2,4%"
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E007
-- Status: [ ]
+- Status: [x]
 
 ### E122 — Fazer da cópia do pixel a ação principal depois de criar
 
