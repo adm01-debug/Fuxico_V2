@@ -80,6 +80,8 @@ export function useTrackedEmails(filters: TrackingFilters = {}) {
       });
 
       if (error) {
+        // Acesso negado não é "RPC indisponível": repassa a falha para a tela em vez de mascarar.
+        if (isPermissionError(error)) throw error;
         log.error('RPC error, falling back to direct query:', error);
         // Fallback para query direta se RPC falhar (durante migração)
         return await fallbackGetEmails(user.id, filters);
@@ -96,6 +98,15 @@ export function useTrackedEmails(filters: TrackingFilters = {}) {
     staleTime: 60 * 1000,
     gcTime: 30 * 60 * 1000, // 30 minutos
   });
+}
+
+function isPermissionError(error: { code?: string | null; message?: string | null }): boolean {
+  return (
+    error.code === '42501' ||
+    error.code === 'PGRST301' ||
+    error.code === 'PGRST302' ||
+    /permission denied|not authorized|jwt/i.test(error.message ?? '')
+  );
 }
 
 /**

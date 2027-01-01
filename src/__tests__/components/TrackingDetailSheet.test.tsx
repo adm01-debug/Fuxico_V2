@@ -97,7 +97,7 @@ describe('TrackingDetailSheet', () => {
     expect(screen.getByText('3')).toBeInTheDocument();
   });
 
-  it('mostra erro com opcao de tentar novamente', () => {
+  it('mostra erro com opcao de tentar de novo', () => {
     stub({ isError: true });
 
     render(<TrackingDetailSheet trackingId="trk-1" open onOpenChange={vi.fn()} />);
@@ -105,7 +105,7 @@ describe('TrackingDetailSheet', () => {
     expect(
       screen.getByText('Não foi possível carregar o detalhe deste e-mail.')
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /tentar novamente/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
   });
 
   it('nao consulta o detalhe quando fechado', () => {

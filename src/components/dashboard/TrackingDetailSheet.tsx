@@ -19,6 +19,7 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
@@ -136,9 +137,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         aria-label="Detalhe do rastreamento"
       >
         <SheetHeader>
-          <SheetTitle className="pr-6 text-left">
-            {data?.email.subject || 'Detalhe do rastreamento'}
-          </SheetTitle>
+          <SheetTitle className="pr-6 text-left">Detalhe do rastreamento</SheetTitle>
           <SheetDescription className="text-left">
             {data?.email.recipientEmail ?? 'Carregando destinatário...'}
           </SheetDescription>
@@ -164,7 +163,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
               disabled={isFetching}
             >
               {isFetching ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Tentar novamente
+              Tentar de novo
             </Button>
           </div>
         ) : null}
@@ -172,6 +171,9 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         {!isLoading && !isError && data ? (
           <ScrollArea className="flex-1 pr-1">
             <div className="space-y-4 pb-6">
+              {data.email.subject ? (
+                <p className="text-sm font-medium text-foreground">{data.email.subject}</p>
+              ) : null}
               <div className="flex flex-wrap items-center gap-2">
                 {isKnownStatus(data.email.deliveryStatus) ? (
                   <EmailStatusBadge status={data.email.deliveryStatus} />
@@ -249,6 +251,12 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
             </div>
           </ScrollArea>
         ) : null}
+
+        <SheetFooter className="border-t border-border/60 pt-3">
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Fechar
+          </Button>
+        </SheetFooter>
       </SheetContent>
     </Sheet>
   );
