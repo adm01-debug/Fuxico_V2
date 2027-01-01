@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { formatNumber } from '@/lib/br-formats';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

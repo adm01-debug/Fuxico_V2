@@ -2186,7 +2186,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Formatar números, percentuais e plurais nas telas de Engajamento: `grep -rnE "(voto|enquete|contato|link|reescrito)\(s\)|\} dias" src/components/dashboard/{PollsTab,ABTestingTab,TemplatesTab,FollowUpTab,AIFollowUpDialog}.tsx` = 0; com 1284 inscritos a tela mostra `1.284`
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E144 — Mostrar só o essencial das 4 tabelas de Rastreamento no celular
 
@@ -2207,7 +2207,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Mostrar só o essencial em 375 px: tabela do Histórico e topo de /tracking: Em 375 px em /tracking não há rolagem lateral, o título ocupa 1 linha e cada linha da tabela mede até 64 px
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E145 — Formatar datas e horas por uma única função
 

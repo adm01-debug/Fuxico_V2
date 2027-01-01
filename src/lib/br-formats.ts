@@ -1,3 +1,6 @@
+import { format, formatDistanceToNow, isValid } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+
 /**
  * Utilitários de formatação e validação para dados brasileiros.
  * Cobre CPF, CNPJ, telefone e CEP com máscaras e checagem de dígitos.
@@ -95,7 +98,7 @@ export const formatPercent = (value: number | null | undefined, digits = 1): str
   `${(Number.isFinite(value as number) ? Number(value) : 0).toLocaleString('pt-BR', { maximumFractionDigits: digits })}%`;
 
 export const formatBytes = (bytes: number | null | undefined): string => {
-  if (bytes === null || bytes === undefined || !Number.isFinite(bytes)) return '?';
+  if (bytes === null || bytes === undefined || !Number.isFinite(bytes)) return '0 B';
   if (bytes === 0) return '0 B';
   if (bytes < 1024) return `${formatNumber(bytes)} B`;
   const units = ['KB', 'MB', 'GB', 'TB'];
@@ -107,3 +110,32 @@ export const formatBytes = (bytes: number | null | undefined): string => {
 
 export const plural = (value: number, one: string, many: string): string =>
   value === 1 ? one : many;
+
+// ---------- Datas e horas pt-BR (padr?o ?nico) ----------
+type DateInput = string | number | Date | null | undefined;
+
+const toDate = (value: DateInput): Date | null => {
+  if (value === null || value === undefined || value === '') return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return isValid(d) ? d : null;
+};
+
+export const formatDate = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'dd/MM/yyyy', { locale: ptBR }) : '?';
+};
+
+export const formatTime = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'HH:mm', { locale: ptBR }) : '?';
+};
+
+export const formatDateTime = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'dd/MM/yyyy HH:mm', { locale: ptBR }) : '?';
+};
+
+export const formatRelative = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? formatDistanceToNow(d, { addSuffix: true, locale: ptBR }) : '?';
+};

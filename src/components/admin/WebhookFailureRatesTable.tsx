@@ -15,6 +15,7 @@ import { AlertTriangle, TrendingDown, CheckCircle2 } from 'lucide-react';
 import { adminRpc } from '@/lib/admin-rpc';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
+import { formatNumber, formatPercent } from '@/lib/br-formats';
 
 interface FailureRow {
   webhook_id: string;
@@ -51,7 +52,7 @@ function rateBadge(rate: number) {
   );
   return (
     <Badge variant="outline" className={cn('font-mono text-xs', cls)}>
-      {rate.toFixed(2)}%
+      {formatPercent(rate)}
     </Badge>
   );
 }
@@ -95,19 +96,19 @@ function WebhookFailureRatesTableBase() {
           <div className="rounded-lg border bg-card p-3">
             <p className="text-xs text-muted-foreground">Total 24h</p>
             <p className="text-2xl font-bold">
-              {isLoading ? <Skeleton className="h-7 w-16" /> : totals.total.toLocaleString('pt-BR')}
+              {isLoading ? <Skeleton className="h-7 w-16" /> : formatNumber(totals.total)}
             </p>
           </div>
           <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
             <p className="text-xs text-destructive">Falhas 24h</p>
             <p className="text-2xl font-bold text-destructive">
-              {isLoading ? <Skeleton className="h-7 w-16" /> : totals.fail.toLocaleString('pt-BR')}
+              {isLoading ? <Skeleton className="h-7 w-16" /> : formatNumber(totals.fail)}
             </p>
           </div>
           <div className="rounded-lg border bg-card p-3">
             <p className="text-xs text-muted-foreground">Taxa global 24h</p>
             <p className="text-2xl font-bold">
-              {isLoading ? <Skeleton className="h-7 w-16" /> : `${globalRate.toFixed(2)}%`}
+              {isLoading ? <Skeleton className="h-7 w-16" /> : formatPercent(globalRate)}
             </p>
           </div>
         </div>

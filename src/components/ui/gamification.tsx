@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Flame, Target, Star, Zap, Medal, Crown, Rocket, Award } from 'lucide-react';
 import { Badge } from './badge';
 import { matchFirst } from '@/lib/variant';
+import { formatNumber } from '@/lib/br-formats';
 
 // Streak indicator
 interface StreakProps {
@@ -211,7 +212,7 @@ export const QuickStat = ({ value, label, icon, trend, trendValue }: QuickStatPr
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        {value.toLocaleString()}
+        {formatNumber(value)}
       </motion.p>
       <p className="text-xs text-muted-foreground">{label}</p>
     </motion.div>

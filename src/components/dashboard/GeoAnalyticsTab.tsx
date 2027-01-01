@@ -37,6 +37,7 @@ import {
   Legend,
 } from 'recharts';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
+import { formatNumber, formatPercent } from '@/lib/br-formats';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -104,13 +105,13 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
           </Button>
         </TableCell>
         <TableCell className="text-right tabular-nums">
-          <span className="font-semibold">{country.opens}</span>
+          <span className="font-semibold">{formatNumber(country.opens)}</span>
         </TableCell>
         <TableCell className="text-right tabular-nums">
-          <span className="font-semibold">{country.clicks}</span>
+          <span className="font-semibold">{formatNumber(country.clicks)}</span>
         </TableCell>
         <TableCell className="text-right tabular-nums">
-          <span className="font-bold">{country.total}</span>
+          <span className="font-bold">{formatNumber(country.total)}</span>
         </TableCell>
         <TableCell className="w-32">
           <Progress
@@ -131,13 +132,13 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
               </div>
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              <span className="text-sm text-muted-foreground">{city.opens}</span>
+              <span className="text-sm text-muted-foreground">{formatNumber(city.opens)}</span>
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              <span className="text-sm text-muted-foreground">{city.clicks}</span>
+              <span className="text-sm text-muted-foreground">{formatNumber(city.clicks)}</span>
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              <span className="text-sm">{city.total}</span>
+              <span className="text-sm">{formatNumber(city.total)}</span>
             </TableCell>
             <TableCell>
               <Progress
@@ -222,7 +223,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Aberturas</p>
-                <p className="text-2xl font-bold tabular-nums">{totalOpens}</p>
+                <p className="text-2xl font-bold tabular-nums">{formatNumber(totalOpens)}</p>
               </div>
               <div className="rounded-lg bg-accent/10 p-3">
                 <Eye className="h-6 w-6 text-accent" />
@@ -236,7 +237,7 @@ function GeoAnalyticsTabBase() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Total de Cliques</p>
-                <p className="text-2xl font-bold tabular-nums">{totalClicks}</p>
+                <p className="text-2xl font-bold tabular-nums">{formatNumber(totalClicks)}</p>
               </div>
               <div className="rounded-lg bg-success/10 p-3">
                 <MousePointerClick className="h-6 w-6 text-success" />
@@ -268,7 +269,7 @@ function GeoAnalyticsTabBase() {
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={barData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                    <XAxis type="number" />
+                    <XAxis type="number" tickFormatter={formatNumber} />
                     <YAxis type="category" dataKey="country" width={100} tick={CHART_TICK} />
                     <Tooltip
                       contentStyle={{
@@ -318,7 +319,7 @@ function GeoAnalyticsTabBase() {
                       paddingAngle={5}
                       dataKey="value"
                       label={({ name, percent }) =>
-                        `${name} ${(((percent ?? 0) as number) * 100).toFixed(0)}%`
+                        `${name} ${formatPercent(((percent ?? 0) as number) * 100, 0)}`
                       }
                       labelLine={false}
                     >

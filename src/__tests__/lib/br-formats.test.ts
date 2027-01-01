@@ -10,6 +10,10 @@ import {
   isValidCEP,
   formatBRL,
   pct,
+  formatNumber,
+  formatPercent,
+  formatBytes,
+  plural,
 } from '@/lib/br-formats';
 
 describe('br-formats › CPF', () => {
@@ -151,5 +155,45 @@ describe('br-formats › pct', () => {
     expect(pct(0)).toBe('0%');
     expect(pct(12.345)).toBe('12,3%');
     expect(pct(Number.NaN)).toBe('0%');
+  });
+});
+
+describe('br-formats ? formatNumber', () => {
+  it('separador de milhar pt-BR', () => {
+    expect(formatNumber(1284)).toBe('1.284');
+  });
+
+  it('trata nulo/undefined/NaN como 0', () => {
+    expect(formatNumber(null)).toBe('0');
+    expect(formatNumber(undefined)).toBe('0');
+    expect(formatNumber(Number.NaN)).toBe('0');
+  });
+});
+
+describe('br-formats ? formatPercent', () => {
+  it('acrescenta % e usa v?rgula decimal', () => {
+    expect(formatPercent(12.345)).toBe('12,3%');
+    expect(formatPercent(12.345, 0)).toBe('12%');
+    expect(formatPercent(5, 2)).toBe('5%');
+    expect(formatPercent(null)).toBe('0%');
+  });
+});
+
+describe('br-formats ? formatBytes', () => {
+  it('formata unidades', () => {
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(512)).toBe('512 B');
+    expect(formatBytes(1024)).toBe('1 KB');
+    expect(formatBytes(1536)).toBe('1,5 KB');
+    expect(formatBytes(1024 * 1024)).toBe('1 MB');
+    expect(formatBytes(null)).toBe('0 B');
+  });
+});
+
+describe('br-formats ? plural', () => {
+  it('escolhe singular/plural', () => {
+    expect(plural(1, 'voto', 'votos')).toBe('voto');
+    expect(plural(0, 'voto', 'votos')).toBe('votos');
+    expect(plural(2, 'voto', 'votos')).toBe('votos');
   });
 });

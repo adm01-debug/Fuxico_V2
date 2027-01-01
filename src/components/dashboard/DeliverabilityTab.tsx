@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useDeliverability, DomainStats } from '@/hooks/use-deliverability';
 import { toast } from 'sonner';
+import { formatNumber, pct } from '@/lib/br-formats';
 
 const BLACKLIST_COUNT = 8;
 
@@ -416,13 +417,13 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               <CardContent>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-bold tabular-nums">
-                    {totals?.deliveryRate.toFixed(1) || 0}%
+                    {pct(totals?.deliveryRate ?? 0)}
                   </span>
                   <Badge className={healthStatus.color}>{healthStatus.status}</Badge>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {totals?.totalDelivered.toLocaleString() || 0} de{' '}
-                  {totals?.totalSent.toLocaleString() || 0} entregues
+                  {formatNumber(totals?.totalDelivered ?? 0)} de{' '}
+                  {formatNumber(totals?.totalSent ?? 0)} entregues
                 </p>
               </CardContent>
             </Card>
@@ -439,7 +440,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                   <span
                     className={`text-2xl font-bold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
                   >
-                    {totals?.bounceRate.toFixed(1) || 0}%
+                    {pct(totals?.bounceRate ?? 0)}
                   </span>
                   {(totals?.bounceRate || 0) > 5 ? (
                     <TrendingUp className="h-4 w-4 text-destructive-strong" />
@@ -448,7 +449,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                   )}
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {totals?.totalBounced.toLocaleString() || 0} devoluções
+                  {formatNumber(totals?.totalBounced ?? 0)} devoluções
                 </p>
               </CardContent>
             </Card>
@@ -463,11 +464,11 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               <CardContent>
                 <div className="flex items-baseline gap-2">
                   <span className="text-2xl font-bold tabular-nums">
-                    {totals?.openRate.toFixed(1) || 0}%
+                    {pct(totals?.openRate ?? 0)}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {totals?.totalOpened.toLocaleString() || 0} aberturas
+                  {formatNumber(totals?.totalOpened ?? 0)} aberturas
                 </p>
               </CardContent>
             </Card>
@@ -505,13 +506,13 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                       <tr key={domain.domain} className="border-b hover:bg-muted/50">
                         <td className="px-2 py-3 font-medium">{domain.domain}</td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_sent).toLocaleString()}
+                          {formatNumber(Number(domain.total_sent))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_delivered).toLocaleString()}
+                          {formatNumber(Number(domain.total_delivered))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_bounced).toLocaleString()}
+                          {formatNumber(Number(domain.total_bounced))}
                         </td>
                         <td className="px-2 py-3 text-right">
                           <span
@@ -521,7 +522,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                                 : 'text-warning-strong'
                             }
                           >
-                            {Number(domain.delivery_rate).toFixed(1)}%
+                            {pct(Number(domain.delivery_rate))}
                           </span>
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -532,7 +533,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                                 : 'text-destructive-strong'
                             }
                           >
-                            {Number(domain.bounce_rate).toFixed(1)}%
+                            {pct(Number(domain.bounce_rate))}
                           </span>
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -603,16 +604,16 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                           {new Date(snap.created_at).toLocaleString('pt-BR')}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_sent).toLocaleString()}
+                          {formatNumber(Number(snap.emails_sent))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_delivered).toLocaleString()}
+                          {formatNumber(Number(snap.emails_delivered))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_bounced).toLocaleString()}
+                          {formatNumber(Number(snap.emails_bounced))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.delivery_rate).toFixed(1)}%
+                          {pct(Number(snap.delivery_rate))}
                         </td>
                         <td className="px-2 py-3 text-right">
                           <Badge variant="outline" className={rep.color}>

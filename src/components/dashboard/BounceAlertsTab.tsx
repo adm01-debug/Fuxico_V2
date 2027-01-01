@@ -17,6 +17,7 @@ import {
 import { useBounceAlerts } from '@/hooks/use-bounce-alerts';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { pct } from '@/lib/br-formats';
 
 function BounceAlertsTabBase() {
   const {
@@ -257,7 +258,7 @@ function BounceAlertsTabBase() {
                           <p className="text-sm text-muted-foreground">
                             Taxa de bounce:{' '}
                             <span className="font-medium text-destructive">
-                              {alert.bounce_rate.toFixed(1)}%
+                              {pct(alert.bounce_rate)}
                             </span>{' '}
                             (limite: {alert.threshold}%)
                           </p>
@@ -314,7 +315,7 @@ function BounceAlertsTabBase() {
                       <div>
                         <span className="font-medium">{alert.domain}</span>
                         <span className="ml-2 text-sm text-muted-foreground">
-                          {alert.bounce_rate.toFixed(1)}%
+                          {pct(alert.bounce_rate)}
                         </span>
                       </div>
                       <span className="text-xs text-muted-foreground">

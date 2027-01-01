@@ -125,15 +125,15 @@ export default function TrackingAnalytics({
     }
     return (
       <div className="overflow-x-auto">
-        <Table>
+        <Table className="[&_td]:align-top">
           <TableHeader>
             <TableRow>
               <TableHead>Destinatário</TableHead>
-              <TableHead>Assunto</TableHead>
-              <TableHead>Data</TableHead>
+              <TableHead className="hidden md:table-cell">Assunto</TableHead>
+              <TableHead className="hidden md:table-cell">Data</TableHead>
               <TableHead numeric>Aberturas</TableHead>
               <TableHead numeric>Cliques</TableHead>
-              <TableHead className="text-right">Última atividade</TableHead>
+              <TableHead className="hidden text-right md:table-cell">Última atividade</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -145,11 +145,17 @@ export default function TrackingAnalytics({
                     title={item.recipient_email ?? undefined}
                   >
                     {item.recipient_email}
+                    <div className="max-w-[170px] truncate text-xs text-muted-foreground md:hidden">
+                      {item.subject}
+                    </div>
+                    <div className="whitespace-nowrap text-xs text-muted-foreground md:hidden">
+                      {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
+                    </div>
                   </TableCell>
-                  <TableCell className="max-w-sm truncate" title={item.subject ?? undefined}>
+                  <TableCell className="hidden max-w-sm truncate md:table-cell" title={item.subject ?? undefined}>
                     {item.subject}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                  <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
                     {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
                   </TableCell>
                   <TableCell numeric className="text-right tabular-nums">
@@ -158,7 +164,7 @@ export default function TrackingAnalytics({
                   <TableCell numeric className="text-right tabular-nums">
                     {item.click_count}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
+                  <TableCell className="hidden whitespace-nowrap text-right text-sm text-muted-foreground md:table-cell">
                     {item.last_opened_at
                       ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
                           locale: ptBR,
@@ -183,7 +189,7 @@ export default function TrackingAnalytics({
   return (
     <div className={cn(embedded ? 'space-y-6' : 'mx-auto max-w-[1400px] space-y-6 p-4 md:p-6')}>
       {!embedded && (
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <BackButton onClick={() => navigate('/dashboard')} />
             <div>

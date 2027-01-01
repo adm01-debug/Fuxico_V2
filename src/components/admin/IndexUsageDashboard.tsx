@@ -29,6 +29,7 @@ import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
 import { PanelState } from '@/components/admin/PanelState';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
+import { formatBytes, formatNumber } from '@/lib/br-formats';
 
 type TrendRow = {
   bucket_date: string;
@@ -60,13 +61,6 @@ type ByTableRow = {
 
 const PERIODS = [7, 14, 30, 60, 90] as const;
 type Period = (typeof PERIODS)[number];
-
-function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes === 0) return '0 B';
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${units[i]}`;
-}
 
 function classificationBadge(c: RankingRow['classification']) {
   const map: Record<RankingRow['classification'], string> = {
@@ -269,7 +263,7 @@ export function IndexUsageDashboard() {
                           <div className="text-xs text-muted-foreground">{r.table_name}</div>
                         </TableCell>
                         <TableCell className="text-right text-xs">
-                          {r.period_scans.toLocaleString('pt-BR')}
+                          {formatNumber(r.period_scans)}
                         </TableCell>
                         <TableCell className="text-right text-xs">
                           {formatBytes(r.current_size_bytes)}
@@ -328,7 +322,7 @@ export function IndexUsageDashboard() {
                         </TableCell>
                         <TableCell>{classificationBadge(r.classification)}</TableCell>
                         <TableCell className="text-right text-xs">
-                          {r.period_scans.toLocaleString('pt-BR')}
+                          {formatNumber(r.period_scans)}
                         </TableCell>
                         <TableCell className="text-right text-xs">
                           {formatBytes(r.current_size_bytes)}
@@ -397,7 +391,7 @@ export function IndexUsageDashboard() {
                         )}
                       </TableCell>
                       <TableCell className="text-right text-xs">
-                        {t.total_scans.toLocaleString('pt-BR')}
+                        {formatNumber(t.total_scans)}
                       </TableCell>
                       <TableCell className="text-right text-xs">
                         {formatBytes(t.total_size_bytes)}
