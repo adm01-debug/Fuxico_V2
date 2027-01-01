@@ -66,6 +66,14 @@ import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
 import logoImg from '@/assets/logo.webp';
 import { matchFirst } from '@/lib/variant';
+import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '@/hooks/use-auth';
+import { useIsAdmin } from '@/hooks';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { LogOut, User as UserIcon, ShieldCheck, ScrollText } from 'lucide-react';
+import { toast } from 'sonner';
 
 // =============================================================================
 // TIPOS
@@ -114,6 +122,7 @@ interface MenuItem {
   label: string;
   icon: LucideIcon;
   badge?: number | 'new' | 'beta';
+  href?: string;
 }
 
 interface MenuCategory {
@@ -180,7 +189,7 @@ function NotificationBadge({
 // MENU CONFIGURATION WITH DYNAMIC BADGES
 // =============================================================================
 
-function useMenuCategories(): MenuCategory[] {
+function useMenuCategories(isAdmin: boolean): MenuCategory[] {
   const { unreadCount: bounceAlertCount } = useBounceAlerts();
 
   return [
@@ -259,7 +268,15 @@ function useMenuCategories(): MenuCategory[] {
         { id: 'featureflags', label: 'Feature Flags', icon: Activity, badge: 'new' as const },
         { id: 'audit', label: 'Segurança', icon: Shield },
         { id: 'users', label: 'Usuários', icon: Users },
-        { id: 'config', label: 'Configuração', icon: Activity },
+        { id: 'config', label: 'Configuração', icon: Activity, href: '/settings' },
+        ...(isAdmin
+          ? [
+              { id: 'audit-logs' as TabId, label: 'Logs de auditoria', icon: ScrollText, href: '/audit' },
+              { id: 'permissions' as TabId, label: 'Permissões', icon: ShieldCheck, href: '/permissions' },
+              { id: 'roles' as TabId, label: 'Perfis de acesso', icon: Users, href: '/roles' },
+              { id: 'observability' as TabId, label: 'Observabilidade', icon: Activity, href: '/admin/observability' },
+            ]
+          : []),
       ],
     },
     {
@@ -347,15 +364,17 @@ function CategoryGroup({
   activeTab,
   onTabChange,
   onPrefetch,
+  onNavigate,
 }: {
   category: MenuCategory;
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
   onPrefetch?: (tab: TabId) => void;
+  onNavigate?: (href: string) => void;
 }) {
   const { state } = useSidebar();
   const isCollapsed = state === 'collapsed';
-  const hasActiveItem = category.items.some((item) => item.id === activeTab);
+  const hasActiveItem = category.items.some((item) => !item.href && item.id === activeTab);
   const [isOpen, setIsOpen] = React.useState(category.defaultOpen || hasActiveItem);
 
   // Calculate total badges in category
@@ -380,8 +399,8 @@ function CategoryGroup({
             <SidebarMenuItemButton
               key={item.id}
               item={item}
-              isActive={activeTab === item.id}
-              onClick={() => onTabChange(item.id)}
+              isActive={!item.href && activeTab === item.id}
+              onClick={() => (item.href ? onNavigate?.(item.href) : onTabChange(item.id))}
               onPrefetch={() => onPrefetch?.(item.id)}
             />
           ))}
@@ -439,8 +458,8 @@ function CategoryGroup({
                 <SidebarMenuItemButton
                   key={item.id}
                   item={item}
-                  isActive={activeTab === item.id}
-                  onClick={() => onTabChange(item.id)}
+                  isActive={!item.href && activeTab === item.id}
+                  onClick={() => (item.href ? onNavigate?.(item.href) : onTabChange(item.id))}
                   onPrefetch={() => onPrefetch?.(item.id)}
                 />
               ))}
@@ -455,8 +474,28 @@ function CategoryGroup({
 export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarProps) {
   const { state } = useSidebar();
   const isCollapsed = state === 'collapsed';
-  const menuCategories = useMenuCategories();
+  const { data: isAdmin } = useIsAdmin();
+  const menuCategories = useMenuCategories(isAdmin === true);
   const { prefetch } = usePrefetchRoute();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { user, signOut } = useAuth();
+  const [signingOut, setSigningOut] = React.useState(false);
+  const userEmail = user?.email ?? '';
+  const userInitials = userEmail.slice(0, 2).toUpperCase() || 'FX';
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+      queryClient.clear();
+      navigate('/auth', { replace: true });
+    } catch {
+      toast.error('Não foi possível sair da conta. Tente novamente.');
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   return (
     <Sidebar
@@ -501,6 +540,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
               activeTab={activeTab}
               onTabChange={onTabChange}
               onPrefetch={prefetch}
+              onNavigate={(href) => navigate(href)}
             />
           ))}
         </ScrollArea>
