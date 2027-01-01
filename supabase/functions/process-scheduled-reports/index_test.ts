@@ -48,7 +48,7 @@ function createAdmin(c: Captured): SupabaseClient<any> {
         return builder;
       },
       insert(rows: Record<string, unknown>[]) {
-        if (table === "notification_history") c.notified.push(...rows);
+        if (table === "notification_history") c.notified.push(...(Array.isArray(rows) ? rows : [rows]));
         return Promise.resolve({ error: null });
       },
       update(payload: Record<string, unknown>) {
@@ -126,7 +126,7 @@ Deno.test("relatorio: provedor aceita com id grava enviado, id, data, proximo en
     assertEquals(res.status, 200);
     const body = await res.json();
     assertEquals(body.processed, 1);
-    assertEquals(body.results[0].status, "sent");
+    assertEquals(body.results[0].status, "sent", JSON.stringify(body.results[0]));
     assertEquals(body.results[0].sent, 1);
     assertEquals(body.results[0].not_sent, 0);
     assertEquals(body.results[0].provider_message_id, "re_abc123");
@@ -190,7 +190,7 @@ Deno.test("relatorio: dois destinatarios, provedor aceita so um => parcial, cont
   }, async () => {
     const res = await handler(cronRequest(), createAdmin(c));
     const body = await res.json();
-    assertEquals(body.results[0].status, "partial");
+    assertEquals(body.results[0].status, "partial", JSON.stringify(body.results[0]));
     assertEquals(body.results[0].sent, 1);
     assertEquals(body.results[0].not_sent, 1);
     assertEquals(body.results[0].provider_message_id, "re_1");
