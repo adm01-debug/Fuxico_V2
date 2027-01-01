@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Table,
   TableBody,
@@ -38,7 +39,7 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const PAGE_SIZE = 20;
 
 function LinksTabBase() {
-  const { data: links, isLoading } = useTrackedLinks();
+  const { data: links, isLoading, isError, refetch } = useTrackedLinks();
   const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -83,7 +84,14 @@ function LinksTabBase() {
         </div>
       </div>
 
-      {!links?.length ? (
+      {isError ? (
+        <ErrorState
+          title="Não foi possível carregar os links"
+          description="Verifique sua conexão."
+          isRetrying={isLoading}
+          onRetry={() => void refetch()}
+        />
+      ) : !links?.length ? (
         <EmptyState
           type="links"
           title="Crie seu primeiro link rastreável"

@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import { useTrackedDocuments, useDocumentEvents } from '@/hooks/use-tracked-documents';
 import { DocumentUploadDialog } from './DocumentUploadDialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -42,7 +43,7 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const PAGE_SIZE = 20;
 
 function DocumentsTabBase() {
-  const { data: documents, isLoading } = useTrackedDocuments();
+  const { data: documents, isLoading, isError, refetch } = useTrackedDocuments();
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [signatureDoc, setSignatureDoc] = useState<{ id: string; fileName: string } | null>(null);
@@ -88,7 +89,14 @@ function DocumentsTabBase() {
         </div>
       </div>
 
-      {!documents?.length ? (
+      {isError ? (
+        <ErrorState
+          title="Não foi possível carregar os documentos"
+          description="Verifique sua conexão."
+          isRetrying={isLoading}
+          onRetry={() => void refetch()}
+        />
+      ) : !documents?.length ? (
         <EmptyState
           type="documents"
           title="Nenhum documento rastreado"
