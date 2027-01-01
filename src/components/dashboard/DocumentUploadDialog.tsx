@@ -97,7 +97,7 @@ export function DocumentUploadDialog() {
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Enviar Documento PDF</DialogTitle>
+          <DialogTitle>Enviar documento PDF</DialogTitle>
           <DialogDescription>Envie um PDF para rastrear quando for visualizado</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -130,7 +130,7 @@ export function DocumentUploadDialog() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="recipientEmail">Email do Destinatário (opcional)</Label>
+            <Label htmlFor="recipientEmail">E-mail do destinatário (opcional)</Label>
             <Input
               id="recipientEmail"
               type="email"
@@ -159,7 +159,7 @@ export function DocumentUploadDialog() {
             ) : (
               <>
                 <Upload className="mr-2 h-4 w-4" />
-                Enviar Documento
+                Enviar documento
               </>
             )}
           </Button>

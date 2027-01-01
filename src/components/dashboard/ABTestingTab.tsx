@@ -228,7 +228,7 @@ function ABTestingTabBase() {
                 <DialogHeader>
                   <DialogTitle>Criar Teste A/B</DialogTitle>
                   <DialogDescription>
-                    Configure dois assuntos diferentes para testar qual tem melhor performance
+                    Configure dois assuntos diferentes para testar qual tem melhor desempenho
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
@@ -310,7 +310,7 @@ function ABTestingTabBase() {
                           htmlFor="ab-min-score"
                           className="text-xs text-muted-foreground"
                         >
-                          Score mínimo (0-100)
+                          Pontuação mínima (0–100)
                         </Label>
                         <Input
                           id="ab-min-score"
@@ -423,7 +423,7 @@ function ABTestingTabBase() {
             <EmptyState
               type="abtesting"
               title="Nenhum teste A/B criado"
-              description="Compare diferentes assuntos de email para descobrir qual tem melhor performance e otimize suas taxas de abertura."
+              description="Compare diferentes assuntos de e-mail para descobrir qual tem melhor desempenho e otimize suas taxas de abertura."
               action={
                 <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
                   <Plus className="h-4 w-4" />
@@ -615,7 +615,7 @@ function ABTestingTabBase() {
                           {test.status === 'running' && suggestedWinner && (
                             <>
                               Variante <strong>{suggestedWinner}</strong> está com melhor
-                              performance ({suggestedWinner === 'A' ? openRateA : openRateB}% de
+                              desempenho ({suggestedWinner === 'A' ? openRateA : openRateB}% de
                               abertura)
                             </>
                           )}

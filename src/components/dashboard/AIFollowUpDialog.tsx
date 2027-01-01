@@ -79,7 +79,7 @@ function AIFollowUpDialogBase({
       setResult(data);
     } catch (error) {
       log.error('Error generating follow-up:', error);
-      toast.error('Erro ao gerar sugestões de follow-up');
+      toast.error('Erro ao gerar sugestões de acompanhamento');
     } finally {
       setIsLoading(false);
     }
@@ -126,12 +126,12 @@ function AIFollowUpDialogBase({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Follow-up Automático com IA
+            Acompanhamento automático com IA
           </DialogTitle>
         </DialogHeader>
 
-        <div role="region" aria-label="Dialog de Follow-up com IA" className="space-y-4">
-          {/* Email Info */}
+        <div role="region" aria-label="Diálogo de acompanhamento com IA" className="space-y-4">
+          {/* Informações do e-mail */}
           <Card className="bg-muted/50">
             <CardContent className="pt-4">
               <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4">
@@ -197,7 +197,7 @@ function AIFollowUpDialogBase({
                 ) : (
                   <>
                     <Sparkles className="h-4 w-4" />
-                    Gerar Sugestões de Follow-up
+                    Gerar sugestões de acompanhamento
                   </>
                 )}
               </Button>

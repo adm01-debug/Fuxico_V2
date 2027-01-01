@@ -70,7 +70,7 @@ function HealthScoreSnapshotHistoryBase() {
     mutationFn: () =>
       adminRpc<SnapshotRow>('admin_capture_health_score_snapshot', { _source: 'manual' }),
     onSuccess: (row) => {
-      toast.success(`Snapshot registrado — Nota ${row.grade} (${Number(row.score).toFixed(2)})`);
+      toast.success(`Registro salvo — Nota ${row.grade} (${Number(row.score).toFixed(2)})`);
       qc.invalidateQueries({ queryKey: ['admin_list_health_score_snapshots'] });
     },
     onError: (e: unknown) => {
@@ -93,11 +93,11 @@ function HealthScoreSnapshotHistoryBase() {
       <CardHeader className="flex flex-row items-start justify-between gap-4">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-primary" /> Snapshots do Health Score
+            <ClipboardList className="h-5 w-5 text-primary" /> Histórico de pontuações de saúde
           </CardTitle>
           <CardDescription>
             Relatório de auditoria com o histórico de execuções do{' '}
-            <code>admin_system_health_score</code>. Snapshot automático diário às 08:00 UTC.
+            <code>admin_system_health_score</code>. Registro automático diário às 08:00 UTC.
           </CardDescription>
         </div>
         <Button
@@ -167,7 +167,7 @@ function HealthScoreSnapshotHistoryBase() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Data/hora</TableHead>
-                    <TableHead className="text-right">Score</TableHead>
+                    <TableHead className="text-right">Pontuação</TableHead>
                     <TableHead>Nota</TableHead>
                     <TableHead>Fonte</TableHead>
                     <TableHead className="text-right">Cron 24h</TableHead>

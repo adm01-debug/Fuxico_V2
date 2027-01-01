@@ -95,7 +95,7 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
   {
     id: 'top-recipients',
     type: 'top-recipients',
-    title: 'Top Destinatários',
+    title: 'Destinatários mais ativos',
     description: 'Contatos mais engajados',
     icon: 'Users',
     size: 'small',

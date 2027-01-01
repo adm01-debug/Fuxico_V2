@@ -109,7 +109,7 @@ export function TrackingMonthlyChart({
           {...CHART_MOTION}
           type="monotone"
           dataKey="bounces"
-          name="Bounces"
+          name="Devoluções"
           stroke="hsl(var(--chart-5))"
           fillOpacity={1}
           fill="url(#monthlyBounces)"

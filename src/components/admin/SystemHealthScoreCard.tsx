@@ -48,7 +48,7 @@ function SystemHealthScoreCardBase() {
     setLoading(false);
     if (error) {
       setError(error.message);
-      toast.error('Falha ao carregar health score', { description: error.message });
+      toast.error('Falha ao carregar a pontuação de saúde', { description: error.message });
       return;
     }
     setData(result as unknown as HealthResult);
@@ -63,7 +63,7 @@ function SystemHealthScoreCardBase() {
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
         <CardTitle className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-primary" />
-          System Health Score
+          Pontuação de saúde do sistema
         </CardTitle>
         <Button
           variant="ghost"
@@ -79,7 +79,7 @@ function SystemHealthScoreCardBase() {
       <CardContent className="space-y-4">
         {error ? (
           <ErrorState
-            title="Não foi possível carregar o health score"
+            title="Não foi possível carregar a pontuação de saúde"
             description={error}
             onRetry={load}
             isRetrying={loading}

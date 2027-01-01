@@ -28,7 +28,7 @@ function SequenceWebhookLogsBase() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Zap className="h-5 w-5 text-primary" />
-            <CardTitle>Execuções Automáticas</CardTitle>
+            <CardTitle>Execuções automáticas</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -46,7 +46,7 @@ function SequenceWebhookLogsBase() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Zap className="h-5 w-5 text-primary" />
-            <CardTitle>Execuções Automáticas</CardTitle>
+            <CardTitle>Execuções automáticas</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
@@ -68,7 +68,7 @@ function SequenceWebhookLogsBase() {
           <div className="flex items-center gap-2">
             <Zap className="h-5 w-5 text-primary" />
             <div>
-              <CardTitle>Execuções Automáticas</CardTitle>
+              <CardTitle>Execuções automáticas</CardTitle>
               <CardDescription>Histórico de processamento automático via webhook</CardDescription>
             </div>
           </div>

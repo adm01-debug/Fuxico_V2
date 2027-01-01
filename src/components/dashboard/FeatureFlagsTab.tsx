@@ -75,14 +75,14 @@ function FeatureFlagsTabBase() {
 
   return (
     <div className="space-y-6">
-      {/* Feature Flags */}
+      {/* Marcadores de funcionalidades */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Flag className="h-5 w-5" />
-                Feature Flags
+                Marcadores de funcionalidades
               </CardTitle>
               <CardDescription>
                 Gerencie funcionalidades do sistema de forma dinâmica
@@ -92,14 +92,14 @@ function FeatureFlagsTabBase() {
               <DialogTrigger asChild>
                 <Button size="sm">
                   <Plus className="mr-1 h-4 w-4" />
-                  Nova Flag
+                  Novo marcador
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Criar Feature Flag</DialogTitle>
+                  <DialogTitle>Criar marcador</DialogTitle>
                   <DialogDescription>
-                    Adicione uma nova flag para controlar funcionalidades
+                    Adicione um novo marcador para controlar funcionalidades
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
@@ -145,7 +145,7 @@ function FeatureFlagsTabBase() {
                     ) : (
                       <Plus className="mr-2 h-4 w-4" />
                     )}
-                    Criar Flag
+                    Criar marcador
                   </Button>
                 </div>
               </DialogContent>
@@ -223,10 +223,10 @@ function FeatureFlagsTabBase() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Settings2 className="h-5 w-5" />
-            White-label Tracking
+            Rastreamento com marca pr\u00f3pria
           </CardTitle>
           <CardDescription>
-            Personalize pixels e links de tracking removendo o branding FUXICO
+            Personalize pixels e links de rastreamento removendo a marca FUXICO
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -241,7 +241,7 @@ function FeatureFlagsTabBase() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="wl-pixel">Path do Pixel</Label>
+              <Label htmlFor="wl-pixel">Caminho do pixel</Label>
               <Input
                 id="wl-pixel"
                 value={wlForm.custom_pixel_path}
@@ -249,7 +249,7 @@ function FeatureFlagsTabBase() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="wl-link">Path do Link</Label>
+              <Label htmlFor="wl-link">Caminho do link</Label>
               <Input
                 id="wl-link"
                 value={wlForm.custom_link_path}

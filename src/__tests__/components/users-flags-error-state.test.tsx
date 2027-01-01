@@ -121,6 +121,6 @@ describe('E114 - estado de erro de Recursos em teste', () => {
     expect(await screen.findByText('Nenhum recurso em teste')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Novo recurso' }));
 
-    expect(await screen.findByText('Criar Feature Flag')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Criar marcador' })).toBeInTheDocument();
   });
 });

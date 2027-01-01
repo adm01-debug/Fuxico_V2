@@ -177,7 +177,7 @@ export function createWizardSteps(
           {[
             {
               id: 'notifyOnOpen',
-              label: 'Notificar quando email for aberto',
+              label: 'Notificar quando e-mail for aberto',
               description: 'Receba um alerta a cada abertura',
               icon: Eye,
               checked: preferences.notifyOnOpen,
@@ -198,7 +198,7 @@ export function createWizardSteps(
             },
             {
               id: 'emailDigest',
-              label: 'Resumo diário por email',
+              label: 'Resumo diário por e-mail',
               description: 'Receba um resumo das atividades',
               icon: Mail,
               checked: preferences.emailDigest,
@@ -385,7 +385,7 @@ export function createWizardSteps(
             {[
               {
                 icon: Mail,
-                label: 'Emails ilimitados',
+                label: 'E-mails ilimitados',
                 value: '∞',
                 color: 'from-info/10 to-info/5',
               },
@@ -403,7 +403,7 @@ export function createWizardSteps(
               },
               {
                 icon: BarChart3,
-                label: 'Analytics',
+                label: 'Análises',
                 value: '📊',
                 color: 'from-accent/10 to-accent/5',
               },

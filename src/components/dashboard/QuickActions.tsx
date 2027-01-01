@@ -87,15 +87,15 @@ export function QuickActions({ onNavigate, onCreateTracking, onOpenShortcuts }: 
     },
     {
       id: 'view-emails',
-      label: 'Ver Emails',
-      description: 'Lista de emails rastreados (Alt+E)',
+      label: 'Ver e-mails',
+      description: 'Lista de e-mails rastreados (Alt+E)',
       icon: <Mail />,
       tabId: 'emails',
       shortcut: 'Alt+E',
     },
     {
       id: 'analytics',
-      label: 'Analytics',
+      label: 'Análises',
       description: 'Métricas avançadas (Alt+A)',
       icon: <BarChart3 />,
       tabId: 'analytics',

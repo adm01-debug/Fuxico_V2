@@ -115,7 +115,7 @@ export default function AISubjectOptimizerTab() {
                         )}
                         className="text-xs"
                       >
-                        Score: {suggestion.score}/100
+                        Pontuação: {suggestion.score}/100
                       </Badge>
                     </div>
                     <p className="mb-2 break-words text-base font-medium">{suggestion.subject}</p>

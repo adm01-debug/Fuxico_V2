@@ -183,7 +183,7 @@ export default function RealtimeAnalyticsTab() {
       icon: MousePointerClick,
       color: 'text-info-strong',
     },
-    { label: 'Bounces', value: liveBounces, change: -3, icon: Mail, color: 'text-destructive' },
+    { label: 'Devoluções', value: liveBounces, change: -3, icon: Mail, color: 'text-destructive' },
     {
       label: 'Taxa de Engajamento',
       value: liveOpens > 0 ? Math.round((liveClicks / liveOpens) * 100) : 0,
@@ -196,7 +196,7 @@ export default function RealtimeAnalyticsTab() {
   const eventTypeConfig = {
     open: { icon: Eye, color: 'bg-success/10 text-success-strong', label: 'Abertura' },
     click: { icon: MousePointerClick, color: 'bg-info/10/10 text-info-strong', label: 'Clique' },
-    bounce: { icon: Mail, color: 'bg-destructive/10 text-destructive', label: 'Bounce' },
+    bounce: { icon: Mail, color: 'bg-destructive/10 text-destructive', label: 'Devolução' },
     delivered: { icon: Mail, color: 'bg-primary/10 text-primary', label: 'Entregue' },
   };
 
@@ -220,7 +220,7 @@ export default function RealtimeAnalyticsTab() {
         <div className="flex items-center gap-3">
           <Activity className="h-6 w-6 text-primary" />
           <div>
-            <h2 className="text-lg font-semibold">Analytics em Tempo Real</h2>
+            <h2 className="text-lg font-semibold">Análise em tempo real</h2>
             <p className="text-sm text-muted-foreground">
               Monitoramento ao vivo de aberturas e cliques
             </p>
@@ -332,7 +332,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Event Feed */}
       <Card>
         <CardHeader>
-          <CardTitle>Feed de Eventos ao Vivo</CardTitle>
+          <CardTitle>Eventos ao vivo</CardTitle>
           <CardDescription>{events.length} eventos capturados nesta sessão</CardDescription>
         </CardHeader>
         <CardContent>

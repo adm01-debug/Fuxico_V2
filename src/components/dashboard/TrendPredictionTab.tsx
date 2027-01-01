@@ -138,7 +138,7 @@ function TrendPredictionTabBase() {
             Previsão de Tendências
           </CardTitle>
           <CardDescription>
-            Forecast de métricas futuras baseado em análise de dados históricos
+            Previsão de métricas futuras baseada em análise de dados históricos
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -252,7 +252,7 @@ function TrendPredictionTabBase() {
                 >
                   <p className="text-xs text-muted-foreground">{p.date.slice(5)}</p>
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
-                  <p className="text-xs text-success-strong">{p.predictedOpens} abr</p>
+                  <p className="text-xs text-success-strong">{p.predictedOpens} aberturas</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>
                     <Badge variant="outline" className="mt-1 cursor-help text-xs">
                       {p.confidence}%

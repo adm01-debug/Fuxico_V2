@@ -81,10 +81,10 @@ export const SHORTCUTS = {
 export function getKeyboardShortcutsHelp(): { key: string; description: string }[] {
   return [
     { key: '⌘B', description: 'Colapsar/expandir sidebar' },
-    { key: 'Alt+H', description: 'Ir para Início' },
-    { key: 'Alt+E', description: 'Ir para Emails' },
-    { key: 'Alt+A', description: 'Ir para Analytics' },
-    { key: 'Alt+L', description: 'Ir para Leads' },
+    { key: 'Alt+H', description: 'Ir para início' },
+    { key: 'Alt+E', description: 'Ir para e-mails' },
+    { key: 'Alt+A', description: 'Ir para análises' },
+    { key: 'Alt+L', description: 'Ir para contatos' },
     { key: 'Alt+S', description: 'Ir para Configurações' },
   ];
 }

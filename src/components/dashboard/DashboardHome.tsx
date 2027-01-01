@@ -376,7 +376,7 @@ export default function DashboardHome({
               isLoading={isLoadingStats}
             />
             <MetricCard
-              title="Taxa de Bounce"
+              title="Taxa de devolução"
               value={pct(metrics.bounceRate)}
               hint={hasEmails ? pct(metrics.bounceRate) : undefined}
               icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
@@ -432,7 +432,7 @@ export default function DashboardHome({
               <Zap className="h-4 w-4 text-warning-strong" />
               Atividade em Tempo Real
             </CardTitle>
-            <CardDescription>Últimos eventos de tracking</CardDescription>
+            <CardDescription>Últimos eventos de rastreamento</CardDescription>
           </CardHeader>
           <CardContent>
             <RealtimeEvents
@@ -448,9 +448,9 @@ export default function DashboardHome({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-destructive" />
-              Alertas de Bounce
+              Alertas de devolução
             </CardTitle>
-            <CardDescription>Emails que falharam na entrega</CardDescription>
+            <CardDescription>E-mails que falharam na entrega</CardDescription>
           </CardHeader>
           <CardContent>
             <BounceAlerts
@@ -468,7 +468,7 @@ export default function DashboardHome({
               <Mail className="h-4 w-4 text-info-strong" />
               Estatísticas de Entrega
             </CardTitle>
-            <CardDescription>Resumo de deliverability</CardDescription>
+            <CardDescription>Resumo de entregabilidade</CardDescription>
           </CardHeader>
           <CardContent>
             {isTrendsError ? (

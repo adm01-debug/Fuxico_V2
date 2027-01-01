@@ -17,13 +17,13 @@ const benefitStats = [
   {
     icon: BarChart3,
     value: '+300%',
-    label: 'Taxa de Follow-up',
+    label: 'Taxa de acompanhamento',
     gradient: 'from-sky-500 to-blue-600',
   },
   {
     icon: Users,
     value: '1.000+',
-    label: 'Usuários Ativos',
+    label: 'Usuários ativos',
     gradient: 'from-violet-500 to-purple-600',
   },
   { icon: Clock, value: '2h', label: 'Economia/Dia', gradient: 'from-emerald-500 to-green-600' },

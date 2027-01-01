@@ -6,15 +6,15 @@ import { Eye, EyeOff, Zap, Clock, Send, TrendingUp, Sparkles } from 'lucide-reac
 import { fadeInUp, slideInLeft, slideInRight } from './animations';
 
 const beforeItems = [
-  { icon: EyeOff, text: 'Enviar email e torcer para ser lido' },
+  { icon: EyeOff, text: 'Enviar e-mail e torcer para ser lido' },
   { icon: Clock, text: 'Esperar dias sem saber o status' },
-  { icon: Send, text: 'Follow-up no escuro, sem timing' },
+  { icon: Send, text: 'Acompanhamento no escuro, sem timing' },
 ];
 
 const afterItems = [
   { icon: Eye, text: 'Saber em segundos quando foi aberto' },
   { icon: Zap, text: 'Notificação instantânea de leitura' },
-  { icon: TrendingUp, text: 'Follow-up no momento exato' },
+  { icon: TrendingUp, text: 'Acompanhamento no momento exato' },
 ];
 
 export const BeforeAfterSection = () => {

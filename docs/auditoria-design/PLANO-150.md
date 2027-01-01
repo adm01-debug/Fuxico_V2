@@ -2167,7 +2167,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Falar uma língua só no Rastreamento: `grep -rnE "Tracking'|self-opens|[Bb]ounces dos|name=\"Bounces\"|Analytics de Tracking" src/components/dashboard/DashboardLayout.tsx src/components/dashboard/DashboardBreadcrumbs.tsx src/components/dashboard/EmailTable.tsx src/pages/TrackingAnalytics.tsx src/components/dashboard/TrackingMonthlyChart.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E129
-- Status: [ ]
+- Status: [x]
 
 ### E143 — Formatar números e percentuais em português
 

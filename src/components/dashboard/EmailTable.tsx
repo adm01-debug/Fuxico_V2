@@ -116,7 +116,7 @@ function EmailRow({
           <TooltipContent>
             <p>{email.opens ?? 0} aberturas reais</p>
             {(email.selfOpens ?? 0) > 0 && (
-              <p className="text-muted-foreground">{email.selfOpens} self-opens (filtrados)</p>
+              <p className="text-muted-foreground">{email.selfOpens} aberturas próprias (não contadas)</p>
             )}
           </TooltipContent>
         </Tooltip>
@@ -157,7 +157,7 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
         </>
       ) : (
         <>
-          <p className="text-lg font-medium">Nenhum email rastreado</p>
+          <p className="text-lg font-medium">Nenhum e-mail rastreado</p>
           <p className="text-sm">Crie um novo rastreamento para começar</p>
         </>
       )}
@@ -252,7 +252,7 @@ export function EmailTable({
         ref={parentRef}
         className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[400px] flex-1 overflow-auto"
         role="region"
-        aria-label="Lista de emails rastreados"
+        aria-label="Lista de e-mails rastreados"
       >
         <div className="divide-y divide-border">
           {filteredEmails.map((email) => (
@@ -276,7 +276,7 @@ export function EmailTable({
         ref={parentRef}
         className="scrollbar-thin scrollbar-thumb-muted-foreground/20 hover:scrollbar-thumb-muted-foreground/40 min-h-[500px] flex-1 overflow-auto"
         role="region"
-        aria-label="Lista de emails rastreados"
+        aria-label="Lista de e-mails rastreados"
       >
         <div
           style={{

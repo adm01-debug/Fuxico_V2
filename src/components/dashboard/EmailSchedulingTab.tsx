@@ -152,7 +152,7 @@ function CreateEmailDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} aria-label="Agendar email" className="space-y-4">
+        <form onSubmit={handleSubmit} aria-label="Agendar e-mail" className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="recipient">Destinatário *</Label>
@@ -183,7 +183,7 @@ function CreateEmailDialog({
             <Label htmlFor="subject">Assunto *</Label>
             <Input
               id="subject"
-              placeholder="Assunto do email"
+              placeholder="Assunto do e-mail"
               value={formData.subject}
               onChange={(e) => setFormData((prev) => ({ ...prev, subject: e.target.value }))}
               required
@@ -191,10 +191,10 @@ function CreateEmailDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="body">Corpo do Email</Label>
+            <Label htmlFor="body">Corpo do e-mail</Label>
             <Textarea
               id="body"
-              placeholder="Conteúdo do email..."
+              placeholder="Conteúdo do e-mail..."
               rows={4}
               value={formData.body || ''}
               onChange={(e) => setFormData((prev) => ({ ...prev, body: e.target.value }))}
@@ -263,7 +263,7 @@ function EmailSchedulingTabBase() {
       <Card role="article">
         <CardContent className="p-8 text-center text-muted-foreground">
           <AlertCircle className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>Erro ao carregar emails agendados</p>
+          <p>Erro ao carregar e-mails agendados</p>
         </CardContent>
       </Card>
     );
@@ -361,9 +361,9 @@ function EmailSchedulingTabBase() {
           {emails?.length === 0 ? (
             <div className="py-12 text-center">
               <Mail className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
-              <h3 className="mb-2 text-lg font-semibold">Nenhum email agendado</h3>
+              <h3 className="mb-2 text-lg font-semibold">Nenhum e-mail agendado</h3>
               <p className="mb-4 text-muted-foreground">
-                Clique em "Agendar Email" para criar seu primeiro agendamento.
+                Clique em "Agendar e-mail" para criar seu primeiro agendamento.
               </p>
               <Button onClick={() => setCreateDialogOpen(true)}>
                 <Plus className="mr-2 h-4 w-4" />
@@ -463,7 +463,7 @@ function EmailSchedulingTabBase() {
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Excluir email?</AlertDialogTitle>
+                              <AlertDialogTitle>Excluir e-mail?</AlertDialogTitle>
                               <AlertDialogDescription>
                                 Esta ação não pode ser desfeita. O registro será removido
                                 permanentemente.

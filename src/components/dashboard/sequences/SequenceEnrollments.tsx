@@ -67,7 +67,7 @@ const statusConfig: Record<
   completed: { label: 'Completo', variant: 'secondary', icon: <CheckCircle className="h-4 w-4" /> },
   replied: { label: 'Respondeu', variant: 'default', icon: <MessageSquare className="h-4 w-4" /> },
   bounced: {
-    label: 'Bounced',
+    label: 'Devolvido',
     variant: 'destructive',
     icon: <AlertTriangle className="h-4 w-4" />,
   },
