@@ -1,5 +1,6 @@
 // FUXICO - Component: ConfirmDialog
 
+import { useEffect, useRef } from 'react';
 import { AlertTriangle, Trash2, Info } from 'lucide-react';
 import {
   AlertDialog,
@@ -45,13 +46,21 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const config = variantConfig[variant];
   const Icon = config.icon;
+  const submittingRef = useRef(false);
+
+  useEffect(() => {
+    if (!open) submittingRef.current = false;
+  }, [open]);
 
   const handleConfirm = async () => {
-    if (isLoading) return;
+    if (submittingRef.current || isLoading) return;
+    submittingRef.current = true;
     try {
       await onConfirm();
     } catch {
       // O chamador exibe o erro e mantém o diálogo aberto para nova tentativa.
+    } finally {
+      submittingRef.current = false;
     }
   };
 
