@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
 interface SequenceEnrollment {
   id: string;
@@ -74,7 +75,7 @@ async function logExecution(
   userId: string,
   success: boolean,
   payload: object,
-  error?: string,
+  error?: string
 ): Promise<void> {
   try {
     await supabase.from('webhook_logs').insert({
@@ -92,7 +93,7 @@ async function logExecution(
 
 async function handleNoEnrollments(
   supabase: SupabaseClient,
-  corsHeaders: HeadersInit,
+  corsHeaders: HeadersInit
 ): Promise<Response> {
   const { data: activeSequences } = await supabase
     .from('email_sequences')
@@ -104,22 +105,29 @@ async function handleNoEnrollments(
       processed: 0,
       errors: 0,
       enrollments_due: 0,
-      message: 'Nenhum envio pendente',
+      message: 'Nenhum passo de sequencia pendente (nenhum envio realizado)',
     });
   }
   return jsonResponse(
-    { success: true, processed: 0, message: 'No enrollments due for processing', timestamp: new Date().toISOString() },
+    {
+      success: true,
+      processed: 0,
+      message: 'No enrollments due for processing',
+      timestamp: new Date().toISOString(),
+    },
     200,
-    corsHeaders,
+    corsHeaders
   );
 }
 
 function buildMessage(processed: number, errors: number): string {
   const errPart = errors > 0 ? ` com ${errors} erros` : '';
-  return `Processados ${processed} envios${errPart}`;
+  return `Processados ${processed} passos sem envio${errPart}`;
 }
 
-Deno.serve(async (req) => {
+type AdminClient = SupabaseClient<any>;
+
+export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST' && req.method !== 'GET') {
@@ -137,10 +145,12 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
     }
 
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-    );
+    const supabase =
+      supabaseOverride ??
+      createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+      );
 
     const { data: dueEnrollments, error: enrollmentError } = await supabase
       .from('sequence_enrollments')
@@ -183,11 +193,12 @@ Deno.serve(async (req) => {
         success: true,
         processed: processedCount,
         errors: errorCount,
-        message: `Processed ${processedCount} enrollments with ${errorCount} errors`,
+        message: `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`,
+        sent: 0,
         timestamp: new Date().toISOString(),
       },
       200,
-      corsHeaders,
+      corsHeaders
     );
   } catch (error) {
     console.error('Error in webhook-sequences:', error);
@@ -195,15 +206,19 @@ Deno.serve(async (req) => {
     return jsonResponse(
       { success: false, error: errorMessage, timestamp: new Date().toISOString() },
       500,
-      corsHeaders,
+      corsHeaders
     );
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve((req) => handler(req));
+}
 
 async function logResultsPerUser(
   supabase: SupabaseClient,
   processedByUser: Record<string, { processed: number; errors: number }>,
-  dueEnrollments: SequenceEnrollment[],
+  dueEnrollments: SequenceEnrollment[]
 ): Promise<void> {
   for (const [userId, stats] of Object.entries(processedByUser)) {
     await logExecution(supabase, userId, stats.errors === 0, {
@@ -239,9 +254,9 @@ function replaceVariables(text: string, enrollment: SequenceEnrollment): string 
 }
 
 async function moveToNextStep(
-  supabase: SupabaseClient, 
-  enrollment: SequenceEnrollment, 
-  currentStep: SequenceStep, 
+  supabase: SupabaseClient,
+  enrollment: SequenceEnrollment,
+  currentStep: SequenceStep,
   sequenceId: string
 ): Promise<void> {
   const { data: nextStep } = await supabase
@@ -261,9 +276,9 @@ async function moveToNextStep(
 
   await supabase
     .from('sequence_enrollments')
-    .update({ 
+    .update({
       current_step: currentStep.step_order,
-      next_step_at: nextStepAt
+      next_step_at: nextStepAt,
     })
     .eq('id', enrollment.id);
 }
@@ -276,7 +291,7 @@ type ProcessOutcome = 'processed' | 'skipped' | 'completed';
 
 async function processEnrollment(
   supabase: SupabaseClient,
-  enrollment: SequenceEnrollment,
+  enrollment: SequenceEnrollment
 ): Promise<ProcessOutcome> {
   const seq = await fetchActiveSequence(supabase, enrollment.sequence_id);
   if (!seq) return 'skipped';
@@ -301,7 +316,7 @@ async function processEnrollment(
 
 async function fetchActiveSequence(
   supabase: SupabaseClient,
-  sequenceId: string,
+  sequenceId: string
 ): Promise<EmailSequence | null> {
   const { data, error } = await supabase
     .from('email_sequences')
@@ -324,7 +339,7 @@ function isWithinSendWindow(settings: EmailSequence['settings']): boolean {
 async function fetchStep(
   supabase: SupabaseClient,
   sequenceId: string,
-  order: number,
+  order: number
 ): Promise<SequenceStep | null> {
   const { data, error } = await supabase
     .from('sequence_steps')
@@ -339,7 +354,7 @@ async function fetchStep(
 
 async function markCompleted(
   supabase: SupabaseClient,
-  enrollment: SequenceEnrollment,
+  enrollment: SequenceEnrollment
 ): Promise<void> {
   await supabase
     .from('sequence_enrollments')
@@ -351,7 +366,7 @@ async function markCompleted(
 async function shouldSkipByTrigger(
   supabase: SupabaseClient,
   enrollment: SequenceEnrollment,
-  step: SequenceStep,
+  step: SequenceStep
 ): Promise<boolean> {
   if (enrollment.current_step <= 0) return false;
   const { data } = await supabase
@@ -368,7 +383,7 @@ async function shouldSkipByTrigger(
 async function executeStep(
   supabase: SupabaseClient,
   enrollment: SequenceEnrollment,
-  step: SequenceStep,
+  step: SequenceStep
 ): Promise<void> {
   const subject = replaceVariables(step.subject, enrollment);
   const trackingId = crypto.randomUUID();
@@ -384,11 +399,14 @@ async function executeStep(
       step_order: step.step_order,
     },
   });
-  await supabase.from('sequence_step_executions').insert({
-    enrollment_id: enrollment.id,
-    step_id: step.id,
-    tracking_id: trackingId,
-    status: 'sent',
-    sent_at: new Date().toISOString(),
-  });
+  await supabase.from('sequence_step_executions').insert(
+    linhaExecucaoPasso(
+      { enrollment_id: enrollment.id, step_id: step.id, tracking_id: trackingId },
+      {
+        enviado: false,
+        provedorMessageId: null,
+        motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR,
+      }
+    )
+  );
 }
