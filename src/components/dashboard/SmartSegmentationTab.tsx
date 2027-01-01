@@ -40,8 +40,10 @@ interface Segment {
   icon: typeof Users;
   color: string;
   bgColor: string;
-  count: number;
-  percentage: number;
+  /** null quando a linha nao veio da tabela contact_scores */
+  count: number | null;
+  /** null quando nao ha total valido (nenhum contato classificado) */
+  percentage: number | null;
   /** null quando nao existe denominador (ninguem recebeu e-mail no segmento) */
   avgOpenRate: number | null;
   avgClickRate: number | null;
@@ -60,14 +62,23 @@ function levelOf(row: ContactScore): ScoreLevel | null {
   return (SCORE_LEVELS as readonly string[]).includes(raw) ? (raw as ScoreLevel) : null;
 }
 
-/** Media de aberturas/cliques por e-mail enviado. Sem enviados, nao ha taxa. */
-function rate(numerator: number, sent: number): number | null {
-  if (sent <= 0) return null;
+function measured(value: number | null | undefined): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function addMeasured(acc: number | null, value: number | null | undefined): number | null {
+  const v = measured(value);
+  if (acc === null || v === null) return null;
+  return acc + v;
+}
+
+function rate(numerator: number | null, sent: number | null): number | null {
+  if (numerator === null || sent === null || sent <= 0) return null;
   return Math.round((numerator / sent) * 1000) / 10;
 }
 
-function pct(count: number, total: number): number {
-  if (total <= 0) return 0;
+function pct(count: number | null, total: number | null): number | null {
+  if (count === null || total === null || total <= 0) return null;
   return Math.round((count / total) * 100);
 }
 
@@ -88,7 +99,13 @@ export default function SmartSegmentationTab() {
   const byLevel = useMemo(() => {
     const acc = new Map<
       ScoreLevel,
-      { count: number; opens: number; clicks: number; sent: number; uniqueOpens: number }
+      {
+        count: number | null;
+        opens: number | null;
+        clicks: number | null;
+        sent: number | null;
+        uniqueOpens: number | null;
+      }
     >();
     for (const level of SCORE_LEVELS) {
       acc.set(level, { count: 0, opens: 0, clicks: 0, sent: 0, uniqueOpens: 0 });
@@ -98,15 +115,21 @@ export default function SmartSegmentationTab() {
       if (!level) continue;
       const bucket = acc.get(level);
       if (!bucket) continue;
-      bucket.count += 1;
-      bucket.opens += row.total_opens ?? 0;
-      bucket.clicks += row.total_clicks ?? 0;
-      bucket.sent += row.total_emails_sent ?? 0;
-      bucket.uniqueOpens += row.unique_opens ?? 0;
+      bucket.count = (bucket.count ?? 0) + 1;
+      // Campo ausente/invalido: sem medicao, descarta o bucket inteiro das taxas
+      bucket.opens = addMeasured(bucket.opens, row.total_opens);
+      bucket.clicks = addMeasured(bucket.clicks, row.total_clicks);
+      bucket.sent = addMeasured(bucket.sent, row.total_emails_sent);
+      bucket.uniqueOpens = addMeasured(bucket.uniqueOpens, row.unique_opens);
     }
     return acc;
   }, [rows]);
 
+  // So contatos com score_level valido formam o denominador dos percentuais.
+  const classifiedContacts = Array.from(byLevel.values()).reduce(
+    (sum, b) => sum + (b.count ?? 0),
+    0
+  );
   const totalContacts = rows.length;
 
   const segments: Segment[] = useMemo(() => {
@@ -130,7 +153,7 @@ export default function SmartSegmentationTab() {
         color: config.color,
         bgColor: config.bgColor,
         count: bucket.count,
-        percentage: pct(bucket.count, totalContacts),
+        percentage: pct(bucket.count, classifiedContacts),
         avgOpenRate: rate(bucket.uniqueOpens, bucket.sent),
         avgClickRate: rate(bucket.clicks, bucket.sent),
         criteria: config.criteria,
@@ -179,12 +202,12 @@ export default function SmartSegmentationTab() {
         criteria: ['Score "cold"', 'Sem atividade recente', 'Possível bounce'],
       }),
     ].filter((segment): segment is Segment => segment !== null);
-  }, [byLevel, totalContacts]);
+  }, [byLevel, classifiedContacts]);
 
   const pieData = useMemo(
     () =>
       segments
-        .filter((s) => s.count > 0)
+        .filter((s) => (s.count ?? 0) > 0)
         .map((s) => ({
           name: s.name.split(' ')[0],
           value: s.count,
@@ -202,29 +225,32 @@ export default function SmartSegmentationTab() {
 
   /** Recomendacoes sao acoes, sem promessa percentual: nao ha medicao que as sustente. */
   const recommendations = useMemo(() => {
-    const find = (id: string) => segments.find((s) => s.id === id);
+    const find = (id: string) => {
+      const segment = segments.find((s) => s.id === id);
+      return { count: segment && segment.count !== null ? String(segment.count) : '--' };
+    };
     return [
       {
         segment: 'Engajados',
-        count: find('hot')?.count ?? 0,
+        count: find('hot').count,
         action: 'Envie conteúdo exclusivo e ofertas premium',
         priority: 'high',
       },
       {
         segment: 'Interessados',
-        count: find('warm')?.count ?? 0,
+        count: find('warm').count,
         action: 'Crie sequência de nurturing com conteúdo educativo',
         priority: 'high',
       },
       {
         segment: 'Frios',
-        count: find('cool')?.count ?? 0,
+        count: find('cool').count,
         action: 'Campanha de reengajamento com assunto personalizado',
         priority: 'medium',
       },
       {
         segment: 'Inativos',
-        count: find('cold')?.count ?? 0,
+        count: find('cold').count,
         action: 'Campanha de reconfirmação ou limpeza de lista',
         priority: 'low',
       },
@@ -359,8 +385,14 @@ export default function SmartSegmentationTab() {
                       </div>
                       <span className="text-sm font-medium">{segment.name.split(' ')[0]}</span>
                     </div>
-                    <div className="text-2xl font-bold">{segment.count}</div>
-                    <p className="text-xs text-muted-foreground">{segment.percentage}% do total</p>
+                    <div className="text-2xl font-bold">
+                      {segment.count === null ? '--' : segment.count}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {segment.percentage === null
+                        ? '-- do total'
+                        : `${segment.percentage}% do total`}
+                    </p>
                     <div className="mt-3 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1 text-muted-foreground">
@@ -446,7 +478,7 @@ export default function SmartSegmentationTab() {
                         <p className="text-sm">{rec.action}</p>
                       </div>
                       <Badge variant="outline" className="shrink-0 text-xs">
-                        {rec.count} contato(s)
+                        {rec.count === '--' ? '--' : `${rec.count} contato(s)`}
                       </Badge>
                     </motion.div>
                   ))}
