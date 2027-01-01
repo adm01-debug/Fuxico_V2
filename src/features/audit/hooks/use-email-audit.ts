@@ -67,19 +67,17 @@ export function useIsAdmin() {
       } = await supabase.auth.getUser();
       if (!user) return false;
 
-      const { data, error } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user.id)
-        .eq('role', 'admin')
-        .maybeSingle();
+      const { data, error } = await supabase.rpc('has_role', {
+        _user_id: user.id,
+        _role: 'admin',
+      });
 
       if (error) {
         log.warn('Failed to check admin role', { error: error.message });
         return false;
       }
 
-      return !!data;
+      return data === true;
     },
   });
 }
@@ -99,10 +97,11 @@ export function useEmailAuditLogs(filters?: {
   startDate?: Date;
   endDate?: Date;
   isExternal?: boolean;
-}) {
+}, options?: { enabled?: boolean }) {
   return useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+    enabled: options?.enabled ?? true,
     queryKey: ['email-audit-logs', filters],
     queryFn: async () => {
       let query = supabase
@@ -144,10 +143,11 @@ export function useEmailAuditLogs(filters?: {
  * @example
  * const { data: alerts } = useFraudAlerts(false);
  */
-export function useFraudAlerts(showResolved = false) {
+export function useFraudAlerts(showResolved = false, options?: { enabled?: boolean }) {
   return useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+    enabled: options?.enabled ?? true,
     queryKey: ['fraud-alerts', showResolved],
     queryFn: async () => {
       let query = supabase
@@ -210,10 +210,11 @@ export function useResolveAlert() {
  * @example
  * const { data: stats } = useAuditStats();
  */
-export function useAuditStats() {
+export function useAuditStats(options?: { enabled?: boolean }) {
   return useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+    enabled: options?.enabled ?? true,
     queryKey: ['audit-stats'],
     queryFn: async () => {
       const today = new Date();
@@ -273,10 +274,11 @@ export function useAuditStats() {
  * @example
  * const { data: activity } = useUserActivitySummary();
  */
-export function useUserActivitySummary() {
+export function useUserActivitySummary(options?: { enabled?: boolean }) {
   return useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+    enabled: options?.enabled ?? true,
     queryKey: ['user-activity-summary'],
     queryFn: async () => {
       const today = new Date();
