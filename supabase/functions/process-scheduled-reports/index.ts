@@ -77,6 +77,10 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
           reportContent,
           Deno.env.get('RESEND_API_KEY')
         );
+        const enviados = decisoes.filter((d) => d.enviado && d.provedorMessageId);
+        const ultimoId =
+          enviados.length > 0 ? enviados[enviados.length - 1].provedorMessageId : null;
+        const motivo = decisoes.find((d) => !d.enviado)?.motivo ?? undefined;
 
         // Calculate next send time
         const nextSend = calculateNextSend(report.report_type);
