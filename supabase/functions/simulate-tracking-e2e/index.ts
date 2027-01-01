@@ -221,7 +221,7 @@ export async function handler(req: Request, deps?: SimulateDeps) {
   }
 
   // 5) Coleta resultados
-  const { data: events, error: evErr } = await adminClient
+  const { data: eventsData, error: evErr } = await adminClient
     .from("tracking_events")
     .select("id, ip_address, user_agent, is_self_open, created_at")
     .eq("tracking_id", trackingId)
@@ -232,8 +232,13 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     return json({ error: "events_read_failed", details: evErr.message }, 500);
   }
 
-  const uniqueIps = new Set((events ?? []).map((e) => e.ip_address)).size;
-  const selfOpens = (events ?? []).filter((e) => e.is_self_open).length;
+  const events = (eventsData ?? []) as Array<{
+    ip_address: string | null;
+    is_self_open: boolean | null;
+    created_at: string;
+  }>;
+  const uniqueIps = new Set(events.map((e) => e.ip_address)).size;
+  const selfOpens = events.filter((e) => e.is_self_open).length;
 
   const httpOk = requestLog.filter((r) => r.status === 200).length;
   const latencies = requestLog.map((r) => r.latency_ms).sort((a, b) => a - b);
@@ -278,16 +283,14 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     _event_type: "simulate_tracking_run",
     _severity: "low",
     _description:
-      `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${
-        events?.length ?? 0
-      }`,
+      `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${events.length}`,
   })).catch(() => null);
 
   const durationMs = Date.now() - startedAt;
 
   // 9) Veredicto automático
   const expectedOpens = samples; // 1 evento por IP único
-  const opens = events?.length ?? 0;
+  const opens = events.length;
   const isPerfect = opens === expectedOpens &&
     dedupResult.extra_events_created === 0 && selfOpens === 0;
   const isAcceptable = opens >= Math.floor(expectedOpens * 0.9);
@@ -322,7 +325,7 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     dedup: dedupResult,
     stats_check: statsCheck,
     cleanup: cleanupReport,
-    samples_preview: (events ?? []).slice(0, 5).map((e) => ({
+    samples_preview: events.slice(0, 5).map((e) => ({
       ip: e.ip_address,
       is_self_open: e.is_self_open,
       created_at: e.created_at,
