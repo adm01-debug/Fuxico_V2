@@ -40,7 +40,7 @@ function hashBucket(input: string): number {
   return Math.abs(h) % 1000;
 }
 
-async function dispatchTest(admin: AdminClient, test: ABTestRow) {
+export async function dispatchTest(admin: AdminClient, test: ABTestRow) {
   const filters = test.segment_filters ?? {};
   const holdoutCutoff = Math.round((test.holdout_percent ?? 10) * 10); // 0..500
 
@@ -127,12 +127,12 @@ async function dispatchTest(admin: AdminClient, test: ABTestRow) {
   };
 }
 
-export async function handler(req: Request): Promise<Response> {
+export async function handler(req: Request, adminOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'))
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  const admin = createClient(Deno.env.get("SUPABASE_URL") ?? "", serviceKey);
+  const admin = adminOverride ?? createClient(Deno.env.get("SUPABASE_URL") ?? "", serviceKey);
 
   // Autoriza somente cron interno (token compartilhado guardado em internal_config)
   const providedToken = req.headers.get("x-cron-token") ?? "";
