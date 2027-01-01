@@ -547,6 +547,54 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border/50 dark:border-primary/10">
+        <div className="border-b border-sidebar-border/50 px-2 py-2 dark:border-primary/10">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex w-full items-center gap-2 rounded-md p-1.5 text-left hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                aria-label="Abrir menu da conta"
+              >
+                <Avatar className="h-8 w-8 shrink-0">
+                  <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
+                    {userInitials}
+                  </AvatarFallback>
+                </Avatar>
+                {!isCollapsed && (
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">
+                      {userEmail || 'Minha conta'}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">Conta</span>
+                  </span>
+                )}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" side="top" className="w-56">
+              <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
+                {userEmail || 'Minha conta'}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => navigate('/settings')}>
+                <UserIcon className="mr-2 h-4 w-4" />
+                Minha conta
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate('/security')}>
+                <ShieldCheck className="mr-2 h-4 w-4" />
+                Segurança
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onClick={handleSignOut}
+                disabled={signingOut}
+                className="text-destructive focus:text-destructive"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                {signingOut ? 'Saindo…' : 'Sair'}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
         <div className="flex items-center justify-between px-2 py-2">
           {!isCollapsed && (
             <motion.span
