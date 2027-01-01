@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { Plus, Trash2, Upload, UserX, Mail, Loader2, Search, AlertTriangle } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import { useUnsubscribedEmails } from '@/hooks/use-unsubscribed-emails';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -23,8 +24,15 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 function UnsubscribeTabBase() {
-  const { unsubscribedEmails, isLoading, addUnsubscribe, removeUnsubscribe, bulkAddUnsubscribe } =
-    useUnsubscribedEmails();
+  const {
+    unsubscribedEmails,
+    isLoading,
+    isError,
+    refetch,
+    addUnsubscribe,
+    removeUnsubscribe,
+    bulkAddUnsubscribe,
+  } = useUnsubscribedEmails();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isBulkOpen, setIsBulkOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -68,6 +76,16 @@ function UnsubscribeTabBase() {
     bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
     complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a lista de exclusão"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetch()}
+      />
+    );
+  }
 
   if (isLoading) {
     return (

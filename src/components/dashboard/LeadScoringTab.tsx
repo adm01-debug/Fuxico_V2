@@ -21,6 +21,7 @@ import { Pagination } from '@/components/ui/pagination';
 import { toast } from 'sonner';
 import { ContactHistoryDialog } from './ContactHistoryDialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   Loader2,
   RefreshCw,
@@ -105,7 +106,7 @@ function StatCard({
 const PAGE_SIZE = 20;
 
 export default function LeadScoringTab() {
-  const { data: contacts, isLoading, refetch } = useContactScores();
+  const { data: contacts, isLoading, isError, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
   const [search, setSearch] = useState('');
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
@@ -135,6 +136,16 @@ export default function LeadScoringTab() {
 
   const pageStart = (page - 1) * PAGE_SIZE;
   const pageItems = filteredContacts.slice(pageStart, pageStart + PAGE_SIZE);
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar o lead scoring"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetch()}
+      />
+    );
+  }
 
   if (isLoading) {
     return (

@@ -36,6 +36,8 @@ export function useEmailTemplates() {
     data: templates = [],
     isLoading,
     error,
+    isError,
+    refetch,
   } = useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -154,6 +156,8 @@ export function useEmailTemplates() {
     templates,
     isLoading,
     error,
+    isError,
+    refetch,
     createTemplate,
     updateTemplate,
     deleteTemplate,

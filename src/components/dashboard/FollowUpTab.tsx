@@ -49,6 +49,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { AIFollowUpDialog } from './AIFollowUpDialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
 import { Pagination } from '@/components/ui/pagination';
@@ -71,7 +72,7 @@ function FollowUpTabBase() {
   } | null>(null);
   const [page, setPage] = useState(1);
 
-  const { data: reminders = [], isLoading } = useFollowUpReminders();
+  const { data: reminders = [], isLoading, isError, refetch } = useFollowUpReminders();
   const { data: dueReminders = [] } = useDueReminders();
   const { data: emails = [] } = useTrackedEmails({});
   const createReminder = useCreateReminder();
@@ -188,6 +189,15 @@ function FollowUpTabBase() {
     (email) => !reminders.some((r) => r.tracking_id === email.tracking_id && r.status === 'pending')
   );
 
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar os lembretes de follow-up"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetch()}
+      />
+    );
+  }
   return (
     <div role="region" aria-label="FollowUpTab" className="space-y-6">
       {/* Stats Cards */}

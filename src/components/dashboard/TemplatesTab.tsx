@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { useEmailTemplates, type EmailTemplate } from '@/hooks/use-email-templates';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { createTracking } from '@/features/tracking/lib/tracking-api';
 import { extractTrackableLinks, injectTracking } from '@/features/tracking/lib/render-tracking';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
@@ -27,8 +28,16 @@ import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDial
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
 
 function TemplatesTabBase() {
-  const { templates, isLoading, createTemplate, updateTemplate, deleteTemplate, incrementUsage } =
-    useEmailTemplates();
+  const {
+    templates,
+    isLoading,
+    isError,
+    refetch,
+    createTemplate,
+    updateTemplate,
+    deleteTemplate,
+    incrementUsage,
+  } = useEmailTemplates();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<(typeof templates)[0] | null>(null);
@@ -153,6 +162,16 @@ function TemplatesTabBase() {
   };
 
   const categories = [...new Set(templates.map((t) => t.category))];
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar os modelos de email"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetch()}
+      />
+    );
+  }
 
   if (isLoading) {
     return (

@@ -22,6 +22,8 @@ export function useUnsubscribedEmails() {
     data: unsubscribedEmails = [],
     isLoading,
     error,
+    isError,
+    refetch,
   } = useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -121,6 +123,8 @@ export function useUnsubscribedEmails() {
     unsubscribedEmails,
     isLoading,
     error,
+    isError,
+    refetch,
     addUnsubscribe,
     removeUnsubscribe,
     bulkAddUnsubscribe,
