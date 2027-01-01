@@ -364,7 +364,9 @@ export default function Settings() {
 
                     {/* Warning Volume */}
                     <div className="space-y-2">
-                      <Label className="text-sm">Volume Aviso:</Label>
+                      <Label htmlFor="warning-volume" className="text-sm">
+                        Volume Aviso:
+                      </Label>
                       <div className="flex items-center gap-2">
                         {matchFirst(
                           [
@@ -382,6 +384,9 @@ export default function Settings() {
                           )
                         )}
                         <Slider
+                          id="warning-volume"
+                          aria-label="Volume do aviso"
+                          aria-valuetext={`${Math.round(warningVolume * 100)}%`}
                           value={[warningVolume]}
                           onValueChange={handleWarningVolumeChange}
                           onValueCommit={handleWarningVolumeCommit}
@@ -411,7 +416,9 @@ export default function Settings() {
 
                     {/* Critical Volume */}
                     <div className="space-y-2">
-                      <Label className="text-sm">Volume Crítico:</Label>
+                      <Label htmlFor="critical-volume" className="text-sm">
+                        Volume Crítico:
+                      </Label>
                       <div className="flex items-center gap-2">
                         {matchFirst(
                           [
@@ -429,6 +436,9 @@ export default function Settings() {
                           )
                         )}
                         <Slider
+                          id="critical-volume"
+                          aria-label="Volume do alerta crítico"
+                          aria-valuetext={`${Math.round(criticalVolume * 100)}%`}
                           value={[criticalVolume]}
                           onValueChange={handleCriticalVolumeChange}
                           onValueCommit={handleCriticalVolumeCommit}
@@ -703,6 +713,8 @@ export default function Settings() {
                     <span className="text-xs text-muted-foreground">A</span>
                     <Slider
                       id="font_size"
+                      aria-label="Tamanho da letra"
+                      aria-valuetext={`${preferences?.font_size ?? 16} px`}
                       value={[preferences?.font_size ?? 16]}
                       onValueChange={(value) => updatePreferences({ font_size: value[0] })}
                       min={12}

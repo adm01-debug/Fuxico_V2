@@ -176,8 +176,9 @@ function StepCard({
           <CardContent className="space-y-4 pt-0">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Dias após etapa anterior</Label>
+                <Label htmlFor={`step-${step.id}-delay-days`}>Dias após etapa anterior</Label>
                 <Input
+                  id={`step-${step.id}-delay-days`}
                   type="number"
                   min={0}
                   value={formData.delay_days}
@@ -185,8 +186,9 @@ function StepCard({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Horas adicionais</Label>
+                <Label htmlFor={`step-${step.id}-delay-hours`}>Horas adicionais</Label>
                 <Input
+                  id={`step-${step.id}-delay-hours`}
                   type="number"
                   min={0}
                   max={23}
@@ -197,14 +199,14 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Condição de Envio</Label>
+                <Label htmlFor={`step-${step.id}-trigger-condition`}>Condição de Envio</Label>
               <Select
                 value={formData.trigger_condition}
                 onValueChange={(v) =>
                   handleChange('trigger_condition', v as SequenceStep['trigger_condition'])
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id={`step-${step.id}-trigger-condition`}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -218,8 +220,9 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Assunto do Email</Label>
+              <Label htmlFor={`step-${step.id}-subject`}>Assunto do Email</Label>
               <Input
+                id={`step-${step.id}-subject`}
                 value={formData.subject}
                 onChange={(e) => handleChange('subject', e.target.value)}
                 placeholder="Ex: Re: {{subject_original}}"
@@ -230,8 +233,9 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor={`step-${step.id}-body`}>Corpo do Email</Label>
               <Textarea
+                id={`step-${step.id}-body`}
                 value={formData.body}
                 onChange={(e) => handleChange('body', e.target.value)}
                 placeholder="Escreva o conteúdo do email..."
@@ -242,10 +246,11 @@ function StepCard({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Switch
+                  id={`step-${step.id}-is-active`}
                   checked={formData.is_active}
                   onCheckedChange={(checked) => handleChange('is_active', checked)}
                 />
-                <Label>Etapa ativa</Label>
+                <Label htmlFor={`step-${step.id}-is-active`}>Etapa ativa</Label>
               </div>
 
               <div className="flex items-center gap-2">
@@ -362,8 +367,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Dias após etapa anterior</Label>
+                <Label htmlFor="new-step-delay-days">Dias após etapa anterior</Label>
                 <Input
+                  id="new-step-delay-days"
                   type="number"
                   min={0}
                   value={newStep.delay_days}
@@ -373,8 +379,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
                 />
               </div>
               <div className="space-y-2">
-                <Label>Horas adicionais</Label>
+                <Label htmlFor="new-step-delay-hours">Horas adicionais</Label>
                 <Input
+                  id="new-step-delay-hours"
                   type="number"
                   min={0}
                   max={23}
@@ -387,7 +394,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Condição de Envio</Label>
+              <Label htmlFor="new-step-trigger-condition">Condição de Envio</Label>
               <Select
                 value={newStep.trigger_condition}
                 onValueChange={(v) =>
@@ -397,7 +404,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
                   }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="new-step-trigger-condition">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -411,8 +418,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Assunto do Email</Label>
+              <Label htmlFor="new-step-subject">Assunto do Email</Label>
               <Input
+                id="new-step-subject"
                 value={newStep.subject}
                 onChange={(e) => setNewStep((prev) => ({ ...prev, subject: e.target.value }))}
                 placeholder="Ex: Re: Proposta Comercial"
@@ -420,8 +428,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor="new-step-body">Corpo do Email</Label>
               <Textarea
+                id="new-step-body"
                 value={newStep.body}
                 onChange={(e) => setNewStep((prev) => ({ ...prev, body: e.target.value }))}
                 placeholder="Escreva o conteúdo do email..."

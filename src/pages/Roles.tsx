@@ -255,6 +255,7 @@ export default function Roles() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por ID do usuário"
             placeholder="Buscar por ID do usuário..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -361,17 +362,18 @@ export default function Roles() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>ID do Usuário</Label>
+                <Label htmlFor="role-user">ID do Usuário</Label>
                 <Input
+                  id="role-user"
                   placeholder="UUID do usuário"
                   value={newUserId}
                   onChange={(e) => setNewUserId(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Role</Label>
+                <Label htmlFor="role-type">Role</Label>
                 <Select value={newRole} onValueChange={(v: 'admin' | 'user') => setNewRole(v)}>
-                  <SelectTrigger>
+                  <SelectTrigger id="role-type">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

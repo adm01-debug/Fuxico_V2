@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Sparkles, Copy, Clock, Lightbulb, CheckCircle, Loader2, Mail, Zap } from 'lucide-react';
 import { toast } from 'sonner';
@@ -155,12 +156,14 @@ function AIFollowUpDialogBase({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Tom do email</label>
+                  <Label htmlFor="ai-followup-tone" className="text-sm font-medium">
+                    Tom do email
+                  </Label>
                   <Select
                     value={tone}
                     onValueChange={(v) => setTone(v as 'formal' | 'friendly' | 'urgent')}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="ai-followup-tone">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -173,8 +176,11 @@ function AIFollowUpDialogBase({
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Contexto adicional (opcional)</label>
+                <Label htmlFor="ai-followup-context" className="text-sm font-medium">
+                  Contexto adicional (opcional)
+                </Label>
                 <Textarea
+                  id="ai-followup-context"
                   placeholder="Ex: O cliente demonstrou interesse no produto X durante a reunião..."
                   value={context}
                   onChange={(e) => setContext(e.target.value)}
@@ -268,7 +274,7 @@ function AIFollowUpDialogBase({
 
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
-                            <label className="text-sm font-medium">Assunto:</label>
+                            <p className="text-sm font-medium">Assunto:</p>
                             <Button
                               size="sm"
                               variant="ghost"
@@ -285,7 +291,7 @@ function AIFollowUpDialogBase({
 
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
-                            <label className="text-sm font-medium">Corpo do email:</label>
+                            <p className="text-sm font-medium">Corpo do email:</p>
                             <Button
                               size="sm"
                               variant="ghost"

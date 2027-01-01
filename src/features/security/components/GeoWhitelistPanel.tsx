@@ -281,6 +281,7 @@ export default function GeoWhitelistPanel() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Switch
+                          aria-label={`Ativar ${entry.country_name}`}
                           checked={entry.is_active}
                           onCheckedChange={(checked) =>
                             toggleMutation.mutate({ id: entry.id, isActive: checked })
@@ -314,9 +315,9 @@ export default function GeoWhitelistPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>País</Label>
+              <Label htmlFor="geowhitelist-country">País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger>
+                <SelectTrigger id="geowhitelist-country">
                   <SelectValue placeholder="Selecione um país" />
                 </SelectTrigger>
                 <SelectContent>

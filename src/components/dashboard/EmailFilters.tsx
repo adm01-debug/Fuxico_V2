@@ -271,6 +271,7 @@ function EmailFiltersBaseComponent({
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Buscar por destinatário ou assunto..."
+            aria-label="Buscar por destinatário ou assunto"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             className="h-10 pl-8 pr-8"
@@ -299,7 +300,7 @@ function EmailFiltersBaseComponent({
               onFiltersChange({ ...filters, status: value as EmailFiltersState['status'] })
             }
           >
-            <SelectTrigger className="h-10 min-w-[130px] shrink-0 sm:w-[160px]">
+            <SelectTrigger aria-label="Filtrar por status" className="h-10 min-w-[130px] shrink-0 sm:w-[160px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -318,8 +319,8 @@ function EmailFiltersBaseComponent({
           <Popover>
             <PopoverTrigger asChild>
               <Button
-                aria-label="Selecionar período"
                 variant="outline"
+                aria-label="Selecionar período"
                 className="h-10 min-w-[140px] shrink-0 justify-between sm:w-[180px]"
               >
                 <div className="flex items-center gap-2">
@@ -382,9 +383,9 @@ function EmailFiltersBaseComponent({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                aria-label="Ordenar resultados"
                 variant="outline"
                 className="h-10 shrink-0 px-3"
+                aria-label="Ordenar resultados"
               >
                 <ArrowUpDown className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">{sortSummary}</span>
@@ -420,9 +421,9 @@ function EmailFiltersBaseComponent({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                aria-label="Filtros salvos"
                 variant="outline"
                 className="h-10 shrink-0 px-3"
+                aria-label="Filtros salvos"
                 disabled={isLoadingSaved}
               >
                 {isLoadingSaved ? (

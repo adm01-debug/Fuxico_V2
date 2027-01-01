@@ -104,8 +104,9 @@ function FeatureFlagsTabBase() {
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <div className="space-y-2">
-                    <Label>Chave (slug)</Label>
+                    <Label htmlFor="flag-key">Chave (slug)</Label>
                     <Input
+                      id="flag-key"
                       placeholder="ex: new_dashboard"
                       value={newFlag.key}
                       onChange={(e) =>
@@ -117,16 +118,18 @@ function FeatureFlagsTabBase() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Nome</Label>
+                    <Label htmlFor="flag-name">Nome</Label>
                     <Input
+                      id="flag-name"
                       placeholder="ex: Novo Dashboard"
                       value={newFlag.name}
                       onChange={(e) => setNewFlag((p) => ({ ...p, name: e.target.value }))}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Descrição</Label>
+                    <Label htmlFor="flag-description">Descrição</Label>
                     <Input
+                      id="flag-description"
                       placeholder="Descrição opcional"
                       value={newFlag.description}
                       onChange={(e) => setNewFlag((p) => ({ ...p, description: e.target.value }))}
@@ -229,33 +232,37 @@ function FeatureFlagsTabBase() {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label>Domínio Customizado</Label>
+              <Label htmlFor="wl-domain">Domínio Customizado</Label>
               <Input
+                id="wl-domain"
                 placeholder="track.seudominio.com"
                 value={wlForm.custom_domain}
                 onChange={(e) => setWlForm((p) => ({ ...p, custom_domain: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label>Path do Pixel</Label>
+              <Label htmlFor="wl-pixel">Path do Pixel</Label>
               <Input
+                id="wl-pixel"
                 value={wlForm.custom_pixel_path}
                 onChange={(e) => setWlForm((p) => ({ ...p, custom_pixel_path: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label>Path do Link</Label>
+              <Label htmlFor="wl-link">Path do Link</Label>
               <Input
+                id="wl-link"
                 value={wlForm.custom_link_path}
                 onChange={(e) => setWlForm((p) => ({ ...p, custom_link_path: e.target.value }))}
               />
             </div>
             <div className="flex items-center gap-3 pt-6">
               <Switch
+                id="wl-hide-branding"
                 checked={wlForm.hide_branding}
                 onCheckedChange={(v) => setWlForm((p) => ({ ...p, hide_branding: v }))}
               />
-              <Label>Ocultar branding FUXICO</Label>
+              <Label htmlFor="wl-hide-branding">Ocultar branding FUXICO</Label>
             </div>
           </div>
           <Button onClick={() => saveWlConfig.mutate(wlForm)} disabled={saveWlConfig.isPending}>

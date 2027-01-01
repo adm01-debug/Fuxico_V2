@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -143,8 +144,11 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
         <TabsContent value="events" className="space-y-6">
           <div className="flex flex-col items-end gap-4 md:flex-row">
             <div className="flex-1 space-y-2">
-              <label className="text-sm font-medium">Buscar nos registros</label>
+              <Label htmlFor="audit-search" className="text-sm font-medium">
+                Buscar nos registros
+              </Label>
               <Input
+                id="audit-search"
                 placeholder="Filtrar por descrição ou tipo..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -152,9 +156,11 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
               />
             </div>
             <div className="w-full space-y-2 md:w-[200px]">
-              <label className="text-sm font-medium">Tipo de Evento</label>
+              <Label htmlFor="audit-type-filter" className="text-sm font-medium">
+                Tipo de Evento
+              </Label>
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger>
+                <SelectTrigger id="audit-type-filter">
                   <SelectValue placeholder="Todos os tipos" />
                 </SelectTrigger>
                 <SelectContent>

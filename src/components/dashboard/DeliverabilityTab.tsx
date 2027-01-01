@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -170,8 +171,13 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="blacklist-domain" className="text-sm font-medium">
+              Domínio
+            </Label>
+            <div className="flex gap-2">
             <Input
+              id="blacklist-domain"
               placeholder="Digite o domínio (ex: empresa.com)"
               value={blacklistDomain}
               onChange={(e) => setBlacklistDomain(e.target.value)}
@@ -186,6 +192,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               )}
               Verificar Blacklists
             </Button>
+            </div>
           </div>
 
           {isCheckingBlacklist && (
@@ -273,8 +280,13 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="dns-domain" className="text-sm font-medium">
+              Domínio
+            </Label>
+            <div className="flex gap-2">
             <Input
+              id="dns-domain"
               placeholder="Digite o domínio (ex: empresa.com)"
               value={domainToCheck}
               onChange={(e) => setDomainToCheck(e.target.value)}
@@ -289,6 +301,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               )}
               Verificar DNS
             </Button>
+            </div>
           </div>
 
           {dnsResult && (

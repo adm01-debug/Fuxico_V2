@@ -266,16 +266,18 @@ export default function BlockedIPsPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Endereço IP</Label>
+              <Label htmlFor="blockedip-address">Endereço IP</Label>
               <Input
+                id="blockedip-address"
                 placeholder="192.168.1.1 ou 192.168.1.0/24"
                 value={newIP}
                 onChange={(e) => setNewIP(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Motivo</Label>
+              <Label htmlFor="blockedip-reason">Motivo</Label>
               <Textarea
+                id="blockedip-reason"
                 placeholder="Atividade suspeita, tentativas de login..."
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
@@ -283,18 +285,22 @@ export default function BlockedIPsPanel() {
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Bloqueio Permanente</Label>
+                <Label htmlFor="blockedip-permanent">Bloqueio Permanente</Label>
                 <p className="text-xs text-muted-foreground">
                   O IP ficará bloqueado indefinidamente
                 </p>
               </div>
-              <Switch checked={isPermanent} onCheckedChange={setIsPermanent} />
+              <Switch
+                id="blockedip-permanent"
+                checked={isPermanent}
+                onCheckedChange={setIsPermanent}
+              />
             </div>
             {!isPermanent && (
               <div className="space-y-2">
-                <Label>Duração</Label>
+                <Label htmlFor="blockedip-duration">Duração</Label>
                 <Select value={duration} onValueChange={setDuration}>
-                  <SelectTrigger>
+                  <SelectTrigger id="blockedip-duration">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

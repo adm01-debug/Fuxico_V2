@@ -1,4 +1,5 @@
 import { memo, useState, type ReactNode } from 'react';
+import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -265,7 +266,7 @@ function FollowUpTabBase() {
               setFilter(v as 'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled')
             }
           >
-            <SelectTrigger className="w-40">
+            <SelectTrigger aria-label="Filtrar lembretes" className="w-40">
               <SelectValue placeholder="Filtrar" />
             </SelectTrigger>
             <SelectContent>
@@ -292,9 +293,11 @@ function FollowUpTabBase() {
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Email</label>
+                <Label htmlFor="followup-email" className="text-sm font-medium">
+                  Email
+                </Label>
                 <Select value={selectedEmail} onValueChange={setSelectedEmail}>
-                  <SelectTrigger>
+                  <SelectTrigger id="followup-email">
                     <SelectValue placeholder="Selecione um email" />
                   </SelectTrigger>
                   <SelectContent>
@@ -308,9 +311,11 @@ function FollowUpTabBase() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Lembrar após (dias)</label>
+                <Label htmlFor="followup-reminder-days" className="text-sm font-medium">
+                  Lembrar após (dias)
+                </Label>
                 <Select value={reminderDays} onValueChange={setReminderDays}>
-                  <SelectTrigger>
+                  <SelectTrigger id="followup-reminder-days">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

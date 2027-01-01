@@ -160,7 +160,6 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
                     onChange={(event) => updateOption(index, event.target.value)}
                     placeholder={`Opção ${index + 1}`}
                     maxLength={120}
-                    aria-label={`Opção ${index + 1}`}
                   />
                   <Button
                     type="button"
@@ -188,12 +187,18 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
 
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <p className="text-sm font-medium">Permitir mais de um voto</p>
+                <Label htmlFor="poll-allow-multiple" className="text-sm font-medium">
+                  Permitir mais de um voto
+                </Label>
                 <p className="text-xs text-muted-foreground">
                   Sem isso, cada visitante vota uma única vez.
                 </p>
               </div>
-              <Switch checked={allowMultipleVotes} onCheckedChange={setAllowMultipleVotes} />
+              <Switch
+                id="poll-allow-multiple"
+                checked={allowMultipleVotes}
+                onCheckedChange={setAllowMultipleVotes}
+              />
             </div>
 
             <div className="space-y-2">

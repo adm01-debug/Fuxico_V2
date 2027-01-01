@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Search, Mail, Eye, Percent, MousePointerClick } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Input } from '@/components/ui/input';
 import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -256,11 +257,15 @@ export default function TrackingAnalytics({
               </CardDescription>
             </div>
             <div className="relative w-full sm:w-72">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <input
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <Input
+                type="search"
                 placeholder="Buscar por e-mail ou assunto..."
                 aria-label="Buscar por e-mail ou assunto"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-8 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="pl-9"
                 value={searchTerm}
                 onChange={(e) => setFilters({ q: e.target.value })}
               />

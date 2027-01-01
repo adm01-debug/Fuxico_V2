@@ -2047,7 +2047,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Dar nome aos 3 controles deslizantes de Configurações: axe em /settings: aria-input-field-name = 0.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E136 — Permitir abrir pelo teclado o que hoje só abre com o mouse
 

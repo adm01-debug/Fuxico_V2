@@ -142,6 +142,7 @@ export function UserRolesTab() {
             <div className="relative min-w-[200px] flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-muted-foreground" />
               <Input
+                aria-label="Buscar por e-mail"
                 placeholder="Buscar por email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -149,7 +150,7 @@ export function UserRolesTab() {
               />
             </div>
             <Select value={roleFilter} onValueChange={setRoleFilter}>
-              <SelectTrigger className="w-[160px]">
+              <SelectTrigger aria-label="Filtrar por perfil" className="w-[160px]">
                 <SelectValue placeholder="Filtrar por role" />
               </SelectTrigger>
               <SelectContent>

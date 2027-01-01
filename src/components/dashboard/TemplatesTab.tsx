@@ -242,16 +242,18 @@ function TemplatesTabBase() {
                 <div className="space-y-4 py-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Nome do Template</Label>
+                      <Label htmlFor="new-template-name">Nome do Template</Label>
                       <Input
+                        id="new-template-name"
                         placeholder="Ex: Proposta Comercial"
                         value={newTemplate.name}
                         onChange={(e) => setNewTemplate({ ...newTemplate, name: e.target.value })}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Categoria</Label>
+                      <Label htmlFor="new-template-category">Categoria</Label>
                       <Input
+                        id="new-template-category"
                         placeholder="Ex: Comercial"
                         value={newTemplate.category}
                         onChange={(e) =>
@@ -261,16 +263,18 @@ function TemplatesTabBase() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Assunto</Label>
+                    <Label htmlFor="new-template-subject">Assunto</Label>
                     <Input
+                      id="new-template-subject"
                       placeholder="Use {{variavel}} para campos dinâmicos"
                       value={newTemplate.subject}
                       onChange={(e) => setNewTemplate({ ...newTemplate, subject: e.target.value })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Corpo do Email</Label>
+                    <Label htmlFor="new-template-body">Corpo do Email</Label>
                     <Textarea
+                      id="new-template-body"
                       placeholder="Escreva o corpo do email..."
                       className="min-h-[200px]"
                       value={newTemplate.body}
@@ -414,11 +418,11 @@ function TemplatesTabBase() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
-              <Label className="text-sm text-muted-foreground">Assunto:</Label>
+              <p className="text-sm text-muted-foreground">Assunto:</p>
               <p className="font-medium">{selectedTemplate?.subject}</p>
             </div>
             <div>
-              <Label className="text-sm text-muted-foreground">Corpo:</Label>
+              <p className="text-sm text-muted-foreground">Corpo:</p>
               <div className="whitespace-pre-wrap rounded-lg bg-muted/30 p-4 text-sm">
                 {selectedTemplate?.body}
               </div>
@@ -457,30 +461,34 @@ function TemplatesTabBase() {
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Nome do Template</Label>
+                <Label htmlFor="edit-template-name">Nome do Template</Label>
                 <Input
+                  id="edit-template-name"
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Categoria</Label>
+                <Label htmlFor="edit-template-category">Categoria</Label>
                 <Input
+                  id="edit-template-category"
                   value={editForm.category}
                   onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Assunto</Label>
+              <Label htmlFor="edit-template-subject">Assunto</Label>
               <Input
+                id="edit-template-subject"
                 value={editForm.subject}
                 onChange={(e) => setEditForm({ ...editForm, subject: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor="edit-template-body">Corpo do Email</Label>
               <Textarea
+                id="edit-template-body"
                 className="min-h-[200px]"
                 value={editForm.body}
                 onChange={(e) => setEditForm({ ...editForm, body: e.target.value })}

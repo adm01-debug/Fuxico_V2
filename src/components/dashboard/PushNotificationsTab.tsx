@@ -446,15 +446,18 @@ export default function PushNotificationsTab() {
               NOTIFICATION_TYPES.map((type) => (
                 <div key={type.key} className="flex items-center gap-3 rounded-lg border p-3">
                   <div className="rounded-lg bg-muted p-2">
-                    <type.icon className={cn('h-4 w-4', type.color)} />
+                    <type.icon className={cn('h-4 w-4', type.color)} aria-hidden="true" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-medium">{type.label}</p>
-                    <p className="text-xs text-muted-foreground">{type.description}</p>
-                  </div>
+                  <Label htmlFor={`push-type-${type.key}`} className="flex-1 cursor-pointer">
+                    <span className="block text-sm font-medium">{type.label}</span>
+                    <span className="block text-xs font-normal text-muted-foreground">
+                      {type.description}
+                    </span>
+                  </Label>
                   <Switch
+                    id={`push-type-${type.key}`}
                     checked={preferences?.[type.key] ?? true}
-                    disabled={isUpdating}
+                    disabled={preferencesLoading || isUpdating}
                     onCheckedChange={(value) => handleTogglePreference(type.key, value)}
                   />
                 </div>

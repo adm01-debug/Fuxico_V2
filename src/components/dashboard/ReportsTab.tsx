@@ -320,6 +320,8 @@ function ReportsTabBase() {
                       </div>
                       <div className="mt-2 flex gap-2">
                         <Input
+                          aria-label="Adicionar destinatário"
+                          type="email"
                           placeholder="Adicionar email..."
                           value={newRecipient}
                           onChange={(e) => setNewRecipient(e.target.value)}
