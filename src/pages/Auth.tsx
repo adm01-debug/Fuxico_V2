@@ -47,6 +47,7 @@ const Auth = () => {
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [authReason, setAuthReason] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -105,7 +106,7 @@ const Auth = () => {
   }, [email, checkLockoutStatus]);
 
   useEffect(() => {
-    if (user) navigate('/');
+    if (user) navigate('/dashboard', { replace: true });
   }, [user, navigate]);
   if (user) return null;
 
@@ -114,8 +115,9 @@ const Auth = () => {
     try {
       await signInWithGoogle();
     } catch (error) {
-      toast.error('Erro ao entrar com Google', {
-        description: error instanceof Error ? error.message : 'Tente novamente mais tarde',
+      log.warn('Error signing in with Google', error);
+      toast.error('Não foi possível entrar agora', {
+        description: 'Tente novamente em instantes.',
       });
     } finally {
       setIsGoogleLoading(false);
@@ -136,8 +138,11 @@ const Auth = () => {
 
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email || !password) {
-      toast.error('Campos obrigatórios', { description: 'Preencha email e senha' });
+    const errors: { email?: string; password?: string } = {};
+    if (!email.trim()) errors.email = 'Informe seu e-mail.';
+    if (!password) errors.password = 'Informe sua senha.';
+    setFieldErrors(errors);
+    if (errors.email || errors.password) {
       return;
     }
     if (isLockedOut) {
@@ -147,49 +152,46 @@ const Auth = () => {
       return;
     }
     setIsLoading(true);
-    const { error } = await signInWithEmail(email, password);
-    if (error) {
-      try {
-        await recordLoginAttempt(false);
-        const { data } = await supabase.rpc('record_failed_login', { _email: email.toLowerCase() });
-        if (data && data.length > 0) {
-          const result = data[0];
-          setFailedAttempts(result.total_attempts);
-          if (result.is_now_locked) {
-            setIsLockedOut(true);
-            setLockoutSeconds(result.lockout_seconds);
-            toast.error('Conta bloqueada temporariamente', {
-              description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.`,
-            });
-          } else {
-            const remaining = 5 - result.total_attempts;
-            toast.error('Erro ao entrar', {
-              description:
-                remaining > 0
-                  ? `Email ou senha incorretos. ${remaining} tentativa(s) restante(s).`
-                  : 'Email ou senha incorretos.',
-            });
-          }
-        }
-      } catch (err) {
-        log.warn('Error recording failed login', err);
+    try {
+      const { error } = await signInWithEmail(email, password);
+      if (error) {
         toast.error('Erro ao entrar', {
-          description:
-            error.message === 'Invalid login credentials'
-              ? 'Email ou senha incorretos'
-              : error.message,
+          description: 'E-mail ou senha incorretos. Confira e tente de novo.',
         });
+        try {
+          await recordLoginAttempt(false);
+          const { data } = await supabase.rpc('record_failed_login', { _email: email.toLowerCase() });
+          if (data && data.length > 0) {
+            const result = data[0];
+            setFailedAttempts(result.total_attempts);
+            if (result.is_now_locked) {
+              setIsLockedOut(true);
+              setLockoutSeconds(result.lockout_seconds);
+              toast.error('Conta bloqueada temporariamente', {
+                description: `Muitas tentativas falhadas. Aguarde ${formatLockoutTime(result.lockout_seconds)}.`,
+              });
+            }
+          }
+        } catch (err) {
+          log.warn('Error recording failed login', err);
+        }
+      } else {
+        try {
+          await supabase.rpc('reset_login_lockout', { _email: email.toLowerCase() });
+          await recordLoginAttempt(true);
+        } catch (err) {
+          log.warn('Error resetting lockout', err);
+        }
+        navigate('/dashboard', { replace: true });
       }
-    } else {
-      try {
-        await supabase.rpc('reset_login_lockout', { _email: email.toLowerCase() });
-        await recordLoginAttempt(true);
-      } catch (err) {
-        log.warn('Error resetting lockout', err);
-      }
-      navigate('/');
+    } catch (err) {
+      log.warn('Unexpected sign in error', err);
+      toast.error('Não foi possível entrar agora', {
+        description: 'Tente novamente em instantes.',
+      });
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
@@ -208,8 +210,8 @@ const Auth = () => {
         >
           {authReason && (
             <Alert
-              variant="destructive"
-              className="mb-4 border-destructive/20 bg-destructive/10 text-destructive"
+              role="status"
+              className="mb-4 border-warning/30 bg-warning/10 text-warning-strong"
             >
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>Sessão Expirada</AlertTitle>
@@ -249,6 +251,8 @@ const Auth = () => {
                   isLockedOut={isLockedOut}
                   lockoutSeconds={lockoutSeconds}
                   failedAttempts={failedAttempts}
+                  fieldErrors={fieldErrors}
+                  setFieldErrors={setFieldErrors}
                   onSubmit={handleEmailSignIn}
                 />
               </motion.div>

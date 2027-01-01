@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Shield, Users, Plus, Search, MoreVertical, Trash2, Edit } from 'lucide-react';
+import { Shield, Users, Plus, Search, MoreVertical, Trash2, Edit, Loader2 } from 'lucide-react';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import {
   DropdownMenu,
@@ -49,9 +50,10 @@ export default function Roles() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newUserId, setNewUserId] = useState('');
   const [newRole, setNewRole] = useState<'admin' | 'user'>('user');
+  const [roleToRemove, setRoleToRemove] = useState<UserRole | null>(null);
 
   // Check if current user is admin
-  const { data: isAdmin } = useQuery({
+  const { data: isAdmin, isLoading: isCheckingAdmin } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
@@ -109,9 +111,10 @@ export default function Roles() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['userRoles'] });
       toast.success('Role removida com sucesso');
+      setRoleToRemove(null);
     },
     onError: (err: Error) => {
-      toast.error(err.message || 'Erro ao remover role');
+      toast.error('Não foi possível remover o perfil', { description: err.message });
     },
   });
 
@@ -134,6 +137,14 @@ export default function Roles() {
     role.user_id.toLowerCase().includes(search.toLowerCase())
   );
 
+  if (isCheckingAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
   if (!isAdmin) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -149,7 +160,7 @@ export default function Roles() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" onClick={() => navigate('/')}>
+            <Button className="w-full" onClick={() => navigate('/dashboard')}>
               Voltar ao Início
             </Button>
           </CardContent>
@@ -293,11 +304,7 @@ export default function Roles() {
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               className="text-destructive"
-                              onClick={() => {
-                                if (confirm('Tem certeza que deseja remover esta role?')) {
-                                  deleteRoleMutation.mutate(userRole.id);
-                                }
-                              }}
+                              onClick={() => setRoleToRemove(userRole)}
                             >
                               <Trash2 className="mr-2 h-4 w-4" />
                               Remover Role
@@ -355,6 +362,22 @@ export default function Roles() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+          open={!!roleToRemove}
+          onOpenChange={(open) => {
+            if (!open && !deleteRoleMutation.isPending) setRoleToRemove(null);
+          }}
+          title="Remover o perfil de acesso deste usuário?"
+          description={`O usuário ${roleToRemove?.user_id ?? ''} deixa de ter as permissões do perfil ${roleToRemove?.role ?? ''}. Essa ação não pode ser desfeita.`}
+          confirmLabel="Remover perfil"
+          variant="danger"
+          isLoading={deleteRoleMutation.isPending}
+          onConfirm={async () => {
+            if (!roleToRemove) return;
+            await deleteRoleMutation.mutateAsync(roleToRemove.id);
+          }}
+        />
       </div>
     </div>
   );

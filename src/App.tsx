@@ -11,6 +11,7 @@ import { AccessibilityProvider } from '@/contexts/AccessibilityContext';
 import { NotificationBadgeManager } from '@/components/NotificationBadgeManager';
 import { AccessibilityManager } from '@/components/AccessibilityManager';
 import { PrivateRoute } from '@/components/PrivateRoute';
+import { AdminRoute } from '@/components/AdminRoute';
 import { DashboardSkeleton as PageLoader } from '@/components/ui/skeletons';
 import { initSentry } from '@/lib/sentry';
 import { initTracing } from '@/lib/otel';
@@ -120,7 +121,9 @@ const App = () => {
                               path="/permissions"
                               element={
                                 <PrivateRoute>
-                                  <Permissions />
+                                  <AdminRoute>
+                                    <Permissions />
+                                  </AdminRoute>
                                 </PrivateRoute>
                               }
                             />
@@ -128,7 +131,9 @@ const App = () => {
                               path="/roles"
                               element={
                                 <PrivateRoute>
-                                  <Roles />
+                                  <AdminRoute>
+                                    <Roles />
+                                  </AdminRoute>
                                 </PrivateRoute>
                               }
                             />
@@ -152,20 +157,22 @@ const App = () => {
                               path="/audit"
                               element={
                                 <PrivateRoute>
-                                  <div className="mx-auto max-w-[1400px] space-y-6 p-4 md:p-6">
-                                    <div className="flex flex-col gap-2">
-                                      <Link
-                                        to="/"
-                                        className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-                                      >
-                                        Voltar ao painel
-                                      </Link>
-                                      <h1 className="text-xl font-semibold md:text-2xl">
-                                        Auditoria de segurança
-                                      </h1>
+                                  <AdminRoute>
+                                    <div className="mx-auto max-w-[1400px] space-y-6 p-4 md:p-6">
+                                      <div className="flex flex-col gap-2">
+                                        <Link
+                                          to="/dashboard"
+                                          className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+                                        >
+                                          Voltar ao painel
+                                        </Link>
+                                        <h1 className="text-xl font-semibold md:text-2xl">
+                                          Auditoria de segurança
+                                        </h1>
+                                      </div>
+                                      <AuditLogs />
                                     </div>
-                                    <AuditLogs />
-                                  </div>
+                                  </AdminRoute>
                                 </PrivateRoute>
                               }
                             />
@@ -173,7 +180,9 @@ const App = () => {
                               path="/admin/observability"
                               element={
                                 <PrivateRoute>
-                                  <AdminObservability />
+                                  <AdminRoute>
+                                    <AdminObservability />
+                                  </AdminRoute>
                                 </PrivateRoute>
                               }
                             />
