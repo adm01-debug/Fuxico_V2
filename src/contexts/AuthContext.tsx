@@ -39,7 +39,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     if (user) {
       idleTimerRef.current = setTimeout(async () => {
-        await signOut();
+        try {
+          await signOut();
+        } catch {
+          // sessão local já foi encerrada em signOut
+        }
         window.location.href = '/auth?reason=idle';
       }, IDLE_TIMEOUT_MS);
     }
