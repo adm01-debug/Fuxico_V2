@@ -5,6 +5,10 @@
  * Regras que este arquivo garante (todas medidas, nenhuma presumida):
  *   1. NUNCA descobre arquivo sozinho. Quem aplica diz `--arquivo <nome>.sql`.
  *      Nome fora de `supabase/migrations/` ou fora do padrao `^\d{14}_` e recusado.
+ *   2a. `--arquivo` aceita o nome sem pasta e sem `.sql`, o nome com `.sql` ou o
+ *      caminho `supabase/migrations/<nome>.sql` (ver `formato-migration.mjs`).
+ *   2b. Texto sem objeto reconhecido nao e medido: a resposta e `NAO MEDIDO`,
+ *      nunca "conferido" ou "aplicado".
  *   2. O `sha256` do arquivo e calculado e impresso antes de qualquer escrita.
  *      Na `main` o valor vai no corpo do registro (`--sha256`), entao o que roda
  *      e exatamente o que foi aprovado.
@@ -32,11 +36,11 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { normalizarMigration, objetosDa, sqlDeExiste } from './formato-migration.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..', '..');
 const DIR_MIGRATIONS = 'supabase/migrations';
 const DIR_VOLTAS = 'supabase/voltas';
-const NOME_MIGRATION = /^(\d{14})_([A-Za-z0-9._-]+)\.sql$/;
 const FLUXO_OFICIAL = '/.github/workflows/migrations-producao.yml@refs/heads/main';
 const API_PADRAO = 'https://api.supabase.com';
 
@@ -60,81 +64,6 @@ function projectIdDoConfig() {
   const p = path.join(RAIZ, 'supabase/config.toml');
   const m = fs.readFileSync(p, 'utf8').match(/^\s*project_id\s*=\s*"([^"]+)"/m);
   return m ? m[1] : null;
-}
-
-/**
- * Descobre os objetos que a migration cria (funcao, tabela, view, coluna,
- * policy, trigger) e devolve o SQL que pergunta ao banco se cada um existe.
- * Mesma extracao do `falta_no_banco.py` do coordenador, para os dois medirem igual.
- */
-function objetosDa(sql) {
-  const semComentario = sql
-    .replace(/\/\*[\s\S]*?\*\//g, ' ')
-    .replace(/--[^\n]*/g, ' ');
-  const alvos = [];
-  const vistos = new Set();
-  const add = (tipo, nome, extra = '') => {
-    const chave = `${tipo}|${nome}|${extra}`;
-    if (!nome || vistos.has(chave)) return;
-    vistos.add(chave);
-    alvos.push({ tipo, nome, extra });
-  };
-
-  for (const m of semComentario.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+([a-zA-Z_][\w.]*)\s*\(/gi)) {
-    add('funcao', m[1].replace(/^public\./i, ''));
-  }
-  for (const m of semComentario.matchAll(/\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_][\w.]*)/gi)) {
-    add('tabela', m[1].replace(/^public\./i, ''));
-  }
-  for (const m of semComentario.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:MATERIALIZED\s+)?VIEW\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_][\w.]*)/gi)) {
-    add('visao', m[1].replace(/^public\./i, ''));
-  }
-  for (const m of semComentario.matchAll(/\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?([a-zA-Z_][\w.]*)\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_]\w*)/gi)) {
-    add('coluna', m[1].replace(/^public\./i, ''), m[2]);
-  }
-  for (const m of semComentario.matchAll(/\bCREATE\s+POLICY\s+(?:"([^"]+)"|([a-zA-Z_]\w*))\s+ON\s+([a-zA-Z_][\w.]*)/gi)) {
-    add('policy', m[1] || m[2], m[3].replace(/^public\./i, ''));
-  }
-  for (const m of semComentario.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?TRIGGER\s+([a-zA-Z_]\w*)\s+[\s\S]{0,400}?\bON\s+([a-zA-Z_][\w.]*)/gi)) {
-    add('gatilho', m[1], m[2].replace(/^public\./i, ''));
-  }
-  return alvos;
-}
-
-/** Uma consulta so, que devolve `existe|nao` por objeto. */
-function sqlDaPendencia(alvos) {
-  const q = (texto) => `'${texto.replace(/'/g, "''")}'`;
-  const partes = alvos.map(({ tipo, nome, extra }, i) => {
-    const n = q(nome);
-    const e = q(extra);
-    const t = q(tipo);
-    if (tipo === 'funcao') {
-      return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
-        (EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace ns ON ns.oid = p.pronamespace
-          WHERE ns.nspname = 'public' AND p.proname = ${n})) AS existe`;
-    }
-    if (tipo === 'tabela' || tipo === 'visao') {
-      const rel = tipo === 'tabela' ? `'r','p','f'` : `'v','m'`;
-      return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
-        (EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace ns ON ns.oid = c.relnamespace
-          WHERE ns.nspname = 'public' AND c.relname = ${n} AND c.relkind IN (${rel}))) AS existe`;
-    }
-    if (tipo === 'coluna') {
-      return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
-        (EXISTS (SELECT 1 FROM information_schema.columns
-          WHERE table_schema = 'public' AND table_name = ${n} AND column_name = ${e})) AS existe`;
-    }
-    if (tipo === 'policy') {
-      return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
-        (EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
-          AND policyname = ${n} AND tablename = ${e})) AS existe`;
-    }
-    return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
-      (EXISTS (SELECT 1 FROM pg_trigger g JOIN pg_class c ON c.oid = g.tgrelid
-        JOIN pg_namespace ns ON ns.oid = c.relnamespace
-        WHERE ns.nspname = 'public' AND g.tgname = ${n} AND c.relname = ${e})) AS existe`;
-  });
-  return partes.join('\nUNION ALL\n') + '\nORDER BY 1;';
 }
 
 async function consultar(sql) {
@@ -174,23 +103,13 @@ function main() {
   if (!arquivo) morrer('migracao: falta --arquivo supabase/migrations/<nome>.sql. Este script nunca escolhe arquivo sozinho.');
   if (conferir === aplicar) morrer('migracao: escolha exatamente um modo: --conferir (so le) ou --aplicar (escreve).');
 
-  const nome = path.basename(arquivo);
-  const m = NOME_MIGRATION.exec(nome);
-  if (!m) morrer(`migracao: nome recusado -- "${nome}" fora do padrao <14 digitos>_<slug>.sql.`);
-  const versao = m[1];
-  const slug = m[2];
-
-  const abs = path.isAbsolute(arquivo) ? arquivo : path.join(RAIZ, arquivo);
-  const relativo = path.relative(RAIZ, abs).split(path.sep).join('/');
-  const canonico = `${DIR_MIGRATIONS}/${nome}`;
-  if (relativo !== canonico) {
-    morrer(`migracao: caminho recusado -- esperado ${canonico}, veio ${relativo}.`);
-  }
-  if (!fs.existsSync(abs)) morrer(`migracao: arquivo nao existe -- ${relativo}`);
+  const alvo = normalizarMigration(arquivo);
+  if (alvo.erro) morrer(`migracao: ${alvo.erro}`);
+  const { versao, slug, abs, relativo } = alvo;
 
   const corpo = fs.readFileSync(abs, 'utf8');
   const semRuido = corpo.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/--[^\n]*/g, ' ').trim().replace(/;+$/, '').trim();
-  if (!semRuido || /^select\s+1$/i.test(semRuido)) morrer('migracao: corpo vazio ou so "select 1" -- nada a aplicar.');
+  if (/^select\s+1$/i.test(semRuido)) morrer('migracao: corpo so "select 1" -- nada a aplicar.');
 
   const voltaAbs = path.join(RAIZ, DIR_VOLTAS, `${versao}_${slug}`, 'volta.sql');
   if (!fs.existsSync(voltaAbs)) {
@@ -235,25 +154,33 @@ function main() {
 
   return (async () => {
     if (alvos.length > 0) {
-      const antes = await consultar(sqlDaPendencia(alvos));
+      const antes = await consultar(sqlDeExiste(alvos));
       const existentes = antes.filter((r) => r.existe === true);
       console.log(`migracao: ja no banco  ${existentes.length} de ${alvos.length} objeto(s)`);
       for (const r of existentes.slice(0, 20)) {
         console.log(`  + ${r.tipo} ${r.nome}${r.extra ? ` (${r.extra})` : ''}`);
       }
       if (existentes.length === alvos.length) {
-        console.log('migracao: nada a fazer -- todos os objetos ja existem no banco.');
+        console.log(aplicar ? 'migracao: aplicada (ja estava no banco); nada a fazer.' : 'migracao: nada a fazer -- todos os objetos ja existem no banco.');
         return 0;
       }
     } else {
-      console.log('migracao: aviso -- nenhum objeto reconhecido no texto; a aplicacao segue as cegas. Reveja.');
+      console.log('migracao: NAO MEDIDO -- nenhum objeto reconhecido no texto (CREATE/ALTER TABLE ADD COLUMN/ADD CONSTRAINT).');
     }
 
     if (!aplicar) {
+      if (alvos.length === 0) {
+        console.log('migracao: NAO MEDIDO -- nada foi escrito; confira o texto da migration.');
+        return 0;
+      }
       console.log('migracao: CONFERIDO, nada foi escrito. Para aplicar, use o workflow na main com aprovacao.');
       return 0;
     }
 
+    if (alvos.length === 0) {
+      console.log('migracao: NAO MEDIDO -- nenhum objeto reconhecido; o texto nao e aplicado e nada foi escrito.');
+      return 0;
+    }
     const resultado = await consultar(corpo);
     console.log('migracao: aplicada; a API nao devolveu erro.');
     if (Array.isArray(resultado) && resultado.length) {
@@ -261,13 +188,15 @@ function main() {
     }
 
     if (alvos.length > 0) {
-      const depois = await consultar(sqlDaPendencia(alvos));
+      const depois = await consultar(sqlDeExiste(alvos));
       const faltando = depois.filter((r) => r.existe !== true);
       if (faltando.length) {
         for (const r of faltando) console.error(`  - FALTA ${r.tipo} ${r.nome}${r.extra ? ` (${r.extra})` : ''}`);
         morrer(`migracao: aplicada, mas ${faltando.length} objeto(s) nao apareceram -- nao e "pronto".`);
       }
       console.log(`migracao: medido no banco -- ${alvos.length} de ${alvos.length} objeto(s) existem.`);
+    } else {
+      console.log('migracao: NAO MEDIDO -- aplicada, mas o texto nao tem objeto reconhecido para conferir no banco.');
     }
     return 0;
   })();
