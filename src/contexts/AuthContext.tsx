@@ -15,18 +15,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const signOut = useCallback(async () => {
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     try {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
     } catch (error) {
+      // Mesmo se o servidor recusar, a sessão local precisa terminar.
       log.error('Error during sign out:', error);
+      try {
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch {
+        // ignore: o estado em memória é limpo abaixo
+      }
+      setUser(null);
+      setSession(null);
+      throw error;
     }
+    setUser(null);
+    setSession(null);
   }, []);
 
   const resetIdleTimer = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     if (user) {
       idleTimerRef.current = setTimeout(async () => {
-        await signOut();
+        try {
+          await signOut();
+        } catch {
+          // sessão local já foi encerrada em signOut
+        }
         window.location.href = '/auth?reason=idle';
       }, IDLE_TIMEOUT_MS);
     }

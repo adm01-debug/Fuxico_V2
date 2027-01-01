@@ -87,11 +87,18 @@ function formatRate(value: number | null): string {
 }
 
 export default function SmartSegmentationTab() {
-  const { data: contacts, isLoading, isError, refetch } = useContactScores();
+  const { data: isAdmin, isLoading: isLoadingRole } = useIsAdmin();
+  const {
+    data: contacts,
+    isLoading,
+    isError,
+    refetch,
+  } = useContactScores({
+    enabled: isAdmin === true,
+  });
   const recalculate = useRecalculateScores();
   // A RPC recalculate_all_contact_scores exige identidade, nao papel: a UI nao
   // pode oferecer o gatilho para quem nao gerencia a base.
-  const { data: isAdmin, isLoading: isLoadingRole } = useIsAdmin();
 
   const rows = useMemo<ContactScore[]>(() => contacts ?? [], [contacts]);
 

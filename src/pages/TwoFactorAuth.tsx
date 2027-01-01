@@ -18,6 +18,7 @@ import { Shield, Loader2, KeyRound, Copy, CheckCircle } from 'lucide-react';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { useMfaBackupCodes } from '@/hooks/use-mfa-backup-codes';
+import ConfirmDialog from '@/components/dashboard/ConfirmDialog';
 
 interface MFASettings {
   is_enabled: boolean;
@@ -39,6 +40,7 @@ export default function TwoFactorAuth() {
   const [verifying, setVerifying] = useState(false);
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   useEffect(() => {
     if (!user) {
@@ -145,10 +147,6 @@ export default function TwoFactorAuth() {
   };
 
   const disableMFA = async () => {
-    if (!confirm('Tem certeza que deseja desativar a autenticação de dois fatores?')) {
-      return;
-    }
-
     setLoading(true);
     try {
       // Unenroll from Supabase MFA
@@ -160,15 +158,17 @@ export default function TwoFactorAuth() {
       }
 
       // Update our settings
-      await supabase.from('mfa_settings').upsert({
+      const { error } = await supabase.from('mfa_settings').upsert({
         user_id: user?.id ?? '',
         is_enabled: false,
         totp_secret: null,
         backup_codes: null,
         enrolled_at: null,
       });
+      if (error) throw error;
 
       setMfaSettings(null);
+      setConfirmOpen(false);
       toast.success('MFA desativado');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Erro ao desativar MFA';
@@ -249,7 +249,11 @@ export default function TwoFactorAuth() {
             </CardContent>
             <CardFooter>
               {mfaSettings?.is_enabled ? (
-                <Button variant="destructive" className="w-full" onClick={disableMFA}>
+                <Button
+                  variant="destructive"
+                  className="w-full"
+                  onClick={() => setConfirmOpen(true)}
+                >
                   Desativar MFA
                 </Button>
               ) : (
@@ -366,13 +370,25 @@ export default function TwoFactorAuth() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" onClick={() => navigate('/')}>
+              <Button className="w-full" onClick={() => navigate('/dashboard')}>
                 Concluir Configuração
               </Button>
             </CardFooter>
           </Card>
         )}
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={(open) => {
+          if (!loading) setConfirmOpen(open);
+        }}
+        title="Desativar a verificação em duas etapas?"
+        description="Você deixará de usar o código do aplicativo para entrar. Os códigos de backup também serão invalidados."
+        confirmLabel="Desativar"
+        variant="danger"
+        isLoading={loading}
+        onConfirm={disableMFA}
+      />
     </div>
   );
 }

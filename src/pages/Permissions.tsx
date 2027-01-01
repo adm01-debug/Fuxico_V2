@@ -7,12 +7,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 
 import { toast } from 'sonner';
-import { Shield, Key, Save, Loader2, Users } from 'lucide-react';
+import { Shield, Key, Save, Loader2, Users, UserCog } from 'lucide-react';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreatePermissionDialog, EditPermissionDialog } from './permissions/PermissionFormDialog';
 import { PermissionMatrix } from './permissions/PermissionMatrix';
 import { PermissionListView } from './permissions/PermissionListView';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 
 interface Permission {
   id: string;
@@ -121,9 +122,15 @@ export default function Permissions() {
     },
   });
 
+  const [permissionToRemove, setPermissionToRemove] = useState<Permission | null>(null);
+
   const deletePermissionMutation = useMutation({
     mutationFn: async (id: string) => {
-      await supabase.from('role_permissions').delete().eq('permission_id', id);
+      const { error: linksError } = await supabase
+        .from('role_permissions')
+        .delete()
+        .eq('permission_id', id);
+      if (linksError) throw linksError;
       const { error } = await supabase.from('permissions').delete().eq('id', id);
       if (error) throw error;
     },
@@ -133,7 +140,7 @@ export default function Permissions() {
       toast.success('Permissão removida');
     },
     onError: (err: Error) => {
-      toast.error(err.message || 'Erro ao remover permissão');
+      toast.error('Não foi possível remover a permissão', { description: err.message });
     },
   });
 
@@ -200,7 +207,7 @@ export default function Permissions() {
             <CardDescription>Você não tem permissão para acessar esta página.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" onClick={() => navigate('/')}>
+            <Button className="w-full" onClick={() => navigate('/dashboard')}>
               Voltar ao Início
             </Button>
           </CardContent>
@@ -218,6 +225,10 @@ export default function Permissions() {
           fallbackPath="/dashboard"
           actions={
             <>
+              <Button variant="outline" onClick={() => navigate('/roles')}>
+                <UserCog className="mr-2 h-4 w-4" />
+                Perfis de acesso
+              </Button>
               <CreatePermissionDialog
                 open={showCreateDialog}
                 onOpenChange={setShowCreateDialog}
@@ -309,10 +320,28 @@ export default function Permissions() {
               rolePermissions={rolePermissions}
               isLoading={isLoadingPermissions}
               onEdit={setEditingPermission}
-              onDelete={(id) => deletePermissionMutation.mutate(id)}
+              onDelete={(id) => deletePermissionMutation.mutateAsync(id)}
+              isDeleting={deletePermissionMutation.isPending}
             />
           </TabsContent>
         </Tabs>
+
+        <ConfirmDialog
+          open={!!permissionToRemove}
+          onOpenChange={(open) => {
+            if (!open && !deletePermissionMutation.isPending) setPermissionToRemove(null);
+          }}
+          title={`Remover a permissão ${permissionToRemove?.name ?? ''}?`}
+          description="Ela deixa de ser exibida e deixa de estar vinculada a todos os perfis. Essa ação não pode ser desfeita."
+          confirmLabel="Remover permissão"
+          variant="danger"
+          isLoading={deletePermissionMutation.isPending}
+          onConfirm={async () => {
+            if (!permissionToRemove) return;
+            await deletePermissionMutation.mutateAsync(permissionToRemove.id);
+            setPermissionToRemove(null);
+          }}
+        />
 
         <EditPermissionDialog
           permission={editingPermission}

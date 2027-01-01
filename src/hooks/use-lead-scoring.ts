@@ -22,8 +22,9 @@ export interface ContactScore {
   updated_at: string;
 }
 
-export function useContactScores() {
+export function useContactScores(options?: { enabled?: boolean }) {
   return useQuery<ContactScore[]>({
+    enabled: options?.enabled ?? true,
     queryKey: ['contact-scores'],
     queryFn: async () => {
       const {

@@ -1,5 +1,6 @@
 // FUXICO - Component: ConfirmDialog
 
+import { useEffect, useRef } from 'react';
 import { AlertTriangle, Trash2, Info } from 'lucide-react';
 import {
   AlertDialog,
@@ -21,7 +22,7 @@ interface ConfirmDialogProps {
   description: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<unknown>;
   variant?: DialogVariant;
   isLoading?: boolean;
 }
@@ -45,16 +46,32 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const config = variantConfig[variant];
   const Icon = config.icon;
+  const submittingRef = useRef(false);
 
-  const handleConfirm = () => {
-    onConfirm();
-    if (!isLoading) {
-      onOpenChange(false);
+  useEffect(() => {
+    if (!open) submittingRef.current = false;
+  }, [open]);
+
+  const handleConfirm = async () => {
+    if (submittingRef.current || isLoading) return;
+    submittingRef.current = true;
+    try {
+      await onConfirm();
+    } catch {
+      // O chamador exibe o erro e mantém o diálogo aberto para nova tentativa.
+    } finally {
+      submittingRef.current = false;
     }
   };
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen && isLoading) return;
+        onOpenChange(nextOpen);
+      }}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <div className="flex items-center gap-3">
@@ -68,7 +85,11 @@ export function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isLoading}>{cancelLabel}</AlertDialogCancel>
           <AlertDialogAction
-            onClick={handleConfirm}
+            onClick={(event) => {
+              // Sem preventDefault o Radix fecha o diálogo antes de a ação terminar.
+              event.preventDefault();
+              void handleConfirm();
+            }}
             disabled={isLoading}
             className={variant === 'danger' ? 'bg-destructive hover:bg-destructive/90' : ''}
           >

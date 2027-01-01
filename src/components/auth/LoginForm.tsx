@@ -30,6 +30,10 @@ interface LoginFormProps {
   lockoutSeconds: number;
   failedAttempts: number;
   onSubmit: (e: FormEvent) => void;
+  fieldErrors?: { email?: string; password?: string };
+  setFieldErrors?: (
+    updater: (prev: { email?: string; password?: string }) => { email?: string; password?: string }
+  ) => void;
 }
 
 export const LoginForm = ({
@@ -44,6 +48,8 @@ export const LoginForm = ({
   lockoutSeconds,
   failedAttempts,
   onSubmit,
+  fieldErrors,
+  setFieldErrors,
 }: LoginFormProps) => (
   <form onSubmit={onSubmit} className="mt-4 space-y-4">
     <div className="space-y-2">
@@ -57,10 +63,22 @@ export const LoginForm = ({
           type="email"
           placeholder="seu@email.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (fieldErrors?.email) {
+              setFieldErrors?.((prev) => ({ ...prev, email: undefined }));
+            }
+          }}
+          aria-invalid={fieldErrors?.email ? true : undefined}
+          aria-describedby={fieldErrors?.email ? 'login-email-error' : undefined}
           className="h-10 border-border/50 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
       </div>
+      {fieldErrors?.email && (
+        <p id="login-email-error" role="alert" className="text-xs font-medium text-destructive">
+          {fieldErrors.email}
+        </p>
+      )}
     </div>
     <div className="space-y-2">
       <Label htmlFor="login-password" className="text-sm font-medium">
@@ -73,7 +91,14 @@ export const LoginForm = ({
           type={showPassword ? 'text' : 'password'}
           placeholder="••••••••"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (fieldErrors?.password) {
+              setFieldErrors?.((prev) => ({ ...prev, password: undefined }));
+            }
+          }}
+          aria-invalid={fieldErrors?.password ? true : undefined}
+          aria-describedby={fieldErrors?.password ? 'login-password-error' : undefined}
           className="h-10 border-border/50 bg-background/50 pl-10 pr-10 transition-all focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
         />
         <Button
@@ -92,6 +117,11 @@ export const LoginForm = ({
           <span className="sr-only">{showPassword ? 'Ocultar senha' : 'Mostrar senha'}</span>
         </Button>
       </div>
+      {fieldErrors?.password && (
+        <p id="login-password-error" role="alert" className="text-xs font-medium text-destructive">
+          {fieldErrors.password}
+        </p>
+      )}
     </div>
 
     {/* Lockout warning */}
@@ -135,7 +165,15 @@ export const LoginForm = ({
       >
         {matchFirst(
           [
-            [isLoading, () => <Loader2 className="h-4 w-4 animate-spin" />],
+            [
+              isLoading,
+              () => (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Entrando...
+                </>
+              ),
+            ],
             [
               isLockedOut,
               () => (

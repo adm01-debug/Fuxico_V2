@@ -38,12 +38,18 @@ function AuditTabBase() {
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
 
-  const { data: stats } = useAuditStats();
-  const { data: alerts = [], isLoading: isLoadingAlerts } = useFraudAlerts(showResolved);
-  const { data: logs = [], isLoading: isLoadingLogs } = useEmailAuditLogs({
-    direction: directionFilter === 'all' ? undefined : (directionFilter as 'sent' | 'received'),
+  const canLoadAudit = isAdmin === true;
+  const { data: stats } = useAuditStats({ enabled: canLoadAudit });
+  const { data: alerts = [], isLoading: isLoadingAlerts } = useFraudAlerts(showResolved, {
+    enabled: canLoadAudit,
   });
-  const { data: userActivity = [] } = useUserActivitySummary();
+  const { data: logs = [], isLoading: isLoadingLogs } = useEmailAuditLogs(
+    {
+      direction: directionFilter === 'all' ? undefined : (directionFilter as 'sent' | 'received'),
+    },
+    { enabled: canLoadAudit }
+  );
+  const { data: userActivity = [] } = useUserActivitySummary({ enabled: canLoadAudit });
   const resolveAlert = useResolveAlert();
 
   const filteredAlerts = alerts.filter((alert) => {
