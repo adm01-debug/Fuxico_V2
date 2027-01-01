@@ -49,7 +49,11 @@ export default function WhatsAppIntegrationTab() {
 
   const config = localConfig || remoteConfig;
 
-  const { data: stats, isLoading: isLoadingStats } = useWhatsAppStats();
+  const {
+    data: stats,
+    isLoading: isLoadingStats,
+    isError: isStatsError,
+  } = useWhatsAppStats();
 
   const handleSave = () => {
     if (localConfig) {
@@ -65,9 +69,19 @@ export default function WhatsAppIntegrationTab() {
     }
   };
 
-  // Sem dado real na base o valor e "—" (traco), nunca um numero inventado.
-  const formatStat = (value: number | undefined) =>
-    isLoadingStats || value === undefined ? '—' : String(value);
+  // Sem dado medido o valor e "--" com "sem dado", nunca um numero inventado.
+  // So um numero devolvido pelo hook (tabela existente e com linhas) vira contador.
+  const hasMeasuredStats = !isStatsError && !!stats?.hasMessagingSource;
+  const formatStat = (value: number | null | undefined) => {
+    if (isLoadingStats) return '…';
+    if (isStatsError || !hasMeasuredStats || value === null || value === undefined) return '--';
+    return String(value);
+  };
+  const statsHint = isLoadingStats
+    ? 'carregando…'
+    : hasMeasuredStats
+      ? 'medido em whatsapp_messages'
+      : 'sem dado';
 
   const statsItems = [
     {
@@ -164,8 +178,11 @@ export default function WhatsAppIntegrationTab() {
             <Card>
               <CardContent className="p-4">
                 <item.icon className={cn('mb-2 h-5 w-5', item.color)} />
-                <div className="text-2xl font-bold">{item.value}</div>
+                <div className="text-2xl font-bold" aria-label={item.label}>
+                  {item.value}
+                </div>
                 <p className="text-xs text-muted-foreground">{item.label}</p>
+                <p className="text-[11px] text-muted-foreground/80">{statsHint}</p>
               </CardContent>
             </Card>
           </motion.div>
