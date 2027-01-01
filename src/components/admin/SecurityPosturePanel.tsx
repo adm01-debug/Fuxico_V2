@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { formatNumber } from '@/lib/br-formats';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -505,7 +506,7 @@ export function SecurityPosturePanel() {
                               {fmtWhen(r.archived_at)}
                             </TableCell>
                             <TableCell className="text-right font-mono text-xs">
-                              {num(r.age_hours).toFixed(1)}
+                              {num(r.age_hours).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}
                             </TableCell>
                           </TableRow>
                         ))}

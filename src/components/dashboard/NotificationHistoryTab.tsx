@@ -72,7 +72,7 @@ const severityConfig = {
 };
 
 const typeConfig: Record<string, { icon: typeof Bell; label: string }> = {
-  bounce_alert: { icon: AlertTriangle, label: 'Alerta de Bounce' },
+  bounce_alert: { icon: AlertTriangle, label: 'Alerta de devolução' },
   email_open: { icon: Mail, label: 'Email Aberto' },
   link_click: { icon: LinkIcon, label: 'Link Clicado' },
   document_view: { icon: FileText, label: 'Documento Visualizado' },
@@ -309,10 +309,10 @@ export default function NotificationHistoryTab() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Todos os tipos</SelectItem>
-                  <SelectItem value="bounce_alert">Alerta de Bounce</SelectItem>
-                  <SelectItem value="email_open">Email Aberto</SelectItem>
-                  <SelectItem value="link_click">Link Clicado</SelectItem>
-                  <SelectItem value="document_view">Documento Visualizado</SelectItem>
+                  <SelectItem value="bounce_alert">Alerta de devolução</SelectItem>
+                  <SelectItem value="email_open">E-mail aberto</SelectItem>
+                  <SelectItem value="link_click">Link clicado</SelectItem>
+                  <SelectItem value="document_view">Documento visualizado</SelectItem>
                   <SelectItem value="reminder">Lembrete</SelectItem>
                 </SelectContent>
               </Select>

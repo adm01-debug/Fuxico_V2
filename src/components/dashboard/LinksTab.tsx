@@ -56,7 +56,7 @@ function LinksTabBase() {
 
   if (isLoading) {
     return (
-      <div className="space-y-4" role="region" aria-label="Links Rastreados">
+      <div className="space-y-4" role="region" aria-label="Links rastreados">
         <div className="flex items-center justify-between">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-10 w-32" />
@@ -184,7 +184,7 @@ function LinksTabBase() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Links Rastreados</h2>
+          <h2 className="text-xl font-semibold">Links rastreados</h2>
           <p className="text-sm text-muted-foreground">Crie links curtos e rastreie cliques</p>
         </div>
         <div data-tour="links-create-btn">
@@ -217,7 +217,7 @@ function LinkEventsDialog({ linkId, onClose }: { linkId: string | null; onClose:
     <Dialog open={!!linkId} onOpenChange={() => onClose()}>
       <DialogContent className="max-h-[80vh] max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Histórico de Cliques</DialogTitle>
+          <DialogTitle>Histórico de cliques</DialogTitle>
         </DialogHeader>
         <ScrollArea className="h-[500px] pr-4">
           {matchFirst(

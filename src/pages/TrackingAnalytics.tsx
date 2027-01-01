@@ -133,7 +133,7 @@ export default function TrackingAnalytics({
               <TableHead>Data</TableHead>
               <TableHead numeric>Aberturas</TableHead>
               <TableHead numeric>Cliques</TableHead>
-              <TableHead className="text-right">Última Atividade</TableHead>
+              <TableHead className="text-right">Última atividade</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -189,7 +189,7 @@ export default function TrackingAnalytics({
             <div>
               {!hideTitle && (
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  Analytics de Tracking
+                  Histórico de rastreamento
                 </h1>
               )}
               <p className="text-sm text-muted-foreground">
@@ -278,7 +278,7 @@ export default function TrackingAnalytics({
       <Card>
         <CardHeader>
           <CardTitle>Evolução mensal</CardTitle>
-          <CardDescription>Aberturas, cliques e bounces dos últimos 12 meses.</CardDescription>
+          <CardDescription>Aberturas, cliques e devoluções dos últimos 12 meses.</CardDescription>
         </CardHeader>
         <CardContent>
           <TrackingMonthlyChart

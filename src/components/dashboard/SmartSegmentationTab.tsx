@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { useCallback, useMemo } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -141,42 +142,42 @@ export default function SmartSegmentationTab() {
       build({
         id: 'hot',
         level: 'hot',
-        name: 'Engajados (Hot)',
+        name: 'Engajados',
         description: 'Contatos altamente engajados que abrem e clicam regularmente',
         icon: Flame,
         color: 'text-destructive-strong',
         bgColor: 'bg-destructive/10',
-        criteria: ['Score "hot"', 'Engajamento alto', 'Interação recente'],
+        criteria: ['Pontuação "alta"', 'Engajamento alto', 'Interação recente'],
       }),
       build({
         id: 'warm',
         level: 'warm',
-        name: 'Interessados (Warm)',
+        name: 'Interessados',
         description: 'Contatos com engajamento moderado, potencial para conversão',
         icon: TrendingUp,
         color: 'text-warning-strong',
         bgColor: 'bg-warning/10',
-        criteria: ['Score "warm"', 'Engajamento moderado', 'Interação parcial'],
+        criteria: ['Pontuação "média"', 'Engajamento moderado', 'Interação parcial'],
       }),
       build({
         id: 'cool',
         level: 'cool',
-        name: 'Frios (Cool)',
+        name: 'Frios',
         description: 'Contatos com baixo engajamento, precisam de reengajamento',
         icon: Snowflake,
         color: 'text-info-strong',
         bgColor: 'bg-info/10/10',
-        criteria: ['Score "cool"', 'Engajamento baixo', 'Poucas interações'],
+        criteria: ['Pontuação "baixa"', 'Engajamento baixo', 'Poucas interações'],
       }),
       build({
         id: 'cold',
         level: 'cold',
-        name: 'Inativos (Cold)',
+        name: 'Inativos',
         description: 'Contatos sem atividade recente, considerar limpeza de lista',
         icon: UserX,
         color: 'text-muted-foreground',
         bgColor: 'bg-muted',
-        criteria: ['Score "cold"', 'Sem atividade recente', 'Possível bounce'],
+        criteria: ['Pontuação "inativa"', 'Sem atividade recente', 'Possível devolução'],
       }),
     ].filter((segment): segment is Segment => segment !== null);
   }, [byLevel, totalContacts]);
@@ -213,7 +214,7 @@ export default function SmartSegmentationTab() {
       {
         segment: 'Interessados',
         count: find('warm')?.count ?? 0,
-        action: 'Crie sequência de nurturing com conteúdo educativo',
+        action: 'Crie sequência de relacionamento com conteúdo educativo',
         priority: 'high',
       },
       {
@@ -235,7 +236,7 @@ export default function SmartSegmentationTab() {
     try {
       const processed = await recalculate.mutateAsync();
       toast.success('Segmentação recalculada', {
-        description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
+        description: `${processed} ${plural(processed, 'contato reclassificado', 'contatos reclassificados')} com base nos eventos registrados.`,
       });
     } catch (error) {
       toast.error('Não foi possível recalcular', {
@@ -302,7 +303,7 @@ export default function SmartSegmentationTab() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            {totalContacts} contato(s)
+            {totalContacts} {plural(totalContacts, 'contato', 'contatos')}
           </Badge>
           {!isLoadingRole && isAdmin && (
             <Button
@@ -438,7 +439,7 @@ export default function SmartSegmentationTab() {
                         <p className="text-sm">{rec.action}</p>
                       </div>
                       <Badge variant="outline" className="shrink-0 text-xs">
-                        {rec.count} contato(s)
+                        {rec.count} {plural(rec.count, 'contato', 'contatos')}
                       </Badge>
                     </motion.div>
                   ))}
@@ -452,7 +453,7 @@ export default function SmartSegmentationTab() {
             <CardHeader>
               <CardTitle>Critérios de Segmentação</CardTitle>
               <CardDescription>
-                Como os contatos são automaticamente classificados pelo nível do score
+                Como os contatos são automaticamente classificados pelo nível da pontuação
               </CardDescription>
             </CardHeader>
             <CardContent>

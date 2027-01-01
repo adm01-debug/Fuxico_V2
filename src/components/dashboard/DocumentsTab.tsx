@@ -61,7 +61,7 @@ function DocumentsTabBase() {
 
   if (isLoading) {
     return (
-      <div className="space-y-4" role="region" aria-label="Documentos Rastreados">
+      <div className="space-y-4" role="region" aria-label="Documentos rastreados">
         <div className="flex items-center justify-between">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-10 w-32" />
@@ -102,7 +102,7 @@ function DocumentsTabBase() {
               <TableHead>Destinatário</TableHead>
               <TableHead numeric>Visualizações</TableHead>
               <TableHead numeric>Downloads</TableHead>
-              <TableHead>Última Visualização</TableHead>
+              <TableHead>Última visualização</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -213,7 +213,7 @@ function DocumentsTabBase() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Documentos Rastreados</h2>
+          <h2 className="text-xl font-semibold">Documentos rastreados</h2>
           <p className="text-sm text-muted-foreground">Acompanhe visualizações dos seus PDFs</p>
         </div>
         <div data-tour="docs-upload-btn">

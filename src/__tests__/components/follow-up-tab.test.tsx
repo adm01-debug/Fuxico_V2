@@ -43,7 +43,7 @@ describe('FollowUpTab (E064)', () => {
   it('mostra faixa única de alerta com botão Ver vencidos e sem sino pulsante', () => {
     const { container } = render(<FollowUpTab />);
     expect(screen.getByRole('region', { name: 'FollowUpTab' })).toBeInTheDocument();
-    expect(screen.getByText(/12 emails precisam de follow-up!/)).toBeInTheDocument();
+    expect(screen.getByText(/12 emails precisam de acompanhamento!/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Ver vencidos' })).toBeInTheDocument();
     expect(container.innerHTML).toContain('grid grid-cols-3 gap-4');
     expect(container.innerHTML).toContain('border-destructive/30');

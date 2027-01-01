@@ -86,3 +86,24 @@ export const formatBRL = (value: number): string =>
 // ---------- Percentual pt-BR ----------
 export const pct = (value: number): string =>
   `${(Number.isFinite(value) ? value : 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+
+// ---------- Números, percentuais e plural ----------
+export const formatNumber = (value: number | null | undefined): string =>
+  Number.isFinite(value as number) ? Number(value).toLocaleString('pt-BR') : '0';
+
+export const formatPercent = (value: number | null | undefined, digits = 1): string =>
+  `${(Number.isFinite(value as number) ? Number(value) : 0).toLocaleString('pt-BR', { maximumFractionDigits: digits })}%`;
+
+export const formatBytes = (bytes: number | null | undefined): string => {
+  if (bytes === null || bytes === undefined || !Number.isFinite(bytes)) return '?';
+  if (bytes === 0) return '0 B';
+  if (bytes < 1024) return `${formatNumber(bytes)} B`;
+  const units = ['KB', 'MB', 'GB', 'TB'];
+  let value = bytes / 1024;
+  let i = 0;
+  while (value >= 1024 && i < units.length - 1) { value /= 1024; i++; }
+  return `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ${units[i]}`;
+};
+
+export const plural = (value: number, one: string, many: string): string =>
+  value === 1 ? one : many;

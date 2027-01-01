@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { pct } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -138,7 +139,7 @@ function TrendPredictionTabBase() {
             Previsão de Tendências
           </CardTitle>
           <CardDescription>
-            Forecast de métricas futuras baseado em análise de dados históricos
+            Previsão de métricas futuras baseada em análise de dados históricos
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -163,13 +164,13 @@ function TrendPredictionTabBase() {
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Abertura Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedOpenRate.toFixed(1)}%
+                {pct(data.summary.predictedOpenRate)}
               </p>
             </div>
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Cliques Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedClickRate.toFixed(1)}%
+                {pct(data.summary.predictedClickRate)}
               </p>
             </div>
           </div>
@@ -252,7 +253,7 @@ function TrendPredictionTabBase() {
                 >
                   <p className="text-xs text-muted-foreground">{p.date.slice(5)}</p>
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
-                  <p className="text-xs text-success-strong">{p.predictedOpens} abr</p>
+                  <p className="text-xs text-success-strong">{p.predictedOpens} aberturas</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>
                     <Badge variant="outline" className="mt-1 cursor-help text-xs">
                       {p.confidence}%

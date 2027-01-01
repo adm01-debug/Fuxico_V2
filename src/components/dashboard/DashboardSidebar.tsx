@@ -195,8 +195,8 @@ function NotificationBadge({
       >
         {matchFirst<React.ReactNode>(
           [
-            [isNew, () => 'NEW'],
-            [isBeta, () => 'BETA'],
+            [isNew, () => 'Novo'],
+            [isBeta, () => 'Teste'],
           ],
           () => count
         )}

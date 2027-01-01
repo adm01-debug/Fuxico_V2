@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
@@ -146,11 +147,11 @@ function TemplatesTabBase() {
       setCopyTemplate(null);
       setCopyEmail('');
       toast.success('Modelo copiado. Cole no seu e-mail.', {
-        description: `Pixel /api/public/track/open.gif + ${links.length} link(s) reescrito(s).`,
+        description: `Pixel /api/public/track/open.gif + ${links.length} ${plural(links.length, 'link reescrito', 'links reescritos')}.`,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Falha ao preparar tracking';
-      toast.error('Não foi possível preparar o template', { description: message });
+      toast.error('Não foi possível preparar o modelo', { description: message });
     } finally {
       setIsPreparing(null);
     }
@@ -184,7 +185,7 @@ function TemplatesTabBase() {
     return (
       <div className="space-y-6">
         <ErrorState
-          title="Não foi possível carregar os templates"
+          title="Não foi possível carregar os modelos"
           description="Verifique a conexão e tente de novo."
           onRetry={() => void refetchTemplates()}
         />
@@ -218,8 +219,8 @@ function TemplatesTabBase() {
         <CardHeader>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <CardTitle>Templates de Email</CardTitle>
-              <CardDescription>Templates prontos com pixel de tracking integrado</CardDescription>
+              <CardTitle>Modelos de e-mail</CardTitle>
+              <CardDescription>Modelos prontos com pixel de rastreamento integrado</CardDescription>
             </div>
             <Dialog
               open={isCreateOpen}
@@ -228,21 +229,21 @@ function TemplatesTabBase() {
               <DialogTrigger asChild>
                 <Button>
                   <Plus className="mr-2 h-4 w-4" />
-                  Novo Template
+                  Novo modelo
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>Criar Template</DialogTitle>
+                  <DialogTitle>Criar modelo</DialogTitle>
                   <DialogDescription>
-                    Crie um novo template de email. O pixel de tracking será inserido
+                    Crie um novo modelo de e-mail. O pixel de rastreamento será inserido
                     automaticamente.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="new-template-name">Nome do Template</Label>
+                      <Label htmlFor="new-template-name">Nome do modelo</Label>
                       <Input
                         id="new-template-name"
                         placeholder="Ex: Proposta Comercial"
@@ -272,10 +273,10 @@ function TemplatesTabBase() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="new-template-body">Corpo do Email</Label>
+                    <Label htmlFor="new-template-body">Corpo do e-mail</Label>
                     <Textarea
                       id="new-template-body"
-                      placeholder="Escreva o corpo do email..."
+                      placeholder="Escreva o corpo do e-mail..."
                       className="min-h-[200px]"
                       value={newTemplate.body}
                       onChange={(e) => setNewTemplate({ ...newTemplate, body: e.target.value })}
@@ -295,7 +296,7 @@ function TemplatesTabBase() {
                     ) : (
                       <Check className="mr-2 h-4 w-4" />
                     )}
-                    Criar Template
+                    Criar modelo
                   </Button>
                 </div>
               </DialogContent>
@@ -316,12 +317,12 @@ function TemplatesTabBase() {
           {templates.length === 0 ? (
             <EmptyState
               type="templates"
-              title="Nenhum template criado"
-              description="Crie templates prontos com pixel de tracking integrado para enviar emails profissionais rapidamente."
+              title="Nenhum modelo criado"
+              description="Crie modelos prontos com pixel de rastreamento integrado para enviar e-mails profissionais rapidamente."
               action={
                 <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
                   <Plus className="h-4 w-4" />
-                  Criar Template
+                  Criar modelo
                 </Button>
               }
             />
@@ -346,7 +347,7 @@ function TemplatesTabBase() {
                             {template.body.slice(0, 150)}...
                           </p>
                           <p className="mt-2 text-xs text-muted-foreground">
-                            Usado {template.usage_count}x
+                            Usado {template.usage_count} {plural(template.usage_count, 'vez', 'vezes')}
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-2">
@@ -414,7 +415,7 @@ function TemplatesTabBase() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{selectedTemplate?.name}</DialogTitle>
-            <DialogDescription>Preview do template</DialogDescription>
+            <DialogDescription>Pré-visualização do modelo</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
@@ -438,7 +439,7 @@ function TemplatesTabBase() {
               }}
             >
               <Copy className="mr-2 h-4 w-4" />
-              Copiar Template
+              Copiar modelo
             </Button>
           </div>
         </DialogContent>
@@ -452,7 +453,7 @@ function TemplatesTabBase() {
       >
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Editar Template</DialogTitle>
+            <DialogTitle>Editar modelo</DialogTitle>
             <DialogDescription>
               Ajuste nome, categoria, assunto e corpo. As variáveis {'{{nome}}'} permanecem
               disponíveis.
@@ -461,7 +462,7 @@ function TemplatesTabBase() {
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="edit-template-name">Nome do Template</Label>
+                <Label htmlFor="edit-template-name">Nome do modelo</Label>
                 <Input
                   id="edit-template-name"
                   value={editForm.name}
@@ -486,7 +487,7 @@ function TemplatesTabBase() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="edit-template-body">Corpo do Email</Label>
+              <Label htmlFor="edit-template-body">Corpo do e-mail</Label>
               <Textarea
                 id="edit-template-body"
                 className="min-h-[200px]"

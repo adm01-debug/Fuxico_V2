@@ -25,7 +25,7 @@ export const dashboardSteps: Step[] = [
     placement: 'bottom',
     title: '📊 Métricas em Tempo Real',
     content:
-      'Aqui você vê um resumo completo: total de emails, aberturas, cliques e taxa de bounce. Todas as métricas são atualizadas em tempo real.',
+      'Aqui você vê um resumo completo: total de e-mails, aberturas, cliques e taxa de devolução. Todas as métricas são atualizadas em tempo real.',
     skipBeacon: true,
   },
   {
@@ -33,7 +33,7 @@ export const dashboardSteps: Step[] = [
     placement: 'top',
     title: '⚡ Métricas ao Vivo',
     content:
-      'Acompanhe aberturas, cliques e bounces no momento em que acontecem! Os contadores animam quando há novos eventos.',
+      'Acompanhe aberturas, cliques e devoluções no momento em que acontecem! Os contadores animam quando há novos eventos.',
     skipBeacon: true,
   },
   {
@@ -265,7 +265,7 @@ export const leadScoringSteps: Step[] = [
     placement: 'center',
     title: `🔥 ${TAB_LABELS.leads}`,
     content:
-      'Identifique automaticamente seus contatos mais engajados. O sistema calcula um score baseado em aberturas e cliques.',
+      'Identifique automaticamente seus contatos mais engajados. O sistema calcula uma pontuação baseado em aberturas e cliques.',
     skipBeacon: true,
     locale: { skip: 'Pular', next: 'Começar!', back: 'Voltar', close: 'Fechar' },
   },
@@ -288,24 +288,24 @@ export const leadScoringSteps: Step[] = [
   {
     target: '[data-tour="leads-table"]',
     placement: 'top',
-    title: '📋 Lista de Leads',
+    title: '📋 Lista de contatos',
     content:
-      'Veja todos os contatos com seus scores, total de aberturas, cliques e último engajamento.',
+      'Veja todos os contatos com suas pontuações, total de aberturas, cliques e último engajamento.',
     skipBeacon: true,
   },
   {
     target: '[data-tour="leads-score-badge"]',
     placement: 'left',
-    title: '🔢 Score de Engajamento',
+    title: '🔢 Pontuação de engajamento',
     content:
-      'O score é calculado automaticamente baseado em aberturas (1pt), cliques (3pts) e recência do engajamento.',
+      'A pontuação é calculada automaticamente baseado em aberturas (1pt), cliques (3pts) e recência do engajamento.',
     skipBeacon: true,
   },
   {
     target: '[data-tour="leads-recalculate"]',
     placement: 'left',
-    title: '🔄 Recalcular Scores',
-    content: 'Clique para atualizar todos os scores com base nos dados mais recentes.',
+    title: '🔄 Recalcular pontuações',
+    content: 'Clique para atualizar todas as pontuações com base nos dados mais recentes.',
     skipBeacon: true,
   },
   {
@@ -344,7 +344,7 @@ export const emailsSteps: Step[] = [
   {
     target: '[data-tour="emails-search"]',
     placement: 'bottom',
-    title: '🔍 Buscar Emails',
+    title: '🔍 Buscar e-mails',
     content: 'Busque por destinatário, assunto ou remetente. A busca é feita em tempo real.',
     skipBeacon: true,
   },
@@ -353,15 +353,15 @@ export const emailsSteps: Step[] = [
     placement: 'bottom',
     title: '🔧 Filtros Avançados',
     content:
-      'Filtre por status de entrega, período, ou use a busca avançada para encontrar emails específicos.',
+      'Filtre por status de entrega, período, ou use a busca avançada para encontrar e-mails específicos.',
     skipBeacon: true,
   },
   {
     target: '[data-tour="emails-table"]',
     placement: 'top',
-    title: '📋 Lista de Emails',
+    title: '📋 Lista de e-mails',
     content:
-      'Cada linha mostra um email com destinatário, assunto, aberturas, cliques e status de entrega.',
+      'Cada linha mostra um e-mail com destinatário, assunto, aberturas, cliques e status de entrega.',
     skipBeacon: true,
   },
   {
@@ -375,8 +375,8 @@ export const emailsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '✅ Emails Configurados!',
-    content: 'Agora você pode monitorar todos os seus emails e saber exatamente quando são lidos!',
+    title: '✅ E-mails configurados!',
+    content: 'Agora você pode monitorar todos os seus e-mails e saber exatamente quando são lidos!',
     skipBeacon: true,
     locale: { skip: 'Pular', next: 'Concluir', back: 'Voltar', close: 'Fechar' },
   },

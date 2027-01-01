@@ -1,4 +1,5 @@
 import { log } from '@/lib/logger';
+import { formatBytes } from '@/lib/br-formats';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -97,7 +98,7 @@ export function DocumentUploadDialog() {
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Enviar Documento PDF</DialogTitle>
+          <DialogTitle>Enviar documento PDF</DialogTitle>
           <DialogDescription>Envie um PDF para rastrear quando for visualizado</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -114,7 +115,7 @@ export function DocumentUploadDialog() {
             </div>
             {file && (
               <p className="text-sm text-muted-foreground">
-                {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                {file.name} ({formatBytes(file.size)})
               </p>
             )}
           </div>
@@ -130,7 +131,7 @@ export function DocumentUploadDialog() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="recipientEmail">Email do Destinatário (opcional)</Label>
+            <Label htmlFor="recipientEmail">E-mail do destinatário (opcional)</Label>
             <Input
               id="recipientEmail"
               type="email"
@@ -159,7 +160,7 @@ export function DocumentUploadDialog() {
             ) : (
               <>
                 <Upload className="mr-2 h-4 w-4" />
-                Enviar Documento
+                Enviar documento
               </>
             )}
           </Button>

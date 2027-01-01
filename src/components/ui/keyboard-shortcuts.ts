@@ -1,10 +1,10 @@
 /** Catálogo de atalhos de teclado exibidos no painel de ajuda. */
 export const KEYBOARD_SHORTCUTS = {
   navigation: [
-    { key: 'Alt+H', description: 'Ir para Home' },
-    { key: 'Alt+E', description: 'Ir para Emails' },
-    { key: 'Alt+A', description: 'Ir para Analytics' },
-    { key: 'Alt+L', description: 'Ir para Leads' },
+    { key: 'Alt+H', description: 'Ir para início' },
+    { key: 'Alt+E', description: 'Ir para e-mails' },
+    { key: 'Alt+A', description: 'Ir para análises' },
+    { key: 'Alt+L', description: 'Ir para contatos' },
     { key: 'Alt+S', description: 'Ir para Configurações' },
   ],
   actions: [

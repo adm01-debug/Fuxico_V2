@@ -1,4 +1,5 @@
 import { memo, useState, type ReactNode } from 'react';
+import { plural } from '@/lib/br-formats';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -103,7 +104,7 @@ function FollowUpTabBase() {
 
   const handleCreate = async () => {
     if (!selectedEmail) {
-      toast.error('Selecione um email');
+      toast.error('Selecione um e-mail');
       return;
     }
 
@@ -220,7 +221,7 @@ function FollowUpTabBase() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.pending}</div>
-            <p className="text-xs text-muted-foreground">Aguardando follow-up</p>
+            <p className="text-xs text-muted-foreground">Aguardando acompanhamento</p>
           </CardContent>
         </Card>
 
@@ -246,7 +247,7 @@ function FollowUpTabBase() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.sent}</div>
-            <p className="text-xs text-muted-foreground">Follow-ups realizados</p>
+            <p className="text-xs text-muted-foreground">Acompanhamentos realizados</p>
           </CardContent>
         </Card>
       </div>
@@ -256,7 +257,7 @@ function FollowUpTabBase() {
         <div className="flex items-center justify-between rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3">
           <p className="flex items-center gap-2 text-sm font-medium">
             <BellRing className="h-4 w-4 text-destructive" />
-            {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
+            {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de acompanhamento!
           </p>
           <Button size="sm" variant="outline" onClick={() => setFilter('due')}>
             Ver vencidos
@@ -291,21 +292,21 @@ function FollowUpTabBase() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="h-4 w-4" />
-              Novo Lembrete
+              Novo lembrete
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Criar Lembrete de Follow-up</DialogTitle>
+              <DialogTitle>Criar lembrete de acompanhamento</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
                 <Label htmlFor="followup-email" className="text-sm font-medium">
-                  Email
+                  E-mail
                 </Label>
                 <Select value={selectedEmail} onValueChange={setSelectedEmail}>
                   <SelectTrigger id="followup-email">
-                    <SelectValue placeholder="Selecione um email" />
+                    <SelectValue placeholder="Selecione um e-mail" />
                   </SelectTrigger>
                   <SelectContent>
                     {availableEmails.map((email) => (
@@ -382,7 +383,7 @@ function FollowUpTabBase() {
                           <EmptyState
                             type="followup"
                             title="Nenhum lembrete encontrado"
-                            description="Configure lembretes automáticos para fazer follow-up nos momentos certos."
+                            description="Configure lembretes automáticos para fazer acompanhamento nos momentos certos."
                             action={
                               <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
                                 <Plus className="h-4 w-4" />
@@ -416,7 +417,7 @@ function FollowUpTabBase() {
                         })}
                       </TableCell>
                       <TableCell className="hidden whitespace-nowrap md:table-cell">
-                        {reminder.reminder_days} dias
+                        {reminder.reminder_days} {plural(reminder.reminder_days, 'dia', 'dias')}
                       </TableCell>
                       <TableCell>
                         {getStatusBadge(

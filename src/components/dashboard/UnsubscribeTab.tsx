@@ -75,7 +75,7 @@ function UnsubscribeTabBase() {
   const sourceLabels: Record<string, { label: string; color: string }> = {
     manual: { label: 'Manual', color: 'bg-info/10/10 text-info-strong' },
     link: { label: 'Link', color: 'bg-success/10 text-success-strong' },
-    bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
+    bounce: { label: 'Devolução', color: 'bg-warning/10 text-warning-strong' },
     complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
 
@@ -141,7 +141,7 @@ function UnsubscribeTabBase() {
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'bounce').length}
             </p>
-            <p className="text-xs text-muted-foreground">Por bounce</p>
+            <p className="text-xs text-muted-foreground">Por devolução</p>
           </CardContent>
         </Card>
         <Card>
@@ -161,9 +161,9 @@ function UnsubscribeTabBase() {
             <div className="min-w-0">
               <CardTitle className="flex items-center gap-2">
                 <UserX className="h-5 w-5" />
-                Lista de Exclusão (Unsubscribe)
+                Lista de exclusão (descadastramento)
               </CardTitle>
-              <CardDescription>Emails que não devem receber comunicações</CardDescription>
+              <CardDescription>E-mails que não devem receber comunicações</CardDescription>
             </div>
             <div className="flex flex-wrap gap-2">
               <Dialog open={isBulkOpen} onOpenChange={setIsBulkOpen}>
@@ -175,9 +175,9 @@ function UnsubscribeTabBase() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>Importar Emails em Massa</DialogTitle>
+                    <DialogTitle>Importar e-mails em massa</DialogTitle>
                     <DialogDescription>
-                      Cole uma lista de emails (um por linha ou separados por vírgula)
+                      Cole uma lista de e-mails (um por linha ou separados por vírgula)
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
@@ -217,12 +217,12 @@ function UnsubscribeTabBase() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>Adicionar Email à Lista de Exclusão</DialogTitle>
-                    <DialogDescription>Este email não receberá mais comunicações</DialogDescription>
+                    <DialogTitle>Adicionar e-mail à lista de exclusão</DialogTitle>
+                    <DialogDescription>Este e-mail não receberá mais comunicações</DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label htmlFor="unsub-email">Email</Label>
+                      <Label htmlFor="unsub-email">E-mail</Label>
                       <Input
                         id="unsub-email"
                         type="email"
@@ -355,18 +355,18 @@ function UnsubscribeTabBase() {
         </CardHeader>
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p>
-            • <strong>Manual:</strong> Adicione emails manualmente quando um contato solicitar
+            • <strong>Manual:</strong> Adicione e-mails manualmente quando um contato solicitar
             remoção.
           </p>
           <p>
-            • <strong>Via Link:</strong> Emails adicionados automaticamente quando o destinatário
+            • <strong>Via Link:</strong> E-mails adicionados automaticamente quando o destinatário
             clica no link de descadastramento.
           </p>
           <p>
-            • <strong>Bounce:</strong> Emails inválidos detectados automaticamente.
+            • <strong>Devolução:</strong> E-mails inválidos detectados automaticamente.
           </p>
           <p>
-            • <strong>Reclamação:</strong> Emails que marcaram sua mensagem como spam.
+            • <strong>Reclamação:</strong> E-mails que marcaram sua mensagem como spam.
           </p>
           <p className="pt-2 text-xs">
             💡 Dica: Ao criar um novo rastreamento, verifique se o destinatário não está nesta

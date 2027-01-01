@@ -286,7 +286,7 @@ export default function PushNotificationsTab() {
             <BellRing className="h-6 w-6 text-accent-strong" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold">Push Notifications</h2>
+            <h2 className="text-lg font-semibold">Notifica\u00e7\u00f5es push</h2>
             <p className="text-sm text-muted-foreground">
               Notificações da sua conta e alertas no dispositivo
             </p>
@@ -399,7 +399,7 @@ export default function PushNotificationsTab() {
                 },
                 {
                   key: 'auto_reminder_enabled' as const,
-                  label: 'Lembrete automático de follow-up',
+                  label: 'Lembrete automático de acompanhamento',
                   value: preferences?.auto_reminder_enabled ?? false,
                 },
               ].map((row) => (

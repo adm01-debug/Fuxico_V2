@@ -7,6 +7,7 @@
 // =============================================================================
 
 import { useState } from 'react';
+import { plural } from '@/lib/br-formats';
 import { BellPlus, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -37,7 +38,7 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
     return (
       <div className="flex items-center gap-2 rounded-lg border border-border/60 p-3 text-xs text-muted-foreground">
         <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-        Lembrete agendado para {existing.reminder_days} dia(s) apos o envio.
+        Lembrete agendado para {existing.reminder_days} {plural(existing.reminder_days, 'dia', 'dias')} apos o envio.
       </div>
     );
   }
@@ -46,7 +47,7 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
     try {
       await createReminder.mutateAsync({ trackingId, reminderDays: Number(days) });
       toast.success('Lembrete agendado', {
-        description: `Você será avisado se não houver abertura em ${days} dia(s).`,
+        description: `Você será avisado se não houver abertura em ${days} ${plural(Number(days), 'dia', 'dias')}.`,
       });
     } catch (error) {
       toast.error('Não foi possível agendar o lembrete', {

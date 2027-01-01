@@ -158,15 +158,15 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
 
   const domainTools = (
     <>
-      {/* Blacklist Detection - NEW */}
+      {/* Detecção em listas de bloqueio */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ShieldAlert className="h-5 w-5" />
-            Verificação de Blacklist (DNSBL)
+            Verificação de listas de bloqueio (DNSBL)
           </CardTitle>
           <CardDescription>
-            Verifique se seu domínio está em listas negras de email (Spamhaus, Barracuda, SpamCop,
+            Verifique se seu domínio está em listas de bloqueio de e-mail (Spamhaus, Barracuda, SpamCop,
             etc.)
           </CardDescription>
         </CardHeader>
@@ -190,7 +190,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               ) : (
                 <Search className="mr-2 h-4 w-4" />
               )}
-              Verificar Blacklists
+              Verificar listas
             </Button>
             </div>
           </div>
@@ -199,7 +199,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
             <div className="flex items-center justify-center gap-3 rounded-lg border p-6">
               <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
               <span className="text-muted-foreground">
-                Verificando {BLACKLIST_COUNT} blacklists...
+                Verificando {BLACKLIST_COUNT} listas...
               </span>
             </div>
           )}
@@ -228,7 +228,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                 </div>
               </div>
 
-              {/* Blacklist Results Grid */}
+              {/* Resultados das listas de bloqueio */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {blacklistResult.results.map((result) => (
                   <div
@@ -387,7 +387,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               <CardHeader className="pb-2">
                 <CardDescription className="flex items-center gap-2">
                   <Shield className="h-4 w-4" />
-                  Score de Reputação
+                  Pontuação de reputação
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -431,7 +431,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
               <CardHeader className="pb-2">
                 <CardDescription className="flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4" />
-                  Taxa de Bounce
+                  Taxa de devolução
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -448,7 +448,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                   )}
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {totals?.totalBounced.toLocaleString() || 0} bounces
+                  {totals?.totalBounced.toLocaleString() || 0} devoluções
                 </p>
               </CardContent>
             </Card>
@@ -492,9 +492,9 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                     <th className="px-2 py-3 text-left font-medium">Domínio</th>
                     <th className="px-2 py-3 text-right font-medium">Enviados</th>
                     <th className="px-2 py-3 text-right font-medium">Entregues</th>
-                    <th className="px-2 py-3 text-right font-medium">Bounces</th>
-                    <th className="px-2 py-3 text-right font-medium">Taxa Entrega</th>
-                    <th className="px-2 py-3 text-right font-medium">Taxa Bounce</th>
+                    <th className="px-2 py-3 text-right font-medium">Devoluções</th>
+                    <th className="px-2 py-3 text-right font-medium">Taxa de entrega</th>
+                    <th className="px-2 py-3 text-right font-medium">Taxa de devolução</th>
                     <th className="px-2 py-3 text-right font-medium">Reputação</th>
                   </tr>
                 </thead>
@@ -585,7 +585,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                     <th className="px-2 py-2 font-medium">Capturado em</th>
                     <th className="px-2 py-2 text-right font-medium">Enviados</th>
                     <th className="px-2 py-2 text-right font-medium">Entregues</th>
-                    <th className="px-2 py-2 text-right font-medium">Bounces</th>
+                    <th className="px-2 py-2 text-right font-medium">Devoluções</th>
                     <th className="px-2 py-2 text-right font-medium">Taxa</th>
                     <th className="px-2 py-2 text-right font-medium">Reputação</th>
                   </tr>

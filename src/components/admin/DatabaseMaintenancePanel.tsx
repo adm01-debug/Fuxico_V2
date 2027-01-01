@@ -62,8 +62,8 @@ function fmtAge(seconds: number | null): string {
   const s = Math.max(0, Math.round(seconds));
   if (s < 90) return `${s}s`;
   if (s < 5400) return `${Math.round(s / 60)} min`;
-  if (s < 172800) return `${(s / 3600).toFixed(1)} h`;
-  return `${(s / 86400).toFixed(1)} dias`;
+  if (s < 172800) return `${(s / 3600).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`;
+  return `${(s / 86400).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} dias`;
 }
 
 function sevCls(severity: string) {

@@ -79,12 +79,12 @@ export function LinkCreateDialog() {
       <DialogTrigger asChild>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
-          Criar Link
+          Criar link
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Criar Link Rastreável</DialogTitle>
+          <DialogTitle>Criar link rastreável</DialogTitle>
           <DialogDescription>Crie um link para rastrear cliques</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -129,7 +129,7 @@ export function LinkCreateDialog() {
             ) : (
               <>
                 <Link2 className="mr-2 h-4 w-4" />
-                Criar Link
+                Criar link
               </>
             )}
           </Button>

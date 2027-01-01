@@ -53,8 +53,8 @@ export function BounceAlerts({ alerts, isLoading, isError, onRetry }: BounceAler
         <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-success/10">
           <TrendingUp className="h-5 w-5 text-success-strong" />
         </div>
-        <p className="text-sm font-medium text-success-strong">Nenhum bounce recente</p>
-        <p className="text-xs">Seus emails estão sendo entregues corretamente</p>
+        <p className="text-sm font-medium text-success-strong">Nenhuma devolução recente</p>
+        <p className="text-xs">Seus e-mails estão sendo entregues corretamente</p>
       </div>
     );
   }

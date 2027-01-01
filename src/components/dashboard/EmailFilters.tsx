@@ -263,7 +263,7 @@ function EmailFiltersBaseComponent({
   );
 
   return (
-    <div role="search" aria-label="Filtros de email" className="space-y-3 sm:space-y-4">
+    <div role="search" aria-label="Filtros de e-mail" className="space-y-3 sm:space-y-4">
       {/* Search and main filters row - Stack on mobile, single row on desktop */}
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
         {/* Search input - Full width on mobile, flexible on desktop */}
@@ -516,11 +516,11 @@ function EmailFiltersBaseComponent({
           <div className="shrink-0 text-xs tabular-nums text-muted-foreground lg:ml-auto lg:text-sm">
             {hasActiveFilters ? (
               <span>
-                <strong>{filteredCount}</strong>/<strong>{totalCount}</strong> emails
+                <strong>{filteredCount}</strong>/<strong>{totalCount}</strong> e-mails
               </span>
             ) : (
               <span>
-                <strong>{totalCount}</strong> email{totalCount !== 1 ? 's' : ''}
+                <strong>{totalCount}</strong> e-mail{totalCount !== 1 ? 's' : ''}
               </span>
             )}
           </div>

@@ -380,7 +380,7 @@ function ReportsTabBase() {
                 URL.revokeObjectURL(url);
               }}
             >
-              Exportar dados
+              Baixar dados
             </Button>
           </div>
         </CardHeader>

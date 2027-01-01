@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { formatNumber } from '@/lib/br-formats';
 import { motion } from 'framer-motion';
 import { Target, Zap, Mail, Clock } from 'lucide-react';
 import { staggerContainer, scaleIn } from './animations';
@@ -41,7 +42,7 @@ const AnimatedCounter = ({ value, suffix }: { value: string; suffix: string }) =
   return (
     <span className="font-mono tabular-nums">
       {value.includes('<') ? '<' : ''}
-      {numericValue % 1 !== 0 ? count.toFixed(1) : Math.round(count)}
+      {numericValue % 1 !== 0 ? count.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : formatNumber(Math.round(count))}
       {suffix}
     </span>
   );

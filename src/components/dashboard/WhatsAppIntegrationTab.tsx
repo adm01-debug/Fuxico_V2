@@ -103,13 +103,13 @@ export default function WhatsAppIntegrationTab() {
 
   const automationRules = [
     {
-      name: 'Follow-up Automático',
-      description: 'Enviar WhatsApp quando email não for aberto em 24h',
+      name: 'Acompanhamento automático',
+      description: 'Enviar WhatsApp quando o e-mail não for aberto em 24h',
       enabled: config.auto_follow_up,
       icon: Zap,
     },
     {
-      name: 'Horário Comercial',
+      name: 'Horário comercial',
       description: 'Enviar apenas entre 08:00 e 18:00',
       enabled: config.business_hours_only,
       icon: Clock,
@@ -133,7 +133,7 @@ export default function WhatsAppIntegrationTab() {
           <div>
             <h2 className="text-lg font-semibold">Integração WhatsApp Business</h2>
             <p className="text-sm text-muted-foreground">
-              Follow-up automático via WhatsApp quando emails não são abertos
+              Acompanhamento automático via WhatsApp quando e-mails não são abertos
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="wa-delay">Delay do Follow-up (horas)</Label>
+              <Label htmlFor="wa-delay">Espera do acompanhamento (horas)</Label>
               <Select
                 value={String(config.follow_up_delay)}
                 onValueChange={(v) => handleChange({ follow_up_delay: Number(v) })}
@@ -215,7 +215,7 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="wa-message">Mensagem de Follow-up</Label>
+              <Label htmlFor="wa-message">Mensagem de acompanhamento</Label>
               <Textarea
                 id="wa-message"
                 aria-describedby="wa-message-help"
@@ -236,7 +236,7 @@ export default function WhatsAppIntegrationTab() {
               ) : (
                 <CheckCircle2 className="h-4 w-4" />
               )}
-              {isUpdating ? 'Salvando...' : 'Salvar Configurações'}
+              {isUpdating ? 'Salvando...' : 'Salvar configurações'}
             </Button>
           </CardContent>
         </Card>
@@ -283,7 +283,7 @@ export default function WhatsAppIntegrationTab() {
                     desc: 'Verifica se foi aberto',
                   },
                   { step: '3', label: 'Não abriu?', desc: 'Envia WhatsApp automático' },
-                  { step: '4', label: 'Follow-up enviado', desc: 'Monitora resposta' },
+                  { step: '4', label: 'Acompanhamento enviado', desc: 'Monitora resposta' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
