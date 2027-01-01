@@ -220,6 +220,7 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
 
         await supabase.from('tracked_emails').insert({
           tracking_id: trackingId,
+          delivery_status: 'pending',
           user_id: enrollment.user_id,
           recipient_email: enrollment.contact_email,
           subject: subject,

@@ -211,6 +211,8 @@ Deno.test('passo ativo e registrado como nao enviado sem provedor', async () => 
     `tracking_id invalido: ${exec.tracking_id}`
   );
   assertEquals(c.tracked.length, 1);
+  assertEquals(c.tracked[0].delivery_status, 'pending');
+  assert(c.tracked[0].delivery_status !== 'sent');
   assertEquals(c.tracked[0].subject, 'Olá Maria, tudo bem Maria Silva?');
   assertEquals(c.tracked[0].recipient_email, 'maria@exemplo.com');
   assertEquals(c.tracked[0].metadata, {

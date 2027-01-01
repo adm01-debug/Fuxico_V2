@@ -389,6 +389,7 @@ async function executeStep(
   const trackingId = crypto.randomUUID();
   await supabase.from('tracked_emails').insert({
     tracking_id: trackingId,
+    delivery_status: 'pending',
     user_id: enrollment.user_id,
     recipient_email: enrollment.contact_email,
     subject,
