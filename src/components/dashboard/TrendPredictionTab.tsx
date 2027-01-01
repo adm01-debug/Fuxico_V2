@@ -4,6 +4,8 @@ import { Badge } from '@/components/ui/badge';
 import { TrendingUp, TrendingDown, Minus, Brain, Info } from 'lucide-react';
 import { useTrendPrediction } from '@/hooks/use-trend-prediction';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
+import { EmptyState } from '@/components/ui/empty-state';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { motion } from 'framer-motion';
 import {
@@ -50,7 +52,7 @@ function TrendBadge({ trend, metric }: { trend: 'up' | 'down' | 'stable'; metric
 }
 
 function TrendPredictionTabBase() {
-  const { data, isLoading, error } = useTrendPrediction();
+  const { data, isLoading, isError, isFetching, refetch } = useTrendPrediction();
 
   if (isLoading) {
     return (
@@ -59,25 +61,42 @@ function TrendPredictionTabBase() {
           <CardHeader>
             <Skeleton className="h-6 w-48" />
           </CardHeader>
-          <CardContent>
-            <Skeleton className="h-64 w-full" />
+          <CardContent className="space-y-4">
+            <div className="grid gap-2 sm:grid-cols-3 sm:gap-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Skeleton className="h-20 w-full" />
+              <Skeleton className="h-20 w-full" />
+            </div>
+            <Skeleton className="h-72 w-full" />
           </CardContent>
         </Card>
       </div>
     );
   }
 
-  if (error || !data) {
+  if (isError || !data) {
     return (
-      <Card>
-        <CardContent className="p-8 text-center text-muted-foreground">
-          <Brain className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>
-            Dados insuficientes para gerar previsões. Continue rastreando emails para habilitar esta
-            funcionalidade.
-          </p>
-        </CardContent>
-      </Card>
+      <ErrorState
+        title="Não foi possível carregar as tendências"
+        description="Verifique sua conexão e tente de novo."
+        isRetrying={isFetching}
+        onRetry={() => void refetch()}
+      />
+    );
+  }
+
+  const hasHistory = data.historical.some((d) => d.emails > 0 || d.opens > 0 || d.clicks > 0);
+  if (!hasHistory) {
+    return (
+      <EmptyState
+        type="analytics"
+        title="Ainda não há dados para prever"
+        description="A previsão aparece depois dos primeiros dias com e-mails rastreados."
+      />
     );
   }
 
