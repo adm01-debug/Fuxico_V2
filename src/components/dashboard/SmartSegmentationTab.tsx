@@ -88,7 +88,12 @@ function formatRate(value: number | null): string {
 
 export default function SmartSegmentationTab() {
   const { data: isAdmin, isLoading: isLoadingRole } = useIsAdmin();
-  const { data: contacts, isLoading, isError, refetch } = useContactScores({
+  const {
+    data: contacts,
+    isLoading,
+    isError,
+    refetch,
+  } = useContactScores({
     enabled: isAdmin === true,
   });
   const recalculate = useRecalculateScores();

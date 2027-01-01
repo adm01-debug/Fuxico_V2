@@ -71,7 +71,10 @@ export default function GeoWhitelistPanel() {
   const [search, setSearch] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('');
-  const [countryToRemove, setCountryToRemove] = useState<{ id: string; country_name: string } | null>(null);
+  const [countryToRemove, setCountryToRemove] = useState<{
+    id: string;
+    country_name: string;
+  } | null>(null);
 
   // Fetch geo whitelist
   const { data: geoWhitelist, isLoading } = useQuery({
@@ -265,7 +268,9 @@ export default function GeoWhitelistPanel() {
                       size="icon"
                       className="h-8 w-8 text-destructive hover:text-destructive"
                       aria-label={`Remover ${entry.country_name} da lista de permissão`}
-                      onClick={() => setCountryToRemove({ id: entry.id, country_name: entry.country_name })}
+                      onClick={() =>
+                        setCountryToRemove({ id: entry.id, country_name: entry.country_name })
+                      }
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -323,7 +328,9 @@ export default function GeoWhitelistPanel() {
         onOpenChange={(open) => {
           if (!open) setCountryToRemove(null);
         }}
-        title={countryToRemove ? `Remover ${countryToRemove.country_name} da lista de permissão?` : ''}
+        title={
+          countryToRemove ? `Remover ${countryToRemove.country_name} da lista de permissão?` : ''
+        }
         description="Acesso a partir deste país deixará de ser permitido."
         confirmLabel="Remover país"
         variant="danger"

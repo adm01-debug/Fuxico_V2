@@ -91,13 +91,16 @@ export function useIsAdmin() {
  * @example
  * const { data: logs } = useEmailAuditLogs({ direction: 'sent' });
  */
-export function useEmailAuditLogs(filters?: {
-  userId?: string;
-  direction?: 'sent' | 'received';
-  startDate?: Date;
-  endDate?: Date;
-  isExternal?: boolean;
-}, options?: { enabled?: boolean }) {
+export function useEmailAuditLogs(
+  filters?: {
+    userId?: string;
+    direction?: 'sent' | 'received';
+    startDate?: Date;
+    endDate?: Date;
+    isExternal?: boolean;
+  },
+  options?: { enabled?: boolean }
+) {
   return useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

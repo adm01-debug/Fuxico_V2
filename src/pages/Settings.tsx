@@ -728,10 +728,19 @@ export default function Settings() {
           </CardHeader>
           <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => navigate('/two-factor-auth')} className="w-full sm:w-auto">
+              <Button
+                variant="outline"
+                onClick={() => navigate('/two-factor-auth')}
+                className="w-full sm:w-auto"
+              >
                 Verificação em duas etapas
               </Button>
-              <Button variant="destructive" onClick={handleSignOut} disabled={signingOut} className="w-full sm:w-auto">
+              <Button
+                variant="destructive"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                className="w-full sm:w-auto"
+              >
                 {signingOut ? 'Saindo...' : 'Sair da Conta'}
               </Button>
             </div>

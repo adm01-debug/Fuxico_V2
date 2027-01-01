@@ -160,7 +160,9 @@ const Auth = () => {
         });
         try {
           await recordLoginAttempt(false);
-          const { data } = await supabase.rpc('record_failed_login', { _email: email.toLowerCase() });
+          const { data } = await supabase.rpc('record_failed_login', {
+            _email: email.toLowerCase(),
+          });
           if (data && data.length > 0) {
             const result = data[0];
             setFailedAttempts(result.total_attempts);
