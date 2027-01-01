@@ -28,8 +28,13 @@ import {
   ArrowRight,
   Shield,
   Loader2,
+  Send,
+  Eye,
+  MessageSquare,
+  type LucideIcon,
 } from 'lucide-react';
 import { useWhatsAppConfig, type WhatsAppConfig } from '@/hooks/use-whatsapp-config';
+import { useWhatsAppStats } from '@/hooks/use-whatsapp-stats';
 import { EmptyState } from '@/components/ui/empty-state';
 
 export default function WhatsAppIntegrationTab() {
@@ -42,6 +47,19 @@ export default function WhatsAppIntegrationTab() {
     isUpdating,
   } = useWhatsAppConfig();
   const [localConfig, setLocalConfig] = useState<WhatsAppConfig | null>(null);
+  const { data: stats, isLoading: isLoadingStats, isError: isStatsError } = useWhatsAppStats();
+  const hasStatsSource = !!stats?.hasMessagingSource;
+  const kpiValue = (value: number | undefined) => {
+    if (isLoadingStats) return '\u2026';
+    if (isStatsError || !hasStatsSource || value === undefined) return '\u2014';
+    return String(value);
+  };
+  const kpis: Array<{ label: string; display: string; icon: LucideIcon }> = [
+    { label: 'Enviadas', display: kpiValue(stats?.messagesSent), icon: Send },
+    { label: 'Entregues', display: kpiValue(stats?.delivered), icon: Eye },
+    { label: 'Lidas', display: kpiValue(stats?.read), icon: Eye },
+    { label: 'Respondidas', display: kpiValue(stats?.replied), icon: MessageSquare },
+  ];
 
   // Sync local state with remote config when it loads
   useEffect(() => {
@@ -145,6 +163,23 @@ export default function WhatsAppIntegrationTab() {
           )}
           {config.enabled ? 'Ativo' : 'Inativo'}
         </Badge>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {kpis.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Card key={item.label}>
+              <CardContent className="flex items-center justify-between p-4">
+                <div>
+                  <p className="text-xs text-muted-foreground">{item.label}</p>
+                  <p className="text-2xl font-semibold tabular-nums">{item.display}</p>
+                </div>
+                <Icon className="h-5 w-5 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
