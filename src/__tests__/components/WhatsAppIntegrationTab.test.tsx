@@ -44,7 +44,8 @@ vi.mock('sonner', () => ({
 vi.mock('framer-motion', () => ({
   motion: {
     div: ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-      const { initial: _i, animate: _a, transition: _t, ...clean } = rest;
+      delete rest.initial; delete rest.animate; delete rest.transition;
+      const clean = rest;
       return <div {...clean}>{children}</div>;
     },
   },

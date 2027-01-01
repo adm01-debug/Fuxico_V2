@@ -9,7 +9,7 @@ const selectResult = {
   rows: { data: [] as unknown[], error: null as unknown },
 };
 
-const selectMock = vi.fn((columns: string, options?: { head?: boolean }) => {
+const selectMock = vi.fn((_columns: string, options?: { head?: boolean }) => {
   if (options?.head) {
     return {
       eq: () => ({
@@ -17,7 +17,6 @@ const selectMock = vi.fn((columns: string, options?: { head?: boolean }) => {
       }),
     };
   }
-  void columns;
   return {
     eq: () => Promise.resolve({ data: selectResult.rows.data, error: selectResult.rows.error }),
   };

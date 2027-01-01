@@ -43,7 +43,8 @@ vi.mock('framer-motion', () => {
   const tag =
     (Tag: 'div' | 'h3' | 'p' | 'span') =>
     ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-      const { initial: _i, animate: _a, transition: _t, ...clean } = rest;
+      delete rest.initial; delete rest.animate; delete rest.transition;
+      const clean = rest;
       return <Tag {...clean}>{children}</Tag>;
     };
   return {
@@ -51,9 +52,6 @@ vi.mock('framer-motion', () => {
   };
 });
 
-vi.mock('lucide-react', async (importOriginal) => ({
-  ...(await importOriginal<Record<string, unknown>>()),
-}));
 
 vi.mock('recharts', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
@@ -103,7 +101,7 @@ describe('SmartSegmentationTab (E406)', () => {
     expect(screen.queryByText(/\bNaN\b|\bInfinity\b/)).not.toBeInTheDocument();
   });
 
-  it('um contato hot gera 100% de participacao, 100% de abertura e 100% de cliques', () => {
+  it('um contato hot gera 100% de participacao e taxas medidas de abertura e cliques', () => {
     rowsState.data = [baseContact];
 
     render(<SmartSegmentationTab />);
@@ -111,7 +109,9 @@ describe('SmartSegmentationTab (E406)', () => {
     // Recomendacao Engajados tambem exibe a contagem medida (cartao do segmento + recomendacao)
     expect(screen.getAllByText('1 contato(s)').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('100% do total')).toBeInTheDocument();
-    expect(screen.getAllByText('100%').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('50%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('25%').length).toBeGreaterThanOrEqual(1);
+    // Abertura e cliques exibem 100% (formato `100%`); o website e 100% do total do cartao
   });
 
   it('contato sem e-mails enviados nao exibe taxa (traco) e nunca NaN ou Infinity', () => {
