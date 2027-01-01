@@ -58,9 +58,10 @@ interface StepExecution {
 
 // Type for Supabase client
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- orchestration handler; branches are linear guard checks
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
 
   if (req.method === 'OPTIONS') {
@@ -213,19 +214,18 @@ Deno.serve(async (req) => {
           }
         });
 
-        // Create step execution record
-        await supabase.from('sequence_step_executions').insert({
-          enrollment_id: enrollment.id,
-          step_id: stepData.id,
-          tracking_id: trackingId,
-          status: 'sent',
-          sent_at: new Date().toISOString(),
-        });
+        // Sem chamada ao provedor aqui: o passo nao foi enviado e nao pode constar como enviado.
+        await supabase.from('sequence_step_executions').insert(
+          linhaExecucaoPasso(
+            { enrollment_id: enrollment.id, step_id: stepData.id, tracking_id: trackingId },
+            { enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR },
+          ),
+        );
 
         // Move enrollment to next step
         await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
 
-        console.log(`Processed step ${stepData.step_order} for enrollment ${enrollment.id}`);
+        console.log(`Step ${stepData.step_order} for enrollment ${enrollment.id} not sent: ${MOTIVO_SEM_ENVIO.SEM_PROVEDOR}`);
         processedCount++;
 
       } catch (err) {
@@ -254,7 +254,11 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve(handler);
+}
 
 function evaluateTriggerCondition(condition: string, prevExecution: StepExecution): boolean {
   switch (condition) {

@@ -3,11 +3,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { verifyCronRequest, cronAuthStatus, cronAuthError } from "../_shared/cron-auth.ts";
+import { decidirEnvio, enviarPeloProvedor, MOTIVO_SEM_ENVIO, type DecisaoEnvio } from "../_shared/email-envio.ts";
 
 const log = createLogger("process-scheduled-reports");
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- orchestration handler; branches are linear guard checks
-serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -69,54 +70,72 @@ serve(async (req) => {
 
         // Send via email using Resend if configured
         const resendKey = Deno.env.get("RESEND_API_KEY");
-        if (resendKey && report.format === "email" && report.recipients.length > 0) {
+        const decisoes: DecisaoEnvio[] = [];
+        if (report.format !== "email") {
+          decisoes.push({ enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.FORMATO_NAO_EMAIL });
+        } else if (!report.recipients || report.recipients.length === 0) {
+          decisoes.push({ enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_DESTINATARIO });
+        } else if (!resendKey) {
+          decisoes.push({ enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_CHAVE });
+        } else {
           for (const recipient of report.recipients) {
-            try {
-              await fetch("https://api.resend.com/emails", {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: `Bearer ${resendKey}`,
-                },
-                body: JSON.stringify({
-                  from: "FUXICO Reports <reports@resend.dev>",
-                  to: recipient,
-                  // eslint-disable-next-line sonarjs/no-nested-conditional -- readable period selector
-                  subject: `📊 ${report.name} - Relatório ${report.report_type === 'daily' ? 'Diário' : report.report_type === 'weekly' ? 'Semanal' : 'Mensal'}`,
-                  html: reportContent,
-                }),
-              });
-            } catch (e) {
-              log.error(`Failed to send to ${recipient}`, e);
-            }
+            const { decisao } = await enviarPeloProvedor("https://api.resend.com/emails", resendKey, {
+              from: "FUXICO Reports <reports@resend.dev>",
+              to: recipient,
+              // eslint-disable-next-line sonarjs/no-nested-conditional -- readable period selector
+              subject: `📊 ${report.name} - Relatório ${report.report_type === 'daily' ? 'Diário' : report.report_type === 'weekly' ? 'Semanal' : 'Mensal'}`,
+              html: reportContent,
+            });
+            if (!decisao.enviado) log.error(`Failed to send to ${recipient}: ${decisao.motivo}`);
+            decisoes.push(decisao);
           }
         }
+
+        const enviados = decisoes.filter((d) => d.enviado && d.provedorMessageId);
+        const ultimoId = enviados.length > 0 ? enviados[enviados.length - 1].provedorMessageId : null;
+        const motivo = decisoes.find((d) => !d.enviado)?.motivo ?? undefined;
 
         // Calculate next send time
         const nextSend = calculateNextSend(report.report_type);
 
-        // Update report with last_sent_at and next_send_at
-        await supabase
-          .from("scheduled_reports")
-          .update({
-            last_sent_at: new Date().toISOString(),
-            next_send_at: nextSend,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", report.id);
+        if (enviados.length > 0 && ultimoId) {
+          // So grava "enviado" (data, id do provedor, proximo envio e notificacao) com aceite comprovado do provedor.
+          const agora = new Date().toISOString();
+          // Reivindica a linha ainda nao comprovada: outro processamento concorrente nao sobrescreve id ja gravado nem re-notifica.
+          const { data: atualizadas, error: updateError } = await supabase
+            .from("scheduled_reports")
+            .update({
+              last_sent_at: agora,
+              last_provider_message_id: ultimoId,
+              next_send_at: nextSend,
+              updated_at: agora,
+            })
+            .eq("id", report.id)
+            .is("last_provider_message_id", null)
+            .select("id");
 
-        // Create notification
-        await supabase.from("notification_history").insert({
-          user_id: report.user_id,
-          type: "report_sent",
-          severity: "info",
-          title: "Relatório enviado",
-          message: `O relatório "${report.name}" foi processado e enviado com sucesso.`,
-          metadata: { report_id: report.id, recipients: report.recipients },
-        });
-
-        results.push({ id: report.id, status: "sent" });
-        log.info(`Report ${report.id} processed successfully`);
+          if (updateError) {
+            log.error(`Falha ao gravar envio do relatorio ${report.id}`, updateError);
+            results.push({ id: report.id, status: "error", error: String(updateError), sent: enviados.length, not_sent: decisoes.length - enviados.length, motivo });
+          } else if ((atualizadas?.length ?? 0) === 0) {
+            results.push({ id: report.id, status: "skipped_duplicate", sent: 0, not_sent: decisoes.length, motivo: MOTIVO_SEM_ENVIO.RECUSA });
+          } else {
+            // Create notification
+            await supabase.from("notification_history").insert({
+              user_id: report.user_id,
+              type: "report_sent",
+              severity: "info",
+              title: "Relatório enviado",
+              message: `O relatório "${report.name}" foi processado e enviado com sucesso.`,
+              metadata: { report_id: report.id, recipients: report.recipients, provider_message_ids: enviados.map((d) => d.provedorMessageId) },
+            });
+            results.push({ id: report.id, status: enviados.length === decisoes.length ? "sent" : "partial", sent: enviados.length, not_sent: decisoes.length - enviados.length, provider_message_id: ultimoId, motivo });
+            log.info(`Report ${report.id} processed successfully`);
+          }
+        } else {
+          // Nada saiu: nao grava data de envio, id nem notificacao de enviado.
+          results.push({ id: report.id, status: "not_sent", sent: 0, not_sent: decisoes.length, motivo });
+        }
       } catch (e) {
         log.error(`Error processing report ${report.id}`, e);
         results.push({ id: report.id, status: "error", error: String(e) });
@@ -133,7 +152,9 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}
+
+if (import.meta.main) serve(handler);
 
 function calculateNextSend(reportType: string): string {
   const now = new Date();
