@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { useState, useEffect } from 'react';
+import { formatTime } from '@/lib/br-formats';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -71,7 +72,7 @@ export default function RealtimeAnalyticsTab() {
     const data = Array.from({ length: 24 }, (_, i) => {
       const hour = new Date(now.getTime() - (23 - i) * 60 * 60 * 1000);
       return {
-        time: hour.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        time: formatTime(hour),
         opens: cosmeticInt(5, 34),
         clicks: cosmeticInt(2, 16),
       };
@@ -386,11 +387,7 @@ export default function RealtimeAnalyticsTab() {
                         )}
                         <span className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Clock className="h-4 w-4" />
-                          {event.timestamp.toLocaleTimeString('pt-BR', {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            second: '2-digit',
-                          })}
+                          {formatTime(event.timestamp)}
                         </span>
                       </div>
                     </motion.div>

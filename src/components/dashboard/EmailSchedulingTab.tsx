@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
-import { format, formatDistanceToNow, isPast } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { formatDateTime, formatRelative } from '@/lib/br-formats';
+import { isPast } from 'date-fns';
 import {
   Clock,
   Plus,
@@ -398,9 +398,7 @@ function EmailSchedulingTabBase() {
                       )}
                       <div className="max-w-[150px] truncate text-xs text-muted-foreground md:hidden">{email.subject}</div>
                       <div className="whitespace-nowrap text-xs text-muted-foreground tabular-nums md:hidden">
-                        {format(new Date(email.scheduled_at), "dd/MM/yyyy '\u00e0s' HH:mm", {
-                          locale: ptBR,
-                        })}
+                        {formatDateTime(email.scheduled_at)}
                       </div>
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
@@ -410,15 +408,10 @@ function EmailSchedulingTabBase() {
                     </TableCell>
                     <TableCell className="hidden whitespace-nowrap tabular-nums md:table-cell">
                       <div className="text-sm">
-                        {format(new Date(email.scheduled_at), "dd/MM/yyyy 'às' HH:mm", {
-                          locale: ptBR,
-                        })}
+                        {formatDateTime(email.scheduled_at)}
                       </div>
                       <div className="text-xs text-muted-foreground">
-                        {formatDistanceToNow(new Date(email.scheduled_at), {
-                          addSuffix: true,
-                          locale: ptBR,
-                        })}
+                        {formatRelative(email.scheduled_at)}
                       </div>
                     </TableCell>
                     <TableCell>{getStatusBadge(email.status, email.scheduled_at)}</TableCell>

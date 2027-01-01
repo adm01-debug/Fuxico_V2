@@ -3,7 +3,8 @@
 // =============================================================================
 
 import { memo } from 'react';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDateTime } from '@/lib/br-formats';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { FollowUpReminderControl } from './FollowUpReminderControl';
 import {
@@ -53,7 +54,7 @@ function formatMoment(value: string | null): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return `${format(date, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })} (${formatDistanceToNow(date, {
+  return `${formatDateTime(date)} (${formatDistanceToNow(date, {
     addSuffix: true,
     locale: ptBR,
   })})`;

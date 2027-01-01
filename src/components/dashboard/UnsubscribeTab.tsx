@@ -20,7 +20,7 @@ import { toast } from 'sonner';
 import { useUnsubscribedEmails } from '@/hooks/use-unsubscribed-emails';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
-import { format } from 'date-fns';
+import { formatDateTime } from '@/lib/br-formats';
 import { ptBR } from 'date-fns/locale';
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -319,9 +319,7 @@ function UnsubscribeTabBase() {
                       </div>
                       <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
                         <span className="shrink-0">
-                          {format(new Date(item.unsubscribed_at), "dd/MM/yyyy 'às' HH:mm", {
-                            locale: ptBR,
-                          })}
+                          {formatDateTime(item.unsubscribed_at)}
                         </span>
                         {item.reason && (
                           <span className="truncate" title={item.reason}>

@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { memo } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { useSequenceWebhookLogs } from '@/features/sequences/hooks/useSequenceWebhookLogs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,7 +17,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Loader2, CheckCircle, XCircle, Clock, AlertTriangle, RefreshCw, Zap } from 'lucide-react';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 function SequenceWebhookLogsBase() {
@@ -140,9 +141,7 @@ function SequenceWebhookLogsBase() {
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Clock className="h-4 w-4" />
                         <span
-                          title={format(new Date(log.created_at), 'dd/MM/yyyy HH:mm:ss', {
-                            locale: ptBR,
-                          })}
+                          title={formatDateTime(log.created_at)}
                         >
                           {formatDistanceToNow(new Date(log.created_at), {
                             addSuffix: true,

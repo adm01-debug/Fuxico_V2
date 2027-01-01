@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { plural } from '@/lib/br-formats';
+import { formatDateTime, plural } from '@/lib/br-formats';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -29,7 +29,7 @@ import {
   type Poll,
 } from '@/features/polls/hooks/use-polls';
 import { toast } from 'sonner';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BarChart3, Check, Copy, Link2, Lock, Play, Trash2, Vote } from 'lucide-react';
 
@@ -93,7 +93,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
                   <span>·</span>
                   <span>
                     encerra{' '}
-                    {format(new Date(poll.expires_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+                    {formatDateTime(poll.expires_at)}
                   </span>
                 </>
               )}
@@ -224,7 +224,7 @@ function VotesDialog({ poll, onOpenChange }: VotesDialogProps) {
                 <div className="text-right">
                   <p>{option ? option.label : 'opção removida'}</p>
                   <p className="text-xs text-muted-foreground">
-                    {format(new Date(vote.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
+                    {formatDateTime(vote.created_at)}
                   </p>
                 </div>
               </div>

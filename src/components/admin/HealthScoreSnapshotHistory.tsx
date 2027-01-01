@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -49,13 +50,7 @@ function gradeCls(grade: string) {
   return 'bg-destructive/15 text-destructive border-destructive/30';
 }
 
-function fmt(ts: string): string {
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'medium' });
-  } catch {
-    return ts;
-  }
-}
+const fmt = (ts: string) => formatDateTime(ts);
 
 function HealthScoreSnapshotHistoryBase() {
   const qc = useQueryClient();

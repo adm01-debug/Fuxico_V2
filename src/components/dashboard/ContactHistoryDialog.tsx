@@ -1,10 +1,9 @@
 import { memo } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useContactHistory, ContactHistoryItem } from '@/hooks/use-contact-history';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { Mail, Eye, MousePointer, AlertTriangle, Loader2, ExternalLink } from 'lucide-react';
 
 interface ContactHistoryDialogProps {
@@ -145,9 +144,7 @@ function ContactHistoryDialogBase({ email, open, onOpenChange }: ContactHistoryD
                               {item.is_self_open && ' (própria)'}
                             </Badge>
                             <span className="text-xs text-muted-foreground">
-                              {format(new Date(item.timestamp), "dd MMM yyyy 'às' HH:mm", {
-                                locale: ptBR,
-                              })}
+                              {formatDateTime(item.timestamp)}
                             </span>
                           </div>
 

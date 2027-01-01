@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { useMemo, useState } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import {
   DOMAIN_STATUS_LABELS,
   DOMAIN_VERIFICATION_LABELS,
@@ -45,20 +46,9 @@ import {
 } from '@/components/ui/alert-dialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
 import { Check, Copy, Globe, Loader2, RefreshCw, ShieldCheck, Trash2, XCircle } from 'lucide-react';
-
-function formatDate(value: string | null) {
-  if (!value) return '\u2014';
-  try {
-    return format(new Date(value), "dd/MM/yyyy HH:mm", { locale: ptBR });
-  } catch {
-    return '\u2014';
-  }
-}
 
 function statusClasses(status: CustomDomain['status']) {
   if (status === 'verified') return 'border-success/30 bg-success/10 text-success-strong';
@@ -330,7 +320,7 @@ export default function CustomDomainsTab() {
                           <p className="text-sm font-medium">{domain?.domain}</p>
                           <p className="text-xs text-muted-foreground">
                             {domain ? DOMAIN_VERIFICATION_LABELS[domain.verification_type] : ''}{' '}
-                            \u00b7 registrado em {formatDate(domain?.created_at ?? null)}
+                            \u00b7 registrado em {domain?.created_at ? formatDateTime(domain.created_at) : '\u2014'}
                           </p>
                         </div>
                       </div>
@@ -395,7 +385,7 @@ export default function CustomDomainsTab() {
                         />
                       ) : null}
                       <p className="text-xs text-muted-foreground">
-                        Última checagem: {formatDate(domain?.updated_at ?? null)}. A propagação de
+                        Última checagem: {domain?.updated_at ? formatDateTime(domain.updated_at) : '\u2014'}. A propagação de
                         DNS pode levar alguns minutos apos a criação do registro.
                       </p>
                     </div>

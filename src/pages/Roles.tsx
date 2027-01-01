@@ -303,7 +303,7 @@ export default function Roles() {
                             {userRole.user_id}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Adicionado em {new Date(userRole.created_at).toLocaleDateString()}
+                            Adicionado em {formatDate(userRole.created_at)}
                           </p>
                         </div>
                       </div>

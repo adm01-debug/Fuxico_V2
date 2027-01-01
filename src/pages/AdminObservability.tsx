@@ -479,7 +479,7 @@ export default function AdminObservability() {
                           <TableCell>{sevBadge(sev)}</TableCell>
                           <TableCell className="text-xs text-muted-foreground">
                             {job.last_run_at
-                              ? new Date(job.last_run_at).toLocaleString('pt-BR')
+                              ? formatDateTime(job.last_run_at)
                               : '—'}
                           </TableCell>
                         </TableRow>
@@ -739,7 +739,7 @@ export default function AdminObservability() {
                               {f.error_message ?? '—'}
                             </TableCell>
                             <TableCell className="text-xs text-muted-foreground">
-                              {new Date(f.created_at).toLocaleString('pt-BR')}
+                              {formatDateTime(f.created_at)}
                             </TableCell>
                             <TableCell>
                               <Button

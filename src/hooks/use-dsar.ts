@@ -131,16 +131,16 @@ export function describeDsarRequest(request: DsarRequest): string | null {
   if (request.export_path?.startsWith('inline:')) return 'Baixado automaticamente ao solicitar.';
   if (isDsarLinkExpired(request)) return 'Link expirado — gere um novo.';
   if (request.download_expires_at) {
-    return `Link válido até ${new Date(request.download_expires_at).toLocaleString('pt-BR')}`;
+    return `Link válido até ${formatDateTime(request.download_expires_at)}`;
   }
   return null;
 }
 
 /** Situação de uma solicitação de exclusão, com o prazo legal do pedido. */
 export function describeDsarDeletion(request: DsarRequest): string | null {
-  const deadline = new Date(request.deadline_at).toLocaleDateString('pt-BR');
+  const deadline = formatDate(request.deadline_at);
   if (request.status === 'completed') {
-    return `Dados removidos em ${new Date(request.completed_at ?? request.deadline_at).toLocaleDateString('pt-BR')}.`;
+    return `Dados removidos em ${formatDate(request.completed_at ?? request.deadline_at)}.`;
   }
   if (request.status === 'failed') return 'Não foi possível concluir a exclusão. Avise o suporte.';
   return `Aguardando processamento pelo prazo legal até ${deadline}.`;

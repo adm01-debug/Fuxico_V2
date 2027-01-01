@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { formatDateTime, formatNumber, formatPercent } from '@/lib/br-formats';
 import { supabase } from '@/integrations/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,8 +15,6 @@ import { Search, Mail, Eye, Percent, MousePointerClick } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { ErrorState } from '@/components/ui/error-state';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { BackButton } from '@/components/ui/back-button';
 import { useNavigate } from 'react-router-dom';
 import type { TrackingHistoryItem } from '@/types/tracking-history';
@@ -149,14 +148,14 @@ export default function TrackingAnalytics({
                       {item.subject}
                     </div>
                     <div className="whitespace-nowrap text-xs text-muted-foreground md:hidden">
-                      {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
+                      {formatDateTime(item.sent_at)}
                     </div>
                   </TableCell>
                   <TableCell className="hidden max-w-sm truncate md:table-cell" title={item.subject ?? undefined}>
                     {item.subject}
                   </TableCell>
-                  <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
-                    {format(new Date(item.sent_at), 'dd MMM, HH:mm', { locale: ptBR })}
+                  <TableCell className="hidden whitespace-nowrap tabular-nums text-sm text-muted-foreground md:table-cell">
+                    {formatDateTime(item.sent_at)}
                   </TableCell>
                   <TableCell numeric className="text-right tabular-nums">
                     {item.open_count}
@@ -164,11 +163,9 @@ export default function TrackingAnalytics({
                   <TableCell numeric className="text-right tabular-nums">
                     {item.click_count}
                   </TableCell>
-                  <TableCell className="hidden whitespace-nowrap text-right text-sm text-muted-foreground md:table-cell">
+                  <TableCell className="hidden whitespace-nowrap text-right tabular-nums text-sm text-muted-foreground md:table-cell">
                     {item.last_opened_at
-                      ? format(new Date(item.last_opened_at), 'dd/MM HH:mm', {
-                          locale: ptBR,
-                        })
+                      ? formatDateTime(item.last_opened_at)
                       : 'Nunca'}
                   </TableCell>
                 </TableRow>
@@ -214,7 +211,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {renderValorIndicador(totalEmails)}
+              {renderValorIndicador(formatNumber(totalEmails))}
             </div>
           </CardContent>
         </Card>
@@ -225,7 +222,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {renderValorIndicador(taxaAbertura)}
+              {renderValorIndicador(formatPercent(taxaAbertura, 0))}
             </div>
           </CardContent>
         </Card>
@@ -236,7 +233,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {renderValorIndicador(totalAberturas)}
+              {renderValorIndicador(formatNumber(totalAberturas))}
             </div>
           </CardContent>
         </Card>
@@ -247,7 +244,7 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {renderValorIndicador(totalCliques)}
+              {renderValorIndicador(formatNumber(totalCliques))}
             </div>
           </CardContent>
         </Card>

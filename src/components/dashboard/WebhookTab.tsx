@@ -3,7 +3,7 @@
 // =============================================================================
 
 import { useState, useEffect } from 'react';
-import { plural } from '@/lib/br-formats';
+import { formatDateTime, plural } from '@/lib/br-formats';
 import {
   useWebhookConfig,
   useWebhookLogs,
@@ -31,8 +31,6 @@ import { toast } from 'sonner';
 import { Loader2, Send, CheckCircle, XCircle, Webhook, Clock, RefreshCw } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
 
@@ -397,7 +395,7 @@ export default function WebhookTab() {
                         )}
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
-                        {format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
+                        {formatDateTime(log.created_at)}
                       </TableCell>
                       <TableCell className="hidden max-w-xs truncate text-xs text-muted-foreground md:table-cell">
                         {log.error || '—'}

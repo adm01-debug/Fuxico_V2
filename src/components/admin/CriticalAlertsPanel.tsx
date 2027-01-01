@@ -456,7 +456,7 @@ export function CriticalAlertsPanel() {
                             {r.pending}
                           </TableCell>
                           <TableCell className="text-xs text-muted-foreground">
-                            {new Date(r.last_seen).toLocaleString('pt-BR')}
+                            {formatDateTime(r.last_seen)}
                           </TableCell>
                         </TableRow>
                       ))}
@@ -516,7 +516,7 @@ export function CriticalAlertsPanel() {
                           onClick={() => setSelected(a)}
                         >
                           <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
-                            {new Date(a.created_at).toLocaleString('pt-BR')}
+                            {formatDateTime(a.created_at)}
                           </TableCell>
                           <TableCell className="font-mono text-xs">
                             <button
@@ -661,14 +661,14 @@ export function CriticalAlertsPanel() {
                 <Field label="Severidade" value={selected.severity} />
                 <Field
                   label="Quando"
-                  value={new Date(selected.created_at).toLocaleString('pt-BR')}
+                  value={formatDateTime(selected.created_at)}
                 />
                 <Field label="Despacho" value={selected.dispatch_status} />
                 <Field
                   label="Despachado em"
                   value={
                     selected.dispatched_at
-                      ? new Date(selected.dispatched_at).toLocaleString('pt-BR')
+                      ? formatDateTime(selected.dispatched_at)
                       : '—'
                   }
                 />

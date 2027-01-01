@@ -15,9 +15,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useBounceAlerts } from '@/hooks/use-bounce-alerts';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { pct } from '@/lib/br-formats';
+import { formatDate, formatDateTime, pct } from '@/lib/br-formats';
 
 function BounceAlertsTabBase() {
   const {
@@ -263,9 +261,7 @@ function BounceAlertsTabBase() {
                             (limite: {alert.threshold}%)
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {format(new Date(alert.created_at), "dd/MM/yyyy 'às' HH:mm", {
-                              locale: ptBR,
-                            })}
+                            {formatDateTime(alert.created_at)}
                           </p>
                         </div>
                       </div>
@@ -320,9 +316,7 @@ function BounceAlertsTabBase() {
                       </div>
                       <span className="text-xs text-muted-foreground">
                         Resolvido em{' '}
-                        {format(new Date(alert.resolved_at ?? Date.now()), 'dd/MM/yyyy', {
-                          locale: ptBR,
-                        })}
+                        {formatDate(alert.resolved_at ?? Date.now())}
                       </span>
                     </div>
                   ))}

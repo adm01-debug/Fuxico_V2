@@ -95,7 +95,7 @@ export function IndexAdvisorPanel() {
   const cleanupLabel = lastCleanup.isError
     ? 'Última limpeza: indisponível'
     : lastCleanup.data
-      ? `Última limpeza: ${new Date(lastCleanup.data.ran_at).toLocaleString('pt-BR')} · ${lastCleanup.data.deleted_count} removidos`
+      ? `Última limpeza: ${formatDateTime(lastCleanup.data.ran_at)} · ${lastCleanup.data.deleted_count} removidos`
       : 'Última limpeza: nunca';
 
   return (
@@ -166,7 +166,7 @@ export function IndexAdvisorPanel() {
               {latest && (latest.high_count > 0 || latest.medium_count > 0) && (
                 <div className="rounded-md border bg-muted/30 p-3">
                   <div className="mb-2 text-xs font-semibold">
-                    Última execução — {new Date(latest.ran_at).toLocaleString('pt-BR')}
+                    Última execução — {formatDateTime(latest.ran_at)}
                   </div>
                   <div className="grid max-h-64 grid-cols-1 gap-2 overflow-y-auto md:grid-cols-2">
                     {latest.details.slice(0, 20).map((d, i) => (
@@ -207,7 +207,7 @@ export function IndexAdvisorPanel() {
                     {(runs.data ?? []).map((r) => (
                       <TableRow key={r.id}>
                         <TableCell className="text-xs text-muted-foreground">
-                          {new Date(r.ran_at).toLocaleString('pt-BR')}
+                          {formatDateTime(r.ran_at)}
                         </TableCell>
                         <TableCell className="font-mono text-xs">{r.triggered_by}</TableCell>
                         <TableCell className="text-right">

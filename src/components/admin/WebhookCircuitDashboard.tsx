@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -46,14 +47,7 @@ function stateBadge(state: CircuitRow['state']) {
   );
 }
 
-function fmt(ts: string | null): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'medium' });
-  } catch {
-    return ts;
-  }
-}
+const fmt = (ts: string | null) => formatDateTime(ts);
 
 function WebhookCircuitDashboardBase() {
   const qc = useQueryClient();

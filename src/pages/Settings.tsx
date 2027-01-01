@@ -150,7 +150,7 @@ export default function Settings() {
         </div>
         {gmailConfig.created_at && (
           <p className="text-xs text-muted-foreground">
-            Conectado em {new Date(gmailConfig.created_at).toLocaleString('pt-BR')}
+            Conectado em {formatDateTime(gmailConfig.created_at)}
           </p>
         )}
         <Button
@@ -859,7 +859,7 @@ export default function Settings() {
                                 {DSAR_STATUS_LABELS[request.status] ?? request.status}
                               </Badge>
                               <span className="text-xs text-muted-foreground">
-                                {new Date(request.requested_at).toLocaleString('pt-BR')}
+                                {formatDateTime(request.requested_at)}
                               </span>
                             </div>
                             {statusNote && (

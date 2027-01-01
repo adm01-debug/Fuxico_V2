@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -44,7 +45,7 @@ import {
   useCancelEnrollment,
   useUpdateEnrollment,
 } from '@/features/sequences/hooks/useEmailSequences';
-import { formatDistanceToNow, format } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { ConfirmDialog } from '../ConfirmDialog';
 
@@ -206,7 +207,7 @@ export function SequenceEnrollments({
                       {enrollment.next_step_at && enrollment.status === 'active' ? (
                         <div className="flex items-center gap-1 text-sm">
                           <Clock className="h-4 w-4 text-muted-foreground" />
-                          {format(new Date(enrollment.next_step_at), 'dd/MM HH:mm')}
+                          {formatDateTime(enrollment.next_step_at)}
                         </div>
                       ) : (
                         <span className="text-muted-foreground">—</span>

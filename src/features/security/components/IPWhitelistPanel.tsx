@@ -212,7 +212,7 @@ export default function IPWhitelistPanel() {
                             <p className="text-sm text-muted-foreground">{ip.description}</p>
                           )}
                           <p className="mt-1 text-xs text-muted-foreground">
-                            Adicionado em {new Date(ip.created_at).toLocaleDateString()}
+                            Adicionado em {formatDate(ip.created_at)}
                           </p>
                         </div>
                       </div>

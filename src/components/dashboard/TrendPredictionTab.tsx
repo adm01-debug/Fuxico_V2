@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import { pct } from '@/lib/br-formats';
+import { format, parseISO } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -113,14 +115,14 @@ function TrendPredictionTabBase() {
   // Merge historical + predictions for chart
   const chartData = [
     ...data.historical.map((d) => ({
-      date: d.date.slice(5), // MM-DD
+      date: format(parseISO(d.date), 'dd/MM/yyyy', { locale: ptBR }), // MM-DD
       emails: d.emails,
       opens: d.opens,
       clicks: d.clicks,
       type: 'historical',
     })),
     ...data.predictions.map((d) => ({
-      date: d.date.slice(5),
+      date: format(parseISO(d.date), 'dd/MM/yyyy', { locale: ptBR }),
       emails: d.predictedEmails,
       opens: d.predictedOpens,
       clicks: d.predictedClicks,
@@ -190,7 +192,7 @@ function TrendPredictionTabBase() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis dataKey="date" className="text-xs" tick={CHART_TICK} />
+                <XAxis dataKey="date" className="text-xs" tick={CHART_TICK} tickFormatter={(v) => String(v).slice(0, 5)} />
                 <YAxis className="text-xs" tick={CHART_TICK} />
                 <Tooltip contentStyle={CHART_TOOLTIP} />
                 <ReferenceArea
@@ -251,7 +253,7 @@ function TrendPredictionTabBase() {
                   transition={{ delay: i * 0.05 }}
                   className="rounded-lg border p-2 text-center transition-colors hover:bg-muted/50"
                 >
-                  <p className="text-xs text-muted-foreground">{p.date.slice(5)}</p>
+                  <p className="text-xs text-muted-foreground">{format(parseISO(p.date), 'dd/MM', { locale: ptBR })}</p>
                   <p className="text-sm font-bold">{p.predictedEmails}</p>
                   <p className="text-xs text-success-strong">{p.predictedOpens} aberturas</p>
                   <TooltipWrapper content={`Grau de confiança estatística: ${p.confidence}%`}>

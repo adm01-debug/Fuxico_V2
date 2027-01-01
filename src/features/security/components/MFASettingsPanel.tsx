@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDate, formatDateTime } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,8 +21,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import {
   Dialog,
   DialogContent,
@@ -265,14 +264,12 @@ export function MFASettingsPanel() {
                 <p className="truncate">
                   Ativado em:{' '}
                   {mfaSettings.enrolled_at &&
-                    format(new Date(mfaSettings.enrolled_at), 'dd/MM/yyyy', { locale: ptBR })}
+                    formatDate(mfaSettings.enrolled_at)}
                 </p>
                 {mfaSettings.last_verified_at && (
                   <p className="truncate">
                     Última verificação:{' '}
-                    {format(new Date(mfaSettings.last_verified_at), "dd/MM 'às' HH:mm", {
-                      locale: ptBR,
-                    })}
+                    {formatDateTime(mfaSettings.last_verified_at)}
                   </p>
                 )}
               </div>

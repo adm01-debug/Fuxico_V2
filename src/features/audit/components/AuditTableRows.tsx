@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { formatDateTime } from '@/lib/br-formats';
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
 import {
@@ -10,8 +11,6 @@ import {
   TrendingUp,
   CheckCircle,
 } from 'lucide-react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import type { FraudAlert, EmailAuditLog } from '../hooks/use-email-audit';
 import { matchFirst } from '@/lib/variant';
 
@@ -63,7 +62,7 @@ export function AlertRow({
         </Badge>
       </TableCell>
       <TableCell className="text-sm text-muted-foreground">
-        {format(new Date(alert.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
+        {formatDateTime(alert.created_at)}
       </TableCell>
       <TableCell>
         {alert.is_resolved ? (
@@ -123,7 +122,7 @@ export function LogRow({ log }: { log: EmailAuditLog }) {
         )}
       </TableCell>
       <TableCell className="text-sm text-muted-foreground">
-        {format(new Date(log.timestamp), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
+        {formatDateTime(log.timestamp)}
       </TableCell>
     </TableRow>
   );

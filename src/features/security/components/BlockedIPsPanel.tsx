@@ -231,10 +231,10 @@ export default function BlockedIPsPanel() {
                           <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <Clock className="h-4 w-4" />
-                              Bloqueado em {new Date(ip.blocked_at).toLocaleDateString()}
+                              Bloqueado em {formatDate(ip.blocked_at)}
                             </span>
                             {ip.expires_at && !ip.is_permanent && (
-                              <span>Expira em {new Date(ip.expires_at).toLocaleDateString()}</span>
+                              <span>Expira em {formatDate(ip.expires_at)}</span>
                             )}
                           </div>
                         </div>

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   maskCPF,
   isValidCPF,
@@ -14,6 +14,10 @@ import {
   formatPercent,
   formatBytes,
   plural,
+  formatDate,
+  formatTime,
+  formatDateTime,
+  formatRelative,
 } from '@/lib/br-formats';
 
 describe('br-formats › CPF', () => {
@@ -195,5 +199,33 @@ describe('br-formats ? plural', () => {
     expect(plural(1, 'voto', 'votos')).toBe('voto');
     expect(plural(0, 'voto', 'votos')).toBe('votos');
     expect(plural(2, 'voto', 'votos')).toBe('votos');
+  });
+});
+
+describe('br-formats ? datas e horas', () => {
+  afterEach(() => vi.useRealTimers());
+  it('formata data, hora e data/hora no padr?o pt-BR', () => {
+    const d = new Date(2026, 11, 23, 14, 30);
+    expect(formatDate(d)).toBe('23/12/2026');
+    expect(formatTime(d)).toBe('14:30');
+    expect(formatDateTime(d)).toBe('23/12/2026 14:30');
+    expect(formatDateTime('2026-12-23T14:30:00')).toBe('23/12/2026 14:30');
+  });
+  it('trata entrada vazia ou inv?lida', () => {
+    expect(formatDate(null)).toBe('?');
+    expect(formatDate(undefined)).toBe('?');
+    expect(formatDate('n?o-data')).toBe('?');
+    expect(formatTime('n?o-data')).toBe('?');
+    expect(formatDateTime(null)).toBe('?');
+    expect(formatRelative('n?o-data')).toBe('?');
+  });
+  it('formata data relativa', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 23, 14, 0));
+    expect(formatRelative(new Date(2026, 11, 23, 12, 0))).toMatch(/h? 2 horas/);
+  });
+  it('plural escolhe singular/plural', () => {
+    expect(plural(1, 'dia', 'dias')).toBe('dia');
+    expect(plural(2, 'dia', 'dias')).toBe('dias');
   });
 });

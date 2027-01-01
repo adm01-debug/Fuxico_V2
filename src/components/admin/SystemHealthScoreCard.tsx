@@ -100,7 +100,7 @@ function SystemHealthScoreCardBase() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              Atualizado em {new Date(data.computed_at).toLocaleString('pt-BR')}
+              Atualizado em {formatDateTime(data.computed_at)}
             </p>
           </>
         ) : (

@@ -211,7 +211,7 @@ function DatabaseMaintenancePanelBase() {
                     {h?.status === 'healthy' ? 'SAUDÁVEL' : 'DEGRADADO'}
                   </Badge>
                   <span className="text-xs text-muted-foreground">
-                    Verificado em {h ? new Date(h.checked_at).toLocaleString('pt-BR') : '—'}
+                    Verificado em {h ? formatDateTime(h.checked_at) : '—'}
                   </span>
                 </div>
                 <div className="grid gap-2 md:grid-cols-2">

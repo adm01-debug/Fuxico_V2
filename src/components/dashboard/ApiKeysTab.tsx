@@ -3,6 +3,7 @@
 // =============================================================================
 
 import { useMemo, useState } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import {
   API_KEYS_QUERY_KEY,
   maskApiKey,
@@ -37,8 +38,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
 import {
@@ -54,15 +53,6 @@ import {
   RefreshCw,
   Send,
 } from 'lucide-react';
-
-function formatDate(value: string | null) {
-  if (!value) return '\u2014';
-  try {
-    return format(new Date(value), "dd/MM/yyyy HH:mm", { locale: ptBR });
-  } catch {
-    return '\u2014';
-  }
-}
 
 const ZAPIER_PAYLOAD_EXAMPLE = `{
   "event": "lead_capturado",
@@ -300,10 +290,10 @@ export default function ApiKeysTab() {
                             </code>
                           </TableCell>
                           <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
-                            {formatDate(key.created_at)}
+                            {key.created_at ? formatDateTime(key.created_at) : '\u2014'}
                           </TableCell>
                           <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
-                            {formatDate(key.last_used_at)}
+                            {key.last_used_at ? formatDateTime(key.last_used_at) : '\u2014'}
                           </TableCell>
                           <TableCell>
                             <Badge variant={key.is_active ? 'success' : 'destructive'}>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,7 +26,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Lock, Unlock, Search, RefreshCw, AlertTriangle, Clock, Shield } from 'lucide-react';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { ErrorState } from '@/components/ui/error-state';
@@ -256,11 +257,7 @@ export function LockedAccountsPanel() {
                             {lockout.ip_address || '-'}
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
-                            {lockout.last_failed_at
-                              ? format(new Date(lockout.last_failed_at), 'dd/MM/yyyy HH:mm', {
-                                  locale: ptBR,
-                                })
-                              : '-'}
+                            {lockout.last_failed_at ? formatDateTime(lockout.last_failed_at) : '-'}
                           </TableCell>
                           <TableCell>
                             <Badge variant="success">Expirado</Badge>
