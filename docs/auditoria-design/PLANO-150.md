@@ -1919,7 +1919,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Abrir /dashboard?aba=links mostra Links; recarregar mantém; Voltar do navegador volta à aba anterior; id inválido abre o Início
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E004
-- Status: [ ]
+- Status: [x]
 
 ### E129 — Criar um único dicionário com os nomes das 36 abas
 
@@ -1933,7 +1933,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -rnE "Dominio proprio|Push Notif|'Lead Scoring'|'Feature Flags'|'Benchmark'" src/components/dashboard --include=Dashboard*.tsx --include=Global*.tsx --include=Mobile*.tsx` = 0; `npm run typecheck` acusa aba sem nome
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E130 — Levar todas as abas ao menu do celular e ligar o "Mais" à barra lateral
 
@@ -1947,7 +1947,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375, "Mais" lista 36 abas; em Relatórios o "Mais" está aceso; exatamente 1 item da barra com aria-current ou aceso por vez
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E123, E129
-- Status: [ ]
+- Status: [x]
 
 ### E131 — Fazer funcionar "Ver todas as sessões" e "Ver todos os alertas"
 
@@ -1961,7 +1961,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Clicar em cada link troca a aba ativa para Sessões e Alertas; grep "→" nos dois arquivos = 0.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E132 — Abrir cada página no topo
 
@@ -1975,7 +1975,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Do rodapé de /, clicar em Preços: 1 s depois, `window.scrollY` = 0 em /pricing; `#features-section` continua funcionando.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E133 — Tornar cada notificação um botão acessível que leva ao e-mail
 
@@ -1989,7 +1989,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com Tab chega-se a cada aviso e Enter abre a aba de destino; em 375 o botão de remover é visível; `grep -nE "opacity-0 transition|text-\[10px\]" src/components/dashboard/NotificationCenter.tsx` = 0
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E134 — Dar nome aos botões só com ícone e às barras de progresso
 

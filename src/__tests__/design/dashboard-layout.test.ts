@@ -58,40 +58,50 @@ describe('DashboardLayout - Tab Components Mapping', () => {
 });
 
 describe('DashboardLayout - Tab Labels', () => {
+  const tabLabelsContent = fs.readFileSync(
+    path.resolve(__dirname, '../../components/dashboard/tab-labels.ts'),
+    'utf-8'
+  );
+
   const labelMappings: Record<string, string> = {
     home: 'Início',
-    emails: 'Emails',
+    emails: 'E-mails',
     links: 'Links',
     documents: 'Documentos',
-    reports: 'Relatórios',
-    analytics: 'Analytics Avançado',
-    geo: 'Geo Analytics',
     scheduling: 'Agendamento',
-    deliverability: 'Reputação',
-    bouncealerts: 'Alertas Bounce',
-    notifications: 'Histórico',
-    leads: 'Lead Scoring',
-    followup: 'Follow-up',
+    reports: 'Relatórios',
+    analytics: 'Análise avançada',
+    geo: 'Geolocalização',
+    trends: 'Tendências',
+    leads: 'Pontuação de leads',
+    followup: 'Acompanhamento',
+    sequences: 'Sequências',
     campaigns: 'Campanhas',
     abtesting: 'Teste A/B',
-    unsubscribe: 'Exclusão',
-    sequences: 'Sequências',
-    templates: 'Templates',
-    audit: 'Segurança',
+    unsubscribe: 'Lista de exclusão',
+    deliverability: 'Entregabilidade',
+    bouncealerts: 'E-mails devolvidos',
+    notifications: 'Histórico de notificações',
+    templates: 'Modelos',
+    audit: 'Auditoria',
     users: 'Usuários',
     webhooks: 'Webhooks',
-    trends: 'Tendências',
-    featureflags: 'Feature Flags',
-    realtime: 'Tempo Real',
+    featureflags: 'Recursos em teste',
+    realtime: 'Tempo real',
     whatsapp: 'WhatsApp',
-    benchmark: 'Benchmark',
+    benchmark: 'Comparativo',
     segmentation: 'Segmentação',
   };
 
   Object.entries(labelMappings).forEach(([tab, label]) => {
     it(`tab '${tab}' should have label '${label}'`, () => {
-      expect(layoutContent).toContain(`'${label}'`);
+      const key = /^[a-z]+$/.test(tab) ? `${tab}:` : `'${tab}':`;
+      expect(tabLabelsContent).toContain(`${key} '${label}'`);
     });
+  });
+
+  it('layout, sidebar, busca e tour usam a fonte única de rótulos', () => {
+    expect(layoutContent).toContain("from './tab-labels'");
   });
 });
 
@@ -224,5 +234,29 @@ describe('DashboardLayout - Features', () => {
 
   it('should support tab transitions', () => {
     expect(layoutContent).toContain('AnimatePresence');
+  });
+});
+
+describe('DashboardLayout - Deep linking da aba (?aba=) — E128', () => {
+  it('deriva a aba ativa do parâmetro ?aba= com validação contrária a prototype pollution', () => {
+    expect(layoutContent).toContain('useSearchParams');
+    expect(layoutContent).toContain("searchParams.get('aba')");
+    expect(layoutContent).toContain('Object.prototype.hasOwnProperty.call(TAB_COMPONENTS');
+  });
+
+  it('sincroniza troca de aba com a URL e remove ?aba= ao voltar para Início', () => {
+    expect(layoutContent).toContain('setSearchParams');
+    expect(layoutContent).toContain("delete('aba')");
+  });
+
+  it('notificações navegam para a aba correspondente via handleTabChange', () => {
+    expect(layoutContent).toContain('onNavigate={handleTabChange}');
+  });
+
+  it('atalhos de teclado e botão voltar usam handleTabChange/handleBack', () => {
+    expect(layoutContent).toContain('const handleTabChange = useCallback(');
+    expect(layoutContent).toContain('const handleBack = useCallback(');
+    expect(layoutContent).toMatch(/'alt\+h': \(\) => handleTabChange\('home'\)/);
+    expect(layoutContent).toContain('escape: () => handleBack()');
   });
 });

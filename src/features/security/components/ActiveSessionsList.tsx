@@ -1,15 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Monitor,
-  Smartphone,
-  Tablet,
-  Globe,
-  MapPin,
-  Clock,
-  Trash2,
-  CheckCircle2,
-} from 'lucide-react';
+import { CheckCircle2, ChevronRight, Clock, Globe, MapPin, Monitor, Smartphone, Tablet, Trash2 } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -287,8 +278,9 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
       </div>
 
       {compact && sessions.length > 0 && onViewAll && (
-        <Button variant="link" className="h-10 w-full" size="sm" onClick={onViewAll}>
-          Ver todas as sessões →
+        <Button variant="link" className="h-10 w-full gap-1" size="sm" onClick={onViewAll}>
+          Ver todas as sessões
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
     </div>

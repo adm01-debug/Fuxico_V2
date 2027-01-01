@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useCallback, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SidebarProvider, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { DashboardSidebar, type TabId } from './DashboardSidebar';
@@ -14,6 +15,7 @@ import { GlobalSearchDialog } from './GlobalSearchDialog';
 import { useGlobalSearch } from '@/hooks/use-global-search';
 import { CreateTrackingDialog } from './CreateTrackingDialog';
 import { NotificationCenter } from './NotificationCenter';
+import { TAB_LABELS } from './tab-labels';
 import { ModeToggle } from '@/components/ui/mode-toggle';
 import { useIsMobile } from '@/hooks/use-media-query';
 import { useKeyboardNavigation } from '@/hooks/use-keyboard-navigation';
@@ -112,45 +114,6 @@ const TAB_COMPONENTS: Record<TabId, React.LazyExoticComponent<React.ComponentTyp
   'custom-domains': CustomDomainsTab,
 };
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Início',
-  emails: 'Emails',
-  links: 'Links',
-  documents: 'Documentos',
-  reports: 'Relatórios',
-  analytics: 'Analytics Avançado',
-  geo: 'Geo Analytics',
-  scheduling: 'Agendamento',
-  deliverability: 'Reputação',
-  bouncealerts: 'Alertas Bounce',
-  notifications: 'Histórico',
-  leads: 'Lead Scoring',
-  followup: 'Follow-up',
-  insights: 'Insights IA',
-  campaigns: 'Campanhas',
-  polls: 'Enquetes',
-  abtesting: 'Teste A/B',
-  unsubscribe: 'Exclusão',
-  sequences: 'Sequências',
-  templates: 'Templates',
-  audit: 'Segurança',
-  users: 'Usuários',
-  config: 'Configuração',
-  webhooks: 'Webhooks',
-  integrations: 'Slack/Teams',
-  trends: 'Tendências',
-  featureflags: 'Feature Flags',
-  realtime: 'Tempo Real',
-  'ai-optimizer': 'Otimizador IA',
-  'push-notifications': 'Push Notifications',
-  whatsapp: 'WhatsApp',
-  benchmark: 'Benchmark',
-  segmentation: 'Segmentação',
-  tracking_history: 'Histórico de Tracking',
-  'api-keys': 'API & Zapier',
-  'custom-domains': 'Dominio proprio',
-};
-
 // =============================================================================
 // SKELETON VARIANTS PER TAB
 // =============================================================================
@@ -210,8 +173,12 @@ const TAB_TO_TOUR_MAP: Partial<Record<TabId, string>> = {
 };
 
 export default function DashboardLayout() {
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-  const [tabHistory, setTabHistory] = useState<TabId[]>(['home']);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get('aba');
+  const activeTab: TabId =
+    tabParam && Object.prototype.hasOwnProperty.call(TAB_COMPONENTS, tabParam)
+      ? (tabParam as TabId)
+      : 'home';
   const [showCreateTracking, setShowCreateTracking] = useState(false);
   const { tourState, setTourState, startTour, completeTour, hasCompletedTour, completedTours } =
     useOnboardingTour();
@@ -251,39 +218,43 @@ export default function DashboardLayout() {
 
   // Mapa de tab para tour correspondente
 
-  // Handle tab change with transition animation
+  // Aba atual fica na URL (?aba=<id>) para permitir recarregar e usar o Voltar do navegador
   const handleTabChange = useCallback(
     (value: TabId) => {
       if (value === activeTab) return;
-      setTabHistory((prev) => [...prev, value]);
-      setActiveTab(value);
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('aba', value);
+          return next;
+        },
+        { replace: false }
+      );
     },
-    [activeTab]
+    [activeTab, setSearchParams]
   );
 
   const handleBack = useCallback(() => {
-    if (tabHistory.length <= 1) return;
-
-    const newHistory = [...tabHistory];
-    newHistory.pop(); // Remove current
-    const prevTab = newHistory[newHistory.length - 1];
-
-    setTabHistory(newHistory);
-    setActiveTab(prevTab);
-  }, [tabHistory]);
+    if (activeTab === 'home') return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('aba');
+      return next;
+    });
+  }, [activeTab, setSearchParams]);
 
   // Keyboard shortcuts for navigation
   const keyboardBindings = useMemo(
     () => ({
-      'alt+h': () => setActiveTab('home'),
-      'alt+e': () => setActiveTab('emails'),
-      'alt+a': () => setActiveTab('analytics'),
-      'alt+l': () => setActiveTab('leads'),
-      'alt+s': () => setActiveTab('config'),
+      'alt+h': () => handleTabChange('home'),
+      'alt+e': () => handleTabChange('emails'),
+      'alt+a': () => handleTabChange('analytics'),
+      'alt+l': () => handleTabChange('leads'),
+      'alt+s': () => handleTabChange('config'),
       'alt+n': () => setShowCreateTracking(true),
       escape: () => handleBack(),
     }),
-    [handleBack]
+    [handleBack, handleTabChange]
   );
 
   useKeyboardNavigation(keyboardBindings);
@@ -373,7 +344,7 @@ export default function DashboardLayout() {
                 </TooltipWrapper>
 
                 {/* Notification Center */}
-                <NotificationCenter />
+                <NotificationCenter onNavigate={handleTabChange} />
 
                 {/* Dark Mode Toggle */}
                 <ModeToggle size="sm" className="h-10 w-10" />

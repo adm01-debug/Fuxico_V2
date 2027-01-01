@@ -34,6 +34,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRealtimeNotifications } from '@/hooks/use-realtime-notifications';
+import type { TabId } from './DashboardSidebar';
 
 interface Notification {
   id: string;
@@ -65,8 +66,8 @@ const notificationTypeConfig = {
   open: {
     icon: Eye,
     color: 'text-info-strong',
-    bgColor: 'bg-info/10/10',
-    borderColor: 'border-info/30/20',
+    bgColor: 'bg-info/10',
+    borderColor: 'border-info/20',
     label: 'Abertura',
   },
   click: {
@@ -99,7 +100,12 @@ const notificationTypeConfig = {
   },
 };
 
-function NotificationCenterBase() {
+interface NotificationCenterProps {
+  /** Leva o usuário para a lista correspondente ao clicar numa notificação. */
+  onNavigate?: (tab: TabId) => void;
+}
+
+function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
   const [notifications, setNotifications] = useLocalStorage<Notification[]>('notifications', []);
   const [settings, setSettings] = useLocalStorage<NotificationSettings>(
     'notification-settings',
@@ -140,6 +146,12 @@ function NotificationCenterBase() {
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
   };
 
+  const openNotification = (notification: Notification) => {
+    markAsRead(notification.id);
+    setIsOpen(false);
+    onNavigate?.(notification.type === 'bounce' ? 'bouncealerts' : 'emails');
+  };
+
   const markAllAsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
     toast.success('Todas as notificações marcadas como lidas');
@@ -150,8 +162,7 @@ function NotificationCenterBase() {
     toast.success('Notificações limpas');
   };
 
-  const removeNotification = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const removeNotification = (id: string) => {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   };
 
@@ -370,7 +381,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={markAllAsRead}
-                    className="h-7 gap-2 text-xs text-muted-foreground hover:text-foreground"
+                    className="gap-2 text-xs text-muted-foreground hover:text-foreground"
                     disabled={unreadCount === 0}
                   >
                     <CheckCheck className="h-4 w-4" />
@@ -380,7 +391,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={clearAll}
-                    className="h-7 gap-2 text-xs text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                    className="gap-2 text-xs text-destructive-strong hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash2 className="h-4 w-4" />
                     Limpar
@@ -419,10 +430,9 @@ function NotificationCenterBase() {
                             exit={{ opacity: 0, height: 0, marginBottom: 0 }}
                             transition={{ delay: index * 0.03 }}
                             className={cn(
-                              'group relative flex cursor-pointer items-start gap-3 px-4 py-3 transition-all hover:bg-muted/50',
+                              'group relative flex items-start gap-1 px-2 py-1 transition-colors hover:bg-muted/50',
                               !notification.read && 'bg-primary/5'
                             )}
-                            onClick={() => markAsRead(notification.id)}
                           >
                             {/* Unread indicator */}
                             {!notification.read && (
@@ -433,54 +443,59 @@ function NotificationCenterBase() {
                               />
                             )}
 
-                            <div
-                              className={cn(
-                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all',
-                                config.bgColor,
-                                'border',
-                                config.borderColor
-                              )}
+                            <button
+                              type="button"
+                              onClick={() => openNotification(notification)}
+                              className="flex min-w-0 flex-1 items-start gap-3 rounded-md px-2 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                              <Icon className={cn('h-4 w-4', config.color)} />
-                            </div>
+                              <span
+                                className={cn(
+                                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all',
+                                  config.bgColor,
+                                  'border',
+                                  config.borderColor
+                                )}
+                              >
+                                <Icon className={cn('h-4 w-4', config.color)} aria-hidden="true" />
+                              </span>
 
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-start justify-between gap-2">
-                                <p
+                              <span className="min-w-0 flex-1">
+                                <span
                                   className={cn(
-                                    'truncate text-sm',
+                                    'block truncate text-sm',
                                     !notification.read && 'font-semibold'
                                   )}
                                 >
                                   {notification.title}
-                                </p>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="-mr-1 h-5 w-5 opacity-0 transition-opacity group-hover:opacity-100"
-                                  onClick={(e) => removeNotification(notification.id, e)}
-                                >
-                                  <X className="h-4 w-4" />
-                                </Button>
-                              </div>
-                              <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                                {notification.message}
-                              </p>
-                              <div className="mt-2 flex items-center gap-2">
-                                <Badge
-                                  variant="outline"
-                                  className={cn('px-2 py-0 text-xs', config.color, config.bgColor)}
-                                >
-                                  {config.label}
-                                </Badge>
-                                <span className="text-xs text-muted-foreground">
-                                  {formatDistanceToNow(new Date(notification.timestamp), {
-                                    addSuffix: true,
-                                    locale: ptBR,
-                                  })}
                                 </span>
-                              </div>
-                            </div>
+                                <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                                  {notification.message}
+                                </span>
+                                <span className="mt-2 flex items-center gap-2">
+                                  <Badge
+                                    variant="outline"
+                                    className={cn('px-2 py-0 text-xs', config.color, config.bgColor)}
+                                  >
+                                    {config.label}
+                                  </Badge>
+                                  <span className="text-xs text-muted-foreground">
+                                    {formatDistanceToNow(new Date(notification.timestamp), {
+                                      addSuffix: true,
+                                      locale: ptBR,
+                                    })}
+                                  </span>
+                                </span>
+                              </span>
+                            </button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="mt-1 h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
+                              onClick={() => removeNotification(notification.id)}
+                              aria-label={`Remover: ${notification.title}`}
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
                           </motion.div>
                         );
                       })}

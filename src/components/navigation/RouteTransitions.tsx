@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { useEffect, useState, type ReactNode } from 'react';
 
 interface RouteTransitionsProps {
@@ -12,6 +12,14 @@ interface RouteTransitionsProps {
 export function RouteTransitions({ children }: RouteTransitionsProps) {
   const location = useLocation();
   const [reducedMotion, setReducedMotion] = useState(false);
+  const navigationType = useNavigationType();
+
+  // Troca de rota começa do topo; voltar/avançar do histórico preserva a rolagem do navegador.
+  useEffect(() => {
+    if (navigationType !== 'POP' && !location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash, navigationType]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;

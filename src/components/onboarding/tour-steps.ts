@@ -4,6 +4,7 @@
  */
 
 import { Step } from 'react-joyride';
+import { TAB_LABELS } from '@/components/dashboard/tab-labels';
 
 // =============================================================================
 // TOUR DO DASHBOARD (Principal)
@@ -48,7 +49,7 @@ export const dashboardSteps: Step[] = [
     placement: 'bottom',
     title: '📑 Navegação por Abas',
     content:
-      'Explore todas as funcionalidades: Emails, Links, Documentos, Relatórios, Analytics, Lead Scoring, e muito mais!',
+      'Explore todas as funcionalidades: E-mails, Links, Documentos, Relatórios, Análise avançada, Pontuação de leads e muito mais!',
     skipBeacon: true,
   },
   {
@@ -190,7 +191,7 @@ export const analyticsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '📊 Analytics Avançado',
+    title: `📊 ${TAB_LABELS.analytics}`,
     content:
       'Análises detalhadas do desempenho dos seus emails com gráficos interativos e métricas avançadas.',
     skipBeacon: true,
@@ -247,7 +248,7 @@ export const analyticsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '✅ Analytics Configurado!',
+    title: `✅ ${TAB_LABELS.analytics}: Configurado!`,
     content: 'Use esses insights para otimizar suas campanhas de email e aumentar o engajamento!',
     skipBeacon: true,
     locale: { skip: 'Pular', next: 'Concluir', back: 'Voltar', close: 'Fechar' },
@@ -262,7 +263,7 @@ export const leadScoringSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '🔥 Lead Scoring',
+    title: `🔥 ${TAB_LABELS.leads}`,
     content:
       'Identifique automaticamente seus contatos mais engajados. O sistema calcula um score baseado em aberturas e cliques.',
     skipBeacon: true,
@@ -310,7 +311,7 @@ export const leadScoringSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '✅ Lead Scoring Ativo!',
+    title: `✅ ${TAB_LABELS.leads}: Ativo!`,
     content:
       'Agora você pode priorizar seus contatos mais engajados e focar suas vendas nos leads mais quentes!',
     skipBeacon: true,
@@ -326,7 +327,7 @@ export const emailsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '📧 Emails Rastreados',
+    title: `📧 ${TAB_LABELS.emails}`,
     content:
       'Aqui você gerencia todos os emails que está rastreando. Veja aberturas, cliques e status de entrega.',
     skipBeacon: true,
@@ -389,7 +390,7 @@ export const geoAnalyticsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '🌍 Geo Analytics',
+    title: `🌍 ${TAB_LABELS.geo}`,
     content:
       'Visualize de onde seus destinatários estão abrindo e clicando em seus emails ao redor do mundo.',
     skipBeacon: true,
@@ -421,7 +422,7 @@ export const geoAnalyticsSteps: Step[] = [
   {
     target: 'body',
     placement: 'center',
-    title: '✅ Geo Analytics Configurado!',
+    title: `✅ ${TAB_LABELS.geo}: Configurado!`,
     content:
       'Use esses insights geográficos para otimizar horários de envio e personalizar conteúdo por região!',
     skipBeacon: true,
@@ -445,10 +446,10 @@ export const tourStepsMap: Record<string, Step[]> = {
 
 export const tourLabels: Record<string, string> = {
   dashboard: 'Tour Principal',
-  links: 'Tour de Links',
-  documents: 'Tour de Documentos',
-  analytics: 'Tour de Analytics',
-  leads: 'Tour de Lead Scoring',
-  emails: 'Tour de Emails',
-  geo: 'Tour de Geo Analytics',
+  links: `Tour de ${TAB_LABELS.links}`,
+  documents: `Tour de ${TAB_LABELS.documents}`,
+  analytics: `Tour de ${TAB_LABELS.analytics}`,
+  leads: `Tour de ${TAB_LABELS.leads}`,
+  emails: `Tour de ${TAB_LABELS.emails}`,
+  geo: `Tour de ${TAB_LABELS.geo}`,
 };

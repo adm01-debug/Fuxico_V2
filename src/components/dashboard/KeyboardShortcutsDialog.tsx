@@ -72,11 +72,11 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
     title: 'Navegação',
     icon: <Navigation className="h-4 w-4" />,
     shortcuts: [
-      { key: 'Alt+H', description: 'Ir para Home' },
-      { key: 'Alt+E', description: 'Ir para Emails' },
-      { key: 'Alt+A', description: 'Ir para Analytics' },
-      { key: 'Alt+L', description: 'Ir para Lead Scoring' },
-      { key: 'Alt+S', description: 'Ir para Configurações' },
+      { key: 'Alt+H', description: 'Ir para Início' },
+      { key: 'Alt+E', description: 'Ir para E-mails' },
+      { key: 'Alt+A', description: 'Ir para Análise avançada' },
+      { key: 'Alt+L', description: 'Ir para Pontuação de leads' },
+      { key: 'Alt+S', description: 'Ir para Configurações do sistema' },
     ],
   },
   {
