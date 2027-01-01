@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useBounceAlerts } from '@/hooks/use-bounce-alerts';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -22,6 +23,8 @@ function BounceAlertsTabBase() {
     alerts,
     thresholds,
     isLoading,
+    isError,
+    refetch,
     unreadCount,
     updateThresholds,
     markAsRead,
@@ -51,6 +54,16 @@ function BounceAlertsTabBase() {
       <div className="flex items-center justify-center p-8">
         <RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar os alertas"
+        description="Não sabemos se há devoluções acima do limite agora."
+        onRetry={() => refetch()}
+      />
     );
   }
 

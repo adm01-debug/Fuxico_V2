@@ -230,6 +230,9 @@ export function useBounceAlerts() {
     alerts: alertsQuery.data || [],
     thresholds: thresholdsQuery.data,
     isLoading: alertsQuery.isLoading || thresholdsQuery.isLoading,
+    isError: alertsQuery.isError || thresholdsQuery.isError,
+    refetch: () =>
+      Promise.all([alertsQuery.refetch(), thresholdsQuery.refetch()]).then(() => undefined),
     unreadCount,
     updateThresholds: updateThresholds.mutate,
     markAsRead: markAsRead.mutate,
