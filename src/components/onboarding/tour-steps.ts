@@ -49,7 +49,7 @@ export const dashboardSteps: Step[] = [
     placement: 'bottom',
     title: '📑 Navegação por Abas',
     content:
-      'Explore todas as funcionalidades: Emails, Links, Documentos, Relatórios, Analytics, Lead Scoring, e muito mais!',
+      'Explore todas as funcionalidades: E-mails, Links, Documentos, Relatórios, Análise avançada, Pontuação de leads e muito mais!',
     skipBeacon: true,
   },
   {

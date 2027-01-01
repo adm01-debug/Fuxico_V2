@@ -228,6 +228,7 @@ export default function IPWhitelistPanel() {
                           size="icon"
                           className="text-destructive hover:text-destructive"
                           onClick={() => setIpToRemove(ip)}
+                          aria-label={`Remover o IP ${ip.ip_address}`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

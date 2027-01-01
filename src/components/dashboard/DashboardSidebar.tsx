@@ -289,7 +289,7 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
         { id: 'audit', label: TAB_LABELS.audit, icon: Shield },
         { id: 'users', label: TAB_LABELS.users, icon: Users },
         { id: 'config', label: TAB_LABELS.config, icon: Activity },
-        { id: 'settings', label: 'Configurações', icon: Settings, href: '/settings' },
+        { id: 'settings', label: 'Configurações da conta', icon: Settings, href: '/settings' },
         {
           id: 'security-center',
           label: 'Central de segurança',
@@ -438,7 +438,7 @@ function CategoryGroup({
   onTabChange: (tab: TabId) => void;
   onPrefetch?: (tab: TabId) => void;
 }) {
-  const { state, isMobile } = useSidebar();
+  const { state, isMobile, setOpenMobile } = useSidebar();
   const isCollapsed = state === 'collapsed' && !isMobile;
   const hasActiveItem = category.items.some((item) => item.id === activeTab);
   const [isOpen, setIsOpen] = React.useState(category.defaultOpen || hasActiveItem);
@@ -466,7 +466,7 @@ function CategoryGroup({
               key={item.id}
               item={item}
               isActive={!isRouteItem(item) && activeTab === item.id}
-              onClick={isRouteItem(item) ? undefined : () => onTabChange(tabOf(item))}
+              onClick={isRouteItem(item) ? (isMobile ? () => setOpenMobile(false) : undefined) : () => onTabChange(tabOf(item))}
               onPrefetch={() => onPrefetch?.(tabOf(item))}
             />
           ))}
@@ -531,7 +531,7 @@ function CategoryGroup({
                   key={item.id}
                   item={item}
                   isActive={!isRouteItem(item) && activeTab === item.id}
-                  onClick={isRouteItem(item) ? undefined : () => onTabChange(tabOf(item))}
+                  onClick={isRouteItem(item) ? (isMobile ? () => setOpenMobile(false) : undefined) : () => onTabChange(tabOf(item))}
                   onPrefetch={() => onPrefetch?.(tabOf(item))}
                 />
               ))}

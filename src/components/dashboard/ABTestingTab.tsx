@@ -539,7 +539,11 @@ function ABTestingTabBase() {
                             <span>Envios: {test.variant_a_sends}</span>
                             <span>Aberturas: {test.variant_a_opens}</span>
                           </div>
-                          <Progress value={openRateA} className="h-2" />
+                          <Progress
+                            value={openRateA}
+                            aria-label="Taxa de abertura da variante A"
+                            className="h-2"
+                          />
                           <div className="flex justify-between text-xs text-muted-foreground">
                             <span>Taxa de abertura: {openRateA}%</span>
                             <span>Cliques: {clickRateA}%</span>
@@ -574,7 +578,11 @@ function ABTestingTabBase() {
                             <span>Envios: {test.variant_b_sends}</span>
                             <span>Aberturas: {test.variant_b_opens}</span>
                           </div>
-                          <Progress value={openRateB} className="h-2" />
+                          <Progress
+                            value={openRateB}
+                            aria-label="Taxa de abertura da variante B"
+                            className="h-2"
+                          />
                           <div className="flex justify-between text-xs text-muted-foreground">
                             <span>Taxa de abertura: {openRateB}%</span>
                             <span>Cliques: {clickRateB}%</span>

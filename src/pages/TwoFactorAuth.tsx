@@ -304,6 +304,7 @@ export default function TwoFactorAuth() {
                       navigator.clipboard.writeText(secret);
                       toast.success('Código copiado!');
                     }}
+                    aria-label="Copiar código de configuração"
                   >
                     <Copy className="h-4 w-4" />
                   </Button>

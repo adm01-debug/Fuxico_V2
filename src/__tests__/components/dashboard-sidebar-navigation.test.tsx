@@ -131,9 +131,10 @@ describe('DashboardSidebar navegação (E123–E126)', () => {
     expect(within(gaveta).getAllByText('FUXICO').length).toBeGreaterThan(0);
     expect(within(gaveta).queryAllByRole('button').length).toBeGreaterThan(0);
 
-    const adminHeader = screen.getByRole('button', { name: /Administração/ });
-    fireEvent.click(adminHeader);
-    const item = await screen.findByRole('button', { name: /Usuários|Configurações/ });
+    const adminHeader = within(gaveta).getByRole('button', { name: /Administração/ });
+    if (adminHeader.getAttribute('aria-expanded') === 'false') fireEvent.click(adminHeader);
+    const item = await within(gaveta).findByRole('button', { name: /Usuários|Configurações da conta/ });
+    expect(item.getAttribute('data-sidebar')).toBe('menu-button');
     fireEvent.click(item);
     expect(setOpenMobile).toHaveBeenCalledWith(false);
   });

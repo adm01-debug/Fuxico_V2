@@ -401,6 +401,7 @@ export default function Settings() {
                             playNotificationSound('warning', currentSoundType, warningVolume)
                           }
                           title="Testar som de aviso"
+                          aria-label="Testar som de aviso"
                           className="h-9 w-9 shrink-0"
                         >
                           <Play className="h-4 w-4" />
@@ -447,6 +448,7 @@ export default function Settings() {
                             playNotificationSound('critical', currentSoundType, criticalVolume)
                           }
                           title="Testar som crítico"
+                          aria-label="Testar som crítico"
                           className="h-9 w-9 shrink-0"
                         >
                           <Play className="h-4 w-4" />

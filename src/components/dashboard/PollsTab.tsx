@@ -156,7 +156,11 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
                     {option.votes_count} · {percentage}%
                   </span>
                 </div>
-                <Progress value={percentage} className="h-2" />
+                <Progress
+                  value={percentage}
+                  aria-label={`Votos em ${option.label}`}
+                  className="h-2"
+                />
               </div>
             );
           })}

@@ -1,6 +1,7 @@
 import { memo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -261,18 +262,21 @@ function ReportsTabBase() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Excluir ${report.name}`}
-                        onClick={() => setReportToDelete(report)}
-                        disabled={deleteReport.isPending}
-                      >
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      <TooltipWrapper content="Excluir relatório">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`Excluir relatório ${report.name}`}
+                          onClick={() => setReportToDelete(report)}
+                          disabled={deleteReport.isPending}
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+                        </Button>
+                      </TooltipWrapper>
                       <Switch
                         checked={report.enabled}
                         onCheckedChange={() => handleToggleReport(report.id, report.enabled)}
+                        aria-label={`Envio automático de ${report.name}`}
                       />
                     </div>
                   </div>

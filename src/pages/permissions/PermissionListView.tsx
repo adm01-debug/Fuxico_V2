@@ -120,7 +120,12 @@ export function PermissionListView({
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button variant="ghost" size="icon" onClick={() => onEdit(perm)}>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => onEdit(perm)}
+                          aria-label={`Editar ${perm.name}`}
+                        >
                           <Edit className="h-4 w-4" />
                         </Button>
                         <Button
@@ -128,6 +133,7 @@ export function PermissionListView({
                           size="icon"
                           className="text-destructive hover:text-destructive"
                           onClick={() => setPermToDelete(perm)}
+                          aria-label={`Excluir ${perm.name}`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

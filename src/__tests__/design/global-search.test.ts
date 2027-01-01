@@ -69,9 +69,9 @@ describe('GlobalSearchDialog - Categories', () => {
   const requiredCategories = [
     'Visão Geral',
     'Rastreamento',
-    'Analytics',
+    'Relatórios e análises',
     'Engajamento',
-    'Entregabilidade',
+    'Entrega e avisos',
     'Administração',
     'Integrações',
   ];
@@ -85,27 +85,27 @@ describe('GlobalSearchDialog - Categories', () => {
 
 describe('GlobalSearchDialog - Labels', () => {
   const requiredLabels = [
-    'Início',
-    'Emails Rastreados',
-    'Links Rastreados',
-    'Documentos',
-    'Relatórios',
-    'Tempo Real',
-    'Geo Analytics',
-    'Tendências',
-    'Lead Scoring',
-    'Follow-up',
-    'Sequências',
-    'Campanhas',
-    'Teste A/B',
-    'Reputação',
-    'Auditoria',
-    'Webhooks',
+    'home',
+    'emails',
+    'links',
+    'documents',
+    'reports',
+    'realtime',
+    'geo',
+    'trends',
+    'leads',
+    'followup',
+    'sequences',
+    'campaigns',
+    'abtesting',
+    'deliverability',
+    'audit',
+    'webhooks',
   ];
 
   requiredLabels.forEach((label) => {
     it(`should have label '${label}'`, () => {
-      expect(searchDialogContent).toContain(`label: '${label}'`);
+      expect(searchDialogContent).toContain(`label: TAB_LABELS.${label}`);
     });
   });
 });

@@ -70,7 +70,7 @@ const NAVIGATION_ITEMS: Array<{
   // Visão Geral
   {
     id: 'home',
-    label: 'Início',
+    label: TAB_LABELS.home,
     icon: Home,
     keywords: ['home', 'dashboard', 'inicio', 'painel'],
     category: 'Visão Geral',

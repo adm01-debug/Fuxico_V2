@@ -32,7 +32,7 @@ export const TAB_LABELS: Record<TabId, string> = {
   featureflags: 'Recursos em teste',
   audit: 'Auditoria',
   users: 'Usuários',
-  config: 'Configurações',
+  config: 'Configurações do sistema',
   integrations: 'Slack e Teams',
   whatsapp: 'WhatsApp',
   webhooks: 'Webhooks',

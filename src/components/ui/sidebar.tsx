@@ -11,7 +11,7 @@ import {
   type ElementRef,
 } from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { VariantProps, cva } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { PanelLeft } from 'lucide-react';
 
 import { useIsMobile } from '@/hooks/use-media-query';
@@ -260,6 +260,7 @@ const SidebarTrigger = forwardRef<ElementRef<typeof Button>, ComponentProps<type
         data-sidebar="trigger"
         variant="ghost"
         size="icon"
+        aria-label="Alternar menu lateral"
         className={cn('h-7 w-7', className)}
         onClick={(event) => {
           onClick?.(event);
@@ -267,8 +268,8 @@ const SidebarTrigger = forwardRef<ElementRef<typeof Button>, ComponentProps<type
         }}
         {...props}
       >
-        <PanelLeft />
-        <span className="sr-only">Toggle Sidebar</span>
+        <PanelLeft aria-hidden="true" />
+        <span className="sr-only">Alternar menu lateral</span>
       </Button>
     );
   }

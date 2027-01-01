@@ -3,6 +3,7 @@ import { useTrackedLinks, useLinkClickEvents } from '@/hooks/use-tracked-links';
 import { LinkCreateDialog } from './LinkCreateDialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,6 +22,7 @@ import {
   MousePointerClick,
   Copy,
   Check,
+  History,
   Clock,
   Globe,
   Monitor,
@@ -142,26 +144,32 @@ function LinksTabBase() {
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => copyLink(link.link_id)}
-                      data-tour="links-copy-btn"
-                    >
-                      {copiedId === link.link_id ? (
-                        <Check className="h-4 w-4" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setSelectedLinkId(link.link_id)}
-                      data-tour="links-events-btn"
-                    >
-                      <MousePointerClick className="h-4 w-4" />
-                    </Button>
+                    <TooltipWrapper content="Copiar link">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => copyLink(link.link_id)}
+                        data-tour="links-copy-btn"
+                        aria-label={`Copiar link de ${link.title || link.link_id}`}
+                      >
+                        {copiedId === link.link_id ? (
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Copy className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </Button>
+                    </TooltipWrapper>
+                    <TooltipWrapper content="Ver cliques">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelectedLinkId(link.link_id)}
+                        data-tour="links-events-btn"
+                        aria-label={`Ver cliques de ${link.title || link.link_id}`}
+                      >
+                        <History className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </TooltipWrapper>
                   </div>
                 </TableCell>
               </TableRow>

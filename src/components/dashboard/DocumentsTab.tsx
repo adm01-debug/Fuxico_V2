@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -23,6 +24,7 @@ import {
   Download,
   Copy,
   Check,
+  History,
   Clock,
   Globe,
   Monitor,
@@ -161,35 +163,42 @@ function DocumentsTabBase() {
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => copyLink(doc.document_id)}
-                      data-tour="docs-copy-btn"
-                    >
-                      {copiedId === doc.document_id ? (
-                        <Check className="h-4 w-4" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      title="Solicitar assinatura"
-                      aria-label={`Solicitar assinatura de ${doc.file_name}`}
-                      onClick={() => setSignatureDoc({ id: doc.id, fileName: doc.file_name })}
-                    >
-                      <PenLine className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setSelectedDocId(doc.document_id)}
-                      data-tour="docs-events-btn"
-                    >
-                      <Eye className="h-4 w-4" />
-                    </Button>
+                    <TooltipWrapper content="Copiar link">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => copyLink(doc.document_id)}
+                        data-tour="docs-copy-btn"
+                        aria-label={`Copiar link de ${doc.file_name}`}
+                      >
+                        {copiedId === doc.document_id ? (
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Copy className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </Button>
+                    </TooltipWrapper>
+                    <TooltipWrapper content="Solicitar assinatura">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        aria-label={`Solicitar assinatura de ${doc.file_name}`}
+                        onClick={() => setSignatureDoc({ id: doc.id, fileName: doc.file_name })}
+                      >
+                        <PenLine className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </TooltipWrapper>
+                    <TooltipWrapper content="Ver visualizações">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelectedDocId(doc.document_id)}
+                        data-tour="docs-events-btn"
+                        aria-label={`Ver visualizações de ${doc.file_name}`}
+                      >
+                        <History className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </TooltipWrapper>
                   </div>
                 </TableCell>
               </TableRow>

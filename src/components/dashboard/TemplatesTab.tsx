@@ -1,6 +1,7 @@
 import { memo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -345,46 +346,55 @@ function TemplatesTabBase() {
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-2">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handlePreview(template)}
-                          >
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleOpenEdit(template)}
-                            aria-label={`Editar ${template.name}`}
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => {
-                              setCopyEmail('');
-                              setCopyTemplate(template);
-                            }}
-                            disabled={isPreparing === template.id}
-                            aria-label="Copiar com tracking"
-                          >
-                            {isPreparing === template.id ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                            ) : (
-                              <Copy className="h-4 w-4" />
-                            )}
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`Excluir ${template.name}`}
-                            onClick={() => setTemplateToDelete(template)}
-                            disabled={deleteTemplate.isPending}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          <TooltipWrapper content="Visualizar modelo">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => handlePreview(template)}
+                              aria-label={`Visualizar modelo ${template.name}`}
+                            >
+                              <Eye className="h-4 w-4" aria-hidden="true" />
+                            </Button>
+                          </TooltipWrapper>
+                          <TooltipWrapper content="Editar modelo">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => handleOpenEdit(template)}
+                              aria-label={`Editar ${template.name}`}
+                            >
+                              <Pencil className="h-4 w-4" aria-hidden="true" />
+                            </Button>
+                          </TooltipWrapper>
+                          <TooltipWrapper content="Copiar com rastreamento">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => {
+                                setCopyEmail('');
+                                setCopyTemplate(template);
+                              }}
+                              disabled={isPreparing === template.id}
+                              aria-label={`Copiar ${template.name} com rastreamento`}
+                            >
+                              {isPreparing === template.id ? (
+                                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                              ) : (
+                                <Copy className="h-4 w-4" aria-hidden="true" />
+                              )}
+                            </Button>
+                          </TooltipWrapper>
+                          <TooltipWrapper content="Excluir modelo">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`Excluir modelo ${template.name}`}
+                              onClick={() => setTemplateToDelete(template)}
+                              disabled={deleteTemplate.isPending}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+                            </Button>
+                          </TooltipWrapper>
                         </div>
                       </div>
                     </CardContent>
