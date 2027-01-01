@@ -17,6 +17,7 @@ export interface ScheduledReport {
   recipients: string[];
   metrics: string[];
   last_sent_at: string | null;
+  last_provider_message_id?: string | null;
   next_send_at: string | null;
   created_at: string;
   updated_at: string;
