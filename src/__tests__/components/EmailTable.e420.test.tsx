@@ -116,7 +116,7 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
 
     fireEvent.click(screen.getByRole('button', { name: /trk-b@exemplo\.com/i }));
 
-    const dialog = screen.getByRole('dialog', { name: 'Assunto trk-b' });
+    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
     expect(within(dialog).getAllByText('Assunto trk-b').length).toBeGreaterThan(0);
     expect(within(dialog).getAllByText('trk-b@exemplo.com').length).toBeGreaterThan(0);
     expect(useEmailDetailMock).toHaveBeenCalledWith('trk-b');
@@ -127,7 +127,7 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     detailResult({ data: detail('trk-a') });
     render(<EmailTable />);
     fireEvent.click(screen.getByRole('button', { name: /trk-a@exemplo\.com/i }));
-    return screen.getByRole('dialog', { name: 'Assunto trk-a' });
+    return screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
   }
 
   it('fecha o detalhe pelo X', () => {
@@ -155,7 +155,9 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
     expect(screen.queryByText(/Nenhum e-?mail rastreado/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/0\s+e-?mails?/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Lista de emails rastreados' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Lista de emails rastreados' })
+    ).not.toBeInTheDocument();
   });
 
   it('Tentar de novo refaz a consulta e mostra os dados quando ela volta bem', () => {
@@ -196,60 +198,91 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
 
   it('abre o primeiro e o último item, inclusive com campo opcional ausente', () => {
     listResult({
-      data: [email('trk-first', { subject: null }), email('trk-b'), email('trk-last', { bounce_type: null })],
+      data: [
+        email('trk-first', { subject: null }),
+        email('trk-b'),
+        email('trk-last', { bounce_type: null }),
+      ],
     });
-    detailResult({ data: detail('trk-first', { email: { ...detail('trk-first').email, subject: null } }) });
+    detailResult({
+      data: detail('trk-first', { email: { ...detail('trk-first').email, subject: null } }),
+    });
     render(<EmailTable />);
+    const lastButton = screen.getByRole('button', { name: /trk-last@exemplo\.com/i });
 
     fireEvent.click(screen.getByRole('button', { name: /trk-first@exemplo\.com/i }));
-    expect(screen.getByText('Detalhe do rastreamento')).toBeInTheDocument();
+    const firstDialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(firstDialog).getAllByText('trk-first@exemplo.com').length).toBeGreaterThan(0);
     expect(useEmailDetailMock).toHaveBeenLastCalledWith('trk-first');
 
+    fireEvent.click(within(firstDialog).getByRole('button', { name: /^fechar$/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
     detailResult({ data: detail('trk-last') });
-    fireEvent.click(screen.getByRole('button', { name: /trk-last@exemplo\.com/i }));
+    fireEvent.click(lastButton);
+    const lastDialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(lastDialog).getAllByText('Assunto trk-last').length).toBeGreaterThan(0);
     expect(useEmailDetailMock).toHaveBeenLastCalledWith('trk-last');
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
   });
 
   it('acesso negado aparece como falha visível, sem zero e sem dado indevido', () => {
-    listResult({ data: undefined, isError: true, error: { code: '42501', message: 'permission denied' } });
+    listResult({
+      data: undefined,
+      isError: true,
+      error: { code: '42501', message: 'permission denied' },
+    });
     render(<EmailTable />);
 
     expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
     expect(screen.queryByText(/Nenhum/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Lista de emails rastreados' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'Lista de emails rastreados' })
+    ).not.toBeInTheDocument();
   });
 
   it('abrir, fechar e abrir outro mostra o item atual, em uma só janela; repetir o clique mantém o atual', () => {
     listResult({ data: three });
     detailResult({ data: detail('trk-a') });
     render(<EmailTable />);
+    const btnA = screen.getByRole('button', { name: /trk-a@exemplo\.com/i });
+    const btnC = screen.getByRole('button', { name: /trk-c@exemplo\.com/i });
 
-    fireEvent.click(screen.getByRole('button', { name: /trk-a@exemplo\.com/i }));
-    fireEvent.click(screen.getByRole('button', { name: /close/i }));
+    fireEvent.click(btnA);
+    const dialogA = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(dialogA).getAllByText('Assunto trk-a').length).toBeGreaterThan(0);
+    fireEvent.click(within(dialogA).getByRole('button', { name: /close/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     detailResult({ data: detail('trk-c') });
-    fireEvent.click(screen.getByRole('button', { name: /trk-c@exemplo\.com/i }));
-    fireEvent.click(screen.getByRole('button', { name: /trk-c@exemplo\.com/i }));
+    fireEvent.click(btnC);
+    const dialogC = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(dialogC).getAllByText('Assunto trk-c').length).toBeGreaterThan(0);
+    fireEvent.click(btnC);
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
     expect(useEmailDetailMock).toHaveBeenLastCalledWith('trk-c');
   });
 
-  it('abrir A e logo B: detalhe continua em B', () => {
+  it('abrir A e logo B: a janela única passa a mostrar B', () => {
     listResult({ data: three });
     detailResult({ data: detail('trk-a') });
     const { rerender } = render(<EmailTable />);
+    const btnA = screen.getByRole('button', { name: /trk-a@exemplo\.com/i });
+    const btnB = screen.getByRole('button', { name: /trk-b@exemplo\.com/i });
 
-    fireEvent.click(screen.getByRole('button', { name: /trk-a@exemplo\.com/i }));
-    fireEvent.click(screen.getByRole('button', { name: /trk-b@exemplo\.com/i }));
+    fireEvent.click(btnA);
+    expect(within(screen.getByRole('dialog')).getAllByText('Assunto trk-a').length).toBeGreaterThan(
+      0
+    );
+    fireEvent.click(btnB);
 
     detailResult({ data: detail('trk-b') });
     rerender(<EmailTable />);
 
     expect(useEmailDetailMock).toHaveBeenLastCalledWith('trk-b');
-    const dialog = screen.getByRole('dialog', { name: 'Assunto trk-b' });
+    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
     expect(within(dialog).getAllByText('Assunto trk-b').length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
   });
 
   it('filtros continuam visíveis durante o carregamento', () => {

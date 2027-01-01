@@ -171,6 +171,9 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         {!isLoading && !isError && data ? (
           <ScrollArea className="flex-1 pr-1">
             <div className="space-y-4 pb-6">
+              {data.email.subject ? (
+                <p className="text-sm font-medium text-foreground">{data.email.subject}</p>
+              ) : null}
               <div className="flex flex-wrap items-center gap-2">
                 {isKnownStatus(data.email.deliveryStatus) ? (
                   <EmailStatusBadge status={data.email.deliveryStatus} />

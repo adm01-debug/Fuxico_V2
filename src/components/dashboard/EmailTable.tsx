@@ -192,12 +192,7 @@ export function EmailTable({
     [debouncedSearch]
   );
 
-  const {
-    data: fetchedEmails,
-    isLoading,
-    isError,
-    refetch,
-  } = useTrackedEmails(serverFilters);
+  const { data: fetchedEmails, isLoading, isError, refetch } = useTrackedEmails(serverFilters);
   const showInitialLoading = isLoading && !externalEmails;
   const showQueryError = isError && !externalEmails && !showInitialLoading;
 
