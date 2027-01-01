@@ -44,7 +44,14 @@ import {
   XCircle,
   AlertTriangle,
   Wand2,
+  MoreVertical,
 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
@@ -258,15 +265,15 @@ function FollowUpTabBase() {
       )}
 
       {/* Actions */}
-      <div className="flex items-center justify-between">
-        <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex w-full gap-2 sm:w-auto">
           <Select
             value={filter}
             onValueChange={(v) =>
               setFilter(v as 'all' | 'pending' | 'due' | 'opened' | 'sent' | 'cancelled')
             }
           >
-            <SelectTrigger aria-label="Filtrar lembretes" className="w-40">
+            <SelectTrigger aria-label="Filtrar lembretes" className="w-full sm:w-40">
               <SelectValue placeholder="Filtrar" />
             </SelectTrigger>
             <SelectContent>
@@ -344,9 +351,9 @@ function FollowUpTabBase() {
             <TableHeader>
               <TableRow>
                 <TableHead>Destinatário</TableHead>
-                <TableHead>Assunto</TableHead>
-                <TableHead>Enviado</TableHead>
-                <TableHead>Lembrar após</TableHead>
+                <TableHead className="hidden md:table-cell">Assunto</TableHead>
+                <TableHead className="hidden md:table-cell">Enviado</TableHead>
+                <TableHead className="hidden md:table-cell">Lembrar após</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -391,17 +398,26 @@ function FollowUpTabBase() {
                 () =>
                   filteredReminders.map((reminder) => (
                     <TableRow key={reminder.id}>
-                      <TableCell className="font-medium">{reminder.recipient_email}</TableCell>
-                      <TableCell className="max-w-[200px] truncate">
+                      <TableCell className="font-medium">
+                        <div className="max-w-[150px] truncate sm:max-w-none">
+                          {reminder.recipient_email}
+                        </div>
+                        <div className="max-w-[150px] truncate text-xs text-muted-foreground md:hidden">
+                          {reminder.subject || 'Sem assunto'}
+                        </div>
+                      </TableCell>
+                      <TableCell className="hidden max-w-[200px] truncate md:table-cell">
                         {reminder.subject || 'Sem assunto'}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden whitespace-nowrap md:table-cell">
                         {formatDistanceToNow(new Date(reminder.email_created_at), {
                           addSuffix: true,
                           locale: ptBR,
                         })}
                       </TableCell>
-                      <TableCell>{reminder.reminder_days} dias</TableCell>
+                      <TableCell className="hidden whitespace-nowrap md:table-cell">
+                        {reminder.reminder_days} dias
+                      </TableCell>
                       <TableCell>
                         {getStatusBadge(
                           reminder.status,
@@ -410,61 +426,105 @@ function FollowUpTabBase() {
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex justify-end gap-1">
-                          {reminder.status === 'pending' && (
-                            <>
-                              <TooltipWrapper content="Sugestão de IA">
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  aria-label={`Sugerir resposta com IA para ${reminder.recipient_email}`}
-                                  onClick={() => {
-                                    setSelectedEmailForAI({
-                                      recipient_email: reminder.recipient_email,
-                                      subject: reminder.subject || 'Sem assunto',
-                                      days_since_sent: reminder.days_since_sent,
-                                      tracking_id: reminder.tracking_id,
-                                    });
-                                    setAiDialogOpen(true);
-                                  }}
-                                  className="gap-1"
-                                >
-                                  <Wand2 className="h-4 w-4" aria-hidden="true" />
-                                </Button>
-                              </TooltipWrapper>
-                              <TooltipWrapper content="Marcar como enviado">
+                        {(() => {
+                          const openAiSuggestion = () => {
+                            setSelectedEmailForAI({
+                              recipient_email: reminder.recipient_email,
+                              subject: reminder.subject || 'Sem assunto',
+                              days_since_sent: reminder.days_since_sent,
+                              tracking_id: reminder.tracking_id,
+                            });
+                            setAiDialogOpen(true);
+                          };
+                          return (
+                            <div className="flex items-center justify-end gap-1">
+                              {reminder.status === 'pending' && (
                                 <Button
                                   size="sm"
                                   variant="outline"
                                   aria-label={`Marcar como enviado para ${reminder.recipient_email}`}
                                   onClick={() => handleMarkAsSent(reminder.id)}
                                 >
-                                  <CheckCircle className="h-4 w-4" aria-hidden="true" />
+                                  <CheckCircle className="mr-1 h-4 w-4" aria-hidden="true" />
+                                  <span className="hidden sm:inline">Enviado</span>
                                 </Button>
-                              </TooltipWrapper>
-                              <TooltipWrapper content="Cancelar lembrete">
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  aria-label={`Cancelar o lembrete de ${reminder.recipient_email}`}
-                                  onClick={() => handleCancel(reminder.id)}
-                                >
-                                  <XCircle className="h-4 w-4" aria-hidden="true" />
-                                </Button>
-                              </TooltipWrapper>
-                            </>
-                          )}
-                          <TooltipWrapper content="Excluir lembrete">
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              aria-label={`Excluir o lembrete de ${reminder.recipient_email}`}
-                              onClick={() => setReminderToDelete(reminder)}
-                            >
-                              <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
-                            </Button>
-                          </TooltipWrapper>
-                        </div>
+                              )}
+                              <div className="hidden gap-1 md:flex">
+                                {reminder.status === 'pending' && (
+                                  <>
+                                    <TooltipWrapper content="Sugestão de IA">
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        aria-label={`Sugerir resposta com IA para ${reminder.recipient_email}`}
+                                        onClick={openAiSuggestion}
+                                        className="gap-1"
+                                      >
+                                        <Wand2 className="h-4 w-4" aria-hidden="true" />
+                                      </Button>
+                                    </TooltipWrapper>
+                                    <TooltipWrapper content="Cancelar lembrete">
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        aria-label={`Cancelar o lembrete de ${reminder.recipient_email}`}
+                                        onClick={() => handleCancel(reminder.id)}
+                                      >
+                                        <XCircle className="h-4 w-4" aria-hidden="true" />
+                                      </Button>
+                                    </TooltipWrapper>
+                                  </>
+                                )}
+                                <TooltipWrapper content="Excluir lembrete">
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    aria-label={`Excluir o lembrete de ${reminder.recipient_email}`}
+                                    onClick={() => setReminderToDelete(reminder)}
+                                  >
+                                    <Trash2
+                                      className="h-4 w-4 text-destructive"
+                                      aria-hidden="true"
+                                    />
+                                  </Button>
+                                </TooltipWrapper>
+                              </div>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    className="md:hidden"
+                                    aria-label={`Mais ações do lembrete de ${reminder.recipient_email}`}
+                                  >
+                                    <MoreVertical className="h-4 w-4" aria-hidden="true" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  {reminder.status === 'pending' && (
+                                    <>
+                                      <DropdownMenuItem onClick={openAiSuggestion}>
+                                        <Wand2 className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        Sugestão de IA
+                                      </DropdownMenuItem>
+                                      <DropdownMenuItem onClick={() => handleCancel(reminder.id)}>
+                                        <XCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        Cancelar lembrete
+                                      </DropdownMenuItem>
+                                    </>
+                                  )}
+                                  <DropdownMenuItem
+                                    onClick={() => setReminderToDelete(reminder)}
+                                    className="text-destructive"
+                                  >
+                                    <Trash2 className="mr-2 h-4 w-4" aria-hidden="true" />
+                                    Excluir lembrete
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          );
+                        })()}
                       </TableCell>
                     </TableRow>
                   ))

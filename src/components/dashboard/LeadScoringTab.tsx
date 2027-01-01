@@ -222,18 +222,18 @@ export default function LeadScoringTab() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Contato</TableHead>
-                  <TableHead className="whitespace-nowrap">Score</TableHead>
+                  <TableHead className="hidden whitespace-nowrap md:table-cell">Score</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap md:table-cell">
                     Enviados
                   </TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap md:table-cell">
                     Aberturas
                   </TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap md:table-cell">
                     Cliques
                   </TableHead>
-                  <TableHead className="whitespace-nowrap">Última Interação</TableHead>
+                  <TableHead className="hidden whitespace-nowrap md:table-cell">Última Interação</TableHead>
                   <TableHead className="whitespace-nowrap text-center">Histórico</TableHead>
                 </TableRow>
               </TableHeader>
@@ -245,11 +245,23 @@ export default function LeadScoringTab() {
                     onClick={() => setSelectedContact(contact.email)}
                   >
                     <TableCell className="w-full max-w-0 px-3 py-2 font-medium">
-                      <span className="block truncate" title={contact.email}>
+                      <button
+                        type="button"
+                        className="block w-full truncate rounded text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        title={contact.email}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedContact(contact.email);
+                        }}
+                      >
                         {contact.email}
+                      </button>
+                      <span className="block truncate text-xs text-muted-foreground md:hidden">
+                        Enviados {contact.total_emails_sent} · Aberturas {contact.unique_opens} · Cliques{' '}
+                        {contact.total_clicks}
                       </span>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell className="hidden whitespace-nowrap md:table-cell">
                       <div className="flex items-center gap-2">
                         <Progress
                           value={contact.engagement_score}
@@ -262,16 +274,16 @@ export default function LeadScoringTab() {
                     <TableCell>
                       <ScoreBadge level={contact.score_level} />
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap md:table-cell">
                       {contact.total_emails_sent}
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap md:table-cell">
                       {contact.unique_opens}
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap md:table-cell">
                       {contact.total_clicks}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                    <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
                       {contact.last_interaction_at
                         ? format(new Date(contact.last_interaction_at), 'dd/MM/yyyy', {
                             locale: ptBR,

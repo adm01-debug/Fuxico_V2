@@ -144,8 +144,12 @@ function StepCard({
   return (
     <Collapsible open={isOpen} onOpenChange={handleOpenChange}>
       <Card className={`transition-all ${!step.is_active ? 'opacity-60' : ''}`}>
-        <CollapsibleTrigger asChild>
-          <CardHeader className="cursor-pointer py-3 transition-colors hover:bg-muted/50">
+        <CardHeader className="py-0">
+          <CollapsibleTrigger asChild>
+            <button
+              type="button"
+              className="w-full cursor-pointer rounded-md py-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
             <div className="flex items-center gap-3">
               <GripVertical className="h-5 w-5 cursor-grab text-muted-foreground" />
               <div className="flex-1">
@@ -169,8 +173,9 @@ function StepCard({
               </div>
               {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
             </div>
-          </CardHeader>
-        </CollapsibleTrigger>
+            </button>
+          </CollapsibleTrigger>
+        </CardHeader>
 
         <CollapsibleContent>
           <CardContent className="space-y-4 pt-0">
