@@ -29,6 +29,7 @@ import {
 import { toast } from 'sonner';
 import { Loader2, Send, CheckCircle, XCircle, Webhook, Clock, RefreshCw } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { log } from '@/lib/logger';
@@ -55,8 +56,18 @@ const AVAILABLE_EVENTS = [
 ];
 
 export default function WebhookTab() {
-  const { data: config, isLoading: configLoading } = useWebhookConfig();
-  const { data: logs, isLoading: logsLoading, refetch: refetchLogs } = useWebhookLogs(50);
+  const {
+    data: config,
+    isLoading: configLoading,
+    isError: configError,
+    refetch: refetchConfig,
+  } = useWebhookConfig();
+  const {
+    data: logs,
+    isLoading: logsLoading,
+    isError: logsError,
+    refetch: refetchLogs,
+  } = useWebhookLogs(50);
   const saveConfig = useSaveWebhookConfig();
   const testWebhook = useTestWebhook();
   const replayFailed = useReplayFailedWebhooks();
@@ -152,6 +163,16 @@ export default function WebhookTab() {
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </div>
+    );
+  }
+
+  if (configError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a configuração do webhook"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetchConfig()}
+      />
     );
   }
 
@@ -292,7 +313,15 @@ export default function WebhookTab() {
           <CardDescription>Últimos 50 webhooks enviados e seus status</CardDescription>
         </CardHeader>
         <CardContent>
-          {matchFirst(
+          {logsError ? (
+            <ErrorState
+              title="Não foi possível carregar o histórico de envios"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => refetchLogs()}
+              className="py-6"
+            />
+          ) : (
+          matchFirst(
             [
               [
                 logsLoading,
@@ -364,6 +393,7 @@ export default function WebhookTab() {
                 </TableBody>
               </Table>
             )
+          )
           )}
         </CardContent>
       </Card>

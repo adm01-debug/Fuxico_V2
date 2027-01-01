@@ -25,6 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
 import { Loader2, Plug, Send, CheckCircle2, XCircle } from 'lucide-react';
@@ -34,7 +35,7 @@ const DEFAULT_EVENTS = ['email_open', 'link_click', 'bounce'];
 const PLATFORM_LABELS = { slack: 'Slack', teams: 'Microsoft Teams' } as const;
 
 export default function SlackTeamsTab() {
-  const { data: config, isLoading } = useWebhookConfig();
+  const { data: config, isLoading, isError, refetch } = useWebhookConfig();
   const saveConfig = useSaveWebhookConfig();
   const sendNotification = useSendSlackNotification();
 
@@ -113,6 +114,16 @@ export default function SlackTeamsTab() {
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" aria-hidden="true" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <ErrorState
+        title="Não foi possível carregar a configuração do Slack/Teams"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => refetch()}
+      />
     );
   }
 
