@@ -170,34 +170,34 @@ export default function WebhookTab() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* URL Input */}
-          <div className="space-y-2">
-            <Label htmlFor="webhook-url">URL do Webhook</Label>
-            <Input
-              id="webhook-url"
-              type="url"
-              placeholder="https://seu-sistema.com/api/webhook"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground">
-              Endpoint que receberá as notificações via POST
-            </p>
-          </div>
-
-          {/* Secret Input */}
-          <div className="space-y-2">
-            <Label htmlFor="webhook-secret">Secret (opcional)</Label>
-            <Input
-              id="webhook-secret"
-              type="password"
-              placeholder="Chave secreta para validação"
-              value={secret}
-              onChange={(e) => setSecret(e.target.value)}
-            />
-            <p className="text-xs text-muted-foreground">
-              Será enviado no header X-Webhook-Secret para validação
-            </p>
+          {/* URL + Secret */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="webhook-url">URL do Webhook</Label>
+              <Input
+                id="webhook-url"
+                type="url"
+                placeholder="https://seu-sistema.com/api/webhook"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Endpoint que receberá as notificações via POST
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="webhook-secret">Secret (opcional)</Label>
+              <Input
+                id="webhook-secret"
+                type="password"
+                placeholder="Chave secreta para validação"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Será enviado no header X-Webhook-Secret para validação
+              </p>
+            </div>
           </div>
 
           <Separator />
@@ -205,14 +205,15 @@ export default function WebhookTab() {
           {/* Events Selection */}
           <div className="space-y-4">
             <Label>Eventos para notificar</Label>
-            <div role="region" aria-label="WebhookTab" className="grid gap-3">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {AVAILABLE_EVENTS.map((event) => (
                 <div
                   key={event.id}
-                  className="flex items-start space-x-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
+                  className="flex items-start gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-muted"
                 >
                   <Checkbox
                     id={event.id}
+                    className="mt-0.5"
                     checked={events.includes(event.id)}
                     onCheckedChange={(checked) => handleEventToggle(event.id, checked as boolean)}
                   />
@@ -229,22 +230,9 @@ export default function WebhookTab() {
 
           <Separator />
 
-          {/* Active Toggle */}
-          <div className="flex items-center justify-between rounded-lg border bg-card p-4">
-            <div className="space-y-1">
-              <Label htmlFor="webhook-active" className="font-medium">
-                Webhook ativo
-              </Label>
-              <p className="text-xs text-muted-foreground">
-                Desative para pausar o envio de notificações
-              </p>
-            </div>
-            <Switch id="webhook-active" checked={isActive} onCheckedChange={setIsActive} />
-          </div>
-
           {/* Action Buttons */}
-          <div className="flex gap-3 pt-4">
-            <Button onClick={handleSave} disabled={saveConfig.isPending} className="flex-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Button onClick={handleSave} disabled={saveConfig.isPending}>
               {saveConfig.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Salvar Configuração
             </Button>
@@ -257,6 +245,20 @@ export default function WebhookTab() {
               Testar Conexão
             </Button>
           </div>
+
+          {/* Active Toggle */}
+          <label
+            htmlFor="webhook-active"
+            className="flex cursor-pointer flex-col gap-1"
+          >
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <Switch id="webhook-active" checked={isActive} onCheckedChange={setIsActive} />
+              Webhook ativo
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Desative para pausar o envio de notificações
+            </span>
+          </label>
         </CardContent>
       </Card>
 
