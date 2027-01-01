@@ -36,14 +36,19 @@ vi.mock('@/hooks', () => ({
 }));
 
 vi.mock('sonner', () => ({
-  toast: { success: (...a: unknown[]) => toastSuccess(...a), error: (...a: unknown[]) => toastError(...a) },
+  toast: {
+    success: (...a: unknown[]) => toastSuccess(...a),
+    error: (...a: unknown[]) => toastError(...a),
+  },
 }));
 
 vi.mock('framer-motion', () => {
   const tag =
     (Tag: 'div' | 'h3' | 'p' | 'span') =>
     ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-      delete rest.initial; delete rest.animate; delete rest.transition;
+      delete rest.initial;
+      delete rest.animate;
+      delete rest.transition;
       const clean = rest;
       return <Tag {...clean}>{children}</Tag>;
     };
@@ -51,7 +56,6 @@ vi.mock('framer-motion', () => {
     motion: { div: tag('div'), h3: tag('h3'), p: tag('p'), span: tag('span') },
   };
 });
-
 
 vi.mock('recharts', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
@@ -115,7 +119,9 @@ describe('SmartSegmentationTab (E406)', () => {
   });
 
   it('contato sem e-mails enviados nao exibe taxa (traco) e nunca NaN ou Infinity', () => {
-    rowsState.data = [{ ...baseContact, total_emails_sent: 0, total_opens: 0, total_clicks: 0, unique_opens: 0 }];
+    rowsState.data = [
+      { ...baseContact, total_emails_sent: 0, total_opens: 0, total_clicks: 0, unique_opens: 0 },
+    ];
 
     render(<SmartSegmentationTab />);
 
@@ -143,8 +149,12 @@ describe('SmartSegmentationTab (E406)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Recalcular' }));
 
     await waitFor(() => expect(recalc.mutateAsync).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('Segmentação recalculada', expect.anything()));
-    expect(toastSuccess.mock.calls[0][1]).toEqual({ description: '3 contato(s) reclassificado(s) com base nos eventos registrados.' });
+    await waitFor(() =>
+      expect(toastSuccess).toHaveBeenCalledWith('Segmentação recalculada', expect.anything())
+    );
+    expect(toastSuccess.mock.calls[0][1]).toEqual({
+      description: '3 contato(s) reclassificado(s) com base nos eventos registrados.',
+    });
   });
 
   it('erro no recalculo mostra toast de erro com a mensagem devolvida', async () => {
@@ -155,7 +165,11 @@ describe('SmartSegmentationTab (E406)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Recalcular' }));
 
-    await waitFor(() => expect(toastError).toHaveBeenCalledWith('Não foi possível recalcular', { description: 'sem permissao' }));
+    await waitFor(() =>
+      expect(toastError).toHaveBeenCalledWith('Não foi possível recalcular', {
+        description: 'sem permissao',
+      })
+    );
   });
 
   it('nao-admin nao ve o botao Recalcular', () => {
@@ -182,7 +196,9 @@ describe('SmartSegmentationTab (E406)', () => {
 
     render(<SmartSegmentationTab />);
 
-    expect(screen.getByText('Não foi possível carregar os contatos classificados.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Não foi possível carregar os contatos classificados.')
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
     expect(refetchMock).toHaveBeenCalledTimes(1);
   });
@@ -199,12 +215,78 @@ describe('SmartSegmentationTab (E406)', () => {
   it('mesma base medida no SQL (6 contatos ficticios) cruza com o que a tela exibe por nivel', () => {
     // Linhas identicas as semeadas no banco descartavel (user 11111111-...)
     rowsState.data = [
-      { ...baseContact, id: 'h1', email: 'hot1@exemplo.test', total_emails_sent: 10, total_opens: 30, total_clicks: 12, total_bounces: 0, unique_opens: 8, engagement_score: 82, score_level: 'hot' },
-      { ...baseContact, id: 'h2', email: 'hot2@exemplo.test', total_emails_sent: 8, total_opens: 20, total_clicks: 9, total_bounces: 0, unique_opens: 6, engagement_score: 75, score_level: 'hot' },
-      { ...baseContact, id: 'w1', email: 'warm1@exemplo.test', total_emails_sent: 12, total_opens: 15, total_clicks: 4, total_bounces: 0, unique_opens: 5, engagement_score: 52, score_level: 'warm' },
-      { ...baseContact, id: 'c1', email: 'cool1@exemplo.test', total_emails_sent: 9, total_opens: 4, total_clicks: 1, total_bounces: 0, unique_opens: 2, engagement_score: 28, score_level: 'cool' },
-      { ...baseContact, id: 'o1', email: 'cold1@exemplo.test', total_emails_sent: 6, total_opens: 0, total_clicks: 0, total_bounces: 0, unique_opens: 0, engagement_score: 0, score_level: 'cold' },
-      { ...baseContact, id: 'o2', email: 'cold2@exemplo.test', total_emails_sent: 5, total_opens: 1, total_clicks: 0, total_bounces: 1, unique_opens: 1, engagement_score: 4, score_level: 'cold' },
+      {
+        ...baseContact,
+        id: 'h1',
+        email: 'hot1@exemplo.test',
+        total_emails_sent: 10,
+        total_opens: 30,
+        total_clicks: 12,
+        total_bounces: 0,
+        unique_opens: 8,
+        engagement_score: 82,
+        score_level: 'hot',
+      },
+      {
+        ...baseContact,
+        id: 'h2',
+        email: 'hot2@exemplo.test',
+        total_emails_sent: 8,
+        total_opens: 20,
+        total_clicks: 9,
+        total_bounces: 0,
+        unique_opens: 6,
+        engagement_score: 75,
+        score_level: 'hot',
+      },
+      {
+        ...baseContact,
+        id: 'w1',
+        email: 'warm1@exemplo.test',
+        total_emails_sent: 12,
+        total_opens: 15,
+        total_clicks: 4,
+        total_bounces: 0,
+        unique_opens: 5,
+        engagement_score: 52,
+        score_level: 'warm',
+      },
+      {
+        ...baseContact,
+        id: 'c1',
+        email: 'cool1@exemplo.test',
+        total_emails_sent: 9,
+        total_opens: 4,
+        total_clicks: 1,
+        total_bounces: 0,
+        unique_opens: 2,
+        engagement_score: 28,
+        score_level: 'cool',
+      },
+      {
+        ...baseContact,
+        id: 'o1',
+        email: 'cold1@exemplo.test',
+        total_emails_sent: 6,
+        total_opens: 0,
+        total_clicks: 0,
+        total_bounces: 0,
+        unique_opens: 0,
+        engagement_score: 0,
+        score_level: 'cold',
+      },
+      {
+        ...baseContact,
+        id: 'o2',
+        email: 'cold2@exemplo.test',
+        total_emails_sent: 5,
+        total_opens: 1,
+        total_clicks: 0,
+        total_bounces: 1,
+        unique_opens: 1,
+        engagement_score: 4,
+        score_level: 'cold',
+      },
     ];
 
     render(<SmartSegmentationTab />);
@@ -212,7 +294,7 @@ describe('SmartSegmentationTab (E406)', () => {
     // Medicao SQL por nivel: hot 2/1/50/21/18/14, warm 1/15/4/12/5, cool 1/4/1/9/2, cold 2/1/0/11/1
     // Denominador de participacao = 6 classificados -> 33% (hot), 17% (warm, cool), 33% (cold)
     const cards = Array.from(document.querySelectorAll('.grid.grid-cols-2.gap-4 > div')).map((el) =>
-      (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      (el.textContent ?? '').replace(/\s+/g, ' ').trim()
     );
     const cardOf = (name: string) => cards.find((c) => c.startsWith(name)) ?? '';
 
@@ -245,7 +327,17 @@ describe('SmartSegmentationTab (E406)', () => {
 
   it('duas instancias montadas ao mesmo tempo com a mesma resposta exibem os mesmos numeros (sem soma dobrada)', () => {
     rowsState.data = [
-      { ...baseContact, id: 'h1', email: 'hot1@exemplo.test', total_emails_sent: 10, total_opens: 30, total_clicks: 12, unique_opens: 8, engagement_score: 82, score_level: 'hot' },
+      {
+        ...baseContact,
+        id: 'h1',
+        email: 'hot1@exemplo.test',
+        total_emails_sent: 10,
+        total_opens: 30,
+        total_clicks: 12,
+        unique_opens: 8,
+        engagement_score: 82,
+        score_level: 'hot',
+      },
     ];
 
     const first = render(<SmartSegmentationTab />);

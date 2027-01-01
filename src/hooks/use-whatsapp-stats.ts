@@ -57,9 +57,7 @@ export function useWhatsAppStats() {
       ).length;
       const replied = rows.filter((r) => {
         const m = r.metadata ?? {};
-        return (
-          m.replied === true || m.reply_count !== undefined || m.replied_at !== undefined
-        );
+        return m.replied === true || m.reply_count !== undefined || m.replied_at !== undefined;
       }).length;
 
       return { messagesSent: rows.length, delivered, read, replied, hasMessagingSource: true };

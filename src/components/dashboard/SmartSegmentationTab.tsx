@@ -62,7 +62,6 @@ function levelOf(row: ContactScore): ScoreLevel | null {
   return (SCORE_LEVELS as readonly string[]).includes(raw) ? (raw as ScoreLevel) : null;
 }
 
-
 function measured(value: number | null | undefined): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
@@ -87,7 +86,6 @@ function formatRate(value: number | null): string {
   return value === null ? '—' : `${value}%`;
 }
 
-
 export default function SmartSegmentationTab() {
   const { data: contacts, isLoading, isError, refetch } = useContactScores();
   const recalculate = useRecalculateScores();
@@ -101,7 +99,13 @@ export default function SmartSegmentationTab() {
   const byLevel = useMemo(() => {
     const acc = new Map<
       ScoreLevel,
-      { count: number | null; opens: number | null; clicks: number | null; sent: number | null; uniqueOpens: number | null }
+      {
+        count: number | null;
+        opens: number | null;
+        clicks: number | null;
+        sent: number | null;
+        uniqueOpens: number | null;
+      }
     >();
     for (const level of SCORE_LEVELS) {
       acc.set(level, { count: 0, opens: 0, clicks: 0, sent: 0, uniqueOpens: 0 });

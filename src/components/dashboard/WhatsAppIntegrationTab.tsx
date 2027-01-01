@@ -49,11 +49,7 @@ export default function WhatsAppIntegrationTab() {
 
   const config = localConfig || remoteConfig;
 
-  const {
-    data: stats,
-    isLoading: isLoadingStats,
-    isError: isStatsError,
-  } = useWhatsAppStats();
+  const { data: stats, isLoading: isLoadingStats, isError: isStatsError } = useWhatsAppStats();
 
   const handleSave = () => {
     if (localConfig) {
