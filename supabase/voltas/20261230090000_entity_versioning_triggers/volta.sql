@@ -2,7 +2,9 @@
 -- Desfaz o versionamento automatico: remove os gatilhos, as funcoes
 -- create_entity_version / restore_entity_version / can_view_entity, o indice novo e devolve a
 -- policy de INSERT original (role public, WITH CHECK auth.uid() = changed_by
--- OR changed_by IS NULL), que existia em 20241231000001_entity_versions.sql.
+-- OR changed_by IS NULL), que existia em 20241231000001_entity_versions.sql,
+-- e a policy de leitura de 20261125224500_security_hardening_anon_pii_e_execute.
+-- can_view_entity e entity_version_visivel saem depois de recriar a policy antiga.
 -- Nao apaga dado: as linhas ja gravadas em entity_versions continuam la.
 \set ON_ERROR_STOP on
 BEGIN;
@@ -36,8 +38,10 @@ CREATE POLICY "Users can insert versions" ON public.entity_versions
 -- A policy original de leitura (20261125224500_security_hardening_anon_pii_e_execute)
 -- volta DEPOIS de apagar a funcao que ela usa.
 DROP FUNCTION IF EXISTS public.restore_entity_version(uuid);
+
 DROP FUNCTION IF EXISTS public.create_entity_version();
 DROP FUNCTION IF EXISTS public.can_view_entity(text, uuid);
+DROP FUNCTION IF EXISTS public.entity_version_visivel(text, uuid);
 
 -- Devolve os privilegios de tabela que existiam antes (Supabase concede a
 -- anon/authenticated por padrao em public).

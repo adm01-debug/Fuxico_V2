@@ -159,14 +159,71 @@ GRANT EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) TO authenticated;
 
 DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
 
+-- Quem gravou a versao ve a propria linha. Admin so ve a versao de registro
+-- que a RLS de origem deixa ver: entidade sem tabela public com coluna id
+-- (ex.: logs) ou de outro tenant fica fora. Em falha da consulta a origem,
+-- a funcao fecha o acesso em vez de propagar erro.
+CREATE OR REPLACE FUNCTION public.entity_version_visivel(p_tipo TEXT, p_id UUID)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_oid oid;
+  v_tem_id BOOLEAN := FALSE;
+  v_existe BOOLEAN := FALSE;
+BEGIN
+  IF p_tipo IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  v_oid := to_regclass(format('public.%I', p_tipo))::oid;
+  IF v_oid IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  SELECT TRUE INTO v_tem_id
+    FROM pg_attribute
+   WHERE attrelid = v_oid
+     AND attname = 'id'
+     AND NOT attisdropped
+   LIMIT 1;
+  IF NOT COALESCE(v_tem_id, FALSE) THEN
+    RETURN FALSE;
+  END IF;
+  EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I WHERE id = $1)', p_tipo)
+    INTO v_existe
+    USING p_id;
+  RETURN COALESCE(v_existe, FALSE);
+EXCEPTION WHEN others THEN
+  RETURN FALSE;
+END;
+$function$;
+
+REVOKE EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) FROM anon;
+GRANT EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.can_view_entity(p_type TEXT, p_id UUID)
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+  SELECT public.entity_version_visivel(p_type, p_id);
+$function$;
+
+GRANT EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) TO authenticated;
+
 CREATE POLICY "Authenticated users can view versions"
   ON public.entity_versions FOR SELECT TO authenticated
   USING (
-    (
+    changed_by = auth.uid()
+    OR (
       public.has_role(auth.uid(), 'admin'::public.app_role)
-      OR changed_by = auth.uid()
+      AND public.entity_version_visivel(entity_type, entity_id)
     )
-    AND public.can_view_entity(entity_type, entity_id)
   );
 
 -- Ninguem grava historico pela API: o gatilho grava como dono. Com INSERT
