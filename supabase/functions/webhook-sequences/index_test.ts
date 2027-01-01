@@ -52,7 +52,9 @@ function createAdmin(c: Captured): SupabaseClient<any> {
       },
       update(p: Record<string, unknown>) {
         op = 'update';
-        if (table === 'sequence_enrollments') c.updates.push({ table, payload: p });
+        if (table === 'sequence_enrollments') {
+          c.updates.push({ table, payload: p });
+        }
         return b;
       },
       insert(rows: unknown) {
@@ -79,24 +81,26 @@ function createAdmin(c: Captured): SupabaseClient<any> {
         return b;
       },
       single() {
-        if (table === 'email_sequences')
+        if (table === 'email_sequences') {
           return Promise.resolve(
             c.sequence
               ? { data: c.sequence, error: null }
               : { data: null, error: { message: 'not found' } }
           );
+        }
         if (table === 'sequence_steps') {
           const v = selectStr === 'delay_days, delay_hours' ? c.nextStep : c.step;
           return Promise.resolve(
             v ? { data: v, error: null } : { data: null, error: { message: 'not found' } }
           );
         }
-        if (table === 'sequence_step_executions')
+        if (table === 'sequence_step_executions') {
           return Promise.resolve(
             c.prevExecution
               ? { data: c.prevExecution, error: null }
               : { data: null, error: { message: 'not found' } }
           );
+        }
         return Promise.resolve({ data: null, error: null });
       },
       maybeSingle() {
@@ -104,12 +108,17 @@ function createAdmin(c: Captured): SupabaseClient<any> {
       },
       then(resolve: (v: unknown) => void) {
         let result: unknown = { data: null, error: null };
-        if (table === 'sequence_enrollments' && op === 'select')
+        if (table === 'sequence_enrollments' && op === 'select') {
           result = c.enrollmentError
             ? { data: null, error: c.enrollmentError }
             : { data: c.enrollments, error: null };
-        if (table === 'email_sequences' && op === 'select')
-          result = { data: c.activeUserIds.map((id) => ({ user_id: id })), error: null };
+        }
+        if (table === 'email_sequences' && op === 'select') {
+          result = {
+            data: c.activeUserIds.map((id) => ({ user_id: id })),
+            error: null,
+          };
+        }
         return Promise.resolve(result).then(resolve);
       },
     };
@@ -128,7 +137,11 @@ function sequence(over: Record<string, unknown> = {}) {
     user_id: 'user-1',
     name: 'Onboarding',
     status: 'active',
-    settings: { send_hours_start: 0, send_hours_end: 24, send_on_weekends: true },
+    settings: {
+      send_hours_start: 0,
+      send_hours_end: 24,
+      send_on_weekends: true,
+    },
     ...over,
   };
 }
@@ -270,6 +283,7 @@ Deno.test('passo ativo registrado como nao enviado sem provedor', async () => {
   assertEquals(exec.error_message, MOTIVO_SEM_ENVIO.SEM_PROVEDOR);
   assertEquals(typeof exec.tracking_id, 'string');
   assertEquals(c.tracked.length, 1);
+  assertEquals(c.tracked[0].delivery_status, 'pending');
   assertEquals(c.tracked[0].tracking_id, exec.tracking_id);
   assertEquals(c.tracked[0].subject, 'Ola Maria de Maria Silva maria@exemplo.com');
   assertEquals(c.tracked[0].recipient_email, 'maria@exemplo.com');
@@ -300,7 +314,10 @@ Deno.test('com proximo passo agenda delay_days + delay_hours', async () => {
   c.nextStep = { delay_days: 1, delay_hours: 2 };
   const res = await withSecret(SEGREDO, () => handler(req(), createAdmin(c)));
   assertEquals(res.status, 200);
-  const upd = c.updates[0].payload as { current_step: number; next_step_at: string };
+  const upd = c.updates[0].payload as {
+    current_step: number;
+    next_step_at: string;
+  };
   assertEquals(upd.current_step, 1);
   const delta = new Date(upd.next_step_at).getTime() - Date.now();
   assertEquals(Math.abs(delta - 26 * 3600 * 1000) < 60_000, true);
@@ -320,7 +337,10 @@ Deno.test('sem proximo passo marca inscricao como concluida', async () => {
   const upd = c.updates[0].payload;
   assertEquals(upd.status, 'completed');
   assertEquals(typeof upd.completed_at, 'string');
-  assertEquals(c.rpcs[0], { name: 'increment_sequence_completed', args: { seq_id: 'seq-1' } });
+  assertEquals(c.rpcs[0], {
+    name: 'increment_sequence_completed',
+    args: { seq_id: 'seq-1' },
+  });
   assertEquals(c.logs.length, 1);
   assertEquals((c.logs[0].payload as Record<string, unknown>).processed, 0);
 });
@@ -329,7 +349,11 @@ Deno.test('fora da janela de envio nao registra passo', async () => {
   const c = capturedBase();
   c.enrollments = [enrollment()];
   c.sequence = sequence({
-    settings: { send_hours_start: 0, send_hours_end: 0, send_on_weekends: true },
+    settings: {
+      send_hours_start: 0,
+      send_hours_end: 0,
+      send_on_weekends: true,
+    },
   });
   c.step = step();
   const res = await withSecret(SEGREDO, () => handler(req(), createAdmin(c)));
@@ -360,8 +384,16 @@ Deno.test('trigger if_not_opened pula passo quando anterior foi aberto', async (
   const c = capturedBase();
   c.enrollments = [enrollment({ current_step: 1 })];
   c.sequence = sequence();
-  c.step = step({ id: 'step-2', step_order: 2, trigger_condition: 'if_not_opened' });
-  c.prevExecution = { id: 'exec-prev', opened_at: '2026-01-01T00:00:00.000Z', clicked_at: null };
+  c.step = step({
+    id: 'step-2',
+    step_order: 2,
+    trigger_condition: 'if_not_opened',
+  });
+  c.prevExecution = {
+    id: 'exec-prev',
+    opened_at: '2026-01-01T00:00:00.000Z',
+    clicked_at: null,
+  };
   c.nextStep = null;
   const res = await withSecret(SEGREDO, () => handler(req(), createAdmin(c)));
   assertEquals(res.status, 200);
@@ -377,7 +409,11 @@ Deno.test('trigger always nao pula mesmo com anterior aberto', async () => {
   c.enrollments = [enrollment({ current_step: 1 })];
   c.sequence = sequence();
   c.step = step({ id: 'step-2', step_order: 2, trigger_condition: 'always' });
-  c.prevExecution = { id: 'exec-prev', opened_at: '2026-01-01T00:00:00.000Z', clicked_at: null };
+  c.prevExecution = {
+    id: 'exec-prev',
+    opened_at: '2026-01-01T00:00:00.000Z',
+    clicked_at: null,
+  };
   const res = await withSecret(SEGREDO, () => handler(req(), createAdmin(c)));
   assertEquals(res.status, 200);
   assertEquals((await res.json()).processed, 1);
