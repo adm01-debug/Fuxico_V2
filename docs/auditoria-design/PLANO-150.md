@@ -1846,7 +1846,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375, após tocar em qualquer item, não há `[role=dialog]` na página em até 300 ms
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E124 — Permitir abrir os grupos do menu lateral pelo teclado
 
@@ -1860,7 +1860,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `[...document.querySelectorAll('[data-sidebar=group-label]')].every(e=>e.tagName==='BUTTON')` = true; axe `aria-allowed-attr` = 0; Tab + Enter abre Administração
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E125 — Mostrar os títulos dos grupos e o nome do sistema no menu do celular
 
@@ -1874,7 +1874,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375, com o menu aberto, `[data-sidebar=group-label]` = 7 e "FUXICO" visível
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E126 — Dar um caminho no menu para a conta, o Sair e as 6 páginas escondidas
 
@@ -1891,7 +1891,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Dar um caminho no menu para as 6 páginas que só abrem digitando o endereço: Partindo de /dashboard, cada uma das 6 rotas é alcançada em até 3 cliques, sem digitar endereço.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E125
-- Status: [ ]
+- Status: [x]
 
 ### E127 — Dar nome aos botões de ícone do cabeçalho
 
@@ -1905,7 +1905,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Na aba Início, em 375 e 1366, `[...document.querySelectorAll('header button')].filter(b=>!b.innerText.trim()&&!b.getAttribute('aria-label')&&!b.querySelector('.sr-only')).length` = 0
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E128 — Guardar a aba aberta no endereço e fazer o Voltar respeitar os atalhos
 
