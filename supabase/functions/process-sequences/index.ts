@@ -1,7 +1,11 @@
 /* eslint-disable no-console -- structured logging / background job / test diagnostics */
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { getCorsHeaders } from '../_shared/cors.ts';
-import { verifyCronRequest, cronAuthStatus, cronAuthError } from '../_shared/cron-auth.ts';
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getCorsHeaders } from "../_shared/cors.ts";
+import {
+  cronAuthError,
+  cronAuthStatus,
+  verifyCronRequest,
+} from "../_shared/cron-auth.ts";
 
 interface SequenceEnrollment {
   id: string;
@@ -56,23 +60,31 @@ interface StepExecution {
 }
 
 // Type for Supabase client
-import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  linhaExecucaoPasso,
+  MOTIVO_SEM_ENVIO,
+} from "../_shared/email-envio.ts";
 
 type AdminClient = SupabaseClient<any>;
 
-async function completarInscricao(supabase: AdminClient, enrollment: SequenceEnrollment) {
+async function completarInscricao(
+  supabase: AdminClient,
+  enrollment: SequenceEnrollment,
+) {
   // No more steps - mark as completed
   await supabase
-    .from('sequence_enrollments')
+    .from("sequence_enrollments")
     .update({
-      status: 'completed',
+      status: "completed",
       completed_at: new Date().toISOString(),
     })
-    .eq('id', enrollment.id);
+    .eq("id", enrollment.id);
 
   // Update sequence stats
-  await supabase.rpc('increment_sequence_completed', { seq_id: enrollment.sequence_id });
+  await supabase.rpc("increment_sequence_completed", {
+    seq_id: enrollment.sequence_id,
+  });
 
   console.log(`Enrollment ${enrollment.id} completed - no more steps`);
 }
@@ -80,13 +92,13 @@ async function completarInscricao(supabase: AdminClient, enrollment: SequenceEnr
 async function pularPorGatilho(
   supabase: AdminClient,
   enrollment: SequenceEnrollment,
-  stepData: SequenceStep
+  stepData: SequenceStep,
 ): Promise<boolean> {
   const { data: prevExecution } = await supabase
-    .from('sequence_step_executions')
-    .select('*')
-    .eq('enrollment_id', enrollment.id)
-    .order('created_at', { ascending: false })
+    .from("sequence_step_executions")
+    .select("*")
+    .eq("enrollment_id", enrollment.id)
+    .order("created_at", { ascending: false })
     .limit(1)
     .single();
 
@@ -95,57 +107,63 @@ async function pularPorGatilho(
     : false;
 }
 
-export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
-  const corsHeaders = getCorsHeaders(req.headers.get('origin'));
+export async function handler(
+  req: Request,
+  supabaseOverride?: AdminClient,
+): Promise<Response> {
+  const corsHeaders = getCorsHeaders(req.headers.get("origin"));
 
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
-    const supabase = supabaseOverride ?? createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = supabaseOverride ??
+      createClient(supabaseUrl, supabaseServiceKey);
 
     // SECURITY: apenas o pg_cron, com o token de internal_config, pode disparar
     // o envio de sequencias. Antes o guard aceitava qualquer header Authorization
     // e, sem CRON_SECRET configurado, nem era avaliado.
     const cronAuth = await verifyCronRequest(req, supabase);
-    if (cronAuth !== 'ok') {
+    if (cronAuth !== "ok") {
       return new Response(JSON.stringify({ error: cronAuthError(cronAuth) }), {
         status: cronAuthStatus(cronAuth),
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    console.log('Processing email sequences...');
+    console.log("Processing email sequences...");
 
     // Get all enrollments that are due for next step
     const now = new Date().toISOString();
     const { data: dueEnrollments, error: enrollmentError } = await supabase
-      .from('sequence_enrollments')
-      .select('*')
-      .eq('status', 'active')
-      .lte('next_step_at', now);
+      .from("sequence_enrollments")
+      .select("*")
+      .eq("status", "active")
+      .lte("next_step_at", now);
 
     if (enrollmentError) {
-      console.error('Error fetching enrollments:', enrollmentError);
+      console.error("Error fetching enrollments:", enrollmentError);
       throw enrollmentError;
     }
 
-    console.log(`Found ${dueEnrollments?.length || 0} enrollments due for processing`);
+    console.log(
+      `Found ${dueEnrollments?.length || 0} enrollments due for processing`,
+    );
 
     if (!dueEnrollments || dueEnrollments.length === 0) {
       return new Response(
         JSON.stringify({
           success: true,
           processed: 0,
-          message: 'No enrollments due for processing',
+          message: "No enrollments due for processing",
         }),
         {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -156,13 +174,15 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
       try {
         // Get the sequence
         const { data: sequence, error: seqError } = await supabase
-          .from('email_sequences')
-          .select('*')
-          .eq('id', enrollment.sequence_id)
+          .from("email_sequences")
+          .select("*")
+          .eq("id", enrollment.sequence_id)
           .single();
 
-        if (seqError || !sequence || sequence.status !== 'active') {
-          console.log(`Skipping enrollment ${enrollment.id}: sequence not active`);
+        if (seqError || !sequence || sequence.status !== "active") {
+          console.log(
+            `Skipping enrollment ${enrollment.id}: sequence not active`,
+          );
           continue;
         }
 
@@ -171,26 +191,35 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
         // Check if within send hours
         const settings = seq.settings;
         const currentHour = new Date().getHours();
-        if (currentHour < settings.send_hours_start || currentHour >= settings.send_hours_end) {
-          console.log(`Skipping enrollment ${enrollment.id}: outside send hours`);
+        if (
+          currentHour < settings.send_hours_start ||
+          currentHour >= settings.send_hours_end
+        ) {
+          console.log(
+            `Skipping enrollment ${enrollment.id}: outside send hours`,
+          );
           continue;
         }
 
         // Check if weekend
         const dayOfWeek = new Date().getDay();
-        if (!settings.send_on_weekends && (dayOfWeek === 0 || dayOfWeek === 6)) {
-          console.log(`Skipping enrollment ${enrollment.id}: weekend sending disabled`);
+        if (
+          !settings.send_on_weekends && (dayOfWeek === 0 || dayOfWeek === 6)
+        ) {
+          console.log(
+            `Skipping enrollment ${enrollment.id}: weekend sending disabled`,
+          );
           continue;
         }
 
         // Get the next step
         const nextStepOrder = enrollment.current_step + 1;
         const { data: step, error: stepError } = await supabase
-          .from('sequence_steps')
-          .select('*')
-          .eq('sequence_id', enrollment.sequence_id)
-          .eq('step_order', nextStepOrder)
-          .eq('is_active', true)
+          .from("sequence_steps")
+          .select("*")
+          .eq("sequence_id", enrollment.sequence_id)
+          .eq("step_order", nextStepOrder)
+          .eq("is_active", true)
           .single();
 
         if (stepError || !step) {
@@ -206,10 +235,15 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
           (await pularPorGatilho(supabase, enrollment, stepData))
         ) {
           console.log(
-            `Skipping step ${stepData.id} due to trigger condition: ${stepData.trigger_condition}`
+            `Skipping step ${stepData.id} due to trigger condition: ${stepData.trigger_condition}`,
           );
           // Move to next step
-          await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
+          await moveToNextStep(
+            supabase,
+            enrollment,
+            stepData,
+            enrollment.sequence_id,
+          );
           continue;
         }
 
@@ -218,9 +252,9 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
         // Create tracking for this email
         const trackingId = crypto.randomUUID();
 
-        await supabase.from('tracked_emails').insert({
+        await supabase.from("tracked_emails").insert({
           tracking_id: trackingId,
-          delivery_status: 'pending',
+          delivery_status: "pending",
           user_id: enrollment.user_id,
           recipient_email: enrollment.contact_email,
           subject: subject,
@@ -234,19 +268,32 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
 
         // Sem chamada ao provedor aqui: o passo nao foi enviado e nao pode constar como enviado.
         await supabase
-          .from('sequence_step_executions')
+          .from("sequence_step_executions")
           .insert(
             linhaExecucaoPasso(
-              { enrollment_id: enrollment.id, step_id: stepData.id, tracking_id: trackingId },
-              { enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR }
-            )
+              {
+                enrollment_id: enrollment.id,
+                step_id: stepData.id,
+                tracking_id: trackingId,
+              },
+              {
+                enviado: false,
+                provedorMessageId: null,
+                motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR,
+              },
+            ),
           );
 
         // Move enrollment to next step
-        await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
+        await moveToNextStep(
+          supabase,
+          enrollment,
+          stepData,
+          enrollment.sequence_id,
+        );
 
         console.log(
-          `Step ${stepData.step_order} for enrollment ${enrollment.id} not sent: ${MOTIVO_SEM_ENVIO.SEM_PROVEDOR}`
+          `Step ${stepData.step_order} for enrollment ${enrollment.id} not sent: ${MOTIVO_SEM_ENVIO.SEM_PROVEDOR}`,
         );
         processedCount++;
       } catch (err) {
@@ -261,15 +308,18 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
         processed: processedCount,
         sent: 0,
         errors: errorCount,
-        message: `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`,
+        message:
+          `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`,
       }),
       {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   } catch (error: unknown) {
-    console.error('Error in process-sequences:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error("Error in process-sequences:", error);
+    const errorMessage = error instanceof Error
+      ? error.message
+      : "Unknown error";
     return new Response(
       JSON.stringify({
         success: false,
@@ -277,8 +327,8 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
       }),
       {
         status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 }
@@ -287,41 +337,50 @@ if (import.meta.main) {
   Deno.serve((req) => handler(req));
 }
 
-function evaluateTriggerCondition(condition: string, prevExecution: StepExecution): boolean {
+function evaluateTriggerCondition(
+  condition: string,
+  prevExecution: StepExecution,
+): boolean {
   switch (condition) {
-    case 'if_not_opened':
+    case "if_not_opened":
       return !!prevExecution.opened_at; // Skip if opened
-    case 'if_opened':
+    case "if_opened":
       return !prevExecution.opened_at; // Skip if NOT opened
-    case 'if_not_clicked':
+    case "if_not_clicked":
       return !!prevExecution.clicked_at; // Skip if clicked
-    case 'if_clicked':
+    case "if_clicked":
       return !prevExecution.clicked_at; // Skip if NOT clicked
-    case 'always':
+    case "always":
     default:
       return false; // Don't skip
   }
 }
 
-function replaceVariables(text: string, enrollment: SequenceEnrollment): string {
+function replaceVariables(
+  text: string,
+  enrollment: SequenceEnrollment,
+): string {
   return text
-    .replace(/\{\{name\}\}/g, enrollment.contact_name || '')
+    .replace(/\{\{name\}\}/g, enrollment.contact_name || "")
     .replace(/\{\{email\}\}/g, enrollment.contact_email)
-    .replace(/\{\{first_name\}\}/g, enrollment.contact_name?.split(' ')[0] || '');
+    .replace(
+      /\{\{first_name\}\}/g,
+      enrollment.contact_name?.split(" ")[0] || "",
+    );
 }
 
 async function moveToNextStep(
   supabase: SupabaseClient,
   enrollment: SequenceEnrollment,
   currentStep: SequenceStep,
-  sequenceId: string
+  sequenceId: string,
 ): Promise<void> {
   // Get next step to calculate delay
   const { data: nextStep } = await supabase
-    .from('sequence_steps')
-    .select('delay_days, delay_hours')
-    .eq('sequence_id', sequenceId)
-    .eq('step_order', currentStep.step_order + 1)
+    .from("sequence_steps")
+    .select("delay_days, delay_hours")
+    .eq("sequence_id", sequenceId)
+    .eq("step_order", currentStep.step_order + 1)
     .single();
 
   let nextStepAt: string | null = null;
@@ -333,10 +392,10 @@ async function moveToNextStep(
   }
 
   await supabase
-    .from('sequence_enrollments')
+    .from("sequence_enrollments")
     .update({
       current_step: currentStep.step_order,
       next_step_at: nextStepAt,
     })
-    .eq('id', enrollment.id);
+    .eq("id", enrollment.id);
 }

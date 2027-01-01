@@ -12,8 +12,7 @@
 // -----------------------------------------------------------------------------
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { getCorsHeaders } from '../_shared/cors.ts';
-
+import { getCorsHeaders } from "../_shared/cors.ts";
 
 const UA_POOL = [
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -35,7 +34,11 @@ const fakeIP = (i: number) =>
   // 10.99.x.x — bloco RFC1918 reservado, seguro para simulação
   `10.99.${Math.floor(i / 256) % 256}.${(i * 37 + 11) % 256}`;
 
-function jsonWith(corsHeaders: Record<string, string>, body: unknown, status = 200) {
+function jsonWith(
+  corsHeaders: Record<string, string>,
+  body: unknown,
+  status = 200,
+) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -50,9 +53,12 @@ export interface SimulateDeps {
 
 export async function handler(req: Request, deps?: SimulateDeps) {
   const fetchImpl = deps?.fetchImpl ?? fetch;
-  const corsHeaders = getCorsHeaders(req.headers.get('origin'))
-  const json = (body: unknown, status = 200) => jsonWith(corsHeaders, body, status)
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const corsHeaders = getCorsHeaders(req.headers.get("origin"));
+  const json = (body: unknown, status = 200) =>
+    jsonWith(corsHeaders, body, status);
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -61,7 +67,9 @@ export async function handler(req: Request, deps?: SimulateDeps) {
 
   // 1) Autenticação
   const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return json({ error: "missing_authorization" }, 401);
+  if (!authHeader?.startsWith("Bearer ")) {
+    return json({ error: "missing_authorization" }, 401);
+  }
 
   const anonClient = deps?.anonClient ?? createClient(SUPABASE_URL, ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
@@ -69,9 +77,10 @@ export async function handler(req: Request, deps?: SimulateDeps) {
   const { data: userData, error: userErr } = await anonClient.auth.getUser();
   if (userErr || !userData?.user) return json({ error: "invalid_token" }, 401);
 
-  const adminClient = deps?.adminClient ?? createClient(SUPABASE_URL, SERVICE_ROLE, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  const adminClient = deps?.adminClient ??
+    createClient(SUPABASE_URL, SERVICE_ROLE, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
 
   const { data: isAdmin } = await adminClient.rpc("has_role", {
     _user_id: userData.user.id,
@@ -128,7 +137,9 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     return json({ error: "insert_failed", details: insertErr.message }, 500);
   }
 
-  const pixelUrl = `${SUPABASE_URL}/functions/v1/track-pixel?t=${encodeURIComponent(trackingId)}`;
+  const pixelUrl = `${SUPABASE_URL}/functions/v1/track-pixel?t=${
+    encodeURIComponent(trackingId)
+  }`;
   const perSample = Math.floor(spreadMs / Math.max(samples, 1));
 
   const requestLog: Array<{
@@ -239,7 +250,7 @@ export async function handler(req: Request, deps?: SimulateDeps) {
       .maybeSingle();
     statsCheck = { tracked_email_visible: !!stats };
   } catch (err) {
-    console.warn('stats check failed', err);
+    console.warn("stats check failed", err);
     statsCheck = { tracked_email_visible: false };
   }
 
@@ -266,7 +277,10 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     _user_id: userData.user.id,
     _event_type: "simulate_tracking_run",
     _severity: "low",
-    _description: `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${events?.length ?? 0}`,
+    _description:
+      `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${
+        events?.length ?? 0
+      }`,
   })).catch(() => null);
 
   const durationMs = Date.now() - startedAt;
@@ -274,8 +288,8 @@ export async function handler(req: Request, deps?: SimulateDeps) {
   // 9) Veredicto automático
   const expectedOpens = samples; // 1 evento por IP único
   const opens = events?.length ?? 0;
-  const isPerfect =
-    opens === expectedOpens && dedupResult.extra_events_created === 0 && selfOpens === 0;
+  const isPerfect = opens === expectedOpens &&
+    dedupResult.extra_events_created === 0 && selfOpens === 0;
   const isAcceptable = opens >= Math.floor(expectedOpens * 0.9);
   let verdict: "PASS" | "PARTIAL" | "FAIL" = "FAIL";
   if (isPerfect) verdict = "PASS";
@@ -287,7 +301,12 @@ export async function handler(req: Request, deps?: SimulateDeps) {
     run_id: runId,
     tracking_id: trackingId,
     duration_ms: durationMs,
-    params: { samples, spread_ms: spreadMs, cleanup, include_dedup_test: includeDedup },
+    params: {
+      samples,
+      spread_ms: spreadMs,
+      cleanup,
+      include_dedup_test: includeDedup,
+    },
     http: {
       requests_sent: requestLog.length,
       status_200: httpOk,

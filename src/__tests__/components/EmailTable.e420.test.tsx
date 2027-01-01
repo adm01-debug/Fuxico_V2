@@ -285,6 +285,28 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
   });
 
+  it('e-mail sem envio comprovado aparece como Pendente, nunca como Enviado', () => {
+    const pendente = email('trk-pend', {
+      delivery_status: 'pending',
+      open_count: 0,
+      unique_opens: 0,
+      click_count: 0,
+      total_link_clicks: 0,
+    });
+    listResult({ data: [pendente] });
+    detailResult({ data: detail('trk-pend', { email: { ...detail('trk-pend').email, deliveryStatus: 'pending' } }) });
+    render(<EmailTable />);
+
+    const linha = screen.getByRole('button', { name: /trk-pend@exemplo\.com/i });
+    expect(within(linha).getByText('Pendente')).toBeInTheDocument();
+    expect(within(linha).queryByText('Enviado')).not.toBeInTheDocument();
+
+    fireEvent.click(linha);
+    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(dialog).getAllByText('Pendente').length).toBeGreaterThan(0);
+    expect(within(dialog).queryByText('Enviado')).not.toBeInTheDocument();
+  });
+
   it('filtros continuam visíveis durante o carregamento', () => {
     listResult({ isLoading: true });
     render(<EmailTable />);

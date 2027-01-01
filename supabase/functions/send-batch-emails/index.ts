@@ -1,16 +1,24 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
-import { secureJsonResponse, secureErrorResponse } from "../_shared/security-headers.ts";
+import {
+  secureErrorResponse,
+  secureJsonResponse,
+} from "../_shared/security-headers.ts";
 import { sanitizeEmailHtml } from "../_shared/html-sanitizer.ts";
-import { protectedHandler } from '../_shared/security-middleware.ts';
-import { extractTrackableLinks, injectTracking } from "../_shared/tracking-inject.ts";
+import { protectedHandler } from "../_shared/security-middleware.ts";
+import {
+  extractTrackableLinks,
+  injectTracking,
+} from "../_shared/tracking-inject.ts";
 
 const EmailSchema = z.object({
   to: z.string().email(),
   subject: z.string().min(1).max(500),
-  body: z.string().min(1).max(512000).transform(html => sanitizeEmailHtml(html)),
-  trackingEnabled: z.boolean().default(true)
+  body: z.string().min(1).max(512000).transform((html) =>
+    sanitizeEmailHtml(html)
+  ),
+  trackingEnabled: z.boolean().default(true),
 });
 
 const BatchEmailSchema = z.object({
@@ -19,22 +27,30 @@ const BatchEmailSchema = z.object({
   scheduledAt: z.string().datetime().optional(),
   priority: z.enum(["low", "normal", "high"]).default("normal"),
   /** Origem pública usada pelos links do e-mail. Ex: https://open-receipt-ace.lovable.app */
-  publicBaseUrl: z.string().url()
+  publicBaseUrl: z.string().url(),
 });
 
-export const handler = async (req: Request, corsHeaders: Record<string, string>, clientOverride?: any) => {
+export const handler = async (
+  req: Request,
+  corsHeaders: Record<string, string>,
+  clientOverride?: any,
+) => {
   try {
     const clientIP = req.headers.get("x-forwarded-for") || "unknown";
     const rateLimit = await checkRateLimit(clientIP, "batch-email", 5, 60);
-    if (!rateLimit.allowed) return secureErrorResponse("Rate limit exceeded", 429, corsHeaders);
+    if (!rateLimit.allowed) {
+      return secureErrorResponse("Rate limit exceeded", 429, corsHeaders);
+    }
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return secureErrorResponse("Unauthorized", 401, corsHeaders);
+    if (!authHeader) {
+      return secureErrorResponse("Unauthorized", 401, corsHeaders);
+    }
 
     const supabase = clientOverride ?? createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
-      { global: { headers: { Authorization: authHeader } } }
+      { global: { headers: { Authorization: authHeader } } },
     );
 
     const { data: { user } } = await supabase.auth.getUser();
@@ -43,7 +59,11 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
     const body = await req.json();
     const validation = BatchEmailSchema.safeParse(body);
     if (!validation.success) {
-      return secureErrorResponse({ error: "Validation failed" }, 400, corsHeaders);
+      return secureErrorResponse(
+        { error: "Validation failed" },
+        400,
+        corsHeaders,
+      );
     }
 
     const { emails, scheduledAt, priority, publicBaseUrl } = validation.data;
@@ -77,7 +97,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
           sender_email: user.email,
           // Sem envio pelo provedor ainda: nunca nasce como enviado.
           delivery_status: "pending",
-          metadata: { batch_id: batchId, source: "send-batch-emails" }
+          metadata: { batch_id: batchId, source: "send-batch-emails" },
         });
 
         // Persiste os tracked_links extraídos e monta o linkMap.
@@ -85,19 +105,20 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
         const linkMap: Record<string, string> = {};
         for (const original of originalLinks) {
           const linkId = crypto.randomUUID();
-          const { error: linkErr } = await supabase.from("tracked_links").insert({
-            link_id: linkId,
-            tracking_id: trackingId,
-            original_url: original,
-            click_count: 0
-          });
+          const { error: linkErr } = await supabase.from("tracked_links")
+            .insert({
+              link_id: linkId,
+              tracking_id: trackingId,
+              original_url: original,
+              click_count: 0,
+            });
           if (!linkErr) linkMap[original] = linkId;
         }
 
         renderedBody = injectTracking(email.body, {
           trackingId,
           baseUrl: publicBaseUrl,
-          linkMap
+          linkMap,
         });
       }
 
@@ -108,7 +129,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
         to: email.to,
         status: "queued",
         trackingId,
-        renderedBody
+        renderedBody,
       });
     }
 
@@ -118,7 +139,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
       total_count: emails.length,
       status: scheduledAt ? "scheduled" : "processing",
       scheduled_at: scheduledAt,
-      priority
+      priority,
     });
 
     return secureJsonResponse({
@@ -126,12 +147,12 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>,
       batchId,
       totalEmails: emails.length,
       status: scheduledAt ? "scheduled" : "processing",
-      results
+      results,
     }, corsHeaders);
   } catch (_error) {
     console.error("caught:", _error);
     return secureErrorResponse("Internal error", 500, corsHeaders);
   }
-}
+};
 
 if (import.meta.main) Deno.serve(protectedHandler(handler));
