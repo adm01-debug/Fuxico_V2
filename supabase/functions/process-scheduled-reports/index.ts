@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { verifyCronRequest, cronAuthStatus, cronAuthError } from "../_shared/cron-auth.ts";
-import { decidirEnvio, enviarPeloProvedor, MOTIVO_SEM_ENVIO, type DecisaoEnvio } from "../_shared/email-envio.ts";
+import { enviarPeloProvedor, MOTIVO_SEM_ENVIO, type DecisaoEnvio } from "../_shared/email-envio.ts";
 
 const log = createLogger("process-scheduled-reports");
 

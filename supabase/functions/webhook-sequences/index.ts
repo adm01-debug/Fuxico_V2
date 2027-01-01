@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
 interface SequenceEnrollment {
   id: string;
@@ -104,7 +105,7 @@ async function handleNoEnrollments(
       processed: 0,
       errors: 0,
       enrollments_due: 0,
-      message: 'Nenhum envio pendente',
+      message: 'Nenhum passo de sequencia pendente (nenhum envio realizado)',
     });
   }
   return jsonResponse(
@@ -116,10 +117,10 @@ async function handleNoEnrollments(
 
 function buildMessage(processed: number, errors: number): string {
   const errPart = errors > 0 ? ` com ${errors} erros` : '';
-  return `Processados ${processed} envios${errPart}`;
+  return `Processados ${processed} passos sem envio${errPart}`;
 }
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST' && req.method !== 'GET') {
@@ -183,7 +184,8 @@ Deno.serve(async (req) => {
         success: true,
         processed: processedCount,
         errors: errorCount,
-        message: `Processed ${processedCount} enrollments with ${errorCount} errors`,
+        message: `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`,
+        sent: 0,
         timestamp: new Date().toISOString(),
       },
       200,
@@ -198,7 +200,11 @@ Deno.serve(async (req) => {
       corsHeaders,
     );
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve(handler);
+}
 
 async function logResultsPerUser(
   supabase: SupabaseClient,
@@ -384,11 +390,11 @@ async function executeStep(
       step_order: step.step_order,
     },
   });
-  await supabase.from('sequence_step_executions').insert({
-    enrollment_id: enrollment.id,
-    step_id: step.id,
-    tracking_id: trackingId,
-    status: 'sent',
-    sent_at: new Date().toISOString(),
-  });
+  await supabase.from('sequence_step_executions').insert(
+    linhaExecucaoPasso({ enrollment_id: enrollment.id, step_id: step.id, tracking_id: trackingId }, {
+      enviado: false,
+      provedorMessageId: null,
+      motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR,
+    }),
+  );
 }

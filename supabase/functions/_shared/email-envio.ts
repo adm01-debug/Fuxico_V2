@@ -14,6 +14,17 @@ export const MOTIVO_SEM_ENVIO = {
 
 export type MotivoSemEnvio = (typeof MOTIVO_SEM_ENVIO)[keyof typeof MOTIVO_SEM_ENVIO];
 
+export type LinhaExecucaoPasso = {
+  enrollment_id: string;
+  step_id: string;
+  tracking_id: string;
+  status: 'sent' | 'failed';
+  sent_at: string | null;
+  provider_message_id: string | null;
+  error_message?: string;
+};
+
+
 export interface DecisaoEnvio {
   enviado: boolean;
   provedorMessageId: string | null;
@@ -91,7 +102,7 @@ export async function enviarPeloProvedor(
 export function linhaExecucaoPasso(
   base: { enrollment_id: string; step_id: string; tracking_id: string },
   decisao: DecisaoEnvio,
-) {
+): LinhaExecucaoPasso {
   if (decisao.enviado && decisao.provedorMessageId) {
     return { ...base, status: "sent", sent_at: new Date().toISOString(), provider_message_id: decisao.provedorMessageId };
   }

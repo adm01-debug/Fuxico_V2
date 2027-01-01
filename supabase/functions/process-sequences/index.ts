@@ -237,8 +237,9 @@ export async function handler(req: Request): Promise<Response> {
     return new Response(JSON.stringify({ 
       success: true, 
       processed: processedCount,
+      sent: 0,
       errors: errorCount,
-      message: `Processed ${processedCount} enrollments with ${errorCount} errors`
+      message: `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
