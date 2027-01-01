@@ -15,7 +15,6 @@ export interface WhatsAppStats {
   delivered: number;
   read: number;
   replied: number;
-  /** false = nao ha fonte de mensagens; a tela mostra traco, nunca zero */
   hasMessagingSource: boolean;
 }
 
