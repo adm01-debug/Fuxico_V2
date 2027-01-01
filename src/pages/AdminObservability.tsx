@@ -34,6 +34,7 @@ import { IndexAdvisorPanel } from '@/components/admin/IndexAdvisorPanel';
 import { IndexLifecyclePanel } from '@/components/admin/IndexLifecyclePanel';
 import { IndexRestorePanel } from '@/components/admin/IndexRestorePanel';
 import { SystemHealthScoreCard } from '@/components/admin/SystemHealthScoreCard';
+import { ErrorBox } from '@/components/admin/PanelState';
 import { HealthScoreSnapshotHistory } from '@/components/admin/HealthScoreSnapshotHistory';
 import { WebhookCircuitDashboard } from '@/components/admin/WebhookCircuitDashboard';
 import { WebhookFailureRatesTable } from '@/components/admin/WebhookFailureRatesTable';
@@ -231,10 +232,12 @@ export default function AdminObservability() {
                 <Database className="h-4 w-4" /> Tamanho do banco
               </CardDescription>
               <CardTitle>
-                {opsDashboard.isLoading ? (
-                  <Skeleton className="h-8 w-24" />
-                ) : (
-                  (ops?.database?.total_size ?? '—')
+                {matchFirst(
+                  [
+                    [opsDashboard.isError, () => <span className="text-sm font-normal">—</span>],
+                    [opsDashboard.isLoading, () => <Skeleton className="h-8 w-24" />],
+                  ],
+                  () => ops?.database?.total_size ?? '—'
                 )}
               </CardTitle>
             </CardHeader>
@@ -245,15 +248,19 @@ export default function AdminObservability() {
                 <Server className="h-4 w-4" /> Conexões ativas
               </CardDescription>
               <CardTitle>
-                {opsDashboard.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  `${conn?.active ?? 0}/${conn?.total ?? 0}`
+                {matchFirst(
+                  [
+                    [opsDashboard.isError, () => <span className="text-sm font-normal">—</span>],
+                    [opsDashboard.isLoading, () => <Skeleton className="h-8 w-16" />],
+                  ],
+                  () => `${conn?.active ?? 0}/${conn?.total ?? 0}`
                 )}
               </CardTitle>
             </CardHeader>
             <CardContent className="text-xs text-muted-foreground">
-              idle: {conn?.idle ?? 0} · idle_in_tx: {conn?.idle_in_tx ?? 0}
+              {opsDashboard.isError
+                ? 'Não foi possível carregar'
+                : `idle: ${conn?.idle ?? 0} · idle_in_tx: ${conn?.idle_in_tx ?? 0}`}
             </CardContent>
           </Card>
           <Card>
@@ -262,17 +269,22 @@ export default function AdminObservability() {
                 <Clock className="h-4 w-4" /> Cron jobs (fuxico-*)
               </CardDescription>
               <CardTitle>
-                {cronStatus.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  (cronStatus.data?.length ?? 0)
+                {matchFirst(
+                  [
+                    [cronStatus.isError, () => <span className="text-sm font-normal">—</span>],
+                    [cronStatus.isLoading, () => <Skeleton className="h-8 w-16" />],
+                  ],
+                  () => cronStatus.data?.length ?? 0
                 )}
               </CardTitle>
             </CardHeader>
             <CardContent className="text-xs text-muted-foreground">
-              falhas recentes:{' '}
-              {cronStatus.data?.filter((c) => c.last_status && c.last_status !== 'succeeded')
-                .length ?? 0}
+              {cronStatus.isError
+                ? 'Não foi possível carregar'
+                : `falhas recentes: ${
+                    cronStatus.data?.filter((c) => c.last_status && c.last_status !== 'succeeded')
+                      .length ?? 0
+                  }`}
             </CardContent>
           </Card>
           <Card>
@@ -281,10 +293,12 @@ export default function AdminObservability() {
                 <TrendingDown className="h-4 w-4" /> Regressões (24h, ≥50%)
               </CardDescription>
               <CardTitle>
-                {regressions.isLoading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  (regressions.data?.length ?? 0)
+                {matchFirst(
+                  [
+                    [regressions.isError, () => <span className="text-sm font-normal">—</span>],
+                    [regressions.isLoading, () => <Skeleton className="h-8 w-16" />],
+                  ],
+                  () => regressions.data?.length ?? 0
                 )}
               </CardTitle>
             </CardHeader>
@@ -309,7 +323,7 @@ export default function AdminObservability() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <ShieldAlert className="h-5 w-5" /> DSAR fora do prazo (LGPD)
-                  {!dsarSla.isLoading && sevBadge(dsarSla.data ? 'critical' : 'ok')}
+                  {!dsarSla.isLoading && !dsarSla.isError && sevBadge(dsarSla.data ? 'critical' : 'ok')}
                 </CardTitle>
                 <CardDescription>
                   Solicitações de exportação ou exclusão de dados pessoais cujo prazo legal de 15 dias
@@ -317,7 +331,13 @@ export default function AdminObservability() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {dsarSla.isLoading ? (
+                {dsarSla.isError ? (
+                  <ErrorBox
+                    label="DSAR fora do prazo"
+                    error={dsarSla.error}
+                    onRetry={() => dsarSla.refetch()}
+                  />
+                ) : dsarSla.isLoading ? (
                   <Skeleton className="h-9 w-24" />
                 ) : (
                   <p className="text-2xl font-semibold tabular-nums">{dsarSla.data ?? 0}</p>
@@ -335,7 +355,13 @@ export default function AdminObservability() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                {sanity.isLoading ? (
+                {sanity.isError ? (
+                  <ErrorBox
+                    label="Sanity Check"
+                    error={sanity.error}
+                    onRetry={() => sanity.refetch()}
+                  />
+                ) : sanity.isLoading ? (
                   <Skeleton className="h-24 w-full" />
                 ) : (
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
@@ -397,7 +423,13 @@ export default function AdminObservability() {
                 <CardDescription>Status consolidado de todos os jobs fuxico-*</CardDescription>
               </CardHeader>
               <CardContent>
-                {cronStatus.isLoading ? (
+                {cronStatus.isError ? (
+                  <ErrorBox
+                    label="Cron Jobs"
+                    error={cronStatus.error}
+                    onRetry={() => cronStatus.refetch()}
+                  />
+                ) : cronStatus.isLoading ? (
                   <Skeleton className="h-40 w-full" />
                 ) : (
                   <div className="overflow-x-auto">
@@ -456,6 +488,16 @@ export default function AdminObservability() {
               <CardContent>
                 {matchFirst(
                   [
+                    [
+                      dlq.isError,
+                      () => (
+                        <ErrorBox
+                          label="Dead Letter Queue"
+                          error={dlq.error}
+                          onRetry={() => dlq.refetch()}
+                        />
+                      ),
+                    ],
                     [dlq.isLoading, () => <Skeleton className="h-24 w-full" />],
                     [
                       !dlq.data || dlq.data.length === 0,
@@ -549,6 +591,16 @@ export default function AdminObservability() {
               <CardContent>
                 {matchFirst(
                   [
+                    [
+                      regressions.isError,
+                      () => (
+                        <ErrorBox
+                          label="Regressões de Queries"
+                          error={regressions.error}
+                          onRetry={() => regressions.refetch()}
+                        />
+                      ),
+                    ],
                     [regressions.isLoading, () => <Skeleton className="h-40 w-full" />],
                     [
                       (regressions.data ?? []).length === 0,
@@ -605,7 +657,9 @@ export default function AdminObservability() {
                 <CardDescription>Top 50 tabelas com maior número de dead tuples.</CardDescription>
               </CardHeader>
               <CardContent>
-                {bloat.isLoading ? (
+                {bloat.isError ? (
+                  <ErrorBox label="Bloat de Tabelas" error={bloat.error} onRetry={() => bloat.refetch()} />
+                ) : bloat.isLoading ? (
                   <Skeleton className="h-40 w-full" />
                 ) : (
                   <div className="overflow-x-auto">
@@ -652,6 +706,14 @@ export default function AdminObservability() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                {opsDashboard.isError ? (
+                  <ErrorBox
+                    label="Partições Default"
+                    error={opsDashboard.error}
+                    onRetry={() => opsDashboard.refetch()}
+                  />
+                ) : null}
+                {!opsDashboard.isError && (
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                   {strag &&
                     Object.entries(strag).map(([k, v]) => {
@@ -677,6 +739,7 @@ export default function AdminObservability() {
                       );
                     })}
                 </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>

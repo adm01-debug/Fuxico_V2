@@ -26,6 +26,7 @@ import {
 import { Lightbulb, Play, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
+import { ErrorBox } from '@/components/admin/PanelState';
 
 type Run = {
   id: string;
@@ -91,9 +92,13 @@ export function IndexAdvisorPanel() {
 
   const latest = runs.data?.[0];
   const hasRuns = !!runs.data && runs.data.length > 0;
-  const cleanupLabel = lastCleanup.data
-    ? `Última limpeza: ${new Date(lastCleanup.data.ran_at).toLocaleString('pt-BR')} · ${lastCleanup.data.deleted_count} removidos`
-    : 'Última limpeza: nunca';
+  const cleanupLabel = lastCleanup.isError
+    ? 'Última limpeza: não foi possível carregar'
+    : lastCleanup.isLoading
+      ? 'Última limpeza: carregando…'
+      : lastCleanup.data
+        ? `Última limpeza: ${new Date(lastCleanup.data.ran_at).toLocaleString('pt-BR')} · ${lastCleanup.data.deleted_count} removidos`
+        : 'Última limpeza: nunca';
 
   return (
     <Card>
@@ -119,7 +124,7 @@ export function IndexAdvisorPanel() {
           </Button>
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button size="sm" variant="outline" disabled={cleanup.isPending || !hasRuns}>
+              <Button size="sm" variant="outline" disabled={cleanup.isPending || !hasRuns || runs.isError}>
                 <Trash2 className="mr-2 h-4 w-4" />
                 {cleanup.isPending ? 'Limpando...' : 'Limpar histórico >90d'}
               </Button>
@@ -146,6 +151,16 @@ export function IndexAdvisorPanel() {
       <CardContent className="space-y-4">
         {matchFirst(
           [
+            [
+              runs.isError,
+              () => (
+                <ErrorBox
+                  label="Execuções do Index Advisor"
+                  error={runs.error}
+                  onRetry={() => runs.refetch()}
+                />
+              ),
+            ],
             [runs.isLoading, () => <Skeleton className="h-40 w-full" />],
             [
               !hasRuns,

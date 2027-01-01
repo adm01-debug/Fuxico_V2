@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { BarChart3, Flame, Snowflake, LayoutList } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { ErrorBox } from '@/components/admin/PanelState';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK, CHART_TOOLTIP } from '@/components/ui/chart';
 
 type TrendRow = {
@@ -181,6 +182,16 @@ export function IndexUsageDashboard() {
           </div>
           {matchFirst(
             [
+              [
+                trend.isError,
+                () => (
+                  <ErrorBox
+                    label="Tendência de uso dos índices"
+                    error={trend.error}
+                    onRetry={() => trend.refetch()}
+                  />
+                ),
+              ],
               [trend.isLoading, () => <Skeleton className="h-72 w-full" />],
               [
                 chartData.data.length === 0,
@@ -226,7 +237,13 @@ export function IndexUsageDashboard() {
               <Flame className="h-4 w-4 text-destructive-strong" />
               <h3 className="text-sm font-semibold">Mais utilizados</h3>
             </div>
-            {ranking.isLoading ? (
+{ranking.isError ? (
+              <ErrorBox
+                label="Ranking de índices"
+                error={ranking.error}
+                onRetry={() => ranking.refetch()}
+              />
+            ) : ranking.isLoading ? (
               <Skeleton className="h-64 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -279,7 +296,13 @@ export function IndexUsageDashboard() {
               <Snowflake className="h-4 w-4 text-info-strong" />
               <h3 className="text-sm font-semibold">Menos utilizados (candidatos a drop)</h3>
             </div>
-            {ranking.isLoading ? (
+{ranking.isError ? (
+              <ErrorBox
+                label="Ranking de índices"
+                error={ranking.error}
+                onRetry={() => ranking.refetch()}
+              />
+            ) : ranking.isLoading ? (
               <Skeleton className="h-64 w-full" />
             ) : (
               <div className="overflow-x-auto">
@@ -331,7 +354,13 @@ export function IndexUsageDashboard() {
             <LayoutList className="h-4 w-4" />
             <h3 className="text-sm font-semibold">Consumo por tabela</h3>
           </div>
-          {byTable.isLoading ? (
+          {byTable.isError ? (
+            <ErrorBox
+              label="Consumo por tabela"
+              error={byTable.error}
+              onRetry={() => byTable.refetch()}
+            />
+          ) : byTable.isLoading ? (
             <Skeleton className="h-48 w-full" />
           ) : (
             <div className="overflow-x-auto">

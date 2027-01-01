@@ -33,6 +33,7 @@ import {
 import { AlertTriangle, Filter, Link2, RefreshCw, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
+import { ErrorBox } from '@/components/admin/PanelState';
 
 type AlertRow = {
   id: string;
@@ -404,10 +405,20 @@ export function CriticalAlertsPanel() {
         {/* Sumário por tipo */}
         <div>
           <h3 className="mb-2 text-sm font-semibold">
-            Sumário ({hours}h) — {summary.data?.length ?? 0} tipos
+            Sumário ({hours}h){summary.isError ? '' : ` — ${summary.data?.length ?? 0} tipos`}
           </h3>
           {matchFirst(
             [
+              [
+                summary.isError,
+                () => (
+                  <ErrorBox
+                    label="Sumário de alertas"
+                    error={summary.error}
+                    onRetry={() => summary.refetch()}
+                  />
+                ),
+              ],
               [summary.isLoading, () => <Skeleton className="h-24 w-full" />],
               [
                 (summary.data ?? []).length === 0,
@@ -460,8 +471,8 @@ export function CriticalAlertsPanel() {
         {/* Lista de eventos */}
         <div>
           <h3 className="mb-2 text-sm font-semibold">
-            Eventos ({total} no filtro atual)
-            {search.trim() && (
+            {alerts.isError ? 'Eventos' : `Eventos (${total} no filtro atual)`}
+            {!alerts.isError && search.trim() && (
               <span className="ml-2 font-normal text-muted-foreground">
                 — busca aplicada em todo o período ({total} correspondência(s))
               </span>
@@ -469,6 +480,16 @@ export function CriticalAlertsPanel() {
           </h3>
           {matchFirst(
             [
+              [
+                alerts.isError,
+                () => (
+                  <ErrorBox
+                    label="Lista de alertas"
+                    error={alerts.error}
+                    onRetry={() => alerts.refetch()}
+                  />
+                ),
+              ],
               [alerts.isLoading, () => <Skeleton className="h-40 w-full" />],
               [
                 visibleRows.length === 0,

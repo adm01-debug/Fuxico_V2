@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { QueryBody } from './PanelState';
 import {
   Table,
   TableBody,
@@ -75,32 +75,6 @@ const AMBER = 'border-warning/30 bg-warning/10 text-warning-strong ';
 const GREEN = 'border-success/30 bg-success/10 text-success-strong';
 const RED = 'border-destructive/30 bg-destructive/10 text-destructive';
 
-function ErrorBox({ label, error }: { label: string; error: unknown }) {
-  return (
-    <div className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
-      <AlertTriangle className="h-4 w-4" />
-      {label}: {error instanceof Error ? error.message : 'erro desconhecido'}
-    </div>
-  );
-}
-
-function QueryBody({
-  query,
-  label,
-  children,
-}: {
-  query: { isError: boolean; error: unknown; isLoading: boolean };
-  label: string;
-  children: () => ReactNode;
-}) {
-  return matchFirst<ReactNode>(
-    [
-      [query.isError, () => <ErrorBox label={label} error={query.error} />],
-      [query.isLoading, () => <Skeleton className="h-24 w-full" />],
-    ],
-    children
-  );
-}
 
 function num(value: number | string | null | undefined): number {
   if (value === null || value === undefined) return 0;
@@ -205,7 +179,7 @@ export function SecurityPosturePanel() {
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          <QueryBody query={orphans} label="Erro ao procurar PII órfã">
+          <QueryBody query={orphans} label="Erro ao procurar PII órfã" onRetry={() => orphans.refetch()}>
             {() =>
               matchFirst<ReactNode>(
                 [
@@ -284,7 +258,7 @@ export function SecurityPosturePanel() {
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          <QueryBody query={drift} label="Erro ao comparar snapshots">
+          <QueryBody query={drift} label="Erro ao comparar snapshots" onRetry={() => drift.refetch()}>
             {() =>
               matchFirst<ReactNode>(
                 [
@@ -353,7 +327,7 @@ export function SecurityPosturePanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <QueryBody query={pool} label="Erro ao ler o pool">
+          <QueryBody query={pool} label="Erro ao ler o pool" onRetry={() => pool.refetch()}>
             {() => (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -426,7 +400,7 @@ export function SecurityPosturePanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <QueryBody query={signing} label="Erro ao consultar a chave">
+          <QueryBody query={signing} label="Erro ao consultar a chave" onRetry={() => signing.refetch()}>
             {() =>
               matchFirst<ReactNode>(
                 [
@@ -478,7 +452,7 @@ export function SecurityPosturePanel() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <QueryBody query={archives} label="Erro ao listar arquivamentos">
+          <QueryBody query={archives} label="Erro ao listar arquivamentos" onRetry={() => archives.refetch()}>
             {() =>
               matchFirst<ReactNode>(
                 [
