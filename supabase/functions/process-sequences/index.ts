@@ -61,7 +61,9 @@ import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- orchestration handler; branches are linear guard checks
-export async function handler(req: Request): Promise<Response> {
+type AdminClient = SupabaseClient<any>;
+
+export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
 
   if (req.method === 'OPTIONS') {
@@ -72,7 +74,7 @@ export async function handler(req: Request): Promise<Response> {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
         const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
-        const supabase = createClient(supabaseUrl, supabaseServiceKey);
+        const supabase = supabaseOverride ?? createClient(supabaseUrl, supabaseServiceKey);
 
         // SECURITY: apenas o pg_cron, com o token de internal_config, pode disparar
         // o envio de sequencias. Antes o guard aceitava qualquer header Authorization
@@ -258,7 +260,7 @@ export async function handler(req: Request): Promise<Response> {
 }
 
 if (import.meta.main) {
-  Deno.serve(handler);
+  Deno.serve((req) => handler(req));
 }
 
 function evaluateTriggerCondition(condition: string, prevExecution: StepExecution): boolean {

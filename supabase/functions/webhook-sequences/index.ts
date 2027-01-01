@@ -120,7 +120,9 @@ function buildMessage(processed: number, errors: number): string {
   return `Processados ${processed} passos sem envio${errPart}`;
 }
 
-export async function handler(req: Request): Promise<Response> {
+type AdminClient = SupabaseClient<any>;
+
+export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST' && req.method !== 'GET') {
@@ -138,7 +140,7 @@ export async function handler(req: Request): Promise<Response> {
       return jsonResponse({ error: 'Unauthorized' }, 401, corsHeaders);
     }
 
-    const supabase = createClient(
+    const supabase = supabaseOverride ?? createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
@@ -203,7 +205,7 @@ export async function handler(req: Request): Promise<Response> {
 }
 
 if (import.meta.main) {
-  Deno.serve(handler);
+  Deno.serve((req) => handler(req));
 }
 
 async function logResultsPerUser(

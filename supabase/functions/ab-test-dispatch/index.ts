@@ -117,7 +117,7 @@ export async function dispatchTest(admin: AdminClient, test: ABTestRow) {
 
   // Sem chamada ao provedor aqui: ab_tests.variant_*_sends ficam intactos.
   return {
-    // rows.length inclui linhas recusadas como duplicada pela constraint de exclusao.
+    // Conta as linhas enfileiradas, inclusive as que a constraint de exclusao pode recusar.
     queued: queuedA + queuedB,
     holdout,
     variant_a_queued: queuedA,
@@ -174,5 +174,5 @@ export async function handler(req: Request, adminOverride?: AdminClient): Promis
 }
 
 if (import.meta.main) {
-  Deno.serve(handler);
+  Deno.serve((req) => handler(req));
 }

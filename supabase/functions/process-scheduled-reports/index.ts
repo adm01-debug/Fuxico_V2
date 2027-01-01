@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/logger.ts";
 import { verifyCronRequest, cronAuthStatus, cronAuthError } from "../_shared/cron-auth.ts";
@@ -8,14 +8,16 @@ import { enviarPeloProvedor, MOTIVO_SEM_ENVIO, type DecisaoEnvio } from "../_sha
 const log = createLogger("process-scheduled-reports");
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- orchestration handler; branches are linear guard checks
-export async function handler(req: Request): Promise<Response> {
+type AdminClient = SupabaseClient<any>;
+
+export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   // SECURITY: apenas o pg_cron, com o token de internal_config, pode disparar
   // o envio de relatorios. Antes o guard aceitava qualquer header Authorization
   // e, sem CRON_SECRET configurado, nem era avaliado.
-  const supabase = createClient(
+  const supabase = supabaseOverride ?? createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
@@ -154,7 +156,7 @@ export async function handler(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) serve(handler);
+if (import.meta.main) serve((req) => handler(req));
 
 function calculateNextSend(reportType: string): string {
   const now = new Date();
