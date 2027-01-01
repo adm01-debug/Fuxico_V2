@@ -30,12 +30,11 @@ interface EmailTableProps {
 // Helper to determine email status from tracking data
 function getEmailStatus(
   email: TrackedEmail
-): 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' | 'pending' {
+): 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' {
   if (email.delivery_status === 'bounced') return 'bounced';
   if ((email.clicks ?? 0) > 0) return 'clicked';
   if ((email.opens ?? 0) > 0) return 'opened';
   if (email.delivery_status === 'delivered') return 'delivered';
-  if (email.delivery_status === 'pending') return 'pending';
   return 'sent';
 }
 
@@ -70,7 +69,6 @@ function EmailRow({
             status === 'clicked' && 'bg-email-clicked/10 text-email-clicked',
             status === 'opened' && 'bg-email-opened/10 text-email-opened',
             status === 'delivered' && 'bg-email-delivered/10 text-email-delivered',
-            status === 'pending' && 'bg-email-pending/10 text-email-pending',
             status === 'sent' && 'bg-email-sent/10 text-email-sent'
           )}
         >
