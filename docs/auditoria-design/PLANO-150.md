@@ -1830,7 +1830,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Após criar, o único `bg-primary` do modal é "Copiar pixel"; clicar grava o HTML do pixel e mostra "Copiado"; axe `button-name` = 0 no modal
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E077
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade
 
