@@ -50,7 +50,7 @@ export default function SlackTeamsTab() {
 
   const handleSave = async () => {
     if (!url.trim()) {
-      toast.error('URL obrigatoria', {
+      toast.error('URL obrigatória', {
         description: 'Cole a URL do Incoming Webhook do Slack ou do Teams.',
       });
       return;
@@ -71,19 +71,19 @@ export default function SlackTeamsTab() {
         events: config?.events?.length ? config.events : DEFAULT_EVENTS,
         is_active: true,
       });
-      toast.success('Integracao salva', {
+      toast.success('Integração salva', {
         description: `Webhook do ${PLATFORM_LABELS[platform]} conectado aos eventos de rastreamento.`,
       });
     } catch (error) {
       log.error('SlackTeamsTab: falha ao salvar integracao', error);
-      toast.error('Erro ao salvar', { description: 'Nao foi possivel salvar a integracao.' });
+      toast.error('Erro ao salvar', { description: 'Não foi possível salvar a integração.' });
     }
   };
 
   const handleTest = async () => {
     if (!platform) {
-      toast.error('URL obrigatoria', {
-        description: 'Informe uma URL valida do Slack ou do Teams antes de testar.',
+      toast.error('URL obrigatória', {
+        description: 'Informe uma URL válida do Slack ou do Teams antes de testar.',
       });
       return;
     }
@@ -100,10 +100,10 @@ export default function SlackTeamsTab() {
       });
       setResult({
         ok: true,
-        message: `Notificacao de teste enviada para o ${PLATFORM_LABELS[platform]}. Confira o canal.`,
+        message: `Notificação de teste enviada para o ${PLATFORM_LABELS[platform]}. Confira o canal.`,
       });
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Falha ao enviar a notificacao';
+      const message = error instanceof Error ? error.message : 'Falha ao enviar a notificação';
       log.error('SlackTeamsTab: falha no envio de teste', error);
       setResult({ ok: false, message });
     }
@@ -140,8 +140,8 @@ export default function SlackTeamsTab() {
             <CardTitle>Conectar Slack ou Microsoft Teams</CardTitle>
           </div>
           <CardDescription>
-            Receba avisos de abertura, clique e bounce direto no canal da sua equipe. Cole a URL do
-            Incoming Webhook abaixo — o formato da mensagem e montado no servidor.
+            Receba avisos de abertura, clique e e-mail devolvido direto no canal da sua equipe. Cole a URL do
+            Incoming Webhook abaixo — o formato da mensagem é montado no servidor.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -172,7 +172,7 @@ export default function SlackTeamsTab() {
               {saveConfig.isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
               ) : null}
-              Salvar integracao
+              Salvar integração
             </Button>
             {config?.url ? (
               <Badge variant="outline" className="self-center">
@@ -185,7 +185,7 @@ export default function SlackTeamsTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Enviar notificacao de teste</CardTitle>
+          <CardTitle>Enviar notificação de teste</CardTitle>
           <CardDescription>
             Usa o mesmo webhook salvo acima para postar uma mensagem de exemplo no canal.
           </CardDescription>

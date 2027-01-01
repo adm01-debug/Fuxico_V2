@@ -2146,7 +2146,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Acentuar os textos de Domínio próprio, no menu e na tela: grep -rniE "dominio|verificacao|propagacao|voce " nos 4 arquivos, fora de comentário e log = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E142 — Traduzir os termos em inglês das telas para um vocabulário só
 
