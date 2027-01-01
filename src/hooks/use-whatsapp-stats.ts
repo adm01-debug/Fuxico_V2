@@ -2,27 +2,20 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 
-/**
- * Estatisticas de entrega de WhatsApp.
- *
- * Nao existe tabela de mensagens WhatsApp neste projeto — apenas
- * `whatsapp_configs` (configuracao da conta). Sem registro de envio nao ha
- * como medir entrega, leitura ou resposta, portanto o resultado e "sem dado"
- * e nunca um numero estimado.
- */
 export interface WhatsAppStats {
-  messagesSent: number;
-  delivered: number;
-  read: number;
-  replied: number;
+  /** null quando nao ha fonte de dados (tabela ausente, erro de leitura ou tabela sem linhas) */
+  messagesSent: number | null;
+  delivered: number | null;
+  read: number | null;
+  replied: number | null;
   hasMessagingSource: boolean;
 }
 
 export const EMPTY_WHATSAPP_STATS: WhatsAppStats = {
-  messagesSent: 0,
-  delivered: 0,
-  read: 0,
-  replied: 0,
+  messagesSent: null,
+  delivered: null,
+  read: null,
+  replied: null,
   hasMessagingSource: false,
 };
 
@@ -37,25 +30,24 @@ export function useWhatsAppStats() {
       if (!userId) return EMPTY_WHATSAPP_STATS;
 
       const messages = supabase.from('whatsapp_messages' as never);
-
       const { error } = await messages
         .select('id', { head: true, count: 'exact' })
         .eq('user_id', userId)
         .limit(1);
-
-      // Tabela ausente (PGRST205 / 42P01) = nao ha fonte de mensagens.
+      // Tabela ausente ou erro de leitura: sem fonte, nunca zero inventado.
       if (error) return EMPTY_WHATSAPP_STATS;
 
       const { data, error: rowsError } = await messages
         .select('delivery_status, metadata')
         .eq('user_id', userId);
-
       if (rowsError) return EMPTY_WHATSAPP_STATS;
 
       const rows = (data ?? []) as Array<{
         delivery_status: string | null;
         metadata: Record<string, unknown> | null;
       }>;
+      // Tabela existe, mas sem linhas para o usuario: vazio e nao zero medido.
+      if (rows.length === 0) return EMPTY_WHATSAPP_STATS;
 
       const delivered = rows.filter(
         (r) => (r.delivery_status ?? '').trim().toLowerCase() === 'delivered'
@@ -65,16 +57,12 @@ export function useWhatsAppStats() {
       ).length;
       const replied = rows.filter((r) => {
         const m = r.metadata ?? {};
-        return m.replied === true || m.reply_count !== undefined || m.replied_at !== undefined;
+        return (
+          m.replied === true || m.reply_count !== undefined || m.replied_at !== undefined
+        );
       }).length;
 
-      return {
-        messagesSent: rows.length,
-        delivered,
-        read,
-        replied,
-        hasMessagingSource: true,
-      };
+      return { messagesSent: rows.length, delivered, read, replied, hasMessagingSource: true };
     },
   });
 }
