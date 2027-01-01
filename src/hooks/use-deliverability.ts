@@ -259,6 +259,8 @@ export function useDeliverability() {
     blacklistResult: checkBlacklistMutation.data,
     snapshots: snapshotsQuery.data ?? [],
     isLoadingSnapshots: snapshotsQuery.isLoading,
+    snapshotsError: snapshotsQuery.error,
+    refetchSnapshots: snapshotsQuery.refetch,
     saveSnapshot: saveSnapshotMutation.mutate,
     isSavingSnapshot: saveSnapshotMutation.isPending,
     getReputationLevel,
