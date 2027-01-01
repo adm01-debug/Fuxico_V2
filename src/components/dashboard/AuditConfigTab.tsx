@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { X, Plus, Clock, Globe, TrendingUp, Save, Loader2 } from 'lucide-react';
+import { ErrorState } from '@/components/ui/error-state';
 import { useAuditConfig, useUpdateAuditConfig } from '@/features/security/hooks/use-audit-config';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
@@ -32,7 +33,7 @@ const hours = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 function AuditConfigTabBase() {
-  const { data: config, isLoading } = useAuditConfig();
+  const { data: config, isLoading, isError, refetch, isFetching } = useAuditConfig();
   const updateConfig = useUpdateAuditConfig();
 
   const [domains, setDomains] = useState<string[]>([]);
@@ -67,7 +68,7 @@ function AuditConfigTabBase() {
   };
 
   const handleSave = async () => {
-    if (!config) return;
+    if (!config) return; /* inalcançável após o early return; TS não estreita dentro do closure */
 
     try {
       await updateConfig.mutateAsync({
@@ -94,6 +95,21 @@ function AuditConfigTabBase() {
         className="flex items-center justify-center py-12"
       >
         <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  if (isError || !config) {
+    return (
+      <div
+        role="region"
+        aria-label="Configurações de Auditoria"
+      >
+        <ErrorState
+          title="Não foi possível carregar a configuração"
+          isRetrying={isFetching}
+          onRetry={() => refetch()}
+        />
       </div>
     );
   }
@@ -262,7 +278,7 @@ function AuditConfigTabBase() {
           ) : (
             <Save className="mr-2 h-4 w-4" />
           )}
-          Salvar Configurações
+          {updateConfig.isPending ? 'Salvando…' : 'Salvar Configurações'}
         </Button>
       </div>
     </div>
