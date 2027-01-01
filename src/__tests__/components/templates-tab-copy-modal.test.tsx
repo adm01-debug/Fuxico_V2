@@ -61,7 +61,7 @@ beforeEach(() => {
 });
 
 const openModal = () => {
-  fireEvent.click(screen.getByRole('button', { name: 'Copiar com tracking' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Copiar .* com rastreamento$/ }));
   return screen.getByLabelText('E-mail do destinatário');
 };
 

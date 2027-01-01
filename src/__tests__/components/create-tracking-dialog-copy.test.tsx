@@ -98,7 +98,7 @@ describe('CreateTrackingDialog — resultado (E122)', () => {
     for (const b of screen.getAllByRole('button')) {
       expect((b.getAttribute('aria-label') || b.textContent || '').trim()).not.toBe('');
     }
-    expect(screen.getByRole('button', { name: 'Copiar ID' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copiar ID do rastreamento' })).toBeTruthy();
     expect(
       screen.getByRole('button', { name: 'Copiar link https://exemplo.com/oferta' })
     ).toBeTruthy();

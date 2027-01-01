@@ -218,6 +218,7 @@ export default function IPWhitelistPanel() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Switch
+                          aria-label={`Ativar IP ${ip.ip_address}`}
                           checked={ip.is_active}
                           onCheckedChange={(checked) =>
                             toggleMutation.mutate({ id: ip.id, isActive: checked })
@@ -253,16 +254,18 @@ export default function IPWhitelistPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Endereço IP</Label>
+              <Label htmlFor="ipwhitelist-address">Endereço IP</Label>
               <Input
+                id="ipwhitelist-address"
                 placeholder="192.168.1.1 ou 192.168.1.0/24"
                 value={newIP}
                 onChange={(e) => setNewIP(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Descrição (opcional)</Label>
+              <Label htmlFor="ipwhitelist-description">Descrição (opcional)</Label>
               <Textarea
+                id="ipwhitelist-description"
                 placeholder="Servidor de produção, VPN corporativa..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}

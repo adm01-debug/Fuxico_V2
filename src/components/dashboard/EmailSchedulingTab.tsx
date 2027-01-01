@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -153,12 +152,7 @@ function CreateEmailDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form
-          onSubmit={handleSubmit}
-          role="region"
-          aria-label="EmailSchedulingTab"
-          className="space-y-4"
-        >
+        <form onSubmit={handleSubmit} aria-label="Agendar email" className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="recipient">Destinatário *</Label>
@@ -283,11 +277,7 @@ function EmailSchedulingTabBase() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div
-        role="region"
-        aria-label="EmailSchedulingTab"
-        className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
-      >
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm text-muted-foreground">
             Agende emails para serem enviados em datas futuras

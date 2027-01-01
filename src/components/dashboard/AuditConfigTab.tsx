@@ -140,6 +140,7 @@ function AuditConfigTabBase() {
           </div>
           <div className="flex gap-2">
             <Input
+              aria-label="Novo domínio interno"
               placeholder="exemplo.com.br"
               value={newDomain}
               onChange={(e) => setNewDomain(e.target.value)}
@@ -170,9 +171,9 @@ function AuditConfigTabBase() {
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <Label>Início</Label>
+              <Label htmlFor="audit-start">Início</Label>
               <Select value={businessStart} onValueChange={setBusinessStart}>
-                <SelectTrigger>
+                <SelectTrigger id="audit-start">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -185,9 +186,9 @@ function AuditConfigTabBase() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Fim</Label>
+              <Label htmlFor="audit-end">Fim</Label>
               <Select value={businessEnd} onValueChange={setBusinessEnd}>
-                <SelectTrigger>
+                <SelectTrigger id="audit-end">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -200,9 +201,9 @@ function AuditConfigTabBase() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Fuso Horário</Label>
+              <Label htmlFor="audit-timezone">Fuso Horário</Label>
               <Select value={timezone} onValueChange={setTimezone}>
-                <SelectTrigger>
+                <SelectTrigger id="audit-timezone">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -239,8 +240,9 @@ function AuditConfigTabBase() {
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label>Limite por Hora</Label>
+              <Label htmlFor="audit-volume-hourly">Limite por Hora</Label>
               <Input
+                id="audit-volume-hourly"
                 type="number"
                 value={volumeHourly}
                 onChange={(e) => setVolumeHourly(e.target.value)}
@@ -250,8 +252,9 @@ function AuditConfigTabBase() {
               <p className="text-xs text-muted-foreground">Alertas de alta severidade</p>
             </div>
             <div className="space-y-2">
-              <Label>Limite Diário</Label>
+              <Label htmlFor="audit-volume-daily">Limite Diário</Label>
               <Input
+                id="audit-volume-daily"
                 type="number"
                 value={volumeDaily}
                 onChange={(e) => setVolumeDaily(e.target.value)}

@@ -164,7 +164,7 @@ export function SequenceEnrollments({
                 <TableHead>Próximo Envio</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Inscrito</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
+                <TableHead className="w-[50px]"><span className="sr-only">Ações</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

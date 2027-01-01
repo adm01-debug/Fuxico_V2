@@ -121,8 +121,9 @@ export function CreateReportDialog({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Nome do Relatório</Label>
+            <Label htmlFor="report-name">Nome do Relatório</Label>
             <Input
+              id="report-name"
               placeholder="Ex: Resumo Semanal"
               value={newReport.name}
               onChange={(e) => setNewReport((prev) => ({ ...prev, name: e.target.value }))}
@@ -130,14 +131,14 @@ export function CreateReportDialog({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Frequência</Label>
+              <Label htmlFor="report-frequency">Frequência</Label>
               <Select
                 value={newReport.report_type}
                 onValueChange={(v: 'daily' | 'weekly' | 'monthly') =>
                   setNewReport((prev) => ({ ...prev, report_type: v }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="report-frequency">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -148,12 +149,12 @@ export function CreateReportDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Formato</Label>
+              <Label htmlFor="report-format">Formato</Label>
               <Select
                 value={newReport.format}
                 onValueChange={(v: 'email') => setNewReport((prev) => ({ ...prev, format: v }))}
               >
-                <SelectTrigger>
+                <SelectTrigger id="report-format">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -162,8 +163,8 @@ export function CreateReportDialog({
               </Select>
             </div>
           </div>
-          <div className="space-y-2">
-            <Label>Métricas</Label>
+          <fieldset className="space-y-2">
+            <legend className="mb-2 text-sm font-medium">Métricas</legend>
             <div className="grid grid-cols-2 gap-2">
               {metricOptions.map((option) => (
                 <div key={option.value} className="flex items-center space-x-2">
@@ -172,15 +173,15 @@ export function CreateReportDialog({
                     checked={newReport.metrics.includes(option.value)}
                     onCheckedChange={() => toggleMetric(option.value)}
                   />
-                  <label htmlFor={option.value} className="text-sm">
+                  <Label htmlFor={option.value} className="text-sm">
                     {option.label}
-                  </label>
+                  </Label>
                 </div>
               ))}
             </div>
-          </div>
+          </fieldset>
           <div className="space-y-2">
-            <Label>Destinatários</Label>
+            <Label htmlFor="report-recipient">Destinatários</Label>
             <div className="mb-2 flex flex-wrap gap-1">
               {newReport.recipients.map((email) => (
                 <Badge key={email} variant="secondary" className="gap-1 pr-1">
@@ -198,6 +199,8 @@ export function CreateReportDialog({
             </div>
             <div className="flex gap-2">
               <Input
+                id="report-recipient"
+                type="email"
                 placeholder="email@exemplo.com"
                 value={recipientInput}
                 onChange={(e) => setRecipientInput(e.target.value)}

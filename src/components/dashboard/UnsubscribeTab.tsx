@@ -182,6 +182,7 @@ function UnsubscribeTabBase() {
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <Textarea
+                      aria-label="Lista de emails para importar"
                       placeholder="email1@exemplo.com&#10;email2@exemplo.com&#10;email3@exemplo.com"
                       className="min-h-[200px]"
                       value={bulkEmails}
@@ -221,8 +222,9 @@ function UnsubscribeTabBase() {
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label>Email</Label>
+                      <Label htmlFor="unsub-email">Email</Label>
                       <Input
+                        id="unsub-email"
                         type="email"
                         placeholder="email@exemplo.com"
                         value={newEmail.email}
@@ -232,8 +234,9 @@ function UnsubscribeTabBase() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Motivo (opcional)</Label>
+                      <Label htmlFor="unsub-reason">Motivo (opcional)</Label>
                       <Input
+                        id="unsub-reason"
                         placeholder="Ex: Solicitou remoção por telefone"
                         value={newEmail.reason}
                         onChange={(e) =>
@@ -264,6 +267,7 @@ function UnsubscribeTabBase() {
           <div className="relative mb-4">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
+              aria-label="Buscar email na lista de exclusão"
               placeholder="Buscar email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}

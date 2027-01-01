@@ -277,12 +277,13 @@ export default function PasswordResetRequestsPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Email</Label>
-              <Input value={selectedRequest?.email || ''} disabled />
+              <Label htmlFor="resetreq-email">Email</Label>
+              <Input id="resetreq-email" value={selectedRequest?.email || ''} disabled />
             </div>
             <div className="space-y-2">
-              <Label>Motivo da Rejeição</Label>
+              <Label htmlFor="resetreq-reason">Motivo da Rejeição</Label>
               <Textarea
+                id="resetreq-reason"
                 placeholder="Ex: Solicitação suspeita, usuário não reconhecido..."
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}

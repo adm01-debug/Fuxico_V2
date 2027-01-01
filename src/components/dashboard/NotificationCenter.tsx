@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import {
   Bell,
@@ -124,12 +125,12 @@ function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
   const handleEnableDesktop = async () => {
     if (permission === 'granted') {
       setSettings((prev) => ({ ...prev, desktopEnabled: true }));
-      toast.success('Notificações desktop ativadas!');
+      toast.success('Notificações no navegador ativadas!');
     } else if (permission === 'default') {
       const result = await requestPermission();
       if (result === 'granted') {
         setSettings((prev) => ({ ...prev, desktopEnabled: true }));
-        toast.success('Notificações desktop ativadas!');
+        toast.success('Notificações no navegador ativadas!');
         showNotification({
           title: '🔔 Notificações Ativadas!',
           body: 'Você receberá alertas quando seus emails forem abertos.',
@@ -272,14 +273,18 @@ function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
                     )}
                   </div>
                   <div>
-                    <span className="text-sm font-medium">Notificações Desktop</span>
-                    <p className="text-xs text-muted-foreground">
+                    <Label htmlFor="notif-navegador" className="text-sm font-medium">
+                      Notificações no navegador
+                    </Label>
+                    <p id="notif-navegador-help" className="text-xs text-muted-foreground">
                       Receba alertas mesmo fora do app
                     </p>
                   </div>
                 </div>
                 {isSupported ? (
                   <Switch
+                    id="notif-navegador"
+                    aria-describedby="notif-navegador-help"
                     checked={settings.desktopEnabled && permission === 'granted'}
                     onCheckedChange={(checked) => {
                       if (checked) {
@@ -312,11 +317,14 @@ function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
                     )}
                   </div>
                   <div>
-                    <span className="text-sm font-medium">Som</span>
+                    <Label htmlFor="notif-som" className="text-sm font-medium">
+                      Som
+                    </Label>
                     <p className="text-xs text-muted-foreground">Alerta sonoro ao receber</p>
                   </div>
                 </div>
                 <Switch
+                  id="notif-som"
                   checked={settings.soundEnabled}
                   onCheckedChange={(checked) =>
                     setSettings((prev) => ({ ...prev, soundEnabled: checked }))
@@ -327,15 +335,13 @@ function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
               <Separator />
 
               <div className="space-y-2">
-                <h6 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Tipos de Alerta
-                </h6>
+                <h6 className="text-sm font-medium text-muted-foreground">Avisar sobre</h6>
 
                 {(['showOpens', 'showClicks', 'showBounces'] as const).map((key) => {
                   const config = {
                     showOpens: { ...notificationTypeConfig.open, label: 'Aberturas' },
                     showClicks: { ...notificationTypeConfig.click, label: 'Cliques' },
-                    showBounces: { ...notificationTypeConfig.bounce, label: 'Bounces' },
+                    showBounces: { ...notificationTypeConfig.bounce, label: 'Devoluções' },
                   }[key];
 
                   const Icon = config.icon;
@@ -344,9 +350,12 @@ function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
                     <div key={key} className="flex items-center justify-between py-2">
                       <div className="flex items-center gap-2">
                         <Icon className={cn('h-4 w-4', config.color)} />
-                        <span className="text-sm">{config.label}</span>
+                        <Label htmlFor={`notif-${key}`} className="cursor-pointer text-sm">
+                          {config.label}
+                        </Label>
                       </div>
                       <Switch
+                        id={`notif-${key}`}
                         checked={settings[key]}
                         onCheckedChange={(checked) =>
                           setSettings((prev) => ({ ...prev, [key]: checked }))

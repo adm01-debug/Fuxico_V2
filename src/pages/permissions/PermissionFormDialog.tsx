@@ -96,7 +96,7 @@ export function CreatePermissionDialog({
               value={newPermission.category}
               onValueChange={(v) => setNewPermission({ ...newPermission, category: v })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="perm-category">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -205,7 +205,7 @@ function EditPermissionForm({
         <div className="space-y-2">
           <Label htmlFor="edit-category">Categoria</Label>
           <Select value={local.category} onValueChange={(v) => setLocal({ ...local, category: v })}>
-            <SelectTrigger>
+            <SelectTrigger id="edit-category">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

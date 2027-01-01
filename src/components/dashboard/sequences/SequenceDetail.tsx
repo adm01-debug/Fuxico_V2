@@ -258,12 +258,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Horário de Início</Label>
+                    <Label htmlFor="seq-send-hours-start">Horário de Início</Label>
                     <Select
                       value={String(settings.send_hours_start)}
                       onValueChange={(v) => updateSettings('send_hours_start', parseInt(v))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id="seq-send-hours-start">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -280,12 +280,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Horário de Término</Label>
+                    <Label htmlFor="seq-send-hours-end">Horário de Término</Label>
                     <Select
                       value={String(settings.send_hours_end)}
                       onValueChange={(v) => updateSettings('send_hours_end', parseInt(v))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id="seq-send-hours-end">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -303,12 +303,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Fuso Horário</Label>
+                  <Label htmlFor="seq-timezone">Fuso Horário</Label>
                   <Select
                     value={settings.timezone}
                     onValueChange={(v) => updateSettings('timezone', v)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="seq-timezone">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -322,13 +322,14 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label>Enviar nos finais de semana</Label>
+                    <Label htmlFor="seq-send-on-weekends">Enviar nos finais de semana</Label>
                     <p className="text-sm text-muted-foreground">
                       Se desativado, emails agendados para sábado/domingo serão enviados na
                       segunda-feira
                     </p>
                   </div>
                   <Switch
+                    id="seq-send-on-weekends"
                     checked={settings.send_on_weekends}
                     onCheckedChange={(checked) => updateSettings('send_on_weekends', checked)}
                   />

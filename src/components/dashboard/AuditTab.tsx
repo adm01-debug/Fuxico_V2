@@ -241,7 +241,7 @@ function AuditTabBase() {
                           <TableHead>Severidade</TableHead>
                           <TableHead>Data</TableHead>
                           <TableHead>Status</TableHead>
-                          <TableHead></TableHead>
+                          <TableHead><span className="sr-only">Ações</span></TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>

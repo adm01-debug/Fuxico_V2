@@ -218,8 +218,9 @@ export default function AISubjectOptimizerTab() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Assunto Original</Label>
+              <Label htmlFor="subject-original">Assunto Original</Label>
               <Input
+                id="subject-original"
                 placeholder="Ex: Proposta Comercial Q1 2026"
                 value={originalSubject}
                 onChange={(e) => setOriginalSubject(e.target.value)}
@@ -227,8 +228,9 @@ export default function AISubjectOptimizerTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>Contexto (opcional)</Label>
+              <Label htmlFor="subject-context">Contexto (opcional)</Label>
               <Textarea
+                id="subject-context"
                 placeholder="Descreva o conteúdo do email..."
                 value={context}
                 onChange={(e) => setContext(e.target.value)}
@@ -238,9 +240,9 @@ export default function AISubjectOptimizerTab() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label>Audiência</Label>
+                <Label htmlFor="subject-audience">Audiência</Label>
                 <Select value={audience} onValueChange={setAudience}>
-                  <SelectTrigger>
+                  <SelectTrigger id="subject-audience">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -253,9 +255,9 @@ export default function AISubjectOptimizerTab() {
               </div>
 
               <div className="space-y-2">
-                <Label>Tom</Label>
+                <Label htmlFor="subject-tone">Tom</Label>
                 <Select value={tone} onValueChange={setTone}>
-                  <SelectTrigger>
+                  <SelectTrigger id="subject-tone">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
