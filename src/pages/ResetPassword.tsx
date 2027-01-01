@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { Lock, Eye, EyeOff, Loader2, CheckCircle, AlertTriangle } from 'lucide-react';
+import { PasswordStrengthIndicator } from '@/components/ui/password-strength-indicator';
 const passwordSchema = passwordPolicySchema;
 
 export default function ResetPassword() {
@@ -88,25 +89,6 @@ export default function ResetPassword() {
       setLoading(false);
     }
   };
-
-  const getPasswordStrength = () => {
-    let strength = 0;
-    if (password.length >= 8) strength++;
-    if (/[A-Z]/.test(password)) strength++;
-    if (/[a-z]/.test(password)) strength++;
-    if (/\d/.test(password)) strength++;
-    if (/[^A-Za-z\d]/.test(password)) strength++;
-    return strength;
-  };
-
-  const strengthColors = [
-    'bg-destructive',
-    'bg-warning text-warning-foreground',
-    'bg-warning text-warning-foreground',
-    'bg-success text-success-foreground',
-    'bg-success text-success-foreground',
-  ];
-  const strengthLabels = ['Muito fraca', 'Fraca', 'Razoável', 'Boa', 'Forte'];
 
   if (tokenValid === null) {
     return (
@@ -190,25 +172,14 @@ export default function ResetPassword() {
                 </button>
               </div>
 
-              {/* Password strength indicator */}
-              {password && (
-                <div className="space-y-2">
-                  <div className="flex gap-1">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <div
-                        key={i}
-                        className={`h-1 flex-1 rounded-full ${
-                          i < getPasswordStrength()
-                            ? strengthColors[getPasswordStrength() - 1]
-                            : 'bg-muted'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Força: {strengthLabels[getPasswordStrength() - 1] || 'Muito fraca'}
-                  </p>
-                </div>
+              {/* Medidor único de senha (mesmo componente do cadastro) */}
+              {password ? (
+                <PasswordStrengthIndicator password={password} />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Mínimo de {PASSWORD_MIN_LENGTH} caracteres, com letra maiúscula, minúscula, número
+                  e símbolo.
+                </p>
               )}
             </div>
 
@@ -241,25 +212,6 @@ export default function ResetPassword() {
             </div>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
-
-            <div className="space-y-1 text-xs text-muted-foreground">
-              <p>A senha deve conter:</p>
-              <ul className="list-inside list-disc space-y-0.5">
-                <li className={password.length >= 8 ? 'text-success-strong' : ''}>
-                  Mínimo {PASSWORD_MIN_LENGTH} caracteres
-                </li>
-                <li className={/[A-Z]/.test(password) ? 'text-success-strong' : ''}>
-                  Uma letra maiúscula
-                </li>
-                <li className={/[a-z]/.test(password) ? 'text-success-strong' : ''}>
-                  Uma letra minúscula
-                </li>
-                <li className={/\d/.test(password) ? 'text-success-strong' : ''}>Um número</li>
-                <li className={/[^A-Za-z\d]/.test(password) ? 'text-success-strong' : ''}>
-                  Um caractere especial
-                </li>
-              </ul>
-            </div>
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full" disabled={loading}>

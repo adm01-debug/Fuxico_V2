@@ -1802,7 +1802,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com "Abcd1234" em Redefinir senha, a regra dos 12 caracteres não fica marcada; com "Abc12" no cadastro o rótulo não é "Boa"; `grep -nE "length >= 8|green-[0-9]|strengthColors" src/pages/ResetPassword.tsx` = 0; `grep -nE "'(Letra m[a-z]*uscula|Numero)'|Minimo|no minimo" src/schemas/password.ts` = 0.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E121 — Parar de mostrar taxa como se fosse crescimento ou queda
 
