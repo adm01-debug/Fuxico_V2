@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import ConfirmDialog from '@/components/dashboard/ConfirmDialog';
 import { Shield, Plus, Trash2, Search, Globe, Clock, Loader2 } from 'lucide-react';
 import {
   Dialog,
@@ -45,6 +46,7 @@ export default function BlockedIPsPanel() {
   const [reason, setReason] = useState('');
   const [duration, setDuration] = useState('24h');
   const [isPermanent, setIsPermanent] = useState(false);
+  const [ipToRemove, setIpToRemove] = useState<BlockedIP | null>(null);
 
   // Fetch blocked IPs
   const { data: blockedIPs, isLoading } = useQuery({
@@ -214,11 +216,8 @@ export default function BlockedIPsPanel() {
                     variant="ghost"
                     size="icon"
                     className="text-destructive hover:text-destructive"
-                    onClick={() => {
-                      if (confirm('Deseja desbloquear este IP?')) {
-                        removeMutation.mutate(ip.id);
-                      }
-                    }}
+                    aria-label={`Desbloquear o IP ${ip.ip_address}`}
+                    onClick={() => setIpToRemove(ip)}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -294,6 +293,22 @@ export default function BlockedIPsPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!ipToRemove}
+        onOpenChange={(open) => {
+          if (!open) setIpToRemove(null);
+        }}
+        title={ipToRemove ? `Desbloquear o IP ${ipToRemove.ip_address}?` : ''}
+        description="O IP voltará a poder acessar o sistema."
+        confirmLabel="Desbloquear IP"
+        variant="danger"
+        isLoading={removeMutation.isPending}
+        onConfirm={async () => {
+          if (!ipToRemove) return;
+          await removeMutation.mutateAsync(ipToRemove.id);
+          setIpToRemove(null);
+        }}
+      />
     </Card>
   );
 }

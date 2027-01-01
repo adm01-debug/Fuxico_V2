@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useUserPreferences } from '@/hooks/use-user-preferences';
 import { useAuth } from '@/hooks/use-auth';
@@ -69,10 +70,26 @@ export default function Settings() {
   const requestExport = useRequestDsarExport();
   const refreshExport = useRefreshDsarExport();
   const requestDeletion = useRequestDsarDeletion();
+  const navigate = useNavigate();
+  const [signingOut, setSigningOut] = useState(false);
   const [showDeleteForm, setShowDeleteForm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const deletionPending = hasOpenDeletion(dsarRequests);
   const queryClient = useQueryClient();
+
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+    } catch {
+      toast.error('Não foi possível sair da conta. Tente novamente.');
+    } finally {
+      queryClient.clear();
+      navigate('/auth', { replace: true });
+      setSigningOut(false);
+    }
+  };
   const { data: gmailConfig, isLoading: isGmailLoading } = useGmailConfiguration();
   const disconnectGmail = useDisconnectGmail();
 
@@ -710,9 +727,14 @@ export default function Settings() {
             <CardTitle className="sm:">Conta</CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
-            <Button variant="destructive" onClick={signOut} className="w-full sm:w-auto">
-              Sair da Conta
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={() => navigate('/two-factor-auth')} className="w-full sm:w-auto">
+                Verificação em duas etapas
+              </Button>
+              <Button variant="destructive" onClick={handleSignOut} disabled={signingOut} className="w-full sm:w-auto">
+                {signingOut ? 'Saindo...' : 'Sair da Conta'}
+              </Button>
+            </div>
           </CardContent>
         </Card>
 

@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
+import ConfirmDialog from '@/components/dashboard/ConfirmDialog';
 import { CheckCircle, Plus, Trash2, Search, Globe, Loader2 } from 'lucide-react';
 import {
   Dialog,
@@ -34,6 +35,7 @@ export default function IPWhitelistPanel() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newIP, setNewIP] = useState('');
   const [description, setDescription] = useState('');
+  const [ipToRemove, setIpToRemove] = useState<WhitelistedIP | null>(null);
 
   // Fetch whitelisted IPs
   const { data: whitelistedIPs, isLoading } = useQuery({
@@ -198,11 +200,8 @@ export default function IPWhitelistPanel() {
                       variant="ghost"
                       size="icon"
                       className="text-destructive hover:text-destructive"
-                      onClick={() => {
-                        if (confirm('Deseja remover este IP da whitelist?')) {
-                          removeMutation.mutate(ip.id);
-                        }
-                      }}
+                      aria-label={`Remover o IP ${ip.ip_address} da whitelist`}
+                      onClick={() => setIpToRemove(ip)}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -251,6 +250,22 @@ export default function IPWhitelistPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!ipToRemove}
+        onOpenChange={(open) => {
+          if (!open) setIpToRemove(null);
+        }}
+        title={ipToRemove ? `Remover o IP ${ipToRemove.ip_address} da whitelist?` : ''}
+        description="O IP deixará de ter acesso liberado pela lista de permissão."
+        confirmLabel="Remover IP"
+        variant="danger"
+        isLoading={removeMutation.isPending}
+        onConfirm={async () => {
+          if (!ipToRemove) return;
+          await removeMutation.mutateAsync(ipToRemove.id);
+          setIpToRemove(null);
+        }}
+      />
     </Card>
   );
 }

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
+import ConfirmDialog from '@/components/dashboard/ConfirmDialog';
 import { matchFirst } from '@/lib/variant';
 import { Globe2, Plus, Trash2, Search, MapPin, Loader2, AlertTriangle } from 'lucide-react';
 import {
@@ -70,6 +71,7 @@ export default function GeoWhitelistPanel() {
   const [search, setSearch] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('');
+  const [countryToRemove, setCountryToRemove] = useState<{ id: string; country_name: string } | null>(null);
 
   // Fetch geo whitelist
   const { data: geoWhitelist, isLoading } = useQuery({
@@ -262,11 +264,8 @@ export default function GeoWhitelistPanel() {
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 text-destructive hover:text-destructive"
-                      onClick={() => {
-                        if (confirm(`Remover ${entry.country_name} da whitelist?`)) {
-                          removeMutation.mutate(entry.id);
-                        }
-                      }}
+                      aria-label={`Remover ${entry.country_name} da lista de permissão`}
+                      onClick={() => setCountryToRemove({ id: entry.id, country_name: entry.country_name })}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -319,6 +318,22 @@ export default function GeoWhitelistPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!countryToRemove}
+        onOpenChange={(open) => {
+          if (!open) setCountryToRemove(null);
+        }}
+        title={countryToRemove ? `Remover ${countryToRemove.country_name} da lista de permissão?` : ''}
+        description="Acesso a partir deste país deixará de ser permitido."
+        confirmLabel="Remover país"
+        variant="danger"
+        isLoading={removeMutation.isPending}
+        onConfirm={async () => {
+          if (!countryToRemove) return;
+          await removeMutation.mutateAsync(countryToRemove.id);
+          setCountryToRemove(null);
+        }}
+      />
     </Card>
   );
 }
