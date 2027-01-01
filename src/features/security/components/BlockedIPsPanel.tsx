@@ -244,6 +244,7 @@ export default function BlockedIPsPanel() {
                         size="icon"
                         className="text-destructive hover:text-destructive"
                         onClick={() => setIpToUnblock(ip)}
+                        aria-label={`Desbloquear o IP ${ip.ip_address}`}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

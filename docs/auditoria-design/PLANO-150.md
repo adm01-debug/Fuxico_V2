@@ -2012,7 +2012,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Dar nome aos botões só com ícone e aos interruptores de segurança e permissões: axe button-name = 0 nas 4 telas; todo Button size="icon" dos arquivos tem aria-label.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: E043
-- Status: [ ]
+- Status: [x]
 
 ### E135 — Ligar cada campo, chave e controle deslizante ao seu rótulo
 

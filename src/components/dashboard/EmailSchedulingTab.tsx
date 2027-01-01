@@ -430,8 +430,12 @@ function EmailSchedulingTabBase() {
                         {email.status === 'pending' && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <Ban className="h-4 w-4" />
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                aria-label={`Cancelar envio para ${email.recipient_email}`}
+                              >
+                                <Ban className="h-4 w-4" aria-hidden="true" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
@@ -457,8 +461,13 @@ function EmailSchedulingTabBase() {
 
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="text-destructive">
-                              <Trash2 className="h-4 w-4" />
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="text-destructive"
+                              aria-label={`Excluir envio para ${email.recipient_email}`}
+                            >
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </Button>
                           </AlertDialogTrigger>
                           <AlertDialogContent>

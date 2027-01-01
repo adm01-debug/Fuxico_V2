@@ -33,14 +33,29 @@ const buttonVariants = cva(
   }
 );
 
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
+type ButtonVariantProps = VariantProps<typeof buttonVariants>;
+
+interface ButtonBaseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean;
   /** Mostra o giro no lugar do primeiro item e desativa o botao. Ignorado com asChild. */
   loading?: boolean;
   /** Texto exibido durante o carregamento; o padrao mantem o rotulo atual. */
   loadingText?: string;
 }
+
+/** Botao somente com icone: o nome acessivel e obrigatorio. */
+interface IconButtonProps extends ButtonBaseProps, ButtonVariantProps {
+  size: 'icon' | 'icon-sm';
+  'aria-label': string;
+  'aria-labelledby'?: string;
+}
+
+interface TextButtonProps extends ButtonBaseProps, ButtonVariantProps {
+  size?: ButtonVariantProps['size'];
+  'aria-label'?: string;
+}
+
+export type ButtonProps = IconButtonProps | TextButtonProps;
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (

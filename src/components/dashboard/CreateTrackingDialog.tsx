@@ -226,10 +226,13 @@ function CreateTrackingDialogBase({
 
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label className="text-sm font-medium">Código do pixel</Label>
+                <Label className="text-sm font-medium" htmlFor="tracking-pixel-html">
+                  Código do pixel
+                </Label>
                 <p className="text-xs text-muted-foreground">Cole no corpo do email</p>
                 <div className="flex gap-2">
                   <Textarea
+                    id="tracking-pixel-html"
                     value={result.pixelHtml}
                     readOnly
                     aria-label="Código do pixel"
@@ -240,7 +243,7 @@ function CreateTrackingDialogBase({
                     type="button"
                     variant="outline"
                     size="icon"
-                    aria-label="Copiar pixel"
+                    aria-label="Copiar código de rastreamento"
                     onClick={() => handleCopy(result.pixelHtml, 'html')}
                     className="shrink-0 self-start"
                   >
@@ -255,8 +258,13 @@ function CreateTrackingDialogBase({
 
               {(result.wrappedLinks ?? []).length > 0 && (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">Links Rastreados</Label>
-                  <div className="max-h-32 space-y-2 overflow-y-auto">
+                  <Label className="text-sm font-medium" htmlFor={`tracking-wrapped-links-${result.trackingId}`}>
+                  Links Rastreados
+                </Label>
+                  <div
+                    id={`tracking-wrapped-links-${result.trackingId}`}
+                    className="max-h-32 space-y-2 overflow-y-auto"
+                  >
                     {(result.wrappedLinks ?? []).map((link) => (
                       <div key={link.linkId} className="flex items-center gap-2">
                         <Input
@@ -286,9 +294,12 @@ function CreateTrackingDialogBase({
               )}
 
               <div className="space-y-2">
-                <Label className="text-sm font-medium">ID do rastreamento</Label>
+                <Label className="text-sm font-medium" htmlFor="tracking-id-value">
+                  ID do rastreamento
+                </Label>
                 <div className="flex gap-2">
                   <Input
+                    id="tracking-id-value"
                     value={result.trackingId}
                     readOnly
                     aria-label="ID do rastreamento"
@@ -298,7 +309,7 @@ function CreateTrackingDialogBase({
                     type="button"
                     variant="outline"
                     size="icon"
-                    aria-label="Copiar ID"
+                    aria-label="Copiar ID do rastreamento"
                     onClick={() => handleCopy(result.trackingId, 'id')}
                     className="shrink-0"
                   >

@@ -78,7 +78,7 @@ function CustomTooltip({
             </span>
             <span>{Math.round(progress)}%</span>
           </div>
-          <Progress value={progress} className="h-1" />
+          <Progress value={progress} aria-label="Progresso do tour" className="h-1" />
         </div>
       )}
 

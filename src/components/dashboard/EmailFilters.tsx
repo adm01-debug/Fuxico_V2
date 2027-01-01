@@ -281,9 +281,11 @@ function EmailFiltersBaseComponent({
                 setSearchValue('');
                 onFiltersChange({ ...filters, search: '' });
               }}
+              type="button"
+              aria-label="Limpar busca"
               className="absolute right-3 top-1/2 -mr-1 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center p-1 text-muted-foreground hover:text-foreground"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>

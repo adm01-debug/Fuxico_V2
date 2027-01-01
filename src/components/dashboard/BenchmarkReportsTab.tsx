@@ -149,7 +149,7 @@ export default function BenchmarkReportsTab() {
 
         <div className="flex items-center gap-2">
           <Select value={industry} onValueChange={setIndustry}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[160px]" aria-label="Setor">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -162,7 +162,7 @@ export default function BenchmarkReportsTab() {
             </SelectContent>
           </Select>
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger className="w-[120px]" aria-label="Período">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

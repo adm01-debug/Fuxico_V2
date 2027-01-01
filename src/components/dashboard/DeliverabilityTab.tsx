@@ -385,7 +385,11 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                   <span className="text-muted-foreground">/100</span>
                 </div>
                 <p className={`text-sm ${reputationInfo.color}`}>{reputationInfo.level}</p>
-                <Progress value={totals?.reputationScore ?? 0} className="mt-2 h-2" />
+                <Progress
+                  value={totals?.reputationScore ?? 0}
+                  aria-label="Reputação de entregabilidade"
+                  className="mt-2 h-2"
+                />
               </CardContent>
             </Card>
 

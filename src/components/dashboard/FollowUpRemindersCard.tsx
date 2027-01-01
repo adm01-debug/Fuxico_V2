@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { BellRing, Check, Loader2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { toast } from 'sonner';
@@ -98,28 +99,32 @@ export function FollowUpRemindersCard() {
                     </p>
                   </div>
                   <div className="flex flex-shrink-0 items-center gap-1">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      aria-label={`Marcar o lembrete de ${reminder.subject || 'e-mail'} como visto`}
-                      disabled={updateStatus.isPending}
-                      onClick={() => void handleMarkSeen(reminder.id)}
-                    >
-                      {updateStatus.isPending ? (
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Check className="h-4 w-4" aria-hidden="true" />
-                      )}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      aria-label={`Remover o lembrete de ${reminder.subject || 'e-mail'}`}
-                      disabled={deleteReminder.isPending}
-                      onClick={() => void handleRemove(reminder.id)}
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </Button>
+                    <TooltipWrapper content="Marcar como visto">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label={`Marcar o lembrete de ${reminder.subject || 'e-mail'} como visto`}
+                        disabled={updateStatus.isPending}
+                        onClick={() => void handleMarkSeen(reminder.id)}
+                      >
+                        {updateStatus.isPending ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </Button>
+                    </TooltipWrapper>
+                    <TooltipWrapper content="Remover lembrete">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label={`Remover o lembrete de ${reminder.subject || 'e-mail'}`}
+                        disabled={deleteReminder.isPending}
+                        onClick={() => void handleRemove(reminder.id)}
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </TooltipWrapper>
                   </div>
                 </li>
               ))}

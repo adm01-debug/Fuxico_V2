@@ -164,7 +164,7 @@ export function SequenceEnrollments({
                 <TableHead>Próximo Envio</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Inscrito</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
+                <TableHead className="w-[50px]"><span className="sr-only">Ações</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -224,7 +224,12 @@ export function SequenceEnrollments({
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8"
+                            aria-label={`Ações de ${enrollment.contact_name || enrollment.contact_email}`}
+                          >
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>

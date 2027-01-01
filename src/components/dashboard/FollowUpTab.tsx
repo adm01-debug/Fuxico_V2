@@ -49,6 +49,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { AIFollowUpDialog } from './AIFollowUpDialog';
 import { ConfirmDialog } from './ConfirmDialog';
+import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
@@ -407,50 +408,57 @@ function FollowUpTabBase() {
                         <div className="flex justify-end gap-1">
                           {reminder.status === 'pending' && (
                             <>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => {
-                                  setSelectedEmailForAI({
-                                    recipient_email: reminder.recipient_email,
-                                    subject: reminder.subject || 'Sem assunto',
-                                    days_since_sent: reminder.days_since_sent,
-                                    tracking_id: reminder.tracking_id,
-                                  });
-                                  setAiDialogOpen(true);
-                                }}
-                                title="Sugestão de IA"
-                                className="gap-1"
-                              >
-                                <Wand2 className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleMarkAsSent(reminder.id)}
-                                title="Marcar como enviado"
-                              >
-                                <CheckCircle className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleCancel(reminder.id)}
-                                title="Cancelar"
-                              >
-                                <XCircle className="h-4 w-4" />
-                              </Button>
+                              <TooltipWrapper content="Sugestão de IA">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  aria-label={`Sugerir resposta com IA para ${reminder.recipient_email}`}
+                                  onClick={() => {
+                                    setSelectedEmailForAI({
+                                      recipient_email: reminder.recipient_email,
+                                      subject: reminder.subject || 'Sem assunto',
+                                      days_since_sent: reminder.days_since_sent,
+                                      tracking_id: reminder.tracking_id,
+                                    });
+                                    setAiDialogOpen(true);
+                                  }}
+                                  className="gap-1"
+                                >
+                                  <Wand2 className="h-4 w-4" aria-hidden="true" />
+                                </Button>
+                              </TooltipWrapper>
+                              <TooltipWrapper content="Marcar como enviado">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  aria-label={`Marcar como enviado para ${reminder.recipient_email}`}
+                                  onClick={() => handleMarkAsSent(reminder.id)}
+                                >
+                                  <CheckCircle className="h-4 w-4" aria-hidden="true" />
+                                </Button>
+                              </TooltipWrapper>
+                              <TooltipWrapper content="Cancelar lembrete">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  aria-label={`Cancelar o lembrete de ${reminder.recipient_email}`}
+                                  onClick={() => handleCancel(reminder.id)}
+                                >
+                                  <XCircle className="h-4 w-4" aria-hidden="true" />
+                                </Button>
+                              </TooltipWrapper>
                             </>
                           )}
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            aria-label={`Excluir o lembrete de ${reminder.recipient_email}`}
-                            onClick={() => setReminderToDelete(reminder)}
-                            title="Excluir"
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          <TooltipWrapper content="Excluir lembrete">
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              aria-label={`Excluir o lembrete de ${reminder.recipient_email}`}
+                              onClick={() => setReminderToDelete(reminder)}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+                            </Button>
+                          </TooltipWrapper>
                         </div>
                       </TableCell>
                     </TableRow>

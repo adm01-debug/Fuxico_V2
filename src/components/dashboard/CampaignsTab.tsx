@@ -276,7 +276,7 @@ function CampaignsTabBase() {
                   <TableHead numeric>Taxa Abertura</TableHead>
                   <TableHead numeric>Taxa Cliques</TableHead>
                   <TableHead>Criada em</TableHead>
-                  <TableHead className="w-12"></TableHead>
+                  <TableHead className="w-12"><span className="sr-only">Ações</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -326,7 +326,11 @@ function CampaignsTabBase() {
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Ações da campanha ${campaign.name}`}
+                          >
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>

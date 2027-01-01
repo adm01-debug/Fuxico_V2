@@ -113,7 +113,11 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
           <span className="font-bold">{country.total}</span>
         </TableCell>
         <TableCell className="w-32">
-          <Progress value={percentage} className="h-2" />
+          <Progress
+            value={percentage}
+            aria-label={`Participação de ${country.country}`}
+            className="h-2"
+          />
         </TableCell>
       </TableRow>
 
@@ -136,7 +140,11 @@ function CountryRow({ country, maxTotal }: { country: CountryStats; maxTotal: nu
               <span className="text-sm">{city.total}</span>
             </TableCell>
             <TableCell>
-              <Progress value={(city.total / country.total) * 100} className="h-1.5" />
+              <Progress
+                value={(city.total / country.total) * 100}
+                aria-label={`Participação de ${city.city}`}
+                className="h-1.5"
+              />
             </TableCell>
           </TableRow>
         ))}

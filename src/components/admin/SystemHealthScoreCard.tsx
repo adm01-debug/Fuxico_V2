@@ -65,8 +65,15 @@ function SystemHealthScoreCardBase() {
           <Activity className="h-4 w-4 text-primary" />
           System Health Score
         </CardTitle>
-        <Button variant="ghost" size="sm" onClick={load} disabled={loading}>
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={load}
+          disabled={loading}
+          aria-label="Atualizar nota de saúde"
+          title="Atualizar nota de saúde"
+        >
+          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
