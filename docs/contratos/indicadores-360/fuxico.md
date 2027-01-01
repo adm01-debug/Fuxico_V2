@@ -82,3 +82,138 @@ Registradas para que o próximo leitor não refaça a conta:
 - `P13.F2.I04` usa a unidade `mensagens` (não `e-mails`), porque o indicador fala de mensagem rejeitada
   independente do canal; hoje o único canal é e-mail, mas a unidade não trava o futuro.
 - `p_desde` é aceito e ignorado de propósito; a asserção prova isso com `IS NOT DISTINCT FROM`.
+
+## Como chamar
+
+- **Endereço:** `https://xmyvefffgltlrobazrmg.supabase.co/rest/v1/rpc/indicadores_360_fuxico`
+- **Método:** `GET`, com o parâmetro opcional `desde` em ISO-8601 com fuso
+  (`/rest/v1/rpc/indicadores_360_fuxico?desde=2027-01-05T00:00:00Z`). `desde` é aceito e ignorado (ver
+  "Regras combinadas"); omitido também funciona.
+- **Cabeçalhos:**
+  - `apikey: <chave pública (anon) do projeto>` — exigida pelo gateway do Supabase;
+  - `X-Indicadores-Chave: <chave emitida por indicadores_360_chave_emitir>` — **é a autenticação da porta**.
+- **Não use `Authorization`** para a chave de indicadores: o gateway só interpreta `Authorization` como JWT
+  de usuário. Uma chamada com `Authorization` e sem `X-Indicadores-Chave` é tratada como sem chave e recebe
+  **401** (`42501`, "chave de indicadores ausente").
+- **Resposta:** `200` com o envelope JSON abaixo; `401` para chave ausente, errada ou revogada. A função
+  `public.indicadores_360_fuxico` já devolve `jsonb`, então o PostgREST entrega o próprio objeto (não uma
+  lista).
+
+```bash
+curl -s "https://xmyvefffgltlrobazrmg.supabase.co/rest/v1/rpc/indicadores_360_fuxico" \
+  -H "apikey: <chave pública (anon) do projeto>" \
+  -H "X-Indicadores-Chave: <chave de indicadores>"
+```
+
+Evidência: `supabase/migrations/20261231120000_porta_indicadores_360_fuxico.sql` (função
+`indicadores_360_fuxico`) e `supabase/tests/porta_indicadores_360_assertions.sql`.
+
+## Exemplo de resposta (dados fictícios)
+
+Resposta de um dia com movimento (06/01/2027, depois da estreia). O PostgreSQL guarda `jsonb` sem ordem
+fixa de chaves, então a ordem das chaves pode variar entre chamadas — a ordem abaixo é só de leitura.
+
+```json
+{
+  "contrato_versao": "1",
+  "fonte": "fuxico",
+  "gerado_em": "2027-01-06T12:00:00Z",
+  "sinal_de_vida": "2027-01-06T12:00:00Z",
+  "data_de_estreia": "2027-01-05",
+  "itens": [
+    {
+      "codigo": "P09.F2.I04",
+      "recorte": {
+        "empresa": null, "setor": null, "pessoa": null, "cliente": null, "ramo": null,
+        "produto": null, "unidade": null, "fornecedor": null, "pedido": null, "canal": null,
+        "tecnica": null, "maquina": null, "transportadora": null, "rota": null, "camera": null,
+        "sistema": null, "etapa": null, "turno": null, "cargo": null
+      },
+      "periodo": {
+        "tipo": "dia",
+        "inicio": "2027-01-06T03:00:00Z",
+        "fim": "2027-01-06T12:00:00Z"
+      },
+      "valor": 120,
+      "unidade": "e-mails",
+      "n_amostra": 120,
+      "referencia_abrir": "https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/tracking-events?fonte=fuxico&desde=2027-01-06T03:00:00Z"
+    },
+    {
+      "codigo": "P13.F2.I02",
+      "recorte": { "empresa": null, "setor": null, "pessoa": null, "cliente": null, "ramo": null, "produto": null, "unidade": null, "fornecedor": null, "pedido": null, "canal": null, "tecnica": null, "maquina": null, "transportadora": null, "rota": null, "camera": null, "sistema": null, "etapa": null, "turno": null, "cargo": null },
+      "periodo": { "tipo": "dia", "inicio": "2027-01-06T03:00:00Z", "fim": "2027-01-06T12:00:00Z" },
+      "valor": 100,
+      "unidade": "mensagens",
+      "n_amostra": 120,
+      "referencia_abrir": "https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/tracking-events?fonte=fuxico&desde=2027-01-06T03:00:00Z"
+    },
+    {
+      "codigo": "P13.F2.I04",
+      "recorte": { "empresa": null, "setor": null, "pessoa": null, "cliente": null, "ramo": null, "produto": null, "unidade": null, "fornecedor": null, "pedido": null, "canal": null, "tecnica": null, "maquina": null, "transportadora": null, "rota": null, "camera": null, "sistema": null, "etapa": null, "turno": null, "cargo": null },
+      "periodo": { "tipo": "dia", "inicio": "2027-01-06T03:00:00Z", "fim": "2027-01-06T12:00:00Z" },
+      "valor": 3,
+      "unidade": "mensagens",
+      "n_amostra": 120,
+      "referencia_abrir": "https://xmyvefffgltlrobazrmg.supabase.co/functions/v1/tracking-events?fonte=fuxico&desde=2027-01-06T03:00:00Z"
+    }
+  ],
+  "dimensoes": null
+}
+```
+
+Os números acima são inventados para ilustrar a forma. Antes da estreia (ou num dia sem envio), `itens` vem
+como `[]` e o restante do envelope é o mesmo.
+
+## Roteiro da chave: emitir, entregar, usar e revogar
+
+Os passos de administração usam o PostgREST com o JWT de um **usuário com papel `admin`**
+(`public.has_role(auth.uid(), 'admin'::app_role)`) e a chave pública (`apikey`) do projeto. Nunca use
+valor de chave neste arquivo, no mural, em commit ou em chat. A chave em claro só existe na resposta da
+emissão; o banco guarda apenas o hash SHA-256.
+
+1. **Emitir** (uma vez por projeto consumidor, ex.: Promo 360):
+
+   ```bash
+   curl -s -X POST "https://xmyvefffgltlrobazrmg.supabase.co/rest/v1/rpc/indicadores_360_chave_emitir" \
+     -H "apikey: <chave pública (anon) do projeto>" \
+     -H "Authorization: Bearer <JWT do usuário admin>" \
+     -H "Content-Type: application/json" \
+     -d '{"p_nome":"promo-360-producao"}'
+   ```
+
+   Retorna a chave em claro (texto de 64 caracteres hexadecimais), mostrada **uma única vez**. Nome vazio
+   ou nulo → erro `22023`; nome já existente (mesmo de chave revogada) → erro de unicidade; quem não é
+   `admin` ou não tem sessão → `42501`.
+
+2. **Entregar:** guardar a chave no cofre de segredos do projeto consumidor e configurá-la para ir em
+   `X-Indicadores-Chave` (no Promo 360: preencher `url_porta` da fonte `fuxico` e trocar o cabeçalho para
+   `X-Indicadores-Chave`). Não colar a chave no mural, em documento versionado nem em conversa.
+
+3. **Usar:** chamar a porta como em "Como chamar".
+
+4. **Conferir:** o administrador lê o cadastro, sem hash, pela visão pública — `ultimo_acesso_em` muda a cada
+   chamada bem-sucedida:
+
+   ```bash
+   curl -s "https://xmyvefffgltlrobazrmg.supabase.co/rest/v1/indicadores_360_chaves_publicas?select=id,nome,ativo,criado_em,revogado_em,ultimo_acesso_em" \
+     -H "apikey: <chave pública (anon) do projeto>" \
+     -H "Authorization: Bearer <JWT do usuário admin>"
+   ```
+
+5. **Revogar** (por exemplo, se a chave vazar):
+
+   ```bash
+   curl -s -X POST "https://xmyvefffgltlrobazrmg.supabase.co/rest/v1/rpc/indicadores_360_chave_revogar" \
+     -H "apikey: <chave pública (anon) do projeto>" \
+     -H "Authorization: Bearer <JWT do usuário admin>" \
+     -H "Content-Type: application/json" \
+     -d '{"p_nome":"promo-360-producao"}'
+   ```
+
+   Retorna `true` se havia chave ativa com esse nome (sem diferenciar maiúsculas) e `false` se não existe
+   ou já estava revogada. Só desliga `ativo = false` e preenche `revogado_em`; a linha e o nome ficam. A
+   chave revogada passa a responder **401**. Para voltar a emitir, use outro nome.
+
+6. **Versão do contrato:** `indicadores_360_versao('fuxico')` devolve `'1'``; só o `service_role` lê (ver
+   "Regras combinadas").
