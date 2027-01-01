@@ -3,7 +3,6 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { verifyCronRequest, cronAuthStatus, cronAuthError } from '../_shared/cron-auth.ts';
 
-
 interface SequenceEnrollment {
   id: string;
   sequence_id: string;
@@ -58,9 +57,45 @@ interface StepExecution {
 
 // Type for Supabase client
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { linhaExecucaoPasso, MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
-// eslint-disable-next-line sonarjs/cognitive-complexity -- orchestration handler; branches are linear guard checks
-Deno.serve(async (req) => {
+type AdminClient = SupabaseClient<any>;
+
+async function completarInscricao(supabase: AdminClient, enrollment: SequenceEnrollment) {
+  // No more steps - mark as completed
+  await supabase
+    .from('sequence_enrollments')
+    .update({
+      status: 'completed',
+      completed_at: new Date().toISOString(),
+    })
+    .eq('id', enrollment.id);
+
+  // Update sequence stats
+  await supabase.rpc('increment_sequence_completed', { seq_id: enrollment.sequence_id });
+
+  console.log(`Enrollment ${enrollment.id} completed - no more steps`);
+}
+
+async function pularPorGatilho(
+  supabase: AdminClient,
+  enrollment: SequenceEnrollment,
+  stepData: SequenceStep
+): Promise<boolean> {
+  const { data: prevExecution } = await supabase
+    .from('sequence_step_executions')
+    .select('*')
+    .eq('enrollment_id', enrollment.id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single();
+
+  return prevExecution
+    ? evaluateTriggerCondition(stepData.trigger_condition, prevExecution)
+    : false;
+}
+
+export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
 
   if (req.method === 'OPTIONS') {
@@ -69,17 +104,17 @@ Deno.serve(async (req) => {
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-        const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
-        const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = supabaseOverride ?? createClient(supabaseUrl, supabaseServiceKey);
 
-        // SECURITY: apenas o pg_cron, com o token de internal_config, pode disparar
-        // o envio de sequencias. Antes o guard aceitava qualquer header Authorization
-        // e, sem CRON_SECRET configurado, nem era avaliado.
-        const cronAuth = await verifyCronRequest(req, supabase);
-        if (cronAuth !== 'ok') {
-          return new Response(JSON.stringify({ error: cronAuthError(cronAuth) }), {
-            status: cronAuthStatus(cronAuth),
+    // SECURITY: apenas o pg_cron, com o token de internal_config, pode disparar
+    // o envio de sequencias. Antes o guard aceitava qualquer header Authorization
+    // e, sem CRON_SECRET configurado, nem era avaliado.
+    const cronAuth = await verifyCronRequest(req, supabase);
+    if (cronAuth !== 'ok') {
+      return new Response(JSON.stringify({ error: cronAuthError(cronAuth) }), {
+        status: cronAuthStatus(cronAuth),
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -102,13 +137,16 @@ Deno.serve(async (req) => {
     console.log(`Found ${dueEnrollments?.length || 0} enrollments due for processing`);
 
     if (!dueEnrollments || dueEnrollments.length === 0) {
-      return new Response(JSON.stringify({ 
-        success: true, 
-        processed: 0,
-        message: 'No enrollments due for processing' 
-      }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({
+          success: true,
+          processed: 0,
+          message: 'No enrollments due for processing',
+        }),
+        {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     }
 
     let processedCount = 0;
@@ -156,50 +194,30 @@ Deno.serve(async (req) => {
           .single();
 
         if (stepError || !step) {
-          // No more steps - mark as completed
-          await supabase
-            .from('sequence_enrollments')
-            .update({ 
-              status: 'completed',
-              completed_at: new Date().toISOString()
-            })
-            .eq('id', enrollment.id);
-
-          // Update sequence stats
-          await supabase.rpc('increment_sequence_completed', { seq_id: enrollment.sequence_id });
-          
-          console.log(`Enrollment ${enrollment.id} completed - no more steps`);
+          await completarInscricao(supabase, enrollment);
           continue;
         }
 
         const stepData = step as SequenceStep;
 
         // Check trigger condition based on previous step execution
-        if (enrollment.current_step > 0) {
-          const { data: prevExecution } = await supabase
-            .from('sequence_step_executions')
-            .select('*')
-            .eq('enrollment_id', enrollment.id)
-            .order('created_at', { ascending: false })
-            .limit(1)
-            .single();
-
-          if (prevExecution) {
-            const shouldSkip = evaluateTriggerCondition(stepData.trigger_condition, prevExecution);
-            if (shouldSkip) {
-              console.log(`Skipping step ${stepData.id} due to trigger condition: ${stepData.trigger_condition}`);
-              // Move to next step
-              await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
-              continue;
-            }
-          }
+        if (
+          enrollment.current_step > 0 &&
+          (await pularPorGatilho(supabase, enrollment, stepData))
+        ) {
+          console.log(
+            `Skipping step ${stepData.id} due to trigger condition: ${stepData.trigger_condition}`
+          );
+          // Move to next step
+          await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
+          continue;
         }
 
         // Replace variables in subject and body, then sanitize HTML
         const subject = replaceVariables(stepData.subject, enrollment);
         // Create tracking for this email
         const trackingId = crypto.randomUUID();
-        
+
         await supabase.from('tracked_emails').insert({
           tracking_id: trackingId,
           user_id: enrollment.user_id,
@@ -210,51 +228,63 @@ Deno.serve(async (req) => {
             step_id: stepData.id,
             enrollment_id: enrollment.id,
             step_order: stepData.step_order,
-          }
+          },
         });
 
-        // Create step execution record
-        await supabase.from('sequence_step_executions').insert({
-          enrollment_id: enrollment.id,
-          step_id: stepData.id,
-          tracking_id: trackingId,
-          status: 'sent',
-          sent_at: new Date().toISOString(),
-        });
+        // Sem chamada ao provedor aqui: o passo nao foi enviado e nao pode constar como enviado.
+        await supabase
+          .from('sequence_step_executions')
+          .insert(
+            linhaExecucaoPasso(
+              { enrollment_id: enrollment.id, step_id: stepData.id, tracking_id: trackingId },
+              { enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR }
+            )
+          );
 
         // Move enrollment to next step
         await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);
 
-        console.log(`Processed step ${stepData.step_order} for enrollment ${enrollment.id}`);
+        console.log(
+          `Step ${stepData.step_order} for enrollment ${enrollment.id} not sent: ${MOTIVO_SEM_ENVIO.SEM_PROVEDOR}`
+        );
         processedCount++;
-
       } catch (err) {
         console.error(`Error processing enrollment ${enrollment.id}:`, err);
         errorCount++;
       }
     }
 
-    return new Response(JSON.stringify({ 
-      success: true, 
-      processed: processedCount,
-      errors: errorCount,
-      message: `Processed ${processedCount} enrollments with ${errorCount} errors`
-    }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
-
+    return new Response(
+      JSON.stringify({
+        success: true,
+        processed: processedCount,
+        sent: 0,
+        errors: errorCount,
+        message: `Processed ${processedCount} enrollments without sending (provider not called) with ${errorCount} errors`,
+      }),
+      {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      }
+    );
   } catch (error: unknown) {
     console.error('Error in process-sequences:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(JSON.stringify({ 
-      success: false, 
-      error: errorMessage 
-    }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({
+        success: false,
+        error: errorMessage,
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      }
+    );
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve((req) => handler(req));
+}
 
 function evaluateTriggerCondition(condition: string, prevExecution: StepExecution): boolean {
   switch (condition) {
@@ -280,9 +310,9 @@ function replaceVariables(text: string, enrollment: SequenceEnrollment): string 
 }
 
 async function moveToNextStep(
-  supabase: SupabaseClient, 
-  enrollment: SequenceEnrollment, 
-  currentStep: SequenceStep, 
+  supabase: SupabaseClient,
+  enrollment: SequenceEnrollment,
+  currentStep: SequenceStep,
   sequenceId: string
 ): Promise<void> {
   // Get next step to calculate delay
@@ -303,9 +333,9 @@ async function moveToNextStep(
 
   await supabase
     .from('sequence_enrollments')
-    .update({ 
+    .update({
       current_step: currentStep.step_order,
-      next_step_at: nextStepAt
+      next_step_at: nextStepAt,
     })
     .eq('id', enrollment.id);
 }
