@@ -2,6 +2,7 @@
 // Cron-only endpoint. Verify JWT desabilitado; execução restrita ao service_role.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 
 // Schema dinâmico: o cliente de serviço acessa tabelas sem tipos gerados.
 // deno-lint-ignore no-explicit-any
@@ -14,7 +15,7 @@ interface SegmentFilters {
   last_open_days?: number;
 }
 
-interface ABTestRow {
+export interface ABTestRow {
   id: string;
   user_id: string;
   variant_a_subject: string;
@@ -73,12 +74,12 @@ async function dispatchTest(admin: AdminClient, test: ABTestRow) {
   const audience = pool.slice(0, target);
 
   if (audience.length === 0) {
-    return { dispatched: 0, holdout: 0, skipped: "empty_audience" };
+    return { queued: 0, holdout: 0, sent: 0, skipped: "empty_audience", motivo_nao_enviado: MOTIVO_SEM_ENVIO };
   }
 
   const rows: Record<string, unknown>[] = [];
-  let sentA = 0;
-  let sentB = 0;
+  let queuedA = 0;
+  let queuedB = 0;
   let holdout = 0;
 
   for (const email of audience) {
@@ -98,10 +99,12 @@ async function dispatchTest(admin: AdminClient, test: ABTestRow) {
       metadata: {
         ab_test_id: test.id,
         variant: isA ? "A" : "B",
-        dispatched_at: now,
+        // A linha apenas entra na fila: o envio (e a contagem de envios) só
+        // acontece quando o provedor aceitar o e-mail.
+        queued_at: now,
       },
     });
-    if (isA) sentA++; else sentB++;
+    if (isA) queuedA++; else queuedB++;
   }
 
   if (rows.length > 0) {
@@ -112,17 +115,19 @@ async function dispatchTest(admin: AdminClient, test: ABTestRow) {
     }
   }
 
-  if (sentA > 0) {
-    await admin.rpc("increment_ab_metrics", { p_id: test.id, p_variant: "A", p_sends: sentA });
-  }
-  if (sentB > 0) {
-    await admin.rpc("increment_ab_metrics", { p_id: test.id, p_variant: "B", p_sends: sentB });
-  }
-
-  return { dispatched: rows.length, holdout, variant_a: sentA, variant_b: sentB };
+  // Sem chamada ao provedor aqui: ab_tests.variant_*_sends ficam intactos.
+  return {
+    // rows.length inclui linhas recusadas como duplicada pela constraint de exclusao.
+    queued: queuedA + queuedB,
+    holdout,
+    variant_a_queued: queuedA,
+    variant_b_queued: queuedB,
+    sent: 0,
+    motivo_nao_enviado: MOTIVO_SEM_ENVIO,
+  };
 }
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'))
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -163,7 +168,11 @@ Deno.serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ ok: true, processed: results.length, results }), {
+  return new Response(JSON.stringify({ ok: true, processed: results.length, sent: 0, results }), {
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-});
+}
+
+if (import.meta.main) {
+  Deno.serve(handler);
+}
