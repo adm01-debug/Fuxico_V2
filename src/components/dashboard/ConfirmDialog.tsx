@@ -21,7 +21,7 @@ interface ConfirmDialogProps {
   description: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<unknown>;
   variant?: DialogVariant;
   isLoading?: boolean;
 }
@@ -46,15 +46,23 @@ export function ConfirmDialog({
   const config = variantConfig[variant];
   const Icon = config.icon;
 
-  const handleConfirm = () => {
-    onConfirm();
-    if (!isLoading) {
-      onOpenChange(false);
+  const handleConfirm = async () => {
+    if (isLoading) return;
+    try {
+      await onConfirm();
+    } catch {
+      // O chamador exibe o erro e mantém o diálogo aberto para nova tentativa.
     }
   };
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen && isLoading) return;
+        onOpenChange(nextOpen);
+      }}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <div className="flex items-center gap-3">
@@ -68,7 +76,11 @@ export function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isLoading}>{cancelLabel}</AlertDialogCancel>
           <AlertDialogAction
-            onClick={handleConfirm}
+            onClick={(event) => {
+              // Sem preventDefault o Radix fecha o diálogo antes de a ação terminar.
+              event.preventDefault();
+              void handleConfirm();
+            }}
             disabled={isLoading}
             className={variant === 'danger' ? 'bg-destructive hover:bg-destructive/90' : ''}
           >

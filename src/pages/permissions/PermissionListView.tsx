@@ -11,6 +11,8 @@ import {
 } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Edit, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { CATEGORIES } from './permission-categories';
 
 interface Permission {
@@ -32,7 +34,8 @@ interface PermissionListViewProps {
   rolePermissions?: RolePermission[];
   isLoading: boolean;
   onEdit: (perm: Permission) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string) => void | Promise<unknown>;
+  isDeleting?: boolean;
 }
 
 export function PermissionListView({
@@ -41,7 +44,10 @@ export function PermissionListView({
   isLoading,
   onEdit,
   onDelete,
+  isDeleting,
 }: PermissionListViewProps) {
+  const [permissionToRemove, setPermissionToRemove] = useState<Permission | null>(null);
+
   return (
     <Card>
       <CardHeader>
@@ -101,17 +107,20 @@ export function PermissionListView({
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1">
-                      <Button variant="ghost" size="icon" onClick={() => onEdit(perm)}>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Editar ${perm.name}`}
+                        onClick={() => onEdit(perm)}
+                      >
                         <Edit className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`Remover ${perm.name}`}
                         className="text-destructive hover:text-destructive"
-                        onClick={() => {
-                          if (confirm('Tem certeza que deseja remover esta permissão?'))
-                            onDelete(perm.id);
-                        }}
+                        onClick={() => setPermissionToRemove(perm)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -122,6 +131,23 @@ export function PermissionListView({
             </TableBody>
           </Table>
         )}
+
+        <ConfirmDialog
+          open={!!permissionToRemove}
+          onOpenChange={(open) => {
+            if (!open && !isDeleting) setPermissionToRemove(null);
+          }}
+          title={`Remover a permissão ${permissionToRemove?.name ?? ''}?`}
+          description="Ela deixa de ser exibida e deixa de estar vinculada a todos os perfis. Essa ação não pode ser desfeita."
+          confirmLabel="Remover permissão"
+          variant="danger"
+          isLoading={isDeleting}
+          onConfirm={async () => {
+            if (!permissionToRemove) return;
+            await onDelete(permissionToRemove.id);
+            setPermissionToRemove(null);
+          }}
+        />
       </CardContent>
     </Card>
   );

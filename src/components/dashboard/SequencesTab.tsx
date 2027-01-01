@@ -52,7 +52,12 @@ function SequencesTabBase() {
 
   const handleDelete = useCallback(async () => {
     if (!deleteId) return;
-    await deleteSequence.mutateAsync(deleteId);
+    try {
+      await deleteSequence.mutateAsync(deleteId);
+    } catch {
+      // O hook já exibe o aviso de erro; o diálogo permanece aberto.
+      return;
+    }
     setDeleteId(null);
   }, [deleteId, deleteSequence]);
 
@@ -290,6 +295,8 @@ function SequencesTabBase() {
         description="Tem certeza que deseja excluir esta sequência? Todos os dados de inscrições e histórico serão perdidos."
         confirmLabel="Excluir"
         onConfirm={handleDelete}
+        variant="danger"
+        isLoading={deleteSequence.isPending}
       />
     </div>
   );
