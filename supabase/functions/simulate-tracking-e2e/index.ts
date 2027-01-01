@@ -42,7 +42,14 @@ function jsonWith(corsHeaders: Record<string, string>, body: unknown, status = 2
   });
 }
 
-Deno.serve(async (req) => {
+export interface SimulateDeps {
+  anonClient?: any;
+  adminClient?: any;
+  fetchImpl?: typeof fetch;
+}
+
+export async function handler(req: Request, deps?: SimulateDeps) {
+  const fetchImpl = deps?.fetchImpl ?? fetch;
   const corsHeaders = getCorsHeaders(req.headers.get('origin'))
   const json = (body: unknown, status = 200) => jsonWith(corsHeaders, body, status)
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -56,13 +63,13 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "missing_authorization" }, 401);
 
-  const anonClient = createClient(SUPABASE_URL, ANON_KEY, {
+  const anonClient = deps?.anonClient ?? createClient(SUPABASE_URL, ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: userData, error: userErr } = await anonClient.auth.getUser();
   if (userErr || !userData?.user) return json({ error: "invalid_token" }, 401);
 
-  const adminClient = createClient(SUPABASE_URL, SERVICE_ROLE, {
+  const adminClient = deps?.adminClient ?? createClient(SUPABASE_URL, SERVICE_ROLE, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
@@ -112,7 +119,7 @@ Deno.serve(async (req) => {
     subject: "[E2E-SIM] Validação de rastreamento de abertura",
     sender_email: senderEmail,
     user_id: userData.user.id,
-    delivery_status: "sent",
+    delivery_status: "pending",
     metadata: { simulation: true, run_id: runId, purpose: "e2e_open_tracking" },
     // sender_ip fica null — assim nunca marca is_self_open indevidamente
   });
@@ -138,7 +145,7 @@ Deno.serve(async (req) => {
     const ua = UA_POOL[i % UA_POOL.length];
     const t0 = Date.now();
     try {
-      const res = await fetch(pixelUrl, {
+      const res = await fetchImpl(pixelUrl, {
         method: "GET",
         headers: {
           "user-agent": ua,
@@ -181,7 +188,7 @@ Deno.serve(async (req) => {
       .eq("event_type", "open")
       .eq("ip_address", ip);
 
-    await fetch(pixelUrl, {
+    await fetchImpl(pixelUrl, {
       method: "GET",
       headers: {
         "user-agent": UA_POOL[0],
@@ -309,4 +316,6 @@ Deno.serve(async (req) => {
       "Domínio recipient .e2e.fuxico.internal é sintético e não roteável.",
     ],
   });
-});
+}
+
+if (import.meta.main) Deno.serve((req) => handler(req));

@@ -22,7 +22,7 @@ const BatchEmailSchema = z.object({
   publicBaseUrl: z.string().url()
 });
 
-export const handler = async (req: Request, corsHeaders: Record<string, string>) => {
+export const handler = async (req: Request, corsHeaders: Record<string, string>, clientOverride?: any) => {
   try {
     const clientIP = req.headers.get("x-forwarded-for") || "unknown";
     const rateLimit = await checkRateLimit(clientIP, "batch-email", 5, 60);
@@ -31,7 +31,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) return secureErrorResponse("Unauthorized", 401, corsHeaders);
 
-    const supabase = createClient(
+    const supabase = clientOverride ?? createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } }
@@ -75,6 +75,8 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
           recipient_email: email.to,
           subject: email.subject,
           sender_email: user.email,
+          // Sem envio pelo provedor ainda: nunca nasce como enviado.
+          delivery_status: "pending",
           metadata: { batch_id: batchId, source: "send-batch-emails" }
         });
 
@@ -132,4 +134,4 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
   }
 }
 
-Deno.serve(protectedHandler(handler));
+if (import.meta.main) Deno.serve(protectedHandler(handler));

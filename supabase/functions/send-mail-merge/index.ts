@@ -25,7 +25,7 @@ function renderVariables(body: string, vars: Record<string, string> | undefined)
   return body.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, k) => vars[k] ?? "");
 }
 
-export const handler = async (req: Request, corsHeaders: Record<string, string>) => {
+export const handler = async (req: Request, corsHeaders: Record<string, string>, clientOverride?: any) => {
   try {
     const clientIP = req.headers.get("x-forwarded-for") || "unknown";
     const rateLimit = await checkRateLimit(clientIP, "mail-merge", 3, 60);
@@ -34,7 +34,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) return secureErrorResponse("Unauthorized", 401, corsHeaders);
 
-    const supabase = createClient(
+    const supabase = clientOverride ?? createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } }
@@ -76,6 +76,8 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
           recipient_email: r.email,
           subject,
           sender_email: user.email,
+          // Sem envio pelo provedor ainda: nunca nasce como enviado.
+          delivery_status: "pending",
           metadata: { merge_id: mergeId, template_id: templateId, source: "send-mail-merge" }
         });
 
@@ -125,4 +127,4 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
   }
 }
 
-Deno.serve(protectedHandler(handler));
+if (import.meta.main) Deno.serve(protectedHandler(handler));
