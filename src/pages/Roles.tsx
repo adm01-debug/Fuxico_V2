@@ -66,6 +66,9 @@ export default function Roles() {
     enabled: !!user?.id,
   });
 
+  const { data: directoryUsers } = useUsersWithRoles();
+  const emailByUserId = new Map(directoryUsers?.map((u) => [u.user_id, u.email]) ?? []);
+
   // Fetch all user roles
   const { data: userRoles, isLoading } = useQuery({
     queryKey: ['userRoles'],
@@ -133,9 +136,13 @@ export default function Roles() {
     },
   });
 
-  const filteredRoles = (userRoles as UserRole[] | undefined)?.filter((role: UserRole) =>
-    role.user_id.toLowerCase().includes(search.toLowerCase())
-  );
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredRoles = (userRoles as UserRole[] | undefined)?.filter((role: UserRole) => {
+    const term = normalizedSearch;
+    if (!term) return true;
+    const email = emailByUserId.get(role.user_id)?.toLowerCase() ?? '';
+    return email.includes(term) || role.user_id.toLowerCase().includes(term);
+  });
 
   if (isCheckingAdmin) {
     return (
@@ -227,7 +234,7 @@ export default function Roles() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Buscar por ID do usuário..."
+            placeholder="Buscar por e-mail ou ID…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-8"
@@ -257,31 +264,28 @@ export default function Roles() {
                 ],
               ],
               () => (
-                <div className="space-y-2">
+                <div className="rounded-lg border">
                   {filteredRoles?.map((userRole: UserRole) => (
                     <div
                       key={userRole.id}
-                      className="flex flex-col gap-3 rounded-lg bg-muted/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex min-h-[52px] items-center justify-between gap-3 border-b px-3 py-2 last:border-b-0"
                     >
-                      <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <div
-                          className={`h-2 w-2 rounded-full ${
-                            userRole.role === 'admin' ? 'bg-destructive' : 'bg-info/10'
-                          }`}
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate font-mono text-sm" title={userRole.user_id}>
-                            {userRole.user_id}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Adicionado em {new Date(userRole.created_at).toLocaleDateString()}
-                          </p>
-                        </div>
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className="truncate text-sm font-medium"
+                          title={emailByUserId.get(userRole.user_id) ?? userRole.user_id}
+                        >
+                          {emailByUserId.get(userRole.user_id) ?? `ID ${userRole.user_id.slice(0, 8)}…`}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          ID {userRole.user_id.slice(0, 8)}… · desde{' '}
+                          {new Date(userRole.created_at).toLocaleDateString('pt-BR')}
+                        </p>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-2">
-                        <Badge variant={userRole.role === 'admin' ? 'destructive' : 'secondary'}>
-                          {userRole.role}
+                        <Badge variant={userRole.role === 'admin' ? 'default' : 'secondary'}>
+                          {userRole.role === 'admin' ? 'Administrador' : 'Usuário'}
                         </Badge>
 
                         <DropdownMenu>
@@ -300,7 +304,7 @@ export default function Roles() {
                               }
                             >
                               <Edit className="mr-2 h-4 w-4" />
-                              Alterar para {userRole.role === 'admin' ? 'User' : 'Admin'}
+                              Alterar para {userRole.role === 'admin' ? 'Usuário' : 'Administrador'}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               className="text-destructive"
