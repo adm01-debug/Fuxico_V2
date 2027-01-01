@@ -47,7 +47,7 @@ async function withEnv<T>(fn: () => Promise<T>, opts: { rpcFails?: boolean } = {
   const originalFetch = globalThis.fetch;
   const originalUrl = Deno.env.get("SUPABASE_URL");
   const originalKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("SUPABASE_URL", "http://supabase.fake");
+  Deno.env.set("SUPABASE_URL", "https://supabase.fake");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-fake");
   globalThis.fetch = fakeBackend(pending, opts) as typeof fetch;
   try {
@@ -133,7 +133,7 @@ Deno.test("track-link - destino invalido responde 400 e nao registra clique", as
   const originalFetch = globalThis.fetch;
   const originalUrl = Deno.env.get("SUPABASE_URL");
   const originalKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("SUPABASE_URL", "http://supabase.fake");
+  Deno.env.set("SUPABASE_URL", "https://supabase.fake");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-fake");
   const pending: Pending[] = [];
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

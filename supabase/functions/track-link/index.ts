@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { secureErrorResponse } from "../_shared/security-headers.ts";
 import { isUrlSafe } from "../_shared/url-validator.ts";
@@ -21,7 +21,8 @@ async function emSegundoPlano(work: Promise<unknown>): Promise<void> {
 }
 
 // deno-lint-ignore no-explicit-any
-type SupabaseLike = any;
+type SupabaseLike = SupabaseClient<any>;
+
 type LinkRow = {
   link_id: string;
   tracking_id?: string;
