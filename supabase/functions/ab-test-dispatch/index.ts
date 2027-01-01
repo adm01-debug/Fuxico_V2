@@ -110,7 +110,10 @@ export async function dispatchTest(admin: AdminClient, test: ABTestRow) {
   if (rows.length > 0) {
     // upsert-like: ignora duplicatas pela exclusion constraint
     const { error: insertErr } = await admin.from("scheduled_emails").insert(rows);
-    if (insertErr && !String(insertErr.message).toLowerCase().includes("exclude")) {
+    const msgDuplicata = String((insertErr as { message?: string } | null)?.message ?? "").toLowerCase();
+    const codeDuplicata = String((insertErr as { code?: string } | null)?.code ?? "");
+    const duplicata = codeDuplicata === "23P01" || codeDuplicata === "23505" || msgDuplicata.includes("exclude") || msgDuplicata.includes("exclus");
+    if (insertErr && !duplicata) {
       throw insertErr;
     }
   }
