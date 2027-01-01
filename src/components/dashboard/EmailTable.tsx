@@ -9,8 +9,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Mail, Eye, MousePointerClick, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { EmptyState as EmptyStateView } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { EmailFiltersComponent } from './EmailFilters';
@@ -254,15 +253,12 @@ export function EmailTable({
             ))}
           </div>
         ) : showQueryError ? (
-          <EmptyStateView
-            type="emails"
+          <ErrorState
             title="Não foi possível carregar os e-mails"
             description="Verifique sua conexão."
-            action={
-              <Button variant="outline" onClick={() => void refetch()}>
-                Tentar de novo
-              </Button>
-            }
+            isRetrying={isLoading}
+            onRetry={() => void refetch()}
+            className="m-4"
           />
         ) : filteredEmails.length === 0 ? (
           <EmptyState hasFilters={hasActiveFilters} />
