@@ -1,4 +1,5 @@
 import { useState, memo } from 'react';
+import { formatDate } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -52,8 +53,6 @@ import {
   CheckCircle,
   BarChart3,
 } from 'lucide-react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 
 function CampaignsTabBase() {
   const { data: campaigns, isLoading, isError, refetch } = useCampaigns();
@@ -330,7 +329,7 @@ function CampaignsTabBase() {
                       </Badge>
                     </TableCell>
                     <TableCell className="hidden whitespace-nowrap text-muted-foreground md:table-cell">
-                      {format(new Date(campaign.created_at), 'dd MMM yyyy', { locale: ptBR })}
+                      {formatDate(campaign.created_at)}
                     </TableCell>
                     <TableCell>
                       <DropdownMenu>

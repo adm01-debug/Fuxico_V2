@@ -28,6 +28,7 @@ import { adminRpc } from '@/lib/admin-rpc';
 import { cn } from '@/lib/utils';
 import { matchFirst, pickFirst } from '@/lib/variant';
 import { PanelState } from '@/components/admin/PanelState';
+import { formatDateTime } from '@/lib/br-formats';
 
 interface PoolStats {
   active: number;
@@ -103,9 +104,7 @@ function num(value: number | string | null | undefined): number {
 }
 
 function fmtWhen(iso: string | null): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('pt-BR');
+  return formatDateTime(iso);
 }
 
 function driftCount(drift: SchemaDrift | undefined): number {

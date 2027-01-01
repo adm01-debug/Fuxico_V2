@@ -1,4 +1,5 @@
 import { log } from '@/lib/logger';
+import { formatDate } from '@/lib/br-formats';
 import { ErrorState } from '@/components/ui/error-state';
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -249,7 +250,7 @@ export default function TwoFactorAuth() {
                         <p className="font-medium">App Autenticador</p>
                         <p className="text-sm text-muted-foreground">
                           {mfaSettings?.is_enabled
-                            ? `Ativado em ${new Date(mfaSettings.enrolled_at ?? Date.now()).toLocaleDateString()}`
+                            ? `Ativado em ${formatDate(mfaSettings.enrolled_at ?? Date.now())}`
                             : 'Use Google Authenticator, Authy ou similar'}
                         </p>
                       </div>

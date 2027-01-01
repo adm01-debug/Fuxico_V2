@@ -1,3 +1,6 @@
+import { format, formatDistanceToNow, isValid } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+
 /**
  * Utilitários de formatação e validação para dados brasileiros.
  * Cobre CPF, CNPJ, telefone e CEP com máscaras e checagem de dígitos.
@@ -107,3 +110,32 @@ export const formatBytes = (bytes: number | null | undefined): string => {
 
 export const plural = (value: number, one: string, many: string): string =>
   value === 1 ? one : many;
+
+// ---------- Datas e horas pt-BR (padr?o ?nico) ----------
+type DateInput = string | number | Date | null | undefined;
+
+const toDate = (value: DateInput): Date | null => {
+  if (value === null || value === undefined || value === '') return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return isValid(d) ? d : null;
+};
+
+export const formatDate = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'dd/MM/yyyy', { locale: ptBR }) : '?';
+};
+
+export const formatTime = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'HH:mm', { locale: ptBR }) : '?';
+};
+
+export const formatDateTime = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? format(d, 'dd/MM/yyyy HH:mm', { locale: ptBR }) : '?';
+};
+
+export const formatRelative = (value: DateInput): string => {
+  const d = toDate(value);
+  return d ? formatDistanceToNow(d, { addSuffix: true, locale: ptBR }) : '?';
+};

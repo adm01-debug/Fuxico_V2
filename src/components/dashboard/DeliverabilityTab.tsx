@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { useDeliverability, DomainStats } from '@/hooks/use-deliverability';
 import { toast } from 'sonner';
-import { formatNumber, pct } from '@/lib/br-formats';
+import { formatDateTime, formatNumber, pct } from '@/lib/br-formats';
 
 const BLACKLIST_COUNT = 8;
 
@@ -217,7 +217,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                   <div>
                     <h4 className="text-lg font-semibold">{blacklistResult.domain}</h4>
                     <p className="text-sm text-muted-foreground">
-                      Verificado em {new Date(blacklistResult.checkedAt).toLocaleString('pt-BR')}
+                      Verificado em {formatDateTime(blacklistResult.checkedAt)}
                     </p>
                   </div>
                 </div>
@@ -601,7 +601,7 @@ function DeliverabilityTabBase({ onCreateTracking }: DeliverabilityTabProps) {
                       <tr key={snap.id} className="border-b hover:bg-muted/50">
                         <td className="px-2 py-3 font-medium">{snap.domain}</td>
                         <td className="px-2 py-3 text-muted-foreground">
-                          {new Date(snap.created_at).toLocaleString('pt-BR')}
+                          {formatDateTime(snap.created_at)}
                         </td>
                         <td className="px-2 py-3 text-right">
                           {formatNumber(Number(snap.emails_sent))}

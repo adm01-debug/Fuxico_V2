@@ -36,6 +36,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { matchFirst } from '@/lib/variant';
+import { formatDate } from '@/lib/br-formats';
 
 interface UserRole {
   id: string;
@@ -303,7 +304,7 @@ export default function Roles() {
                             {userRole.user_id}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Adicionado em {new Date(userRole.created_at).toLocaleDateString()}
+                            Adicionado em {formatDate(userRole.created_at)}
                           </p>
                         </div>
                       </div>

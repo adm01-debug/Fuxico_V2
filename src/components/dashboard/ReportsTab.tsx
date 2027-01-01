@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
@@ -50,16 +51,6 @@ function ReportsTabBase() {
   const [newRecipient, setNewRecipient] = useState('');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [reportToDelete, setReportToDelete] = useState<(typeof reports)[0] | null>(null);
-
-  const formatDate = (dateStr?: string | null) => {
-    if (!dateStr) return '-';
-    return new Date(dateStr).toLocaleString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
 
   const handleToggleReport = (id: string, currentEnabled: boolean) => {
     toggleEnabled.mutate({ id, enabled: !currentEnabled });
@@ -283,11 +274,11 @@ function ReportsTabBase() {
                   <div className="mb-4 grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-muted-foreground">Último envio:</span>
-                      <p className="font-medium">{formatDate(report.last_sent_at)}</p>
+                      <p className="font-medium">{report.last_sent_at ? formatDateTime(report.last_sent_at) : 'Ainda n\u00e3o enviado'}</p>
                     </div>
                     <div>
                       <span className="text-muted-foreground">Próximo envio:</span>
-                      <p className="font-medium">{formatDate(report.next_send_at)}</p>
+                      <p className="font-medium">{formatDateTime(report.next_send_at)}</p>
                     </div>
                   </div>
                   <div className="space-y-3">

@@ -38,7 +38,7 @@ import { adminRpc } from '@/lib/admin-rpc';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
-import { formatBytes } from '@/lib/br-formats';
+import { formatBytes, formatDateTime } from '@/lib/br-formats';
 
 interface StaleIndexRow {
   schema_name: string;
@@ -125,14 +125,7 @@ const REASON_LABELS: Record<string, string> = {
   index_not_found: 'Índice não encontrado',
 };
 
-function fmtWhen(ts: string | null): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  } catch {
-    return ts;
-  }
-}
+const fmtWhen = (ts: string | null) => formatDateTime(ts);
 
 const VERDICT_LABELS: Record<string, string> = {
   improved: 'Melhorou',

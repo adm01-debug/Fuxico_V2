@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { formatPercent, plural } from '@/lib/br-formats';
+import { formatDateTime, formatPercent, plural } from '@/lib/br-formats';
 import {
   Dialog,
   DialogContent,
@@ -129,7 +129,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
           )}
           {test.winner_promoted_at && (
             <Badge variant="outline">
-              Promovido em {new Date(test.winner_promoted_at).toLocaleString('pt-BR')}
+              Promovido em {formatDateTime(test.winner_promoted_at)}
             </Badge>
           )}
         </div>

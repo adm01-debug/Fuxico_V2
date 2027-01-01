@@ -15,7 +15,7 @@ import { AlertTriangle, TrendingDown, CheckCircle2 } from 'lucide-react';
 import { adminRpc } from '@/lib/admin-rpc';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
-import { formatNumber, formatPercent } from '@/lib/br-formats';
+import { formatDateTime, formatNumber, formatPercent } from '@/lib/br-formats';
 
 interface FailureRow {
   webhook_id: string;
@@ -33,14 +33,7 @@ interface FailureRow {
   last_success_at: string | null;
 }
 
-function fmt(ts: string | null): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  } catch {
-    return ts;
-  }
-}
+const fmt = (ts: string | null) => formatDateTime(ts);
 
 function rateBadge(rate: number) {
   const cls = matchFirst(

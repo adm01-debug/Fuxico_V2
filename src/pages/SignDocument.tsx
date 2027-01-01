@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AlertCircle, CheckCircle2, FileText, Loader2, PenLine } from 'lucide-react';
+import { formatDateTime } from '@/lib/br-formats';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -211,7 +212,7 @@ export default function SignDocument() {
             )}
             {context.request.expiresAt && !result && (
               <span className="block text-xs">
-                Prazo: {new Date(context.request.expiresAt).toLocaleString('pt-BR')}
+                Prazo: {formatDateTime(context.request.expiresAt)}
               </span>
             )}
           </CardDescription>
@@ -233,7 +234,7 @@ export default function SignDocument() {
               <div className="space-y-1 rounded-md border p-3 text-xs text-muted-foreground">
                 <p>
                   Assinado por <span className="font-medium text-foreground">{signerName}</span> em{' '}
-                  {new Date(result.signedAt).toLocaleString('pt-BR')}
+                  {formatDateTime(result.signedAt)}
                 </p>
                 <p className="break-all">
                   Código de verificação: <span className="font-mono">{result.hash}</span>

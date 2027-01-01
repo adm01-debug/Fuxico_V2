@@ -28,7 +28,7 @@ import { adminRpc } from '@/lib/admin-rpc';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
-import { formatBytes } from '@/lib/br-formats';
+import { formatBytes, formatDateTime } from '@/lib/br-formats';
 
 interface DroppedIndexRow {
   id: string;
@@ -51,14 +51,7 @@ interface RestoreResult {
   sqlerrm?: string;
 }
 
-function fmtWhen(ts: string | null): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  } catch {
-    return ts;
-  }
-}
+const fmtWhen = (ts: string | null) => formatDateTime(ts);
 
 function IndexRestorePanelBase() {
   const qc = useQueryClient();

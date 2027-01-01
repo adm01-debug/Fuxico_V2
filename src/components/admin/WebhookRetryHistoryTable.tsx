@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { formatDateTime } from '@/lib/br-formats';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,14 +31,7 @@ interface RetryRow {
   updated_at: string;
 }
 
-function fmt(ts: string | null): string {
-  if (!ts) return '—';
-  try {
-    return new Date(ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  } catch {
-    return ts;
-  }
-}
+const fmt = (ts: string | null) => formatDateTime(ts);
 
 function statusBadge(status: string) {
   const s = status.toLowerCase();

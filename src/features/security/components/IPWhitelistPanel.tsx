@@ -21,6 +21,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
+import { formatDate } from '@/lib/br-formats';
 
 interface WhitelistedIP {
   id: string;
@@ -212,7 +213,7 @@ export default function IPWhitelistPanel() {
                             <p className="text-sm text-muted-foreground">{ip.description}</p>
                           )}
                           <p className="mt-1 text-xs text-muted-foreground">
-                            Adicionado em {new Date(ip.created_at).toLocaleDateString()}
+                            Adicionado em {formatDate(ip.created_at)}
                           </p>
                         </div>
                       </div>

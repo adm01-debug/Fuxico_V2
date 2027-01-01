@@ -6,6 +6,7 @@ import { Activity, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { ErrorState } from '@/components/ui/error-state';
+import { formatDateTime } from '@/lib/br-formats';
 
 interface HealthResult {
   score: number;
@@ -100,7 +101,7 @@ function SystemHealthScoreCardBase() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              Atualizado em {new Date(data.computed_at).toLocaleString('pt-BR')}
+              Atualizado em {formatDateTime(data.computed_at)}
             </p>
           </>
         ) : (

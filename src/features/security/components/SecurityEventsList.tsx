@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge';
+import { formatDateTime } from '@/lib/br-formats';
 import {
   Shield,
   Key,
@@ -13,8 +14,6 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
 import { matchFirst } from '@/lib/variant';
@@ -181,7 +180,7 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Clock className="h-4 w-4" />
-                    {format(new Date(event.created_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+                    {formatDateTime(event.created_at)}
                   </span>
                   {event.ip_address && (
                     <span className="flex items-center gap-1">
