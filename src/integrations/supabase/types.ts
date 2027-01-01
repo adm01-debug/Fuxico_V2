@@ -3395,6 +3395,7 @@ export type Database = {
           enabled: boolean
           format: string
           id: string
+          last_provider_message_id: string | null
           last_sent_at: string | null
           metrics: string[]
           name: string
@@ -3410,6 +3411,7 @@ export type Database = {
           enabled?: boolean
           format?: string
           id?: string
+          last_provider_message_id?: string | null
           last_sent_at?: string | null
           metrics?: string[]
           name: string
@@ -3424,6 +3426,7 @@ export type Database = {
           enabled?: boolean
           format?: string
           id?: string
+          last_provider_message_id?: string | null
           last_sent_at?: string | null
           metrics?: string[]
           name?: string
@@ -3966,6 +3969,7 @@ export type Database = {
           error_message: string | null
           id: string
           opened_at: string | null
+          provider_message_id: string | null
           replied_at: string | null
           sent_at: string | null
           status: string
@@ -3981,6 +3985,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           opened_at?: string | null
+          provider_message_id?: string | null
           replied_at?: string | null
           sent_at?: string | null
           status?: string
@@ -3995,6 +4000,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           opened_at?: string | null
+          provider_message_id?: string | null
           replied_at?: string | null
           sent_at?: string | null
           status?: string

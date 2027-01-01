@@ -19,11 +19,11 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { NOME_MIGRATION, normalizarMigration, objetosDa, sqlDeExiste } from './formato-migration.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..', '..');
 const DIR_MIGRATIONS = 'supabase/migrations';
 const DIR_VOLTAS = 'supabase/voltas';
-const NOME_MIGRATION = /^(\d{14})_([A-Za-z0-9._-]+)\.sql$/;
 const API_PADRAO = 'https://api.supabase.com';
 
 function argumento(nome, padrao) {
@@ -68,40 +68,6 @@ function migrationsDoDisco() {
     });
 }
 
-// Extrai os objetos criados pela migration, do mesmo jeito que migracao.mjs
-// faz, para que os dois nunca discordem sobre o que conta como "existe".
-function objetosDa(sql) {
-  const limpo = sql
-    .replace(/\/\*[\s\S]*?\*\//g, ' ')
-    .split('\n')
-    .map((l) => l.replace(/--.*$/, ''))
-    .join('\n');
-
-  const lista = [];
-  const pats = [
-    { re: /create\s+or\s+replace\s+function\s+([a-z0-9_."]+)\s*\(/gi, tipo: 'funcao' },
-    { re: /create\s+function\s+([a-z0-9_."]+)\s*\(/gi, tipo: 'funcao' },
-    { re: /create\s+table\s+(?:if\s+not\s+exists\s+)?([a-z0-9_."]+)/gi, tipo: 'tabela' },
-    { re: /create\s+(?:or\s+replace\s+)?view\s+([a-z0-9_."]+)/gi, tipo: 'visao' },
-    { re: /create\s+policy\s+"?([a-z0-9_ .-]+?)"?\s+on\s+([a-z0-9_."]+)/gi, tipo: 'regra', alvo: 2 },
-    { re: /create\s+trigger\s+"?([a-z0-9_ .-]+?)"?\s+/gi, tipo: 'gatilho' },
-  ];
-  for (const p of pats) {
-    let m;
-    while ((m = p.re.exec(limpo)) !== null) {
-      const nome = (p.alvo ? m[p.alvo] : m[1]).replace(/"/g, '').replace(/^public\./, '');
-      lista.push({ tipo: p.tipo, nome });
-    }
-  }
-  const vistos = new Set();
-  return lista.filter((o) => {
-    const k = o.tipo + '|' + o.nome;
-    if (vistos.has(k)) return false;
-    vistos.add(k);
-    return true;
-  });
-}
-
 async function consultar(sql) {
   const token = process.env.SUPABASE_ACCESS_TOKEN;
   if (!token) morrer('SUPABASE_ACCESS_TOKEN ausente.', 'Exporte o token pessoal (sbp_...) antes de rodar.');
@@ -126,39 +92,14 @@ async function consultar(sql) {
   }
 }
 
-function sqlDeExiste(objetos) {
-  const partes = objetos.map((o, i) => {
-    if (o.tipo === 'funcao') {
-      return `select ${i} as ordem, '${o.tipo}' as tipo, '${o.nome}' as nome,
-              exists(select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-                     where n.nspname = 'public' and p.proname = '${o.nome}') as existe`;
-    }
-    if (o.tipo === 'tabela') {
-      return `select ${i} as ordem, '${o.tipo}' as tipo, '${o.nome}' as nome,
-              exists(select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                     where n.nspname = 'public' and c.relname = '${o.nome}' and c.relkind in ('r','p','f')) as existe`;
-    }
-    if (o.tipo === 'visao') {
-      return `select ${i} as ordem, '${o.tipo}' as tipo, '${o.nome}' as nome,
-              exists(select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                     where n.nspname = 'public' and c.relname = '${o.nome}' and c.relkind in ('v','m')) as existe`;
-    }
-    if (o.tipo === 'regra') {
-      return `select ${i} as ordem, '${o.tipo}' as tipo, '${o.nome}' as nome,
-              exists(select 1 from pg_policies where schemaname = 'public' and tablename = '${o.nome}') as existe`;
-    }
-    return `select ${i} as ordem, '${o.tipo}' as tipo, '${o.nome}' as nome,
-            exists(select 1 from pg_trigger where tgname = '${o.nome}') as existe`;
-  });
-  return partes.join('\nunion all\n') + '\norder by ordem;';
-}
-
 async function main() {
   const alvo = argumento('--arquivo', null);
   let lista = migrationsDoDisco();
   if (alvo) {
-    const nome = alvo.replace(/\.sql$/, '');
-    lista = lista.filter((m) => m.nome === nome || m.versao === nome);
+    const normal = normalizarMigration(alvo);
+    if (normal.erro) morrer(`reconciliar: ${normal.erro}`);
+    const nome = normal.nome.replace(/\.sql$/, '');
+    lista = lista.filter((m) => m.nome === nome);
     if (lista.length === 0) morrer(`migration nao encontrada -- ${alvo}`);
   }
 
@@ -169,6 +110,7 @@ async function main() {
   let alinhadas = 0;
   let parciais = 0;
   let ausentes = 0;
+  let naoMedidas = 0;
   let semVolta = 0;
 
   for (const m of lista) {
@@ -178,8 +120,8 @@ async function main() {
 
     if (objetos.length === 0) {
       console.log(`${m.nome}`);
-      console.log(`  SEM OBJETO NOVO -- nada para reconciliar`);
-      alinhadas += 1;
+      console.log(`  NAO MEDIDO -- nenhum objeto reconhecido no texto (CREATE/ALTER TABLE ADD COLUMN/ADD CONSTRAINT)`);
+      naoMedidas += 1;
       continue;
     }
 
@@ -202,15 +144,15 @@ async function main() {
     console.log(`  ${veredito} -- ${existentes} de ${total} objetos no banco  sha256 ${m.sha256.slice(0, 12)}`);
     if (veredito !== 'ALINHADA') {
       for (const o of objetos) {
-        const l = linhas.find((x) => x.tipo === o.tipo && x.nome === o.nome);
+        const l = linhas.find((x) => x.tipo === o.tipo && x.nome === o.nome && (x.extra ?? o.extra) === o.extra);
         const ok = l && (l.existe === true || l.existe === 'true');
-        if (!ok) console.log(`    falta  ${o.tipo}  ${o.nome}`);
+        if (!ok) console.log(`    falta  ${o.tipo}  ${o.nome}${o.extra ? ` (${o.extra})` : ''}`);
       }
     }
   }
 
   console.log('');
-  console.log(`RESUMO: alinhadas ${alinhadas} | parciais ${parciais} | ausentes ${ausentes}`);
+  console.log(`RESUMO: alinhadas ${alinhadas} | parciais ${parciais} | ausentes ${ausentes} | nao medidas ${naoMedidas}`);
   console.log(`desfazer (volta.sql) ausente em ${semVolta} migration(s)`);
   console.log('NADA FOI ESCRITO. Esta ferramenta nunca aplica nem repara o ledger.');
 }

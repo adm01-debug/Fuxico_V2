@@ -23,6 +23,7 @@ tinha aprovacao. O script antigo fica apenas como registro historico: **nao use*
 
 | Peca | Para que serve |
 |---|---|
+| `scripts/db/formato-migration.mjs` | Normaliza o `--arquivo` (os dois scripts usam) e reconhece no texto os objetos criados, inclusive `ALTER TABLE ... ADD COLUMN` e `ADD CONSTRAINT`. |
 | `scripts/db/migracao.mjs` | Confere ou aplica **uma** migration. Modos `--conferir` e `--aplicar`. |
 | `scripts/db/conferir-reconciliacao.mjs` | Compara o que o repositorio declara com o que existe no banco. **Somente leitura.** |
 | `.github/workflows/migrations-producao.yml` | O fluxo oficial, com aprovacao em ambiente protegido. |
@@ -39,10 +40,21 @@ export SUPABASE_PROJECT_REF=xmyvefffgltlrobazrmg
 npm run db:migracao -- --conferir --arquivo 20261231120000_porta_indicadores_360_fuxico.sql
 ```
 
+O `--arquivo` aceita tres formas, que dao no mesmo arquivo `supabase/migrations/<versao>_<slug>.sql`:
+`20261231120000_porta_indicadores_360_fuxico`, `20261231120000_porta_indicadores_360_fuxico.sql` ou
+`supabase/migrations/20261231120000_porta_indicadores_360_fuxico.sql`. Qualquer outra pasta, `..`, nome fora do
+padrao `<14 digitos>_<slug>` ou arquivo que nao existe e recusado.
+
 Resultado possivel:
 
-- `nada a fazer` - todos os objetos da migration ja existem. Nada seria escrito.
+- `aplicada (ja estava no banco); nada a fazer.` / `nada a fazer -- todos os objetos ja existem no banco.` -
+  todos os objetos da migration ja existem. Nada e escrito.
 - `CONFERIDO, nada foi escrito.` - listou o que esta pendente. Pode ir para o modo 2.
+- `NAO MEDIDO` - o texto nao tem objeto reconhecido (por exemplo, so comentario). Nada e escrito nem aplicado.
+
+Objetos reconhecidos: `CREATE FUNCTION`, `CREATE TABLE`, `CREATE VIEW`, `CREATE POLICY`, `CREATE TRIGGER`,
+`ALTER TABLE ... ADD COLUMN` e `ALTER TABLE ... ADD CONSTRAINT`. Depois de aplicar, o script mede de novo e falha
+se faltar algum objeto.
 
 ## Modo 2 - aplicar (pelo workflow, com aprovacao)
 
@@ -81,8 +93,9 @@ Sem `--arquivo` ele confere todas as migrations do disco. Para cada uma imprime:
 - `ALINHADA` - todos os objetos da migration existem no banco.
 - `PARCIAL` - alguns existem, outros nao.
 - `AUSENTE` - nenhum objeto existe.
+- `NAO MEDIDO` - o texto nao tem objeto reconhecido.
 
-Fecha com `RESUMO: alinhadas N | parciais N | ausentes N` e
+Fecha com `RESUMO: alinhadas N | parciais N | ausentes N | nao medidas N` e
 `NADA FOI ESCRITO`. Esta ferramenta **nunca aplica nem repara o ledger**.
 
 ## Como desfazer

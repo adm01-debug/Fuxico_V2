@@ -1748,7 +1748,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com a função respondendo 500: toast de erro, 0 sugestões na tela e botão "Tentar de novo"; `grep -n "geradas localmente" src/components/dashboard/AISubjectOptimizerTab.tsx` = 0
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: E087
-- Status: [x]
+- Status: [ ]
 
 ### E118 — Dar resposta às verificações de DNS, de lista de bloqueio e de devolução
 

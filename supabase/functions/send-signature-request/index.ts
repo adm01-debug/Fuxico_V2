@@ -59,7 +59,7 @@ export const handler = async (req: Request, corsHeaders: Record<string, string>)
       user_id: user.id,
       message,
       expires_at: expiresAt,
-      status: 'sent',
+      status: 'draft',
     });
     if (requestError)
       return secureErrorResponse('Failed to create signature request', 500, corsHeaders);
