@@ -240,6 +240,10 @@ export default function Permissions() {
           fallbackPath="/dashboard"
           actions={
             <>
+              <Button variant="outline" onClick={() => navigate('/roles')} className="gap-2">
+                <Users className="h-4 w-4" />
+                Perfis de acesso
+              </Button>
               <CreatePermissionDialog
                 open={showCreateDialog}
                 onOpenChange={setShowCreateDialog}

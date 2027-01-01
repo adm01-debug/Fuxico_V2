@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useUserPreferences } from '@/hooks/use-user-preferences';
 import { useAuth } from '@/hooks/use-auth';
@@ -73,6 +74,7 @@ export default function Settings() {
     isUpdating,
   } = useUserPreferences();
   const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const {
     data: dsarRequests = [],
     isLoading: isDsarLoading,
@@ -754,7 +756,14 @@ export default function Settings() {
           <CardHeader className="p-4 sm:p-6">
             <CardTitle className="sm:">Conta</CardTitle>
           </CardHeader>
-          <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
+          <CardContent className="flex flex-col gap-3 p-4 pt-0 sm:flex-row sm:p-6 sm:pt-0">
+            <Button
+              variant="outline"
+              onClick={() => navigate('/two-factor-auth')}
+              className="w-full sm:w-auto"
+            >
+              Verificação em duas etapas
+            </Button>
             <Button variant="destructive" onClick={signOut} className="w-full sm:w-auto">
               Sair da Conta
             </Button>

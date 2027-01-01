@@ -2,7 +2,7 @@
 // FUXICO - Dashboard Sidebar with Notification Badges
 // =============================================================================
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Mail,
   Link as LinkIcon,
@@ -41,8 +41,27 @@ import {
   BellDot,
   KeyRound,
   Vote,
+  ShieldCheck,
+  LogOut,
+  UserCircle,
+  ChevronUp,
+  Loader2,
   type LucideIcon,
 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useAuth } from '@/hooks/use-auth';
+import { supabase } from '@/integrations/supabase/client';
 import {
   Sidebar,
   SidebarContent,
@@ -110,11 +129,20 @@ export type TabId =
   | 'tracking_history';
 
 interface MenuItem {
-  id: TabId;
+  /** Aba do painel (TabId) ou identificador próprio de item com rota. */
+  id: TabId | (string & {});
   label: string;
   icon: LucideIcon;
   badge?: number | 'new' | 'beta';
+  /** Rota própria. Quando presente, o item navega pelo router em vez de trocar de aba. */
+  href?: string;
+  /** Item visível apenas para administrador. */
+  adminOnly?: boolean;
 }
+
+/** Itens com rota própria não trocam de aba do painel; apenas navegam. */
+const isRouteItem = (item: MenuItem): boolean => Boolean(item.href);
+const tabOf = (item: MenuItem): TabId => item.id as TabId;
 
 interface MenuCategory {
   id: string;
@@ -180,10 +208,10 @@ function NotificationBadge({
 // MENU CONFIGURATION WITH DYNAMIC BADGES
 // =============================================================================
 
-function useMenuCategories(): MenuCategory[] {
+function useMenuCategories(isAdmin: boolean): MenuCategory[] {
   const { unreadCount: bounceAlertCount } = useBounceAlerts();
 
-  return [
+  const categories: MenuCategory[] = [
     {
       id: 'overview',
       label: 'Visão Geral',
@@ -260,6 +288,27 @@ function useMenuCategories(): MenuCategory[] {
         { id: 'audit', label: 'Segurança', icon: Shield },
         { id: 'users', label: 'Usuários', icon: Users },
         { id: 'config', label: 'Configuração', icon: Activity },
+        { id: 'settings', label: 'Configurações', icon: Settings, href: '/settings' },
+        {
+          id: 'security-center',
+          label: 'Central de segurança',
+          icon: ShieldCheck,
+          href: '/security',
+        },
+        {
+          id: 'permissions',
+          label: 'Permissões',
+          icon: KeyRound,
+          href: '/permissions',
+          adminOnly: true,
+        },
+        {
+          id: 'observability',
+          label: 'Observabilidade',
+          icon: Activity,
+          href: '/admin/observability',
+          adminOnly: true,
+        },
       ],
     },
     {
@@ -275,6 +324,18 @@ function useMenuCategories(): MenuCategory[] {
       ],
     },
   ];
+
+  return categories.map((category) => ({
+    ...category,
+    items: category.items.filter((item) => !item.adminOnly || isAdmin),
+  }));
+}
+
+function initialsOf(email?: string | null): string {
+  const base = (email ?? 'conta').split('@')[0] ?? 'conta';
+  const parts = base.split(/[._-]+/).filter(Boolean);
+  const initials = parts.length > 1 ? `${parts[0][0]}${parts[1][0]}` : base.slice(0, 2);
+  return initials.toUpperCase();
 }
 
 // =============================================================================
@@ -294,16 +355,17 @@ function SidebarMenuItemButton({
 }: {
   item: MenuItem;
   isActive: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   onPrefetch?: () => void;
 }) {
-  const { state } = useSidebar();
-  const isCollapsed = state === 'collapsed';
+  const { state, isMobile } = useSidebar();
+  const isCollapsed = state === 'collapsed' && !isMobile;
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
-        onClick={onClick}
+        asChild={!!item.href}
+        onClick={item.href ? undefined : onClick}
         onMouseEnter={onPrefetch}
         onFocus={onPrefetch}
         isActive={isActive}
@@ -313,32 +375,54 @@ function SidebarMenuItemButton({
           isActive && 'bg-primary/10 font-medium text-primary'
         )}
       >
-        <div
-          className={cn(
-            'absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-all duration-200',
-            isActive && 'h-4'
-          )}
-        />
-        <item.icon
-          className={cn(
-            'h-4 w-4 shrink-0 transition-transform duration-200',
-            isActive && 'scale-110'
-          )}
-        />
-        <span className="flex-1 truncate">{item.label}</span>
-        <AnimatePresence>
-          {item.badge && !isCollapsed && (
-            <NotificationBadge
-              count={item.badge}
-              variant={typeof item.badge === 'number' && item.badge > 0 ? 'warning' : 'default'}
-            />
-          )}
-        </AnimatePresence>
-        {item.badge && isCollapsed && typeof item.badge === 'number' && item.badge > 0 && (
-          <span className="absolute -right-1 -top-1 h-2 w-2 animate-pulse rounded-full bg-destructive" />
+        {item.href ? (
+          <Link to={item.href} onMouseEnter={onPrefetch} onFocus={onPrefetch}>
+            <MenuButtonContent item={item} isActive={isActive} isCollapsed={isCollapsed} />
+          </Link>
+        ) : (
+          <MenuButtonContent item={item} isActive={isActive} isCollapsed={isCollapsed} />
         )}
       </SidebarMenuButton>
     </SidebarMenuItem>
+  );
+}
+
+function MenuButtonContent({
+  item,
+  isActive,
+  isCollapsed,
+}: {
+  item: MenuItem;
+  isActive: boolean;
+  isCollapsed: boolean;
+}) {
+  return (
+    <>
+      <div
+        className={cn(
+          'absolute left-0 top-1/2 h-0 w-0.5 -translate-y-1/2 rounded-full bg-primary transition-all duration-200',
+          isActive && 'h-4'
+        )}
+      />
+      <item.icon
+        className={cn(
+          'h-4 w-4 shrink-0 transition-transform duration-200',
+          isActive && 'scale-110'
+        )}
+      />
+      <span className="flex-1 truncate">{item.label}</span>
+      <AnimatePresence>
+        {item.badge && !isCollapsed && (
+          <NotificationBadge
+            count={item.badge}
+            variant={typeof item.badge === 'number' && item.badge > 0 ? 'warning' : 'default'}
+          />
+        )}
+      </AnimatePresence>
+      {item.badge && isCollapsed && typeof item.badge === 'number' && item.badge > 0 && (
+        <span className="absolute -right-1 -top-1 h-2 w-2 animate-pulse rounded-full bg-destructive" />
+      )}
+    </>
   );
 }
 
@@ -353,8 +437,8 @@ function CategoryGroup({
   onTabChange: (tab: TabId) => void;
   onPrefetch?: (tab: TabId) => void;
 }) {
-  const { state } = useSidebar();
-  const isCollapsed = state === 'collapsed';
+  const { state, isMobile } = useSidebar();
+  const isCollapsed = state === 'collapsed' && !isMobile;
   const hasActiveItem = category.items.some((item) => item.id === activeTab);
   const [isOpen, setIsOpen] = React.useState(category.defaultOpen || hasActiveItem);
 
@@ -380,9 +464,9 @@ function CategoryGroup({
             <SidebarMenuItemButton
               key={item.id}
               item={item}
-              isActive={activeTab === item.id}
-              onClick={() => onTabChange(item.id)}
-              onPrefetch={() => onPrefetch?.(item.id)}
+              isActive={!isRouteItem(item) && activeTab === item.id}
+              onClick={isRouteItem(item) ? undefined : () => onTabChange(tabOf(item))}
+              onPrefetch={() => onPrefetch?.(tabOf(item))}
             />
           ))}
         </SidebarMenu>
@@ -395,41 +479,47 @@ function CategoryGroup({
       <SidebarGroup>
         <CollapsibleTrigger asChild>
           <SidebarGroupLabel
+            asChild
             className={cn(
-              'flex cursor-pointer items-center justify-between rounded-md pr-2 transition-all duration-200 hover:bg-sidebar-accent',
+              'flex cursor-pointer items-center justify-between rounded-md pr-2 transition-all duration-200 hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring',
               hasActiveItem && 'font-medium text-primary'
             )}
           >
-            <div className="flex items-center gap-2">
-              <category.icon
-                className={cn(
-                  'h-4 w-4 transition-colors duration-200',
-                  hasActiveItem && 'text-primary'
-                )}
-              />
-              <span>{category.label}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <AnimatePresence>
-                {!isOpen && totalBadges > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                  >
-                    <Badge
-                      variant="outline"
-                      className="h-4 min-w-4 border-warning/30 bg-warning/20 px-1 text-xs text-warning"
+            <button type="button" aria-expanded={isOpen}>
+              <div className="flex items-center gap-2">
+                <category.icon
+                  className={cn(
+                    'h-4 w-4 transition-colors duration-200',
+                    hasActiveItem && 'text-primary'
+                  )}
+                />
+                <span>{category.label}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <AnimatePresence>
+                  {!isOpen && totalBadges > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
                     >
-                      {totalBadges}
-                    </Badge>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              <ChevronDown
-                className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')}
-              />
-            </div>
+                      <Badge
+                        variant="outline"
+                        className="h-4 min-w-4 border-warning/30 bg-warning/20 px-1 text-xs text-warning"
+                      >
+                        {totalBadges}
+                      </Badge>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <ChevronDown
+                  className={cn(
+                    'h-4 w-4 transition-transform duration-200',
+                    isOpen && 'rotate-180'
+                  )}
+                />
+              </div>
+            </button>
           </SidebarGroupLabel>
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -439,9 +529,9 @@ function CategoryGroup({
                 <SidebarMenuItemButton
                   key={item.id}
                   item={item}
-                  isActive={activeTab === item.id}
-                  onClick={() => onTabChange(item.id)}
-                  onPrefetch={() => onPrefetch?.(item.id)}
+                  isActive={!isRouteItem(item) && activeTab === item.id}
+                  onClick={isRouteItem(item) ? undefined : () => onTabChange(tabOf(item))}
+                  onPrefetch={() => onPrefetch?.(tabOf(item))}
                 />
               ))}
             </SidebarMenu>
@@ -453,10 +543,42 @@ function CategoryGroup({
 }
 
 export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarProps) {
-  const { state } = useSidebar();
-  const isCollapsed = state === 'collapsed';
-  const menuCategories = useMenuCategories();
+  const { state, isMobile, setOpenMobile } = useSidebar();
+  const isCollapsed = state === 'collapsed' && !isMobile;
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+  const [saindo, setSaindo] = useState(false);
   const { prefetch } = usePrefetchRoute();
+
+  const { data: isAdmin = false } = useQuery({
+    queryKey: ['has_role', user?.id, 'admin'],
+    queryFn: async () => {
+      if (!user?.id) return false;
+      const { data, error } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      if (error) throw error;
+      return !!data;
+    },
+    enabled: !!user?.id,
+  });
+
+  const menuCategories = useMenuCategories(!!isAdmin);
+
+  const go = (tab: TabId) => {
+    onTabChange(tab);
+    if (isMobile) setOpenMobile(false);
+  };
+
+  const handleSignOut = async () => {
+    setSaindo(true);
+    try {
+      await signOut();
+      if (isMobile) setOpenMobile(false);
+      navigate('/auth', { replace: true });
+    } catch {
+      toast.error('Não foi possível sair. Tente novamente.');
+      setSaindo(false);
+    }
+  };
 
   return (
     <Sidebar
@@ -475,8 +597,6 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
           </motion.div>
           {!isCollapsed && (
             <motion.div
-              role="navigation"
-              aria-label="Menu Principal"
               className="flex flex-col"
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
@@ -493,22 +613,81 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
       </SidebarHeader>
 
       <SidebarContent>
-        <ScrollArea className="h-full py-2">
-          {menuCategories.map((category) => (
-            <CategoryGroup
-              key={category.id}
-              category={category}
-              activeTab={activeTab}
-              onTabChange={onTabChange}
-              onPrefetch={prefetch}
-            />
-          ))}
-        </ScrollArea>
+        <nav aria-label="Menu Principal" className="h-full">
+          <ScrollArea className="h-full py-2">
+            {menuCategories.map((category) => (
+              <CategoryGroup
+                key={category.id}
+                category={category}
+                activeTab={activeTab}
+                onTabChange={go}
+                onPrefetch={prefetch}
+              />
+            ))}
+          </ScrollArea>
+        </nav>
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border/50 dark:border-primary/10">
+        <div className="px-2 pt-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <SidebarMenuButton
+                tooltip={isCollapsed ? 'Minha conta' : undefined}
+                className="h-10 w-full"
+                data-testid="sidebar-account"
+              >
+                <Avatar className="h-8 w-8 shrink-0">
+                  <AvatarFallback className="text-xs">{initialsOf(user?.email)}</AvatarFallback>
+                </Avatar>
+                {!isCollapsed && (
+                  <>
+                    <span className="flex-1 truncate text-sm">{user?.email}</span>
+                    <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </>
+                )}
+              </SidebarMenuButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" className="w-56">
+              <DropdownMenuLabel className="truncate">{user?.email}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onClick={() => {
+                  if (isMobile) setOpenMobile(false);
+                  navigate('/settings');
+                }}
+              >
+                <UserCircle className="mr-2 h-4 w-4" />
+                Minha conta
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  if (isMobile) setOpenMobile(false);
+                  navigate('/security');
+                }}
+              >
+                <ShieldCheck className="mr-2 h-4 w-4" />
+                Segurança
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem disabled={saindo} onClick={handleSignOut}>
+                {saindo ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Saindo…
+                  </>
+                ) : (
+                  <>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sair
+                  </>
+                )}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
         <div className="flex items-center justify-between px-2 py-2">
-          {!isCollapsed && (
+          {!isCollapsed && !isMobile && (
             <motion.span
               className="text-xs text-muted-foreground"
               initial={{ opacity: 0 }}
