@@ -288,7 +288,7 @@ export default function WebhookTab() {
       {/* Logs Card */}
       <Card role="article">
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-primary" />
               <CardTitle>Histórico de Envios</CardTitle>
@@ -354,9 +354,9 @@ export default function WebhookTab() {
                   <TableRow>
                     <TableHead>Status</TableHead>
                     <TableHead>Evento</TableHead>
-                    <TableHead>Código HTTP</TableHead>
+                    <TableHead className="hidden md:table-cell">Código HTTP</TableHead>
                     <TableHead>Data/Hora</TableHead>
-                    <TableHead>Erro</TableHead>
+                    <TableHead className="hidden md:table-cell">Erro</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -377,8 +377,16 @@ export default function WebhookTab() {
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline">{log.event_type}</Badge>
+                        {log.error && (
+                          <p
+                            className="mt-1 max-w-[150px] truncate text-xs text-muted-foreground md:hidden"
+                            title={log.error}
+                          >
+                            {log.error}
+                          </p>
+                        )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden md:table-cell">
                         {log.response_status ? (
                           <code className="rounded bg-muted px-2 py-1 text-sm">
                             {log.response_status}
@@ -387,10 +395,10 @@ export default function WebhookTab() {
                           <span className="text-muted-foreground">—</span>
                         )}
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                         {format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                       </TableCell>
-                      <TableCell className="max-w-xs truncate text-xs text-muted-foreground">
+                      <TableCell className="hidden max-w-xs truncate text-xs text-muted-foreground md:table-cell">
                         {log.error || '—'}
                       </TableCell>
                     </TableRow>

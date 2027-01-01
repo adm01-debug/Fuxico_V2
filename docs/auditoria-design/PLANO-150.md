@@ -2125,7 +2125,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Fazer o histórico de webhooks caber no celular: Em 375 rolagem lateral da tabela = 0 com dados normais e extremos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E141 — Colocar os acentos que faltam em 10 arquivos
 
