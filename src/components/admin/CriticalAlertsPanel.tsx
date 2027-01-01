@@ -519,7 +519,16 @@ export function CriticalAlertsPanel() {
                             {new Date(a.created_at).toLocaleString('pt-BR')}
                           </TableCell>
                           <TableCell className="font-mono text-xs">
-                            <Highlight text={a.event_type} terms={highlightTerms} />
+                            <button
+                              type="button"
+                              className="rounded text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelected(a);
+                              }}
+                            >
+                              <Highlight text={a.event_type} terms={highlightTerms} />
+                            </button>
                           </TableCell>
                           <TableCell>
                             <Badge variant="outline" className={SEVERITY_STYLES[a.severity] ?? ''}>

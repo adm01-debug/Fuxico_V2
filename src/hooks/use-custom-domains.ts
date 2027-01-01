@@ -55,9 +55,9 @@ export const DOMAIN_VERIFICATION_LABELS: Record<DomainVerificationType, string> 
 };
 
 export const DOMAIN_STATUS_LABELS: Record<DomainStatus, string> = {
-  pending: 'Aguardando verificacao',
+  pending: 'Aguardando verificação',
   verified: 'Verificado',
-  failed: 'Verificacao falhou',
+  failed: 'Verificação falhou',
 };
 
 const DOMAIN_PATTERN = /^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;

@@ -142,8 +142,8 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
         </TabsList>
 
         <TabsContent value="events" className="space-y-6">
-          <div className="flex flex-col items-end gap-4 md:flex-row">
-            <div className="flex-1 space-y-2">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end">
+            <div className="w-full space-y-2 md:max-w-sm md:flex-1">
               <Label htmlFor="audit-search" className="text-sm font-medium">
                 Buscar nos registros
               </Label>
@@ -152,7 +152,6 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                 placeholder="Filtrar por descrição ou tipo..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="max-w-sm"
               />
             </div>
             <div className="w-full space-y-2 md:w-[200px]">
@@ -208,8 +207,8 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                               <TableHead>Data/Hora</TableHead>
                               <TableHead>Evento</TableHead>
                               <TableHead>Status</TableHead>
-                              <TableHead>Descrição</TableHead>
-                              <TableHead>IP</TableHead>
+                              <TableHead className="hidden md:table-cell">Descrição</TableHead>
+                              <TableHead className="hidden md:table-cell">IP</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
@@ -224,15 +223,25 @@ export default function AuditLogs({ hideTitle = false }: AuditLogsProps) {
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap">
                                   {getEventTypeLabel(log.event_type)}
+                                  {log.description && (
+                                    <div
+                                      className="line-clamp-1 max-w-[150px] text-xs text-muted-foreground md:hidden"
+                                      title={log.description}
+                                    >
+                                      {log.description}
+                                    </div>
+                                  )}
                                 </TableCell>
-                                <TableCell>{getSeverityBadge(log.severity || 'info')}</TableCell>
+                                <TableCell className="whitespace-nowrap">
+                                  {getSeverityBadge(log.severity || 'info')}
+                                </TableCell>
                                 <TableCell
-                                  className="max-w-[300px] truncate"
+                                  className="hidden max-w-[300px] truncate md:table-cell"
                                   title={log.description || ''}
                                 >
                                   {log.description}
                                 </TableCell>
-                                <TableCell className="text-xs text-muted-foreground">
+                                <TableCell className="hidden text-xs text-muted-foreground md:table-cell">
                                   {log.ip_address || 'Sistema'}
                                 </TableCell>
                               </TableRow>

@@ -199,7 +199,7 @@ function CampaignsTabBase() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card role="article">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
@@ -270,12 +270,12 @@ function CampaignsTabBase() {
                 <TableRow>
                   <TableHead>Campanha</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead numeric>Emails</TableHead>
-                  <TableHead numeric>Aberturas</TableHead>
-                  <TableHead numeric>Cliques</TableHead>
-                  <TableHead numeric>Taxa Abertura</TableHead>
-                  <TableHead numeric>Taxa Cliques</TableHead>
-                  <TableHead>Criada em</TableHead>
+                  <TableHead numeric className="hidden md:table-cell">Emails</TableHead>
+                  <TableHead numeric className="hidden md:table-cell">Aberturas</TableHead>
+                  <TableHead numeric className="hidden md:table-cell">Cliques</TableHead>
+                  <TableHead numeric className="hidden whitespace-nowrap md:table-cell">Taxa Abertura</TableHead>
+                  <TableHead numeric className="hidden whitespace-nowrap md:table-cell">Taxa Cliques</TableHead>
+                  <TableHead className="hidden whitespace-nowrap md:table-cell">Criada em</TableHead>
                   <TableHead className="w-12"><span className="sr-only">Ações</span></TableHead>
                 </TableRow>
               </TableHeader>
@@ -284,12 +284,17 @@ function CampaignsTabBase() {
                   <TableRow key={campaign.id}>
                     <TableCell>
                       <div>
-                        <p className="font-medium">{campaign.name}</p>
+                        <p className="max-w-[150px] truncate font-medium md:max-w-none">
+                          {campaign.name}
+                        </p>
                         {campaign.description && (
-                          <p className="max-w-[200px] truncate text-sm text-muted-foreground">
+                          <p className="hidden max-w-[200px] truncate text-sm text-muted-foreground md:block">
                             {campaign.description}
                           </p>
                         )}
+                        <p className="text-xs text-muted-foreground md:hidden">
+                          Abertura {campaign.open_rate}% · {campaign.total_emails} emails
+                        </p>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -305,22 +310,26 @@ function CampaignsTabBase() {
                         )}
                       </Badge>
                     </TableCell>
-                    <TableCell numeric className="font-medium">
+                    <TableCell numeric className="hidden font-medium md:table-cell">
                       {campaign.total_emails}
                     </TableCell>
-                    <TableCell numeric>{campaign.total_opens}</TableCell>
-                    <TableCell numeric>{campaign.total_clicks}</TableCell>
-                    <TableCell className="text-center tabular-nums">
+                    <TableCell numeric className="hidden md:table-cell">
+                      {campaign.total_opens}
+                    </TableCell>
+                    <TableCell numeric className="hidden md:table-cell">
+                      {campaign.total_clicks}
+                    </TableCell>
+                    <TableCell className="hidden text-center tabular-nums md:table-cell">
                       <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
                         {campaign.open_rate}%
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-center tabular-nums">
+                    <TableCell className="hidden text-center tabular-nums md:table-cell">
                       <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
                         {campaign.click_rate}%
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="hidden whitespace-nowrap text-muted-foreground md:table-cell">
                       {format(new Date(campaign.created_at), 'dd MMM yyyy', { locale: ptBR })}
                     </TableCell>
                     <TableCell>
@@ -440,7 +449,7 @@ function CampaignsSkeleton() {
         </div>
         <Skeleton className="h-10 w-36" />
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <Card key={i}>
             <CardContent className="pt-6">

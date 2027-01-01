@@ -160,10 +160,10 @@ export function SequenceEnrollments({
             <TableHeader>
               <TableRow>
                 <TableHead>Contato</TableHead>
-                <TableHead>Progresso</TableHead>
-                <TableHead>Próximo Envio</TableHead>
+                <TableHead className="hidden md:table-cell">Progresso</TableHead>
+                <TableHead className="hidden md:table-cell">Próximo Envio</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Inscrito</TableHead>
+                <TableHead className="hidden md:table-cell">Inscrito</TableHead>
                 <TableHead className="w-[50px]"><span className="sr-only">Ações</span></TableHead>
               </TableRow>
             </TableHeader>
@@ -182,9 +182,12 @@ export function SequenceEnrollments({
                             {enrollment.contact_email}
                           </p>
                         )}
+                        <p className="text-xs text-muted-foreground md:hidden">
+                          {enrollment.current_step}/{totalSteps} etapas
+                        </p>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden md:table-cell">
                       <div className="flex items-center gap-2">
                         <div className="h-2 w-24 rounded-full bg-muted">
                           <div
@@ -199,7 +202,7 @@ export function SequenceEnrollments({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden md:table-cell">
                       {enrollment.next_step_at && enrollment.status === 'active' ? (
                         <div className="flex items-center gap-1 text-sm">
                           <Clock className="h-4 w-4 text-muted-foreground" />
@@ -215,7 +218,7 @@ export function SequenceEnrollments({
                         {status.label}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="hidden text-sm text-muted-foreground md:table-cell">
                       {formatDistanceToNow(new Date(enrollment.enrolled_at), {
                         addSuffix: true,
                         locale: ptBR,

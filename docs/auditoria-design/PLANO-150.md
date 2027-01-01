@@ -2047,7 +2047,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Dar nome aos 3 controles deslizantes de Configurações: axe em /settings: aria-input-field-name = 0.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E136 — Permitir abrir pelo teclado o que hoje só abre com o mouse
 
@@ -2064,7 +2064,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Permitir abrir sequência, etapa e lead pelo teclado: Com Tab e Enter abre-se uma sequência, uma etapa e o histórico de um lead, com contorno de foco visível
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E003
-- Status: [ ]
+- Status: [x]
 
 ## Onda 9 — Responsivo, textos e formatos
 
@@ -2080,7 +2080,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px, sem rolagem lateral nas 4 tabelas, linha ≤ 72 px e botão de ação visível
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001, E008
-- Status: [ ]
+- Status: [x]
 
 ### E138 — Deixar todos os filtros de e-mail alcançáveis no celular
 
@@ -2094,7 +2094,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375×812 os 4 controles têm `getBoundingClientRect().right` até 375 e não há rolagem lateral na barra
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001, E062
-- Status: [ ]
+- Status: [x]
 
 ### E139 — Arrumar filtros e tabela da Auditoria no celular
 
@@ -2108,7 +2108,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 busca e filtro têm a mesma largura e a mesma margem esquerda; tabela sem rolagem lateral, 3 colunas; em 1366 a distância entre busca e filtro é de 16 px.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E081
-- Status: [ ]
+- Status: [x]
 
 ### E140 — Mostrar só o essencial das chaves de API e do histórico de webhooks no celular
 
@@ -2125,7 +2125,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Fazer o histórico de webhooks caber no celular: Em 375 rolagem lateral da tabela = 0 com dados normais e extremos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E141 — Colocar os acentos que faltam em 10 arquivos
 
@@ -2146,7 +2146,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Acentuar os textos de Domínio próprio, no menu e na tela: grep -rniE "dominio|verificacao|propagacao|voce " nos 4 arquivos, fora de comentário e log = 0.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E142 — Traduzir os termos em inglês das telas para um vocabulário só
 

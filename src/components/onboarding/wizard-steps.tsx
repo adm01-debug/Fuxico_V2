@@ -209,19 +209,23 @@ export function createWizardSteps(
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.05 }}
-              className={cn(
-                'flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-all',
-                pref.checked
-                  ? 'border-primary/30 bg-primary/5'
-                  : 'border-border/50 bg-muted/30 hover:border-primary/20'
-              )}
-              onClick={() =>
-                setPreferences((prev) => ({
-                  ...prev,
-                  [pref.id]: !prev[pref.id as keyof typeof prev],
-                }))
-              }
             >
+              <button
+                type="button"
+                aria-pressed={pref.checked}
+                className={cn(
+                  'flex w-full cursor-pointer items-center gap-3 rounded-lg border p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  pref.checked
+                    ? 'border-primary/30 bg-primary/5'
+                    : 'border-border/50 bg-muted/30 hover:border-primary/20'
+                )}
+                onClick={() =>
+                  setPreferences((prev) => ({
+                    ...prev,
+                    [pref.id]: !prev[pref.id as keyof typeof prev],
+                  }))
+                }
+              >
               <div
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-lg transition-colors',
@@ -233,19 +237,16 @@ export function createWizardSteps(
                 />
               </div>
               <div className="flex-1">
-                <Label htmlFor={pref.id} className="cursor-pointer font-medium">
-                  {pref.label}
-                </Label>
+                <Label className="pointer-events-none font-medium">{pref.label}</Label>
                 <p className="text-xs text-muted-foreground">{pref.description}</p>
               </div>
               <Checkbox
-                id={pref.id}
                 checked={pref.checked}
-                onCheckedChange={(checked) =>
-                  setPreferences((prev) => ({ ...prev, [pref.id]: checked }))
-                }
-                className="h-5 w-5"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="pointer-events-none h-5 w-5"
               />
+              </button>
             </motion.div>
           ))}
         </div>
