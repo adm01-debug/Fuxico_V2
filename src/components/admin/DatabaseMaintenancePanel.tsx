@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
+import { formatDateTime } from '@/lib/br-formats';
 
 interface DbHealthCheck {
   status: 'healthy' | 'degraded';

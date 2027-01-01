@@ -53,6 +53,7 @@ import type {
   Severity,
   TableBloatRow,
 } from '@/types/observability';
+import { formatDateTime } from '@/lib/br-formats';
 
 function sevBadge(sev: Severity) {
   const map: Record<Severity, string> = {

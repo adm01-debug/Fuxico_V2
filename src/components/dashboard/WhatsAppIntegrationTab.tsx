@@ -28,8 +28,13 @@ import {
   ArrowRight,
   Shield,
   Loader2,
+  Send,
+  Eye,
+  MessageSquare,
+  type LucideIcon,
 } from 'lucide-react';
 import { useWhatsAppConfig, type WhatsAppConfig } from '@/hooks/use-whatsapp-config';
+import { useWhatsAppStats } from '@/hooks/use-whatsapp-stats';
 import { EmptyState } from '@/components/ui/empty-state';
 
 export default function WhatsAppIntegrationTab() {
@@ -42,6 +47,7 @@ export default function WhatsAppIntegrationTab() {
     isUpdating,
   } = useWhatsAppConfig();
   const [localConfig, setLocalConfig] = useState<WhatsAppConfig | null>(null);
+  const { data: stats, isLoading: isLoadingStats, isError: isStatsError } = useWhatsAppStats();
 
   // Sync local state with remote config when it loads
   useEffect(() => {
@@ -146,6 +152,38 @@ export default function WhatsAppIntegrationTab() {
           {config.enabled ? 'Ativo' : 'Inativo'}
         </Badge>
       </div>
+
+      {(() => {
+        const hasSource = !!stats?.hasMessagingSource;
+        const dash = '\u2014';
+        const kpis: Array<{ label: string; value: number | undefined; icon: LucideIcon }> = [
+          { label: 'Enviadas', value: stats?.messagesSent, icon: Send },
+          { label: 'Entregues', value: stats?.delivered, icon: Eye },
+          { label: 'Lidas', value: stats?.read, icon: Eye },
+          { label: 'Respondidas', value: stats?.replied, icon: MessageSquare },
+        ];
+        return (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {kpis.map((item) => {
+              const Icon = item.icon;
+              const display = !hasSource || item.value === undefined ? dash : String(item.value);
+              return (
+                <Card key={item.label}>
+                  <CardContent className="flex items-center justify-between p-4">
+                    <div>
+                      <p className="text-xs text-muted-foreground">{item.label}</p>
+                      <p className="text-2xl font-semibold tabular-nums">
+                        {isLoadingStats ? '\u2026' : isStatsError ? dash : display}
+                      </p>
+                    </div>
+                    <Icon className="h-5 w-5 text-muted-foreground" />
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        );
+      })()}
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Configuration */}

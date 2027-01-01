@@ -115,7 +115,7 @@ function TrendPredictionTabBase() {
   // Merge historical + predictions for chart
   const chartData = [
     ...data.historical.map((d) => ({
-      date: format(parseISO(d.date), 'dd/MM/yyyy', { locale: ptBR }), // MM-DD
+      date: format(parseISO(d.date), 'dd/MM/yyyy', { locale: ptBR }), // data no formato YYYY-MM-DD
       emails: d.emails,
       opens: d.opens,
       clicks: d.clicks,

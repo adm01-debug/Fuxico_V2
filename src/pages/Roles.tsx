@@ -36,6 +36,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { matchFirst } from '@/lib/variant';
+import { formatDate } from '@/lib/br-formats';
 
 interface UserRole {
   id: string;

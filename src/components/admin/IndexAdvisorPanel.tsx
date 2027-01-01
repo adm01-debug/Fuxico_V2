@@ -27,6 +27,7 @@ import { Lightbulb, Play, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 import { PanelState } from '@/components/admin/PanelState';
+import { formatDateTime } from '@/lib/br-formats';
 
 type Run = {
   id: string;

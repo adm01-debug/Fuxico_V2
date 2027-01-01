@@ -2228,7 +2228,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Usar um só formato de data e milhar no Histórico: `grep -cE "dd MMM, HH:mm|dd/MM HH:mm" src/pages/TrackingAnalytics.tsx` = 0; 24713466700 aparece como 24.713.466.700
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ## Onda 10 — Blindagem
 

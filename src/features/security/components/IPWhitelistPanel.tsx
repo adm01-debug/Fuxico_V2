@@ -21,6 +21,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
+import { formatDate } from '@/lib/br-formats';
 
 interface WhitelistedIP {
   id: string;

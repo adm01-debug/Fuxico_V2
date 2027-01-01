@@ -21,7 +21,6 @@ import { useUnsubscribedEmails } from '@/hooks/use-unsubscribed-emails';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorState } from '@/components/ui/error-state';
 import { formatDateTime } from '@/lib/br-formats';
-import { ptBR } from 'date-fns/locale';
 import { ConfirmDialog } from './ConfirmDialog';
 
 function UnsubscribeTabBase() {

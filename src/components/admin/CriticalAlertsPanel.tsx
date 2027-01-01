@@ -34,6 +34,7 @@ import { AlertTriangle, Filter, Link2, RefreshCw, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { matchFirst } from '@/lib/variant';
 import { PanelState } from '@/components/admin/PanelState';
+import { formatDateTime } from '@/lib/br-formats';
 
 type AlertRow = {
   id: string;

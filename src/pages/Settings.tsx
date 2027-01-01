@@ -63,6 +63,7 @@ import {
   useDisconnectGmail,
   useGmailConfiguration,
 } from '@/hooks/use-gmail-integration';
+import { formatDateTime } from '@/lib/br-formats';
 
 export default function Settings() {
   const {

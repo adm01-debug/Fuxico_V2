@@ -28,6 +28,7 @@ import { Switch } from '@/components/ui/switch';
 import { matchFirst } from '@/lib/variant';
 import { ErrorState } from '@/components/ui/error-state';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
+import { formatDate } from '@/lib/br-formats';
 
 interface BlockedIP {
   id: string;

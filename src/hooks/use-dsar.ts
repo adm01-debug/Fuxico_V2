@@ -4,6 +4,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { formatDate, formatDateTime } from '@/lib/br-formats';
 
 export interface DsarRequest {
   id: string;
