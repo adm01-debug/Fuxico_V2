@@ -1788,7 +1788,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Confirmar exclusão e responder às ações do histórico de notificações: Clicar na lixeira não dispara DELETE; só o botão do diálogo dispara; com resposta 500 cada ação gera 1 aviso de erro; `grep -c onError src/hooks/use-notification-history.ts` >= 4.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E110
-- Status: [ ]
+- Status: [x]
 
 ### E120 — Usar um só medidor de senha e fazê-lo dizer a verdade
 
@@ -1802,7 +1802,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Com "Abcd1234" em Redefinir senha, a regra dos 12 caracteres não fica marcada; com "Abc12" no cadastro o rótulo não é "Boa"; `grep -nE "length >= 8|green-[0-9]|strengthColors" src/pages/ResetPassword.tsx` = 0; `grep -nE "'(Letra m[a-z]*uscula|Numero)'|Minimo|no minimo" src/schemas/password.ts` = 0.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E026
-- Status: [ ]
+- Status: [x]
 
 ### E121 — Parar de mostrar taxa como se fosse crescimento ou queda
 
@@ -1816,7 +1816,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: `grep -nE "ArrowUpRight|ArrowDownRight|toFixed" src/components/dashboard/home/MetricCard.tsx src/components/dashboard/DashboardHome.tsx` = 0; a tela mostra "62,5% de abertura" e "2,4%"
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E007
-- Status: [ ]
+- Status: [x]
 
 ### E122 — Fazer da cópia do pixel a ação principal depois de criar
 
@@ -1830,7 +1830,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Após criar, o único `bg-primary` do modal é "Copiar pixel"; clicar grava o HTML do pixel e mostra "Copiado"; axe `button-name` = 0 no modal
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E077
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade
 

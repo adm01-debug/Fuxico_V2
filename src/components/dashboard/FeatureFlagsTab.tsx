@@ -1,6 +1,16 @@
 import { memo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -26,6 +36,11 @@ function FeatureFlagsTabBase() {
     useFeatureFlags();
   const { config: wlConfig, saveConfig: saveWlConfig } = useWhitelabel();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [flagToDelete, setFlagToDelete] = useState<{
+    id: string;
+    name: string;
+    key: string;
+  } | null>(null);
   const [newFlag, setNewFlag] = useState({ key: '', name: '', description: '' });
   const [wlForm, setWlForm] = useState({
     custom_domain: wlConfig?.custom_domain || '',
@@ -173,19 +188,23 @@ function FeatureFlagsTabBase() {
                       <p className="mt-0.5 text-xs text-muted-foreground">{flag.description}</p>
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-4">
+                    <Switch
+                      checked={flag.enabled}
+                      aria-label={`Ativar ${flag.name}`}
+                      disabled={toggleFlag.isPending && toggleFlag.variables?.id === flag.id}
+                      onCheckedChange={(enabled) => toggleFlag.mutate({ id: flag.id, enabled })}
+                    />
                     <Button
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
-                      onClick={() => deleteFlag.mutate(flag.id)}
+                      aria-label={`Excluir ${flag.name}`}
+                      onClick={() => setFlagToDelete(flag)}
+                      disabled={deleteFlag.isPending}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
-                    <Switch
-                      checked={flag.enabled}
-                      onCheckedChange={(enabled) => toggleFlag.mutate({ id: flag.id, enabled })}
-                    />
                   </div>
                 </div>
               ))}
@@ -245,6 +264,37 @@ function FeatureFlagsTabBase() {
           </Button>
         </CardContent>
       </Card>
+      <AlertDialog
+        open={!!flagToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteFlag.isPending) setFlagToDelete(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir o recurso “{flagToDelete?.name}”?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A chave {flagToDelete?.key} deixa de existir e o recurso volta ao comportamento
+              padrão. Não dá para desfazer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteFlag.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className={buttonVariants({ variant: 'destructive' })}
+              disabled={deleteFlag.isPending}
+              onClick={(event) => {
+                event.preventDefault();
+                if (!flagToDelete) return;
+                const id = flagToDelete.id;
+                deleteFlag.mutate(id, { onSettled: () => setFlagToDelete(null) });
+              }}
+            >
+              {deleteFlag.isPending ? 'Excluindo…' : 'Excluir recurso'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

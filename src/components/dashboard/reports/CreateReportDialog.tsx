@@ -19,7 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Plus, Loader2 } from 'lucide-react';
+import { Plus, Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { ReportType, ReportFormat } from '@/hooks/use-scheduled-reports';
 
@@ -73,8 +73,20 @@ export function CreateReportDialog({
     onOpenChange(false);
   };
 
-  const removeRecipient = (email: string) =>
+  const removeRecipient = (email: string) => {
     setNewReport((prev) => ({ ...prev, recipients: prev.recipients.filter((e) => e !== email) }));
+    toast('Destinatário removido', {
+      action: {
+        label: 'Desfazer',
+        onClick: () =>
+          setNewReport((prev) =>
+            prev.recipients.includes(email)
+              ? prev
+              : { ...prev, recipients: [...prev.recipients, email] }
+          ),
+      },
+    });
+  };
 
   const addRecipient = () => {
     if (!recipientInput || !recipientInput.includes('@')) {
@@ -171,13 +183,16 @@ export function CreateReportDialog({
             <Label>Destinatários</Label>
             <div className="mb-2 flex flex-wrap gap-1">
               {newReport.recipients.map((email) => (
-                <Badge
-                  key={email}
-                  variant="secondary"
-                  className="cursor-pointer"
-                  onClick={() => removeRecipient(email)}
-                >
-                  {email} ×
+                <Badge key={email} variant="secondary" className="gap-1 pr-1">
+                  {email}
+                  <button
+                    type="button"
+                    aria-label={`Remover ${email}`}
+                    className="rounded p-0.5 hover:bg-destructive/10"
+                    onClick={() => removeRecipient(email)}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
                 </Badge>
               ))}
             </div>

@@ -25,6 +25,7 @@ import { extractTrackableLinks, injectTracking } from '@/features/tracking/lib/r
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDialog';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from './ConfirmDialog';
 
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
 
@@ -168,6 +169,8 @@ function TemplatesTabBase() {
   const handleDeleteTemplate = (id: string) => {
     deleteTemplate.mutate(id);
   };
+
+  const [templateToDelete, setTemplateToDelete] = useState<(typeof templates)[0] | null>(null);
 
   const handlePreview = (template: (typeof templates)[0]) => {
     setSelectedTemplate(template);
@@ -376,7 +379,8 @@ function TemplatesTabBase() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDeleteTemplate(template.id)}
+                            aria-label={`Excluir ${template.name}`}
+                            onClick={() => setTemplateToDelete(template)}
                             disabled={deleteTemplate.isPending}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
@@ -549,6 +553,22 @@ function TemplatesTabBase() {
         open={editGuard.isBlocked}
         onConfirm={editGuard.discard}
         onCancel={editGuard.keepEditing}
+      />
+      <ConfirmDialog
+        open={!!templateToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteTemplate.isPending) setTemplateToDelete(null);
+        }}
+        title={`Excluir o modelo ${templateToDelete?.name ?? ''}?`}
+        description="Este modelo deixa de ficar disponível para escolher nos envios. Não dá para desfazer."
+        confirmLabel="Excluir modelo"
+        onConfirm={() => {
+          if (!templateToDelete) return;
+          const id = templateToDelete.id;
+          setTemplateToDelete(null);
+          handleDeleteTemplate(id);
+        }}
+        isLoading={deleteTemplate.isPending}
       />
     </div>
   );

@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, Mail, FileText, TrendingUp, Trash2 } from 'lucide-react';
+import { Calendar, Clock, Mail, FileText, TrendingUp, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTrackedEmails, useTrackingStats } from '@/features/tracking/hooks/use-tracking';
 import { useScheduledReports } from '@/hooks/use-scheduled-reports';
@@ -14,6 +14,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { CreateReportDialog } from './reports/CreateReportDialog';
 import { metricOptions } from './reports/report-metric-options';
 import { Plus } from 'lucide-react';
+import { ConfirmDialog } from './ConfirmDialog';
 
 type LoadStatus = 'loading' | 'error' | 'ready';
 
@@ -47,6 +48,7 @@ function ReportsTabBase() {
   } = useScheduledReports();
   const [newRecipient, setNewRecipient] = useState('');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [reportToDelete, setReportToDelete] = useState<(typeof reports)[0] | null>(null);
 
   const formatDate = (dateStr?: string | null) => {
     if (!dateStr) return '-';
@@ -73,6 +75,12 @@ function ReportsTabBase() {
 
   const handleRemoveRecipient = (reportId: string, email: string) => {
     removeRecipient.mutate({ id: reportId, email });
+    toast('Destinatário removido', {
+      action: {
+        label: 'Desfazer',
+        onClick: () => addRecipient.mutate({ id: reportId, email }),
+      },
+    });
   };
 
   const typeLabels: Record<string, { label: string; icon: React.ReactNode }> = {
@@ -256,7 +264,9 @@ function ReportsTabBase() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => deleteReport.mutate(report.id)}
+                        aria-label={`Excluir ${report.name}`}
+                        onClick={() => setReportToDelete(report)}
+                        disabled={deleteReport.isPending}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
@@ -291,13 +301,16 @@ function ReportsTabBase() {
                       <Label className="text-xs text-muted-foreground">Destinatários:</Label>
                       <div className="mt-1 flex flex-wrap gap-1">
                         {report.recipients.map((email) => (
-                          <Badge
-                            key={email}
-                            variant="outline"
-                            className="cursor-pointer text-xs hover:bg-destructive/10"
-                            onClick={() => handleRemoveRecipient(report.id, email)}
-                          >
-                            {email} ×
+                          <Badge key={email} variant="outline" className="gap-1 pr-1 text-xs">
+                            {email}
+                            <button
+                              type="button"
+                              aria-label={`Remover ${email}`}
+                              className="rounded p-0.5 hover:bg-destructive/10"
+                              onClick={() => handleRemoveRecipient(report.id, email)}
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
                           </Badge>
                         ))}
                       </div>
@@ -386,6 +399,22 @@ function ReportsTabBase() {
           )}
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={!!reportToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteReport.isPending) setReportToDelete(null);
+        }}
+        title={`Excluir o relatório "${reportToDelete?.name ?? ''}"?`}
+        description={`Ele deixa de ser enviado para ${reportToDelete?.recipients.length ?? 0} destinatários. Não dá para desfazer.`}
+        confirmLabel="Excluir relatório"
+        onConfirm={() => {
+          if (!reportToDelete) return;
+          const id = reportToDelete.id;
+          setReportToDelete(null);
+          deleteReport.mutate(id);
+        }}
+        isLoading={deleteReport.isPending}
+      />
     </div>
   );
 }

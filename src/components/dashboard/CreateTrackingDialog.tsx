@@ -91,9 +91,14 @@ function CreateTrackingDialogBase({
   };
 
   const handleCopy = async (text: string, id: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(id);
+      toast.success('Copiado');
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      toast.error('Não foi possível copiar. Selecione o texto e use Ctrl+C.');
+    }
   };
 
   const handleClose = () => {
@@ -221,39 +226,21 @@ function CreateTrackingDialogBase({
 
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label className="text-sm font-medium">Tracking ID</Label>
-                <div className="flex gap-2">
-                  <Input
-                    value={result.trackingId}
-                    readOnly
-                    className="h-11 font-mono text-xs sm:text-sm"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    onClick={() => handleCopy(result.trackingId, 'id')}
-                    className="shrink-0"
-                  >
-                    {copied === 'id' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                  </Button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-sm font-medium">Pixel HTML</Label>
+                <Label className="text-sm font-medium">Código do pixel</Label>
                 <p className="text-xs text-muted-foreground">Cole no corpo do email</p>
                 <div className="flex gap-2">
                   <Textarea
                     value={result.pixelHtml}
                     readOnly
+                    aria-label="Código do pixel"
                     className="min-h-[60px] font-mono text-xs"
                     rows={2}
                   />
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon-sm"
+                    size="icon"
+                    aria-label="Copiar pixel"
                     onClick={() => handleCopy(result.pixelHtml, 'html')}
                     className="shrink-0 self-start"
                   >
@@ -266,23 +253,25 @@ function CreateTrackingDialogBase({
                 </div>
               </div>
 
-              {result.wrappedLinks.length > 0 && (
+              {(result.wrappedLinks ?? []).length > 0 && (
                 <div className="space-y-2">
                   <Label className="text-sm font-medium">Links Rastreados</Label>
                   <div className="max-h-32 space-y-2 overflow-y-auto">
-                    {result.wrappedLinks.map((link) => (
+                    {(result.wrappedLinks ?? []).map((link) => (
                       <div key={link.linkId} className="flex items-center gap-2">
                         <Input
                           value={link.wrapped}
                           readOnly
+                          aria-label={`Link rastreado ${link.original}`}
                           className="h-10 flex-1 font-mono text-xs"
                         />
                         <Button
                           type="button"
                           variant="outline"
                           size="icon"
+                          aria-label={`Copiar link ${link.original}`}
                           onClick={() => handleCopy(link.wrapped, link.linkId)}
-                          className="h-10 w-10 shrink-0"
+                          className="shrink-0"
                         >
                           {copied === link.linkId ? (
                             <Check className="h-4 w-4" />
@@ -295,11 +284,48 @@ function CreateTrackingDialogBase({
                   </div>
                 </div>
               )}
+
+              <div className="space-y-2">
+                <Label className="text-sm font-medium">ID do rastreamento</Label>
+                <div className="flex gap-2">
+                  <Input
+                    value={result.trackingId}
+                    readOnly
+                    aria-label="ID do rastreamento"
+                    className="h-11 font-mono text-xs sm:text-sm"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Copiar ID"
+                    onClick={() => handleCopy(result.trackingId, 'id')}
+                    className="shrink-0"
+                  >
+                    {copied === 'id' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
             </div>
 
-            <DialogFooter>
-              <Button size="touch" onClick={handleClose} className="w-full sm:w-auto">
+            <DialogFooter className="flex-col gap-2 sm:flex-row">
+              <Button
+                type="button"
+                variant="outline"
+                size="touch"
+                onClick={handleClose}
+                className="w-full sm:w-auto"
+              >
                 Fechar
+              </Button>
+              <Button
+                type="button"
+                size="touch"
+                onClick={() => handleCopy(result.pixelHtml, 'pixel')}
+                className="w-full gap-2 sm:w-auto"
+              >
+                {copied === 'pixel' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                {copied === 'pixel' ? 'Copiado' : 'Copiar pixel'}
               </Button>
             </DialogFooter>
           </>

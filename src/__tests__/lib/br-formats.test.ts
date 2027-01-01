@@ -9,6 +9,7 @@ import {
   maskCEP,
   isValidCEP,
   formatBRL,
+  pct,
 } from '@/lib/br-formats';
 
 describe('br-formats › CPF', () => {
@@ -139,5 +140,16 @@ describe('br-formats › Moeda BRL', () => {
   it('trata NaN e Infinity como zero', () => {
     expect(formatBRL(NaN).replace(/\s+/g, ' ')).toBe('R$ 0,00');
     expect(formatBRL(Infinity).replace(/\s+/g, ' ')).toBe('R$ 0,00');
+  });
+});
+
+describe('br-formats › pct', () => {
+  it('formata taxa com ponto decimal e até 1 casa', () => {
+    expect(pct(62.5)).toBe('62,5%');
+    expect(pct(2.4)).toBe('2,4%');
+    expect(pct(100)).toBe('100%');
+    expect(pct(0)).toBe('0%');
+    expect(pct(12.345)).toBe('12,3%');
+    expect(pct(Number.NaN)).toBe('0%');
   });
 });

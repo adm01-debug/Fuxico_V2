@@ -1,7 +1,8 @@
 import { useState, useMemo, type ReactNode } from 'react';
 import { useNotificationHistory, NotificationHistoryItem } from '@/hooks/use-notification-history';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -46,6 +47,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { ConfirmDialog } from './ConfirmDialog';
 
 const severityConfig = {
   info: { icon: Info, color: 'text-info-strong', bg: 'bg-info/10/10', badge: 'default' as const },
@@ -134,7 +136,13 @@ function NotificationCard({
 
             <div className="flex items-center gap-1">
               {!notification.is_read && (
-                <Button variant="ghost" size="sm" onClick={onMarkAsRead} title="Marcar como lida">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={onMarkAsRead}
+                  title="Marcar como lida"
+                  aria-label="Marcar como lida"
+                >
                   <Check className="h-4 w-4" />
                 </Button>
               )}
@@ -144,6 +152,7 @@ function NotificationCard({
                 onClick={onDelete}
                 className="text-destructive hover:text-destructive"
                 title="Excluir"
+                aria-label={`Excluir ${notification.title}`}
               >
                 <Trash2 className="h-4 w-4" />
               </Button>
@@ -166,7 +175,13 @@ export default function NotificationHistoryTab() {
     markAllAsRead,
     deleteNotification,
     clearAll,
+    isClearing,
+    isDeletingNotification,
   } = useNotificationHistory();
+  const [isClearOpen, setIsClearOpen] = useState(false);
+  const [notificationToDelete, setNotificationToDelete] = useState<NotificationHistoryItem | null>(
+    null
+  );
 
   // Filter states
   const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -245,7 +260,7 @@ export default function NotificationHistoryTab() {
               )}
 
               {notifications.length > 0 && (
-                <AlertDialog>
+                <AlertDialog open={isClearOpen} onOpenChange={setIsClearOpen}>
                   <AlertDialogTrigger asChild>
                     <Button variant="outline" size="sm">
                       <Trash2 className="mr-2 h-4 w-4" />
@@ -256,14 +271,21 @@ export default function NotificationHistoryTab() {
                     <AlertDialogHeader>
                       <AlertDialogTitle>Limpar histórico</AlertDialogTitle>
                       <AlertDialogDescription>
-                        Tem certeza que deseja excluir todas as notificações? Esta ação não pode ser
-                        desfeita.
+                        Tem certeza que deseja excluir todas as {notifications.length} notificações?
+                        Esta ação não pode ser desfeita.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => clearAll()}>
-                        Excluir todas
+                      <AlertDialogCancel disabled={isClearing}>Cancelar</AlertDialogCancel>
+                      <AlertDialogAction
+                        className={buttonVariants({ variant: 'destructive' })}
+                        disabled={isClearing}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          clearAll(undefined, { onSettled: () => setIsClearOpen(false) });
+                        }}
+                      >
+                        {isClearing ? 'Excluindo…' : `Excluir ${notifications.length} notificações`}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -431,8 +453,11 @@ export default function NotificationHistoryTab() {
                     <NotificationCard
                       key={notification.id}
                       notification={notification}
-                      onMarkAsRead={() => markAsRead(notification.id)}
-                      onDelete={() => deleteNotification(notification.id)}
+                      onMarkAsRead={() => {
+                        markAsRead(notification.id);
+                        toast.success('Notificação marcada como lida');
+                      }}
+                      onDelete={() => setNotificationToDelete(notification)}
                     />
                   ))}
                 </div>
@@ -441,6 +466,22 @@ export default function NotificationHistoryTab() {
           )}
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={!!notificationToDelete}
+        onOpenChange={(open) => {
+          if (!open && !isDeletingNotification) setNotificationToDelete(null);
+        }}
+        title={`Excluir a notificação “${notificationToDelete?.title ?? ''}”?`}
+        description="Ela sai do seu histórico. Não dá para desfazer."
+        confirmLabel="Excluir notificação"
+        onConfirm={() => {
+          if (!notificationToDelete) return;
+          const id = notificationToDelete.id;
+          setNotificationToDelete(null);
+          deleteNotification(id);
+        }}
+        isLoading={isDeletingNotification}
+      />
     </div>
   );
 }

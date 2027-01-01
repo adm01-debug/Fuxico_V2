@@ -48,6 +48,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { AIFollowUpDialog } from './AIFollowUpDialog';
+import { ConfirmDialog } from './ConfirmDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
@@ -74,6 +75,10 @@ function FollowUpTabBase() {
   const createReminder = useCreateReminder();
   const updateStatus = useUpdateReminderStatus();
   const deleteReminder = useDeleteReminder();
+  const [reminderToDelete, setReminderToDelete] = useState<{
+    id: string;
+    recipient_email: string;
+  } | null>(null);
 
   const filteredReminders = reminders.filter((r) => {
     if (filter === 'all') return true;
@@ -440,7 +445,8 @@ function FollowUpTabBase() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => handleDelete(reminder.id)}
+                            aria-label={`Excluir o lembrete de ${reminder.recipient_email}`}
+                            onClick={() => setReminderToDelete(reminder)}
                             title="Excluir"
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
@@ -471,6 +477,22 @@ function FollowUpTabBase() {
             toast.error('Erro ao criar lembrete');
           }
         }}
+      />
+      <ConfirmDialog
+        open={!!reminderToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteReminder.isPending) setReminderToDelete(null);
+        }}
+        title={`Excluir o lembrete de ${reminderToDelete?.recipient_email ?? ''}?`}
+        description="O lembrete some da sua lista. Não dá para desfazer."
+        confirmLabel="Excluir lembrete"
+        onConfirm={async () => {
+          if (!reminderToDelete) return;
+          const id = reminderToDelete.id;
+          await handleDelete(id);
+          setReminderToDelete(null);
+        }}
+        isLoading={deleteReminder.isPending}
       />
     </div>
   );
