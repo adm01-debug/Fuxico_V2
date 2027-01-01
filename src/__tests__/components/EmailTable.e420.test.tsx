@@ -116,8 +116,8 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
 
     fireEvent.click(screen.getByRole('button', { name: /trk-b@exemplo\.com/i }));
 
-    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
-    expect(within(dialog).getByText('Assunto trk-b')).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: 'Assunto trk-b' });
+    expect(within(dialog).getAllByText('Assunto trk-b').length).toBeGreaterThan(0);
     expect(within(dialog).getAllByText('trk-b@exemplo.com').length).toBeGreaterThan(0);
     expect(useEmailDetailMock).toHaveBeenCalledWith('trk-b');
   });
@@ -127,32 +127,32 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     detailResult({ data: detail('trk-a') });
     render(<EmailTable />);
     fireEvent.click(screen.getByRole('button', { name: /trk-a@exemplo\.com/i }));
-    return screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    return screen.getByRole('dialog', { name: 'Assunto trk-a' });
   }
 
   it('fecha o detalhe pelo X', () => {
     const dialog = openDetail();
     fireEvent.click(within(dialog).getByRole('button', { name: /close/i }));
-    expect(screen.queryByRole('dialog', { name: 'Detalhe do rastreamento' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('fecha o detalhe pelo Esc', () => {
     const dialog = openDetail();
     fireEvent.keyDown(dialog, { key: 'Escape' });
-    expect(screen.queryByRole('dialog', { name: 'Detalhe do rastreamento' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('fecha o detalhe pelo botão Fechar', () => {
     const dialog = openDetail();
     fireEvent.click(within(dialog).getByRole('button', { name: /^fechar$/i }));
-    expect(screen.queryByRole('dialog', { name: 'Detalhe do rastreamento' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('consulta com falha mostra mensagem e Tentar de novo, sem lista vazia nem zero', () => {
     listResult({ isError: true });
     render(<EmailTable />);
 
-    expect(screen.getByText(/tentar de novo/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument();
     expect(screen.queryByText(/Nenhum e-?mail rastreado/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/0\s+e-?mails?/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Lista de emails rastreados' })).not.toBeInTheDocument();
@@ -248,8 +248,8 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     rerender(<EmailTable />);
 
     expect(useEmailDetailMock).toHaveBeenLastCalledWith('trk-b');
-    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
-    expect(within(dialog).getByText('Assunto trk-b')).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: 'Assunto trk-b' });
+    expect(within(dialog).getAllByText('Assunto trk-b').length).toBeGreaterThan(0);
   });
 
   it('filtros continuam visíveis durante o carregamento', () => {

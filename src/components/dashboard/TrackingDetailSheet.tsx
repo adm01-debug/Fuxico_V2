@@ -137,9 +137,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
         aria-label="Detalhe do rastreamento"
       >
         <SheetHeader>
-          <SheetTitle className="pr-6 text-left">
-            {data?.email.subject || 'Detalhe do rastreamento'}
-          </SheetTitle>
+          <SheetTitle className="pr-6 text-left">Detalhe do rastreamento</SheetTitle>
           <SheetDescription className="text-left">
             {data?.email.recipientEmail ?? 'Carregando destinatário...'}
           </SheetDescription>
