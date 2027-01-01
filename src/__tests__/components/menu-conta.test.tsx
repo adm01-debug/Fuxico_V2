@@ -56,7 +56,15 @@ vi.mock('@/components/ui/sidebar', () => {
     delete clean.tooltip;
     delete clean.isActive;
     const Tag = rest.onClick ? 'button' : 'div';
-    return <Tag type={rest.onClick ? 'button' : undefined} onClick={rest.onClick as never} className={rest.className as string}>{children}</Tag>;
+    return (
+      <Tag
+        type={rest.onClick ? 'button' : undefined}
+        onClick={rest.onClick as never}
+        className={rest.className as string}
+      >
+        {children}
+      </Tag>
+    );
   };
   return {
     Sidebar: Box,
@@ -115,8 +123,7 @@ vi.mock('@/components/ui/avatar', () => ({
 
 import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar';
 
-const renderSidebar = () =>
-  render(<DashboardSidebar activeTab="home" onTabChange={vi.fn()} />);
+const renderSidebar = () => render(<DashboardSidebar activeTab="home" onTabChange={vi.fn()} />);
 
 describe('Menu da conta na DashboardSidebar', () => {
   beforeEach(() => {

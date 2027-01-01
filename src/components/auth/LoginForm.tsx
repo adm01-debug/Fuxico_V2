@@ -31,7 +31,9 @@ interface LoginFormProps {
   failedAttempts: number;
   onSubmit: (e: FormEvent) => void;
   fieldErrors?: { email?: string; password?: string };
-  setFieldErrors?: (updater: (prev: { email?: string; password?: string }) => { email?: string; password?: string }) => void;
+  setFieldErrors?: (
+    updater: (prev: { email?: string; password?: string }) => { email?: string; password?: string }
+  ) => void;
 }
 
 export const LoginForm = ({

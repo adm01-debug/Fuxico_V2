@@ -70,7 +70,14 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/use-auth';
 import { useIsAdmin } from '@/hooks';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, ShieldCheck, ScrollText } from 'lucide-react';
 import { toast } from 'sonner';
@@ -271,10 +278,25 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
         { id: 'config', label: 'Configuração', icon: Activity, href: '/settings' },
         ...(isAdmin
           ? [
-              { id: 'audit-logs' as TabId, label: 'Logs de auditoria', icon: ScrollText, href: '/audit' },
-              { id: 'permissions' as TabId, label: 'Permissões', icon: ShieldCheck, href: '/permissions' },
+              {
+                id: 'audit-logs' as TabId,
+                label: 'Logs de auditoria',
+                icon: ScrollText,
+                href: '/audit',
+              },
+              {
+                id: 'permissions' as TabId,
+                label: 'Permissões',
+                icon: ShieldCheck,
+                href: '/permissions',
+              },
               { id: 'roles' as TabId, label: 'Perfis de acesso', icon: Users, href: '/roles' },
-              { id: 'observability' as TabId, label: 'Observabilidade', icon: Activity, href: '/admin/observability' },
+              {
+                id: 'observability' as TabId,
+                label: 'Observabilidade',
+                icon: Activity,
+                href: '/admin/observability',
+              },
             ]
           : []),
       ],

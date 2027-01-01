@@ -101,7 +101,9 @@ describe('Auth - login', () => {
   });
 
   it('avisa quando senha ou e-mail não confere, sem expor detalhes técnicos', async () => {
-    signInWithEmail.mockResolvedValue({ error: new Error('Invalid login credentials: auth/internal') });
+    signInWithEmail.mockResolvedValue({
+      error: new Error('Invalid login credentials: auth/internal'),
+    });
     render(<Auth />);
 
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'pessoa@fuxico.app' } });
@@ -109,7 +111,10 @@ describe('Auth - login', () => {
     submit();
 
     await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
-    const [title, opts] = toastError.mock.calls[0] as [string, { description?: string } | undefined];
+    const [title, opts] = toastError.mock.calls[0] as [
+      string,
+      { description?: string } | undefined,
+    ];
     expect(title).toBe('Erro ao entrar');
     expect(opts?.description).toBe('E-mail ou senha incorretos. Confira e tente de novo.');
     expect(JSON.stringify(toastError.mock.calls)).not.toContain('auth/internal');

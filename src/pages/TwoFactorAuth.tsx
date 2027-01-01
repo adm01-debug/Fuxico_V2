@@ -249,7 +249,11 @@ export default function TwoFactorAuth() {
             </CardContent>
             <CardFooter>
               {mfaSettings?.is_enabled ? (
-                <Button variant="destructive" className="w-full" onClick={() => setConfirmOpen(true)}>
+                <Button
+                  variant="destructive"
+                  className="w-full"
+                  onClick={() => setConfirmOpen(true)}
+                >
                   Desativar MFA
                 </Button>
               ) : (
