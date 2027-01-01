@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, Mail, FileText, TrendingUp, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -13,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { CreateReportDialog } from './reports/CreateReportDialog';
 import { metricOptions } from './reports/report-metric-options';
-import { Plus } from 'lucide-react';
+import { Plus, ChevronDown } from 'lucide-react';
 
 function ReportsTabBase() {
   const {
@@ -25,7 +26,8 @@ function ReportsTabBase() {
     removeRecipient,
     deleteReport,
   } = useScheduledReports();
-  const [newRecipient, setNewRecipient] = useState('');
+  const [recipientsByReport, setRecipientsByReport] = useState<Record<string, string>>({});
+  const [expandedReports, setExpandedReports] = useState<Record<string, boolean>>({});
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
   const formatDate = (dateStr?: string | null) => {
@@ -43,12 +45,13 @@ function ReportsTabBase() {
   };
 
   const handleAddRecipient = (reportId: string) => {
-    if (!newRecipient || !newRecipient.includes('@')) {
+    const email = recipientsByReport[reportId] ?? '';
+    if (!email || !email.includes('@')) {
       toast.error('Email inválido');
       return;
     }
-    addRecipient.mutate({ id: reportId, email: newRecipient });
-    setNewRecipient('');
+    addRecipient.mutate({ id: reportId, email });
+    setRecipientsByReport((prev) => ({ ...prev, [reportId]: '' }));
   };
 
   const handleRemoveRecipient = (reportId: string, email: string) => {
@@ -153,99 +156,122 @@ function ReportsTabBase() {
               }
             />
           ) : (
-            reports.map((report) => (
-              <Card
-                key={report.id}
-                className={`${report.enabled ? 'border-primary/30' : 'opacity-60'}`}
-              >
-                <CardContent className="p-4">
-                  <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div
-                        className={`rounded-lg p-2 ${report.enabled ? 'bg-primary/10' : 'bg-muted'}`}
-                      >
-                        {typeLabels[report.report_type]?.icon}
-                      </div>
-                      <div className="min-w-0">
-                        <h4 className="line-clamp-2 font-medium" title={report.name}>
+            <ul className="divide-y rounded-lg border">
+              {reports.map((report) => (
+                <li key={report.id}>
+                  <div className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <h4 className="truncate font-medium" title={report.name}>
                           {report.name}
                         </h4>
-                        <div className="mt-1 flex items-center gap-2">
-                          <Badge variant="outline">{typeLabels[report.report_type]?.label}</Badge>
-                          <Badge variant="secondary">{formatLabels[report.format]?.label}</Badge>
-                        </div>
+                        <Badge variant="outline" className="shrink-0">
+                          {typeLabels[report.report_type]?.label}
+                        </Badge>
+                        <Badge variant="secondary" className="shrink-0">
+                          {formatLabels[report.format]?.label}
+                        </Badge>
+                        {!report.enabled && (
+                          <Badge variant="outline" className="shrink-0">
+                            Pausado
+                          </Badge>
+                        )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="w-40 text-sm">
+                      <span className="text-muted-foreground">Próximo envio: </span>
+                      <span className="font-medium">{formatDate(report.next_send_at)}</span>
+                    </div>
+                    <div className="w-40 text-sm">
+                      <span className="text-muted-foreground">Último envio: </span>
+                      <span className="font-medium">{formatDate(report.last_sent_at)}</span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
                       <Button
                         variant="ghost"
                         size="icon"
+                        className="h-8 w-8"
+                        aria-label={`Excluir relatório ${report.name}`}
                         onClick={() => deleteReport.mutate(report.id)}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                       <Switch
                         checked={report.enabled}
+                        aria-label={`${report.enabled ? 'Pausar' : 'Ativar'} relatório ${report.name}`}
                         onCheckedChange={() => handleToggleReport(report.id, report.enabled)}
                       />
                     </div>
                   </div>
-                  <div className="mb-4 grid grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <span className="text-muted-foreground">Último envio:</span>
-                      <p className="font-medium">{formatDate(report.last_sent_at)}</p>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Próximo envio:</span>
-                      <p className="font-medium">{formatDate(report.next_send_at)}</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div>
-                      <Label className="text-xs text-muted-foreground">Métricas incluídas:</Label>
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {report.metrics.map((m) => (
-                          <Badge key={m} variant="secondary" className="text-xs">
-                            {metricOptions.find((o) => o.value === m)?.label || m}
-                          </Badge>
-                        ))}
+                  <Collapsible
+                    open={!!expandedReports[report.id]}
+                    onOpenChange={(open) =>
+                      setExpandedReports((prev) => ({ ...prev, [report.id]: open }))
+                    }
+                    className="px-4 pb-2"
+                  >
+                    <CollapsibleTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 gap-1 px-2 text-xs text-muted-foreground"
+                      >
+                        <ChevronDown className="h-3.5 w-3.5" />
+                        Ver destinatários ({report.recipients?.length || 0})
+                      </Button>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="space-y-3 pb-2">
+                      <div>
+                        <Label className="text-xs text-muted-foreground">Métricas incluídas:</Label>
+                        <div className="mt-1 flex flex-wrap gap-1">
+                          {report.metrics.map((m) => (
+                            <Badge key={m} variant="secondary" className="text-xs">
+                              {metricOptions.find((o) => o.value === m)?.label || m}
+                            </Badge>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    <div>
-                      <Label className="text-xs text-muted-foreground">Destinatários:</Label>
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {report.recipients.map((email) => (
-                          <Badge
-                            key={email}
+                      <div>
+                        <Label className="text-xs text-muted-foreground">Destinatários:</Label>
+                        <div className="mt-1 flex flex-wrap gap-1">
+                          {report.recipients.map((email) => (
+                            <Badge
+                              key={email}
+                              variant="outline"
+                              className="cursor-pointer text-xs hover:bg-destructive/10"
+                              onClick={() => handleRemoveRecipient(report.id, email)}
+                            >
+                              {email} ×
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="mt-2 flex gap-2">
+                          <Input
+                            placeholder="Adicionar email..."
+                            value={recipientsByReport[report.id] ?? ''}
+                            onChange={(e) =>
+                              setRecipientsByReport((prev) => ({
+                                ...prev,
+                                [report.id]: e.target.value,
+                              }))
+                            }
+                            className="h-8 text-sm"
+                          />
+                          <Button
+                            size="sm"
                             variant="outline"
-                            className="cursor-pointer text-xs hover:bg-destructive/10"
-                            onClick={() => handleRemoveRecipient(report.id, email)}
+                            onClick={() => handleAddRecipient(report.id)}
                           >
-                            {email} ×
-                          </Badge>
-                        ))}
+                            Adicionar
+                          </Button>
+                        </div>
                       </div>
-                      <div className="mt-2 flex gap-2">
-                        <Input
-                          placeholder="Adicionar email..."
-                          value={newRecipient}
-                          onChange={(e) => setNewRecipient(e.target.value)}
-                          className="h-8 text-sm"
-                        />
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleAddRecipient(report.id)}
-                        >
-                          Adicionar
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))
-          )}
+                    </CollapsibleContent>
+                  </Collapsible>
+                </li>
+              ))}
+            </ul>
+            </ul>
         </CardContent>
       </Card>
 
