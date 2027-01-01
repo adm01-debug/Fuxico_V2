@@ -43,7 +43,6 @@ function createAdmin(c: Captured): SupabaseClient<any> {
   const from = (table: string) => {
     let op: 'select' | 'update' | 'insert' | null = null;
     let selectStr = '*';
-    let payload: Record<string, unknown> = {};
     const b = {
       select(cols = '*') {
         op = 'select';
@@ -53,20 +52,17 @@ function createAdmin(c: Captured): SupabaseClient<any> {
       },
       update(p: Record<string, unknown>) {
         op = 'update';
-        payload = p;
         if (table === 'sequence_enrollments') c.updates.push({ table, payload: p });
         return b;
       },
       insert(rows: unknown) {
         const arr = Array.isArray(rows) ? rows : [rows];
-        const list =
-          table === 'sequence_step_executions'
-            ? c.executions
-            : table === 'tracked_emails'
-              ? c.tracked
-              : table === 'webhook_logs'
-                ? c.logs
-                : null;
+        const lists: Record<string, Record<string, unknown>[]> = {
+          sequence_step_executions: c.executions,
+          tracked_emails: c.tracked,
+          webhook_logs: c.logs,
+        };
+        const list = lists[table] ?? null;
         if (list) list.push(...(arr as Record<string, unknown>[]));
         return Promise.resolve({ error: null });
       },
