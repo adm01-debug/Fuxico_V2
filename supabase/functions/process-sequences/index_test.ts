@@ -39,7 +39,6 @@ function createAdmin(c: Captured): SupabaseClient<any> {
   const from = (table: string) => {
     let op: 'select' | 'update' | 'insert' | null = null;
     let selectStr = '';
-    let payload: Record<string, unknown> | null = null;
     const builder: Record<string, unknown> = {
       select(cols = '*') {
         op = 'select';
@@ -49,7 +48,6 @@ function createAdmin(c: Captured): SupabaseClient<any> {
       },
       update(p: Record<string, unknown>) {
         op = 'update';
-        payload = p;
         if (table === 'sequence_enrollments' && p) c.updates.push({ table, payload: p });
         return builder;
       },
@@ -102,7 +100,6 @@ function createAdmin(c: Captured): SupabaseClient<any> {
           }).then(resolve);
         if (table === 'sequence_enrollments' && op === 'select')
           return Promise.resolve({ data: c.enrollments, error: null }).then(resolve);
-        void payload;
         return Promise.resolve({ data: null, error: null }).then(resolve);
       },
     };
@@ -165,14 +162,12 @@ function req(token = CRON_TOKEN, method = 'POST'): Request {
 }
 
 Deno.test('token invalido retorna 401 sem consultar banco', async () => {
-  const c = capturedBase();
   const c2 = capturedBase();
   const res = await handler(req('errado'), createAdmin(c2));
   assertEquals(res.status, 401);
   const body = await res.json();
   assertEquals(body.error, 'Unauthorized');
   assertEquals(c2.selects.filter((s) => !s.startsWith('internal_config')).length, 0);
-  void c;
 });
 
 Deno.test('sem inscricoes vencidas retorna 200 vazio', async () => {

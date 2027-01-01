@@ -234,7 +234,7 @@ Deno.test(
       const headers: Record<string, string> = {};
       if (token) headers['x-cron-token'] = token;
       const res = await handler(
-        new Request('http://local/ab-test-dispatch', { method: 'POST', headers }),
+        new Request('https://local/ab-test-dispatch', { method: 'POST', headers }),
         createAdmin(c)
       );
       assertEquals(res.status, 403);
@@ -256,7 +256,7 @@ Deno.test('handler: token valido processa testes e responde sent 0', async () =>
     tests: [baseTest()],
   });
   const res = await handler(
-    new Request('http://local/ab-test-dispatch', {
+    new Request('https://local/ab-test-dispatch', {
       method: 'POST',
       headers: { 'x-cron-token': 'tok-secreto' },
     }),
