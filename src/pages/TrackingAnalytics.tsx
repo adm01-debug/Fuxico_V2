@@ -13,7 +13,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Search, Mail, Eye, Percent, MousePointerClick, Loader2 } from 'lucide-react';
+import { Search, Mail, Eye, Percent, MousePointerClick } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BackButton } from '@/components/ui/back-button';
@@ -43,9 +45,15 @@ export default function TrackingAnalytics({
     data: monthlyStats,
     isLoading: monthlyLoading,
     isError: monthlyError,
+    refetch: refetchMonthly,
   } = useTrackingMonthlyStats(12);
 
-  const { data: history, isLoading } = useQuery({
+  const {
+    data: history,
+    isLoading,
+    isError: historyError,
+    refetch,
+  } = useQuery({
     queryKey: ['tracking-history'],
     queryFn: async () => {
       // Query direta à view via REST API (RLS filtra por user_id via JWT)
@@ -68,10 +76,7 @@ export default function TrackingAnalytics({
 
       const { data, error } = await query;
 
-      if (error) {
-        console.warn('Tracking analytics query failed:', error);
-        return [];
-      }
+      if (error) throw error;
       return (data ?? []) as TrackingHistoryItem[];
     },
   });
@@ -84,6 +89,12 @@ export default function TrackingAnalytics({
   const pageStart = (page - 1) * PAGE_SIZE;
   const pageItems = (filteredHistory ?? []).slice(pageStart, pageStart + PAGE_SIZE);
   const total = filteredHistory?.length ?? 0;
+  const statsLoading = isLoading && !history;
+  const statsError = historyError && !history;
+  const noData = statsError || !history;
+  const openingRate = history?.length
+    ? Math.round((history.filter((i) => i.open_count > 0).length / history.length) * 100)
+    : 0;
 
   return (
     <div className={cn(embedded ? 'space-y-6' : 'mx-auto max-w-[1400px] space-y-6 p-4 md:p-6')}>
@@ -112,7 +123,15 @@ export default function TrackingAnalytics({
             <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-bold tabular-nums">{history?.length || 0}</div>
+            <div className="text-2xl font-bold tabular-nums">
+              {statsLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : noData ? (
+                '—'
+              ) : (
+                history.length
+              )}
+            </div>
           </CardContent>
         </Card>
         <Card>
@@ -122,12 +141,13 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.length
-                ? Math.round(
-                    (history.filter((i) => i.open_count > 0).length / history.length) * 100
-                  )
-                : 0}
-              %
+              {statsLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : noData ? (
+                '—'
+              ) : (
+                `${openingRate}%`
+              )}
             </div>
           </CardContent>
         </Card>
@@ -138,7 +158,13 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0) || 0}
+              {statsLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : noData ? (
+                '—'
+              ) : (
+                history.reduce((acc: number, curr) => acc + (curr.open_count || 0), 0)
+              )}
             </div>
           </CardContent>
         </Card>
@@ -149,7 +175,13 @@ export default function TrackingAnalytics({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold tabular-nums">
-              {history?.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0) || 0}
+              {statsLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : noData ? (
+                '—'
+              ) : (
+                history.reduce((acc: number, curr) => acc + (curr.click_count || 0), 0)
+              )}
             </div>
           </CardContent>
         </Card>
@@ -180,10 +212,19 @@ export default function TrackingAnalytics({
           </div>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          {statsLoading ? (
+            <div className="space-y-2" role="status" aria-label="Carregando histórico">
+              {[...Array(8)].map((_, i) => (
+                <Skeleton key={i} className="h-10 w-full" />
+              ))}
             </div>
+          ) : statsError ? (
+            <ErrorState
+              title="Não foi possível carregar o histórico"
+              description="Verifique sua conexão."
+              isRetrying={isLoading}
+              onRetry={() => void refetch()}
+            />
           ) : (
             <>
               <div className="overflow-x-auto">
@@ -258,6 +299,8 @@ export default function TrackingAnalytics({
             data={monthlyStats ?? []}
             isLoading={monthlyLoading}
             isError={monthlyError}
+            isRetrying={monthlyLoading}
+            onRetry={() => void refetchMonthly()}
           />
         </CardContent>
       </Card>

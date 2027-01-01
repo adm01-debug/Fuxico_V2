@@ -1,4 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 import { BarChart3, AlertCircle } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -17,9 +18,17 @@ interface TrackingMonthlyChartProps {
   data: MonthlyTrackingStat[];
   isLoading?: boolean;
   isError?: boolean;
+  isRetrying?: boolean;
+  onRetry?: () => void;
 }
 
-export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonthlyChartProps) {
+export function TrackingMonthlyChart({
+  data,
+  isLoading,
+  isError,
+  isRetrying = false,
+  onRetry,
+}: TrackingMonthlyChartProps) {
   if (isLoading) {
     return (
       <div className="flex h-[280px] items-center justify-center">
@@ -33,7 +42,15 @@ export function TrackingMonthlyChart({ data, isLoading, isError }: TrackingMonth
       <div className="flex h-[280px] flex-col items-center justify-center text-muted-foreground">
         <AlertCircle className="mb-2 h-10 w-10 opacity-50" />
         <p className="text-sm">Não foi possível carregar o histórico mensal</p>
-        <p className="text-xs">Recarregue a página para tentar de novo</p>
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-2"
+          onClick={onRetry}
+          disabled={isRetrying || !onRetry}
+        >
+          {isRetrying ? 'Tentando…' : 'Tentar de novo'}
+        </Button>
       </div>
     );
   }
