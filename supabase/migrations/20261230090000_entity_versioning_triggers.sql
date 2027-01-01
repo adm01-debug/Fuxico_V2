@@ -69,6 +69,9 @@ REVOKE EXECUTE ON FUNCTION public.create_entity_version() FROM anon, authenticat
 -- 2. Triggers nas entidades versionaveis
 -- ---------------------------------------------------------------------------
 -- Entidades de negocio com id UUID cuja edicao precisa de historico e reverter.
+-- Ficam de fora as tabelas que guardam credencial ou segredo (whatsapp_configs,
+-- webhook_configs, mfa_settings, gmail_configurations): o snapshot e a linha
+-- inteira em JSONB e um admin de qualquer organizacao leria o segredo.
 -- Trigger de linha, AFTER, dispara em UPDATE e DELETE (o estado anterior e o
 -- que interessa para auditoria e rollback). Sempre DROP + CREATE para a
 -- migration ser idempotente.
@@ -84,15 +87,11 @@ DECLARE
     'email_sequences',
     'sequence_steps',
     'feature_flags',
-    'whatsapp_configs',
-    'webhook_configs',
     'saved_filters',
     'user_preferences',
     'alert_thresholds',
     'custom_domains',
     'whitelabel_config',
-    'mfa_settings',
-    'gmail_configurations',
     'polls',
     'scheduled_reports',
     'tracked_documents'
@@ -121,22 +120,121 @@ $$;
 -- WITH CHECK (auth.uid() = changed_by OR changed_by IS NULL): um anonimo
 -- podia inserir linhas com changed_by NULL. Os triggers sao SECURITY DEFINER
 -- e rodam como owner, portanto nao dependem desta policy para gravar.
+-- Ser admin nao basta: o snapshot de outro tenant so e visivel quando o
+-- registro de origem tambem esta visivel pela RLS de quem consulta.
+CREATE OR REPLACE FUNCTION public.can_view_entity(p_type TEXT, p_id UUID)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_existe BOOLEAN;
+  v_tem_id_uuid BOOLEAN;
+BEGIN
+  IF to_regclass(format('public.%I', p_type)) IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  SELECT EXISTS (
+    SELECT 1 FROM pg_attribute
+     WHERE attrelid = format('public.%I', p_type)::regclass
+       AND attname = 'id'
+       AND atttypid = 'uuid'::regtype
+       AND NOT attisdropped
+  ) INTO v_tem_id_uuid;
+  IF NOT COALESCE(v_tem_id_uuid, FALSE) THEN
+    RETURN FALSE;
+  END IF;
+  EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I WHERE id = $1)', p_type)
+    INTO v_existe
+    USING p_id;
+  RETURN COALESCE(v_existe, FALSE);
+END;
+$function$;
+
+REVOKE EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) FROM anon;
+GRANT EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) TO authenticated;
+
 DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
+
+-- Quem gravou a versao ve a propria linha. Admin so ve a versao de registro
+-- que a RLS de origem deixa ver: entidade sem tabela public com coluna id
+-- (ex.: logs) ou de outro tenant fica fora. Em falha da consulta a origem,
+-- a funcao fecha o acesso em vez de propagar erro.
+CREATE OR REPLACE FUNCTION public.entity_version_visivel(p_tipo TEXT, p_id UUID)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+DECLARE
+  v_oid oid;
+  v_tem_id BOOLEAN := FALSE;
+  v_existe BOOLEAN := FALSE;
+BEGIN
+  IF p_tipo IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  v_oid := to_regclass(format('public.%I', p_tipo))::oid;
+  IF v_oid IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  SELECT TRUE INTO v_tem_id
+    FROM pg_attribute
+   WHERE attrelid = v_oid
+     AND attname = 'id'
+     AND NOT attisdropped
+   LIMIT 1;
+  IF NOT COALESCE(v_tem_id, FALSE) THEN
+    RETURN FALSE;
+  END IF;
+  EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I WHERE id = $1)', p_tipo)
+    INTO v_existe
+    USING p_id;
+  RETURN COALESCE(v_existe, FALSE);
+EXCEPTION WHEN others THEN
+  RETURN FALSE;
+END;
+$function$;
+
+REVOKE EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) FROM anon;
+GRANT EXECUTE ON FUNCTION public.entity_version_visivel(TEXT, UUID) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.can_view_entity(p_type TEXT, p_id UUID)
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $function$
+  SELECT public.entity_version_visivel(p_type, p_id);
+$function$;
+
+GRANT EXECUTE ON FUNCTION public.can_view_entity(TEXT, UUID) TO authenticated;
 
 CREATE POLICY "Authenticated users can view versions"
   ON public.entity_versions FOR SELECT TO authenticated
   USING (
-    public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR changed_by = auth.uid()
+    changed_by = auth.uid()
+    OR (
+      public.has_role(auth.uid(), 'admin'::public.app_role)
+      AND public.entity_version_visivel(entity_type, entity_id)
+    )
   );
 
+-- Ninguem grava historico pela API: o gatilho grava como dono. Com INSERT
+-- aberto a qualquer logado, uma linha forjada com version_number no topo do
+-- integer travava todo UPDATE/DELETE do registro, e um admin podia restaurar
+-- snapshot falso como se fosse historico real.
 DROP POLICY IF EXISTS "Users can insert versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Users can create versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
 
-CREATE POLICY "Authenticated users can insert own versions"
-  ON public.entity_versions FOR INSERT TO authenticated
-  WITH CHECK (auth.uid() = changed_by);
+REVOKE INSERT, UPDATE, DELETE ON public.entity_versions FROM anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 4. Indice para buscar a ultima versao de uma entidade
@@ -159,7 +257,7 @@ AS $function$
 DECLARE
   v_row      public.entity_versions;
   v_payload  JSONB;
-  v_cols     TEXT;
+  v_sql      TEXT;
   v_sets     TEXT;
   v_linhas   BIGINT;
 BEGIN
@@ -173,49 +271,49 @@ BEGIN
     RAISE EXCEPTION 'Versao % nao encontrada', p_version_id USING ERRCODE = 'no_data_found';
   END IF;
 
+  IF to_regclass(format('public.%I', v_row.entity_type)) IS NULL THEN
+    RAISE EXCEPTION 'Tabela % nao existe', v_row.entity_type USING ERRCODE = 'undefined_table';
+  END IF;
+
+  -- Sem esta guarda um snapshot gravado para qualquer tabela de public com id
+  -- era restaurado com o privilegio de admin.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+     WHERE tgrelid = to_regclass(format('public.%I', v_row.entity_type))
+       AND tgname  = format('trg_%s_entity_version', v_row.entity_type)
+       AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Tabela % nao tem versionamento habilitado', v_row.entity_type
+      USING ERRCODE = 'invalid_parameter_value';
+  END IF;
+
   -- Cast explicito para jsonb: o operador ->> e ambiguo (json x jsonb).
   v_payload := to_jsonb(v_row.data) - 'id';
 
-  -- A chave primaria nunca e reescrita, e cada campo so entra no SET quando o
-  -- texto do snapshot e convertivel ao tipo real da coluna. Sem isso um numero
-  -- em coluna uuid (ou uma data ISO em timestamptz por outro caminho) derrubava
-  -- o UPDATE inteiro com cast invalido.
-  WITH campos AS (
-    SELECT key,
-           value,
-           att.atttypid::regtype::text AS tipo
-      FROM jsonb_each(v_payload)
-      JOIN pg_attribute att
-        ON att.attrelid = format('public.%I', v_row.entity_type)::regclass
-       AND att.attname   = key
-       AND att.attnum    > 0
-       AND NOT att.attisdropped
-      WHERE key <> 'id'
-  ), validos AS (
-    SELECT key,
-           CASE jsonb_typeof(value)
-             WHEN 'number'  THEN 'numeric'
-             WHEN 'boolean' THEN 'boolean'
-             ELSE tipo
-           END AS cast_tipo
-      FROM campos
-     WHERE CASE jsonb_typeof(value)
-             WHEN 'number'  THEN tipo IN ('smallint','integer','bigint','numeric','real','double precision','money')
-             WHEN 'boolean' THEN tipo = 'boolean'
-             WHEN 'null'    THEN TRUE
-             ELSE tipo NOT IN ('uuid','json','jsonb','smallint','integer','bigint','numeric','real','double precision','boolean')
-           END
-  )
-  SELECT string_agg(format('%I = (($1::jsonb)->>%L)::%s', key, key, cast_tipo), ', ' ORDER BY key)
+  -- Nomes de tabela e coluna vem do banco (pg_attribute), nunca do snapshot:
+  -- identifica exatamente as colunas que o JSON tem e devolve os valores ja no
+  -- tipo real da coluna. O filtro por tipo antigo descartava uuid/jsonb em
+  -- silencio (registro ficava metade versao antiga, metade atual) e quebrava
+  -- coluna de array ('["a"]'::text[] nao e literal valido).
+  SELECT string_agg(format('%1$I = r.%1$I', att.attname), ', ' ORDER BY att.attnum)
     INTO v_sets
-    FROM validos;
+    FROM pg_attribute att
+   WHERE att.attrelid = format('public.%I', v_row.entity_type)::regclass
+     AND att.attnum   > 0
+     AND NOT att.attisdropped
+     AND att.attgenerated = ''
+     AND att.attidentity <> 'a'
+     AND att.attname <> 'id'
+     AND v_payload ? att.attname::text;
 
   IF v_sets IS NULL THEN
     RAISE EXCEPTION 'Snapshot sem campos restauraveis';
   END IF;
 
-  v_cols := format('UPDATE public.%I SET %s WHERE id = $2', v_row.entity_type, v_sets);
-  EXECUTE v_cols USING v_payload, v_row.entity_id;
+  v_sql := format(
+    'UPDATE public.%1$I AS t SET %2$s FROM jsonb_populate_record(NULL::public.%1$I, $1) AS r WHERE t.id = $2',
+    v_row.entity_type, v_sets);
+  EXECUTE v_sql USING v_payload, v_row.entity_id;
 
   -- Loggi: a funcao e SECURITY INVOKER, entao a RLS da tabela destino pode
   -- filtrar a linha. Sem esta conferencia um admin devolvia "restaurado" para
