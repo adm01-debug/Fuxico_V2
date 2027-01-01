@@ -131,8 +131,19 @@ SET search_path = public, pg_temp
 AS $function$
 DECLARE
   v_existe BOOLEAN;
+  v_tem_id_uuid BOOLEAN;
 BEGIN
   IF to_regclass(format('public.%I', p_type)) IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  SELECT EXISTS (
+    SELECT 1 FROM pg_attribute
+     WHERE attrelid = format('public.%I', p_type)::regclass
+       AND attname = 'id'
+       AND atttypid = 'uuid'::regtype
+       AND NOT attisdropped
+  ) INTO v_tem_id_uuid;
+  IF NOT COALESCE(v_tem_id_uuid, FALSE) THEN
     RETURN FALSE;
   END IF;
   EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I WHERE id = $1)', p_type)
@@ -203,6 +214,10 @@ BEGIN
     RAISE EXCEPTION 'Versao % nao encontrada', p_version_id USING ERRCODE = 'no_data_found';
   END IF;
 
+  IF to_regclass(format('public.%I', v_row.entity_type)) IS NULL THEN
+    RAISE EXCEPTION 'Tabela % nao existe', v_row.entity_type USING ERRCODE = 'undefined_table';
+  END IF;
+
   -- Sem esta guarda um snapshot gravado para qualquer tabela de public com id
   -- era restaurado com o privilegio de admin.
   IF NOT EXISTS (
@@ -213,10 +228,6 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Tabela % nao tem versionamento habilitado', v_row.entity_type
       USING ERRCODE = 'invalid_parameter_value';
-  END IF;
-
-  IF to_regclass(format('public.%I', v_row.entity_type)) IS NULL THEN
-    RAISE EXCEPTION 'Tabela % nao existe', v_row.entity_type USING ERRCODE = 'undefined_table';
   END IF;
 
   -- Cast explicito para jsonb: o operador ->> e ambiguo (json x jsonb).
