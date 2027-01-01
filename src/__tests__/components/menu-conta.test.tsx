@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import React, { type ReactNode, type ElementType } from 'react';
+import { type ReactNode, type ElementType } from 'react';
 
 const navigate = vi.hoisted(() => vi.fn());
 const signOut = vi.hoisted(() => vi.fn());
@@ -24,23 +24,10 @@ vi.mock('@/hooks/use-bounce-alerts', () => ({ useBounceAlerts: () => ({ unreadCo
 vi.mock('@/hooks/use-prefetch-route', () => ({ usePrefetchRoute: () => ({ prefetch: vi.fn() }) }));
 vi.mock('@/assets/logo.webp', () => ({ default: 'logo.webp' }));
 
-const make = (tag: string) => {
-  const Component = ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-    void tag;
-    const clean = { ...rest };
-    delete clean.isActive;
-    delete clean.tooltip;
-    return <div {...clean}>{children}</div>;
-  };
-  Component.displayName = tag;
-  return Component;
-};
-
 vi.mock('framer-motion', () => {
   const tag =
     (Name: string) =>
     ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-      void Name;
       const clean = { ...rest };
       delete clean.initial;
       delete clean.animate;

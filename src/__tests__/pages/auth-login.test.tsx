@@ -48,7 +48,6 @@ vi.mock('framer-motion', () => {
   const tag =
     (Tag: string) =>
     ({ children, ...rest }: { children?: ReactNode } & Record<string, unknown>) => {
-      void Tag;
       const clean = { ...rest };
       delete clean.initial;
       delete clean.animate;
