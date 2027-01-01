@@ -29,8 +29,8 @@ function fakeBackend(pending: Pending[], opts: { rpcFails?: boolean } = {}) {
     }
     if (method === "GET" && url.includes("/rest/v1/tracked_links")) {
       // lookups: eq.link_id=lk-e205 acha; eq.id so vale para o UUID real do link.
-      if (url.includes(`&link_id=eq.${LINK.link_id}`) && !url.includes(``link_id=eq.`${LINK.id}` ``)) return json(LINK);
-      if (url.includes(`id=eq.${LINK.id}`)) return json(LINK);
+      if (url.includes(`&id=eq.${LINK.id}`)) return json(LINK);
+      if (url.includes(`&link_id=eq.${LINK.link_id}`)) return json(LINK);
       return json([]);
     }
     if (method === "GET" && url.includes("/rest/v1/tracking_events")) {
@@ -47,7 +47,7 @@ async function withEnv<T>(fn: () => Promise<T>, opts: { rpcFails?: boolean } = {
   const originalFetch = globalThis.fetch;
   const originalUrl = Deno.env.get("SUPABASE_URL");
   const originalKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("SUPABASE_URL", "http://supabase.fake");
+  Deno.env.set("SUPABASE_URL", "https://supabase.fake");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-fake");
   globalThis.fetch = fakeBackend(pending, opts) as typeof fetch;
   try {
@@ -133,7 +133,7 @@ Deno.test("track-link - destino invalido responde 400 e nao registra clique", as
   const originalFetch = globalThis.fetch;
   const originalUrl = Deno.env.get("SUPABASE_URL");
   const originalKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("SUPABASE_URL", "http://supabase.fake");
+  Deno.env.set("SUPABASE_URL", "https://supabase.fake");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-fake");
   const pending: Pending[] = [];
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

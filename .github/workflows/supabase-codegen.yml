@@ -5,6 +5,10 @@ on:
     - cron: "0 6 * * *"   # daily 06:00 UTC
   workflow_dispatch:
 
+concurrency:
+  group: supabase-types-codegen
+  cancel-in-progress: false
+
 jobs:
   codegen:
     runs-on: ubuntu-latest
@@ -20,24 +24,43 @@ jobs:
       - name: Generate types
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
-          supabase gen types typescript \
-            --project-id "${{ secrets.SUPABASE_PROJECT_REF }}" \
-            > src/integrations/supabase/types.ts
+          set -euo pipefail
+          if [[ -z "${SUPABASE_ACCESS_TOKEN:-}" || -z "${SUPABASE_PROJECT_REF:-}" ]]; then
+            echo "::error::Segredos SUPABASE_ACCESS_TOKEN/SUPABASE_PROJECT_REF ausentes; nada gerado."
+            exit 1
+          fi
+          tmp="$(mktemp)"
+          supabase gen types typescript --project-id "$SUPABASE_PROJECT_REF" > "$tmp"
+          if [[ ! -s "$tmp" ]] || ! grep -q "export type Database" "$tmp"; then
+            echo "::error::A geracao nao devolveu tipos validos; arquivo existente preservado."
+            exit 1
+          fi
+          mv "$tmp" src/integrations/supabase/types.ts
 
       - name: Commit if changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [[ -n "$(git status --porcelain src/integrations/supabase/types.ts)" ]]; then
-            git config user.name "fuxico-bot"
-            git config user.email "bot@fuxico.dev"
-            git add src/integrations/supabase/types.ts
-            git commit -m "chore(types): regenerate Supabase types"
-            BRANCH="chore/supabase-types-automatico"
-            git push --force origin "HEAD:refs/heads/$BRANCH"
-            gh pr create --base main --head "$BRANCH" \
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain src/integrations/supabase/types.ts)" ]]; then
+            echo "Tipos iguais aos da main; nada a fazer."
+            exit 0
+          fi
+          git config user.name "fuxico-bot"
+          git config user.email "bot@fuxico.dev"
+          git add src/integrations/supabase/types.ts
+          git commit -m "chore(types): regenerate Supabase types"
+          BRANCH="chore/supabase-types-automatico"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$EXISTING" ]]; then
+            gh pr edit "$EXISTING" --repo "$GITHUB_REPOSITORY" \
+              --body "Tipos regenerados pelo workflow Supabase Types Codegen (run $GITHUB_RUN_ID)."
+          elif ! gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
               --title "chore(types): regenera tipos do Supabase" \
-              --body "Tipos gerados automaticamente pelo workflow Supabase Types Codegen." \
-              || gh pr edit "$BRANCH" --body "Tipos regenerados pelo workflow Supabase Types Codegen."
+              --body "Tipos gerados automaticamente pelo workflow Supabase Types Codegen (run $GITHUB_RUN_ID)."; then
+            echo "::warning::Commit enviado em $BRANCH, mas o GitHub Actions nao tem permissao para abrir/editar PR (Settings > Actions > General > Workflow permissions: allow GitHub Actions to create and approve pull requests, ou use um token com pull_requests:write). Abra a PR manualmente ou autorize."
+            exit 1
           fi

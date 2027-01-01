@@ -66,6 +66,7 @@ export const handler = publicHandler(async (req, corsHeaders) => {
     "Pragma": "no-cache",
     "Expires": "0",
     "Access-Control-Allow-Origin": "*",
+    ...corsHeaders,
     "X-Content-Type-Options": "nosniff"
   };
 

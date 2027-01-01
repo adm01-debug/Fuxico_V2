@@ -21,7 +21,7 @@ async function withEnv<T>(fn: () => Promise<T>): Promise<{ result: T; pending: P
   const originalFetch = globalThis.fetch;
   const originalUrl = Deno.env.get("SUPABASE_URL");
   const originalKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  Deno.env.set("SUPABASE_URL", "http://supabase.fake");
+  Deno.env.set("SUPABASE_URL", "https://supabase.fake");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-fake");
   globalThis.fetch = fakeBackend(pending) as typeof fetch;
   try {
@@ -86,4 +86,10 @@ Deno.test("track-pixel - prefetch devolve GIF e nao registra nada", async () => 
   assertEquals(res.result.status, 200);
   assertEquals(res.result.headers.get("content-type"), "image/gif");
   assertEquals(res.pending.length, 0);
+});
+
+Deno.test("track-pixel - resposta carrega os cabecalhos de CORS do middleware", async () => {
+  const res = await withEnv(async () => await handler(new Request(`${PIXEL_URL}?t=tr-e205`, { headers: { purpose: "prefetch", origin: "https://app.fuxico.test" } })));
+  // o middleware fixa a origem permitida e o pixel nao a sobrescreve mais
+  assertEquals(res.result.headers.get("Access-Control-Allow-Origin"), "https://fuxico-v2.vercel.app");
 });

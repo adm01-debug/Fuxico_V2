@@ -64,6 +64,8 @@ export default tseslint.config(
       "**/__tests__/**/*.{ts,tsx}",
       "**/*.test.{ts,tsx}",
       "**/*.spec.{ts,tsx}",
+      "**/*_test.{ts,tsx}",
+      "**/*_spec.{ts,tsx}",
       "src/test/**/*.{ts,tsx}",
       "e2e/**/*.{ts,tsx}",
       "tests/**/*.{ts,tsx}",
