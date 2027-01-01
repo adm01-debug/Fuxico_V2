@@ -2,10 +2,11 @@
 // FUXICO - Dashboard Home Consolidado
 // =============================================================================
 
-import { useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { log } from '@/lib/logger';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ErrorState } from '@/components/ui/error-state';
 import { StreakIndicator, LevelProgress } from '@/components/ui/gamification';
 import { Confetti } from '@/components/ui/confetti';
 import {
@@ -55,10 +56,30 @@ export default function DashboardHome({
   const [realtimeEvents, setRealtimeEvents] = useState<RealtimeEvent[]>([]);
   const [bounceAlerts, setBounceAlerts] = useState<BounceAlert[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [eventsError, setEventsError] = useState(false);
+  const [bouncesError, setBouncesError] = useState(false);
 
-  const { data: stats, isLoading: isLoadingStats } = useTrackingStats();
-  const { isLoading: isLoadingEmails } = useTrackedEmails({ limit: 50 });
-  const { data: trends, isLoading: isLoadingTrends } = useTrackingTrends(7);
+  const {
+    data: stats,
+    isLoading: isLoadingStats,
+    isError: isStatsError,
+    isFetching: isStatsFetching,
+    refetch: refetchStats,
+  } = useTrackingStats();
+  const {
+    isLoading: isLoadingEmails,
+    isFetching: isEmailsFetching,
+    refetch: refetchEmails,
+  } = useTrackedEmails({
+    limit: 50,
+  });
+  const {
+    data: trends,
+    isLoading: isLoadingTrends,
+    isError: isTrendsError,
+    isFetching: isTrendsFetching,
+    refetch: refetchTrends,
+  } = useTrackingTrends(7);
   const { refresh } = useRefreshStats();
   useDashboardWidgets();
 
@@ -102,72 +123,81 @@ export default function DashboardHome({
   }, [trends]);
 
   // Load recent data
-  useEffect(() => {
-    async function loadRecentData() {
-      try {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
-        if (!user) return;
+  const loadRecentData = useCallback(async () => {
+    setEventsError(false);
+    setBouncesError(false);
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
 
-        const { data: events } = await supabase
-          .from('tracking_events')
-          .select(
-            `id, event_type, created_at, tracking_id, tracked_emails!inner(recipient_email, subject, user_id)`
-          )
-          .eq('tracked_emails.user_id', user.id)
-          .order('created_at', { ascending: false })
-          .limit(20);
+      const { data: events, error: eventsQueryError } = await supabase
+        .from('tracking_events')
+        .select(
+          `id, event_type, created_at, tracking_id, tracked_emails!inner(recipient_email, subject, user_id)`
+        )
+        .eq('tracked_emails.user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(20);
 
-        if (events) {
-          const formattedEvents: RealtimeEvent[] = (
-            events as Array<{
-              id: string;
-              event_type: string;
-              created_at: string;
-              tracking_id: string;
-              tracked_emails: {
-                recipient_email: string;
-                subject: string | null;
-                user_id: string | null;
-              };
-            }>
-          ).map((e) => ({
-            id: e.id,
-            type: e.event_type as RealtimeEvent['type'],
-            email: e.tracked_emails?.recipient_email || 'N/A',
-            subject: e.tracked_emails?.subject ?? undefined,
-            timestamp: e.created_at,
-          }));
-          setRealtimeEvents(formattedEvents);
-        }
+      setEventsError(!!eventsQueryError);
 
-        const { data: bounces } = await supabase
-          .from('tracked_emails')
-          .select('id, recipient_email, subject, bounce_type, bounce_reason, bounce_detected_at')
-          .eq('user_id', user.id)
-          .eq('delivery_status', 'bounced')
-          .not('bounce_detected_at', 'is', null)
-          .order('bounce_detected_at', { ascending: false })
-          .limit(10);
-
-        if (bounces) {
-          const formattedBounces: BounceAlert[] = bounces.map((b) => ({
-            id: b.id,
-            email: b.recipient_email,
-            subject: b.subject || undefined,
-            type: b.bounce_type || 'unknown',
-            reason: b.bounce_reason || undefined,
-            timestamp: b.bounce_detected_at ?? new Date().toISOString(),
-          }));
-          setBounceAlerts(formattedBounces);
-        }
-      } catch (error) {
-        log.error('Error loading recent data:', error);
+      if (events) {
+        const formattedEvents: RealtimeEvent[] = (
+          events as Array<{
+            id: string;
+            event_type: string;
+            created_at: string;
+            tracking_id: string;
+            tracked_emails: {
+              recipient_email: string;
+              subject: string | null;
+              user_id: string | null;
+            };
+          }>
+        ).map((e) => ({
+          id: e.id,
+          type: e.event_type as RealtimeEvent['type'],
+          email: e.tracked_emails?.recipient_email || 'N/A',
+          subject: e.tracked_emails?.subject ?? undefined,
+          timestamp: e.created_at,
+        }));
+        setRealtimeEvents(formattedEvents);
       }
+
+      const { data: bounces, error: bouncesQueryError } = await supabase
+        .from('tracked_emails')
+        .select('id, recipient_email, subject, bounce_type, bounce_reason, bounce_detected_at')
+        .eq('user_id', user.id)
+        .eq('delivery_status', 'bounced')
+        .not('bounce_detected_at', 'is', null)
+        .order('bounce_detected_at', { ascending: false })
+        .limit(10);
+
+      setBouncesError(!!bouncesQueryError);
+
+      if (bounces) {
+        const formattedBounces: BounceAlert[] = bounces.map((b) => ({
+          id: b.id,
+          email: b.recipient_email,
+          subject: b.subject || undefined,
+          type: b.bounce_type || 'unknown',
+          reason: b.bounce_reason || undefined,
+          timestamp: b.bounce_detected_at ?? new Date().toISOString(),
+        }));
+        setBounceAlerts(formattedBounces);
+      }
+    } catch (error) {
+      log.error('Error loading recent data:', error);
+      setEventsError(true);
+      setBouncesError(true);
     }
-    loadRecentData();
   }, []);
+
+  useEffect(() => {
+    loadRecentData();
+  }, [loadRecentData]);
 
   // Realtime listener
   useEffect(() => {
@@ -206,6 +236,12 @@ export default function DashboardHome({
     setIsRefreshing(true);
     try {
       await refresh();
+      await Promise.all([
+        refetchStats(),
+        refetchTrends(),
+        refetchEmails(),
+        loadRecentData(),
+      ]);
     } finally {
       setIsRefreshing(false);
     }
@@ -255,15 +291,31 @@ export default function DashboardHome({
 
       {/* Nível, sequência e atualizar numa única linha: os números vêm primeiro */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="min-w-[240px] flex-1">
-          <LevelProgress
-            level={currentLevel}
-            currentXP={currentLevelXP}
-            requiredXP={xpForNextLevel}
-            title="Nível"
-          />
-        </div>
-        <StreakIndicator count={streak} />
+        {isStatsError ? (
+          <div className="min-w-[240px] flex-1">
+            <ErrorState
+              className="py-5"
+              title="Não foi possível carregar seus números"
+              isRetrying={isStatsFetching}
+              onRetry={() => {
+                void refetchStats();
+                void refetchTrends();
+              }}
+            />
+          </div>
+        ) : (
+          <>
+            <div className="min-w-[240px] flex-1">
+              <LevelProgress
+                level={currentLevel}
+                currentXP={currentLevelXP}
+                requiredXP={xpForNextLevel}
+                title="Nível"
+              />
+            </div>
+            <StreakIndicator count={streak} />
+          </>
+        )}
         <Button
           variant="outline"
           size="sm"
@@ -277,57 +329,68 @@ export default function DashboardHome({
       </div>
 
       {/* Metrics */}
-      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-tour="stats-cards">
-        <MetricCard
-          title="Total de Emails"
-          value={metrics.totalEmails.toLocaleString('pt-BR')}
-          icon={<Mail className="h-5 w-5 text-primary sm:h-6 sm:w-6" />}
-          isLoading={isLoadingStats}
+      {isStatsError ? (
+        <ErrorState
+          title="Não foi possível carregar seus números"
+          isRetrying={isStatsFetching}
+          onRetry={() => {
+            void refetchStats();
+            void refetchTrends();
+          }}
         />
-        <MetricCard
-          title="Aberturas"
-          value={metrics.totalOpens.toLocaleString('pt-BR')}
-          change={metrics.openRate}
-          changeLabel="taxa"
-          icon={<Eye className="h-5 w-5 text-info-strong sm:h-6 sm:w-6" />}
-          trend={matchFirst(
-            [
-              [metrics.openRate > 20, () => 'up'],
-              [metrics.openRate < 10, () => 'down'],
-            ],
-            () => 'neutral'
-          )}
-          isLoading={isLoadingStats}
-        />
-        <MetricCard
-          title="Cliques"
-          value={metrics.totalClicks.toLocaleString('pt-BR')}
-          change={metrics.clickRate}
-          changeLabel="taxa"
-          icon={<MousePointerClick className="h-5 w-5 text-success-strong sm:h-6 sm:w-6" />}
-          trend={matchFirst(
-            [
-              [metrics.clickRate > 5, () => 'up'],
-              [metrics.clickRate < 2, () => 'down'],
-            ],
-            () => 'neutral'
-          )}
-          isLoading={isLoadingStats}
-        />
-        <MetricCard
-          title="Taxa de Bounce"
-          value={`${metrics.bounceRate.toFixed(1)}%`}
-          icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
-          trend={matchFirst(
-            [
-              [metrics.bounceRate < 2, () => 'up'],
-              [metrics.bounceRate > 5, () => 'down'],
-            ],
-            () => 'neutral'
-          )}
-          isLoading={isLoadingStats}
-        />
-      </section>
+      ) : (
+        <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-tour="stats-cards">
+          <MetricCard
+            title="Total de Emails"
+            value={metrics.totalEmails.toLocaleString('pt-BR')}
+            icon={<Mail className="h-5 w-5 text-primary sm:h-6 sm:w-6" />}
+            isLoading={isLoadingStats}
+          />
+          <MetricCard
+            title="Aberturas"
+            value={metrics.totalOpens.toLocaleString('pt-BR')}
+            change={metrics.openRate}
+            changeLabel="taxa"
+            icon={<Eye className="h-5 w-5 text-info-strong sm:h-6 sm:w-6" />}
+            trend={matchFirst(
+              [
+                [metrics.openRate > 20, () => 'up'],
+                [metrics.openRate < 10, () => 'down'],
+              ],
+              () => 'neutral'
+            )}
+            isLoading={isLoadingStats}
+          />
+          <MetricCard
+            title="Cliques"
+            value={metrics.totalClicks.toLocaleString('pt-BR')}
+            change={metrics.clickRate}
+            changeLabel="taxa"
+            icon={<MousePointerClick className="h-5 w-5 text-success-strong sm:h-6 sm:w-6" />}
+            trend={matchFirst(
+              [
+                [metrics.clickRate > 5, () => 'up'],
+                [metrics.clickRate < 2, () => 'down'],
+              ],
+              () => 'neutral'
+            )}
+            isLoading={isLoadingStats}
+          />
+          <MetricCard
+            title="Taxa de Bounce"
+            value={`${metrics.bounceRate.toFixed(1)}%`}
+            icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
+            trend={matchFirst(
+              [
+                [metrics.bounceRate < 2, () => 'up'],
+                [metrics.bounceRate > 5, () => 'down'],
+              ],
+              () => 'neutral'
+            )}
+            isLoading={isLoadingStats}
+          />
+        </section>
+      )}
 
       {/* Widgets Grid */}
       <section
@@ -343,7 +406,14 @@ export default function DashboardHome({
             <CardDescription>Aberturas e cliques nos últimos 7 dias</CardDescription>
           </CardHeader>
           <CardContent>
-            <WeeklyTrendChart data={chartData} isLoading={isLoadingTrends} />
+            <WeeklyTrendChart
+              data={chartData}
+              isLoading={isLoadingTrends}
+              isError={isTrendsError}
+              onRetry={() => {
+                void refetchTrends();
+              }}
+            />
           </CardContent>
         </Card>
 
@@ -373,7 +443,14 @@ export default function DashboardHome({
             <CardDescription>Últimos eventos de tracking</CardDescription>
           </CardHeader>
           <CardContent>
-            <RealtimeEvents events={realtimeEvents} isLoading={isLoadingEmails} />
+            <RealtimeEvents
+              events={realtimeEvents}
+              isLoading={isLoadingEmails}
+              isError={eventsError}
+              onRetry={() => {
+                void loadRecentData();
+              }}
+            />
           </CardContent>
         </Card>
 
@@ -386,7 +463,14 @@ export default function DashboardHome({
             <CardDescription>Emails que falharam na entrega</CardDescription>
           </CardHeader>
           <CardContent>
-            <BounceAlerts alerts={bounceAlerts} isLoading={isLoadingEmails} />
+            <BounceAlerts
+              alerts={bounceAlerts}
+              isLoading={isLoadingEmails}
+              isError={bouncesError}
+              onRetry={() => {
+                void loadRecentData();
+              }}
+            />
           </CardContent>
         </Card>
 
@@ -399,20 +483,31 @@ export default function DashboardHome({
             <CardDescription>Resumo de deliverability</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-4 py-2">
-              <div className="text-center">
-                <p className="text-2xl font-bold text-info-strong">
-                  {trendsSummary?.totalOpens?.toLocaleString('pt-BR') || '-'}
-                </p>
-                <p className="text-xs text-muted-foreground">Aberturas (7d)</p>
+            {isTrendsError ? (
+              <ErrorState
+                className="py-4"
+                title="Não foi possível carregar as estatísticas"
+                isRetrying={isTrendsFetching}
+                onRetry={() => {
+                  void refetchTrends();
+                }}
+              />
+            ) : (
+              <div className="grid grid-cols-2 gap-4 py-2">
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-info-strong">
+                    {trendsSummary?.totalOpens?.toLocaleString('pt-BR') || '-'}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Aberturas (7d)</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-success-strong">
+                    {trendsSummary?.totalClicks?.toLocaleString('pt-BR') || '-'}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Cliques (7d)</p>
+                </div>
               </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-success-strong">
-                  {trendsSummary?.totalClicks?.toLocaleString('pt-BR') || '-'}
-                </p>
-                <p className="text-xs text-muted-foreground">Cliques (7d)</p>
-              </div>
-            </div>
+            )}
           </CardContent>
         </Card>
       </section>

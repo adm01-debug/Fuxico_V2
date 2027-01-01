@@ -1,4 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { BarChart3 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -20,9 +21,20 @@ interface WeeklyTrendChartProps {
     emails: number;
   }>;
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function WeeklyTrendChart({ data, isLoading }: WeeklyTrendChartProps) {
+export function WeeklyTrendChart({ data, isLoading, isError, onRetry }: WeeklyTrendChartProps) {
+  if (isError) {
+    return (
+      <ErrorState
+        className="py-6"
+        title="Não foi possível carregar o gráfico"
+        onRetry={onRetry}
+      />
+    );
+  }
   if (isLoading) {
     return (
       <div className="flex h-[280px] items-center justify-center">

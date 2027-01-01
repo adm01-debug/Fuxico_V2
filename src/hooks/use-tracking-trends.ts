@@ -23,22 +23,26 @@ export function useTrackingTrends(days: number = 7) {
 
       // Optimized approach: Fetch counts grouped by day directly if possible,
       // but for now let's just optimize the existing logic to be safer.
-      const { data: emails } = await supabase
+      const { data: emails, error: emailsError } = await supabase
         .from('tracked_emails')
         .select('tracking_id')
         .eq('user_id', user.id)
         .limit(2000); // Increased limit for trends
+
+      if (emailsError) throw emailsError;
 
       if (!emails?.length) return generateEmptyDays(days);
 
       const trackingIds = emails.map((e) => e.tracking_id);
 
       // Fetch events for these tracking IDs
-      const { data: events } = await supabase
+      const { data: events, error: eventsError } = await supabase
         .from('tracking_events')
         .select('event_type, created_at')
         .in('tracking_id', trackingIds)
         .gte('created_at', startDate.toISOString());
+
+      if (eventsError) throw eventsError;
 
       // Aggregate by day
       const dailyMap = new Map<string, { opens: number; clicks: number }>();

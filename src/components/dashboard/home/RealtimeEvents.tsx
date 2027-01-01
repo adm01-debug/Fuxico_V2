@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { Eye, MousePointerClick, AlertTriangle, Mail, FileText, Zap } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -8,6 +9,8 @@ import type { RealtimeEvent } from './types';
 interface RealtimeEventsProps {
   events: RealtimeEvent[];
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
 const EVENT_CONFIG = {
@@ -17,7 +20,16 @@ const EVENT_CONFIG = {
   document_view: { icon: FileText, color: 'text-accent-strong', label: 'Documento' },
 } as const;
 
-export function RealtimeEvents({ events, isLoading }: RealtimeEventsProps) {
+export function RealtimeEvents({ events, isLoading, isError, onRetry }: RealtimeEventsProps) {
+  if (isError) {
+    return (
+      <ErrorState
+        className="py-6"
+        title="Não foi possível carregar os eventos"
+        onRetry={onRetry}
+      />
+    );
+  }
   if (isLoading) {
     return (
       <div className="space-y-3">

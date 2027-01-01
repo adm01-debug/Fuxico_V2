@@ -203,12 +203,19 @@ export function useTrackingStats() {
       }
 
       // Fallback para query direta
-      const { data: emails } = await supabase
+      const { data: emails, error: emailsError } = await supabase
         .from('tracked_emails')
         .select('id, delivery_status')
         .eq('user_id', user.id);
 
-      const { data: events } = await supabase.from('tracking_events').select('event_type');
+      // Sem isso, falha na busca vira lista vazia e a tela mostra zero em vez de erro.
+      if (emailsError) throw emailsError;
+
+      const { data: events, error: eventsError } = await supabase
+        .from('tracking_events')
+        .select('event_type');
+
+      if (eventsError) throw eventsError;
 
       const emailList = emails || [];
       const eventList = events || [];
@@ -218,6 +225,9 @@ export function useTrackingStats() {
         totalOpens: eventList.filter((e) => e.event_type === 'open').length,
         totalClicks: eventList.filter((e) => e.event_type === 'click').length,
         bounced: emailList.filter((e) => e.delivery_status === 'bounced').length,
+        openRate: 0,
+        clickRate: 0,
+        bounceRate: 0,
       };
     },
     staleTime: 2 * 60 * 1000,

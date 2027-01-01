@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { AlertTriangle, TrendingUp } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
@@ -9,9 +10,20 @@ import type { BounceAlert } from './types';
 interface BounceAlertsProps {
   alerts: BounceAlert[];
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function BounceAlerts({ alerts, isLoading }: BounceAlertsProps) {
+export function BounceAlerts({ alerts, isLoading, isError, onRetry }: BounceAlertsProps) {
+  if (isError) {
+    return (
+      <ErrorState
+        className="py-6"
+        title="Não foi possível carregar os alertas"
+        onRetry={onRetry}
+      />
+    );
+  }
   if (isLoading) {
     return (
       <div className="space-y-2">
