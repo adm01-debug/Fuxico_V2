@@ -6101,6 +6101,10 @@ export type Database = {
       }
     }
     Functions: {
+      can_view_entity: {
+        Args: { p_id: string; p_type: string }
+        Returns: boolean
+      }
       create_entity_version: {
         Args: Record<PropertyKey, never>
         Returns: unknown

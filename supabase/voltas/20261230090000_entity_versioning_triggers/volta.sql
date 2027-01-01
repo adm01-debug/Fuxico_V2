@@ -1,6 +1,6 @@
 -- Volta da migration 20261230090000_entity_versioning_triggers.sql
--- Desfaz o versionamento automatico: remove os 20 gatilhos, as funcoes
--- create_entity_version / restore_entity_version, o indice novo e devolve a
+-- Desfaz o versionamento automatico: remove os gatilhos, as funcoes
+-- create_entity_version / restore_entity_version / can_view_entity, o indice novo e devolve a
 -- policy de INSERT original (role public, WITH CHECK auth.uid() = changed_by
 -- OR changed_by IS NULL), que existia em 20241231000001_entity_versions.sql.
 -- Nao apaga dado: as linhas ja gravadas em entity_versions continuam la.
@@ -30,15 +30,22 @@ DROP TRIGGER IF EXISTS trg_whitelabel_config_entity_version ON public.whitelabel
 
 DROP POLICY IF EXISTS "Authenticated users can insert own versions" ON public.entity_versions;
 DROP POLICY IF EXISTS "Authenticated users can view versions" ON public.entity_versions;
-CREATE POLICY "Authenticated users can view versions" ON public.entity_versions
-  FOR SELECT TO authenticated
-  USING (((changed_by = auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role)));
 CREATE POLICY "Users can insert versions" ON public.entity_versions
   AS PERMISSIVE FOR INSERT TO public
   WITH CHECK ((auth.uid() = changed_by) OR (changed_by IS NULL));
-
-DROP FUNCTION IF EXISTS public.create_entity_version();
+-- A policy original de leitura (20261125224500_security_hardening_anon_pii_e_execute)
+-- volta DEPOIS de apagar a funcao que ela usa.
 DROP FUNCTION IF EXISTS public.restore_entity_version(uuid);
+DROP FUNCTION IF EXISTS public.create_entity_version();
+DROP FUNCTION IF EXISTS public.can_view_entity(text, uuid);
+
+-- Devolve os privilegios de tabela que existiam antes (Supabase concede a
+-- anon/authenticated por padrao em public).
+GRANT INSERT, UPDATE, DELETE ON public.entity_versions TO anon, authenticated;
+
+CREATE POLICY "Authenticated users can view versions" ON public.entity_versions
+  FOR SELECT TO authenticated
+  USING (((changed_by = auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role)));
 
 DROP INDEX IF EXISTS public.idx_versions_entity_version_desc;
 
