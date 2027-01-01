@@ -7,8 +7,11 @@ import {
 } from '@/features/tracking/hooks/use-tracking';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { Mail, Eye, MousePointerClick, ChevronRight, Loader2 } from 'lucide-react';
+import { Mail, Eye, MousePointerClick, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { EmptyState as EmptyStateView } from '@/components/ui/empty-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { EmailFiltersComponent } from './EmailFilters';
 import { useEmailFilters, filterEmails, type EmailFilters } from '@/hooks/use-email-filters';
@@ -189,7 +192,14 @@ export function EmailTable({
     [debouncedSearch]
   );
 
-  const { data: fetchedEmails, isLoading } = useTrackedEmails(serverFilters);
+  const {
+    data: fetchedEmails,
+    isLoading,
+    isError,
+    refetch,
+  } = useTrackedEmails(serverFilters);
+  const showInitialLoading = isLoading && !externalEmails;
+  const showQueryError = isError && !externalEmails && !showInitialLoading;
 
   // Identidade estável do array evita invalidar o memo de filtragem a cada render.
   const emails = useMemo(
@@ -220,14 +230,6 @@ export function EmailTable({
   // pai não tem altura explícita.
   const useSimpleLayout = filteredEmails.length <= 30;
 
-  if (isLoading && !externalEmails) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
   return (
     <TooltipProvider>
       <div className="flex h-full flex-col">
@@ -238,13 +240,36 @@ export function EmailTable({
               onFiltersChange={setFilters}
               totalCount={totalCount}
               filteredCount={filteredEmails.length}
+              showCount={!showQueryError}
             />
           </div>
         )}
 
         <FollowUpRemindersCard />
 
-        {filteredEmails.length === 0 ? (
+        {showInitialLoading ? (
+          <div
+            className="flex-1 space-y-2 p-4"
+            role="status"
+            aria-label="Carregando e-mails"
+            aria-busy="true"
+          >
+            {Array.from({ length: 8 }).map((_, index) => (
+              <Skeleton key={index} className="h-14 w-full" />
+            ))}
+          </div>
+        ) : showQueryError ? (
+          <EmptyStateView
+            type="emails"
+            title="Não foi possível carregar os e-mails"
+            description="Verifique sua conexão."
+            action={
+              <Button variant="outline" onClick={() => void refetch()}>
+                Tentar de novo
+              </Button>
+            }
+          />
+        ) : filteredEmails.length === 0 ? (
           <EmptyState hasFilters={hasActiveFilters} />
         ) : useSimpleLayout ? (
           // Renderização simples sem virtualização (listas com até 30 itens)

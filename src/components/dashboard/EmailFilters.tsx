@@ -76,6 +76,8 @@ interface EmailFiltersProps {
   onFiltersChange: (filters: EmailFiltersState) => void;
   totalCount: number;
   filteredCount: number;
+  /** Oculta a contagem quando a consulta falhou (evita exibir "0 emails" como se fosse um resultado). */
+  showCount?: boolean;
 }
 
 function EmailFiltersBaseComponent({
@@ -83,6 +85,7 @@ function EmailFiltersBaseComponent({
   onFiltersChange,
   totalCount,
   filteredCount,
+  showCount = true,
 }: EmailFiltersProps) {
   const [searchValue, setSearchValue] = useState(filters.search);
 
@@ -511,7 +514,7 @@ function EmailFiltersBaseComponent({
 
           {/* Results count */}
           <div className="shrink-0 text-xs tabular-nums text-muted-foreground lg:ml-auto lg:text-sm">
-            {hasActiveFilters ? (
+            {!showCount ? null : hasActiveFilters ? (
               <span>
                 <strong>{filteredCount}</strong>/<strong>{totalCount}</strong> emails
               </span>

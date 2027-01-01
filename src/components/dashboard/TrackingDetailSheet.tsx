@@ -19,6 +19,7 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
@@ -164,7 +165,7 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
               disabled={isFetching}
             >
               {isFetching ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Tentar novamente
+              Tentar de novo
             </Button>
           </div>
         ) : null}
@@ -249,6 +250,12 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
             </div>
           </ScrollArea>
         ) : null}
+
+        <SheetFooter className="border-t border-border/60 pt-3">
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Fechar
+          </Button>
+        </SheetFooter>
       </SheetContent>
     </Sheet>
   );
