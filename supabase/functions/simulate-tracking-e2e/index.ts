@@ -11,16 +11,15 @@
 // contagem de eventos gerados, únicos, self-opens, latências e amostras.
 // -----------------------------------------------------------------------------
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
 
-
 const UA_POOL = [
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
-  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0",
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0',
 ];
 
 /** Jitter determinístico-seguro: usa CSPRNG apenas para espalhar o delay. */
@@ -38,46 +37,63 @@ const fakeIP = (i: number) =>
 function jsonWith(corsHeaders: Record<string, string>, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 }
 
-Deno.serve(async (req) => {
-  const corsHeaders = getCorsHeaders(req.headers.get('origin'))
-  const json = (body: unknown, status = 200) => jsonWith(corsHeaders, body, status)
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+export interface SimulateDeps {
+  anonClient?: any;
+  adminClient?: any;
+  fetchImpl?: typeof fetch;
+}
 
-  const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-  const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-  const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+export async function handler(req: Request, deps?: SimulateDeps) {
+  const fetchImpl = deps?.fetchImpl ?? fetch;
+  const corsHeaders = getCorsHeaders(req.headers.get('origin'));
+  const json = (body: unknown, status = 200) => jsonWith(corsHeaders, body, status);
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
+  }
+  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+
+  const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
+  const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+  const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
   // 1) Autenticação
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return json({ error: "missing_authorization" }, 401);
+  const authHeader = req.headers.get('Authorization');
+  if (!authHeader?.startsWith('Bearer ')) {
+    return json({ error: 'missing_authorization' }, 401);
+  }
 
-  const anonClient = createClient(SUPABASE_URL, ANON_KEY, {
-    global: { headers: { Authorization: authHeader } },
-  });
+  const anonClient =
+    deps?.anonClient ??
+    createClient(SUPABASE_URL, ANON_KEY, {
+      global: { headers: { Authorization: authHeader } },
+    });
   const { data: userData, error: userErr } = await anonClient.auth.getUser();
-  if (userErr || !userData?.user) return json({ error: "invalid_token" }, 401);
+  if (userErr || !userData?.user) return json({ error: 'invalid_token' }, 401);
 
-  const adminClient = createClient(SUPABASE_URL, SERVICE_ROLE, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  const adminClient =
+    deps?.adminClient ??
+    createClient(SUPABASE_URL, SERVICE_ROLE, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
 
-  const { data: isAdmin } = await adminClient.rpc("has_role", {
+  const { data: isAdmin } = await adminClient.rpc('has_role', {
     _user_id: userData.user.id,
-    _role: "admin",
+    _role: 'admin',
   });
   if (!isAdmin) {
-    await Promise.resolve(adminClient.rpc("log_security_event", {
-      _user_id: userData.user.id,
-      _event_type: "simulate_tracking_forbidden",
-      _severity: "high",
-      _description: "Non-admin tried to run E2E tracking simulation",
-    })).catch(() => null);
-    return json({ error: "forbidden" }, 403);
+    await Promise.resolve(
+      adminClient.rpc('log_security_event', {
+        _user_id: userData.user.id,
+        _event_type: 'simulate_tracking_forbidden',
+        _severity: 'high',
+        _description: 'Non-admin tried to run E2E tracking simulation',
+      })
+    ).catch(() => null);
+    return json({ error: 'forbidden' }, 403);
   }
 
   // 2) Parâmetros
@@ -102,23 +118,23 @@ Deno.serve(async (req) => {
   const startedAt = Date.now();
 
   // 3) Cria tracked_email sintético
-  const trackingId = `sim_${runId.replace(/-/g, "").slice(0, 24)}`;
-  const senderEmail = userData.user.email ?? "e2e-sim@fuxico.internal";
+  const trackingId = `sim_${runId.replace(/-/g, '').slice(0, 24)}`;
+  const senderEmail = userData.user.email ?? 'e2e-sim@fuxico.internal';
   const recipientEmail = `sim-${runId.slice(0, 8)}@e2e.fuxico.internal`;
 
-  const { error: insertErr } = await adminClient.from("tracked_emails").insert({
+  const { error: insertErr } = await adminClient.from('tracked_emails').insert({
     tracking_id: trackingId,
     recipient_email: recipientEmail,
-    subject: "[E2E-SIM] Validação de rastreamento de abertura",
+    subject: '[E2E-SIM] Validação de rastreamento de abertura',
     sender_email: senderEmail,
     user_id: userData.user.id,
-    delivery_status: "sent",
-    metadata: { simulation: true, run_id: runId, purpose: "e2e_open_tracking" },
+    delivery_status: 'pending',
+    metadata: { simulation: true, run_id: runId, purpose: 'e2e_open_tracking' },
     // sender_ip fica null — assim nunca marca is_self_open indevidamente
   });
 
   if (insertErr) {
-    return json({ error: "insert_failed", details: insertErr.message }, 500);
+    return json({ error: 'insert_failed', details: insertErr.message }, 500);
   }
 
   const pixelUrl = `${SUPABASE_URL}/functions/v1/track-pixel?t=${encodeURIComponent(trackingId)}`;
@@ -138,12 +154,12 @@ Deno.serve(async (req) => {
     const ua = UA_POOL[i % UA_POOL.length];
     const t0 = Date.now();
     try {
-      const res = await fetch(pixelUrl, {
-        method: "GET",
+      const res = await fetchImpl(pixelUrl, {
+        method: 'GET',
         headers: {
-          "user-agent": ua,
-          "x-forwarded-for": ip,
-          "accept": "image/gif,image/*;q=0.9,*/*;q=0.5",
+          'user-agent': ua,
+          'x-forwarded-for': ip,
+          accept: 'image/gif,image/*;q=0.9,*/*;q=0.5',
         },
       });
       // Consome o corpo para não vazar recursos
@@ -175,26 +191,28 @@ Deno.serve(async (req) => {
   if (includeDedup && samples > 0) {
     const ip = fakeIP(0);
     const before = await adminClient
-      .from("tracking_events")
-      .select("id", { count: "exact", head: true })
-      .eq("tracking_id", trackingId)
-      .eq("event_type", "open")
-      .eq("ip_address", ip);
+      .from('tracking_events')
+      .select('id', { count: 'exact', head: true })
+      .eq('tracking_id', trackingId)
+      .eq('event_type', 'open')
+      .eq('ip_address', ip);
 
-    await fetch(pixelUrl, {
-      method: "GET",
+    await fetchImpl(pixelUrl, {
+      method: 'GET',
       headers: {
-        "user-agent": UA_POOL[0],
-        "x-forwarded-for": ip,
+        'user-agent': UA_POOL[0],
+        'x-forwarded-for': ip,
       },
-    }).then((r) => r.arrayBuffer()).catch(() => null);
+    })
+      .then((r) => r.arrayBuffer())
+      .catch(() => null);
 
     const after = await adminClient
-      .from("tracking_events")
-      .select("id", { count: "exact", head: true })
-      .eq("tracking_id", trackingId)
-      .eq("event_type", "open")
-      .eq("ip_address", ip);
+      .from('tracking_events')
+      .select('id', { count: 'exact', head: true })
+      .eq('tracking_id', trackingId)
+      .eq('event_type', 'open')
+      .eq('ip_address', ip);
 
     dedupResult = {
       attempted: true,
@@ -203,19 +221,24 @@ Deno.serve(async (req) => {
   }
 
   // 5) Coleta resultados
-  const { data: events, error: evErr } = await adminClient
-    .from("tracking_events")
-    .select("id, ip_address, user_agent, is_self_open, created_at")
-    .eq("tracking_id", trackingId)
-    .eq("event_type", "open")
-    .order("created_at", { ascending: true });
+  const { data: eventsData, error: evErr } = await adminClient
+    .from('tracking_events')
+    .select('id, ip_address, user_agent, is_self_open, created_at')
+    .eq('tracking_id', trackingId)
+    .eq('event_type', 'open')
+    .order('created_at', { ascending: true });
 
   if (evErr) {
-    return json({ error: "events_read_failed", details: evErr.message }, 500);
+    return json({ error: 'events_read_failed', details: evErr.message }, 500);
   }
 
-  const uniqueIps = new Set((events ?? []).map((e) => e.ip_address)).size;
-  const selfOpens = (events ?? []).filter((e) => e.is_self_open).length;
+  const events = (eventsData ?? []) as Array<{
+    ip_address: string | null;
+    is_self_open: boolean | null;
+    created_at: string;
+  }>;
+  const uniqueIps = new Set(events.map((e) => e.ip_address)).size;
+  const selfOpens = events.filter((e) => e.is_self_open).length;
 
   const httpOk = requestLog.filter((r) => r.status === 200).length;
   const latencies = requestLog.map((r) => r.latency_ms).sort((a, b) => a - b);
@@ -226,9 +249,9 @@ Deno.serve(async (req) => {
   let statsCheck: unknown;
   try {
     const { data: stats } = await adminClient
-      .from("tracked_emails")
-      .select("tracking_id, recipient_email")
-      .eq("tracking_id", trackingId)
+      .from('tracked_emails')
+      .select('tracking_id, recipient_email')
+      .eq('tracking_id', trackingId)
       .maybeSingle();
     statsCheck = { tracked_email_visible: !!stats };
   } catch (err) {
@@ -240,13 +263,13 @@ Deno.serve(async (req) => {
   let cleanupReport: unknown = null;
   if (cleanup) {
     const { error: delEvErr, count: delEvCount } = await adminClient
-      .from("tracking_events")
-      .delete({ count: "exact" })
-      .eq("tracking_id", trackingId);
+      .from('tracking_events')
+      .delete({ count: 'exact' })
+      .eq('tracking_id', trackingId);
     const { error: delEmErr } = await adminClient
-      .from("tracked_emails")
+      .from('tracked_emails')
       .delete()
-      .eq("tracking_id", trackingId);
+      .eq('tracking_id', trackingId);
     cleanupReport = {
       events_deleted: delEvCount ?? 0,
       events_error: delEvErr?.message ?? null,
@@ -255,24 +278,26 @@ Deno.serve(async (req) => {
   }
 
   // 8) Auditoria
-  await Promise.resolve(adminClient.rpc("log_security_event", {
-    _user_id: userData.user.id,
-    _event_type: "simulate_tracking_run",
-    _severity: "low",
-    _description: `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${events?.length ?? 0}`,
-  })).catch(() => null);
+  await Promise.resolve(
+    adminClient.rpc('log_security_event', {
+      _user_id: userData.user.id,
+      _event_type: 'simulate_tracking_run',
+      _severity: 'low',
+      _description: `E2E open-tracking simulation ${runId} — samples=${samples}, opens=${events.length}`,
+    })
+  ).catch(() => null);
 
   const durationMs = Date.now() - startedAt;
 
   // 9) Veredicto automático
   const expectedOpens = samples; // 1 evento por IP único
-  const opens = events?.length ?? 0;
+  const opens = events.length;
   const isPerfect =
     opens === expectedOpens && dedupResult.extra_events_created === 0 && selfOpens === 0;
   const isAcceptable = opens >= Math.floor(expectedOpens * 0.9);
-  let verdict: "PASS" | "PARTIAL" | "FAIL" = "FAIL";
-  if (isPerfect) verdict = "PASS";
-  else if (isAcceptable) verdict = "PARTIAL";
+  let verdict: 'PASS' | 'PARTIAL' | 'FAIL' = 'FAIL';
+  if (isPerfect) verdict = 'PASS';
+  else if (isAcceptable) verdict = 'PARTIAL';
 
   return json({
     ok: true,
@@ -280,7 +305,12 @@ Deno.serve(async (req) => {
     run_id: runId,
     tracking_id: trackingId,
     duration_ms: durationMs,
-    params: { samples, spread_ms: spreadMs, cleanup, include_dedup_test: includeDedup },
+    params: {
+      samples,
+      spread_ms: spreadMs,
+      cleanup,
+      include_dedup_test: includeDedup,
+    },
     http: {
       requests_sent: requestLog.length,
       status_200: httpOk,
@@ -296,17 +326,19 @@ Deno.serve(async (req) => {
     dedup: dedupResult,
     stats_check: statsCheck,
     cleanup: cleanupReport,
-    samples_preview: (events ?? []).slice(0, 5).map((e) => ({
+    samples_preview: events.slice(0, 5).map((e) => ({
       ip: e.ip_address,
       is_self_open: e.is_self_open,
       created_at: e.created_at,
     })),
     request_log: requestLog,
     notes: [
-      "Sem envio SMTP — zero impacto de deliverability.",
-      "IPs 10.99.x.x são RFC1918, isolados de qualquer reputação real.",
-      "Cada IP é único → evita rate-limit (20/min) e janela de dedup (5min).",
-      "Domínio recipient .e2e.fuxico.internal é sintético e não roteável.",
+      'Sem envio SMTP — zero impacto de deliverability.',
+      'IPs 10.99.x.x são RFC1918, isolados de qualquer reputação real.',
+      'Cada IP é único → evita rate-limit (20/min) e janela de dedup (5min).',
+      'Domínio recipient .e2e.fuxico.internal é sintético e não roteável.',
     ],
   });
-});
+}
+
+if (import.meta.main) Deno.serve((req) => handler(req));
