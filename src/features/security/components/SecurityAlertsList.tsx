@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/ui/empty-state';
 
 interface SecurityAlertsListProps {
   limit?: number;
@@ -17,7 +18,7 @@ interface SecurityAlertsListProps {
 export function SecurityAlertsList({ limit, compact = false, onViewAll }: SecurityAlertsListProps) {
   const { user } = useAuth();
 
-  const { data: alerts, isLoading } = useQuery({
+  const { data: alerts, isLoading, isError, refetch } = useQuery({
     queryKey: ['securityEvents', 'warnings', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -92,6 +93,22 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
           </div>
         ))}
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <EmptyState
+        type="insights"
+        size="sm"
+        title="Não foi possível carregar os alertas de segurança"
+        description="Verifique a conexão e tente de novo."
+        action={
+          <Button variant="outline" onClick={() => void refetch()}>
+            Tentar de novo
+          </Button>
+        }
+      />
     );
   }
 

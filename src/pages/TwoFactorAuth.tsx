@@ -32,6 +32,7 @@ export default function TwoFactorAuth() {
   const navigate = useNavigate();
   const { generate } = useMfaBackupCodes();
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [mfaSettings, setMfaSettings] = useState<MFASettings | null>(null);
   const [step, setStep] = useState<'overview' | 'enroll' | 'verify' | 'backup'>('overview');
   const [qrCode, setQrCode] = useState('');
@@ -54,6 +55,7 @@ export default function TwoFactorAuth() {
   }, [user, navigate]);
 
   const loadMFASettings = async () => {
+    setLoadError(false);
     try {
       const { data, error } = await supabase
         .from('mfa_settings')
@@ -66,6 +68,7 @@ export default function TwoFactorAuth() {
       setMfaSettings(data);
     } catch (err) {
       log.error('Error loading MFA settings:', err);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -193,6 +196,30 @@ export default function TwoFactorAuth() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <Card className="w-full max-w-md">
+          <CardContent className="py-8 text-center">
+            <p className="font-medium">Não foi possível carregar as configurações de MFA</p>
+            <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              onClick={() => {
+                setLoading(true);
+                void loadMFASettings();
+              }}
+            >
+              Tentar de novo
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }

@@ -16,6 +16,8 @@ import { useAuth } from '@/hooks/use-auth';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Button } from '@/components/ui/button';
 import { matchFirst } from '@/lib/variant';
 
 interface SecurityEventsListProps {
@@ -25,7 +27,7 @@ interface SecurityEventsListProps {
 export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
   const { user } = useAuth();
 
-  const { data: events, isLoading } = useQuery({
+  const { data: events, isLoading, isError, refetch } = useQuery({
     queryKey: ['securityEvents', 'all', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -122,6 +124,22 @@ export function SecurityEventsList({ limit = 10 }: SecurityEventsListProps) {
           </div>
         ))}
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <EmptyState
+        type="insights"
+        size="sm"
+        title="Não foi possível carregar os eventos de segurança"
+        description="Verifique a conexão e tente de novo."
+        action={
+          <Button variant="outline" onClick={() => void refetch()}>
+            Tentar de novo
+          </Button>
+        }
+      />
     );
   }
 

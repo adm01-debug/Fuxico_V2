@@ -48,6 +48,7 @@ export function LockedAccountsPanel() {
   const {
     data: lockouts,
     isLoading,
+    isError,
     refetch,
   } = useQuery({
     queryKey: ['login-lockouts'],
@@ -267,7 +268,17 @@ export function LockedAccountsPanel() {
         {/* Empty State */}
         {isLoading && <div className="py-8 text-center text-muted-foreground">Carregando...</div>}
 
-        {!isLoading && filteredLockouts.length === 0 && (
+        {isError && (
+          <div className="py-8 text-center">
+            <p className="font-medium">Não foi possível carregar as contas bloqueadas</p>
+            <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
+            <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
+              Tentar de novo
+            </Button>
+          </div>
+        )}
+
+        {!isLoading && !isError && filteredLockouts.length === 0 && (
           <div className="py-8 text-center text-muted-foreground">
             <Lock className="mx-auto mb-3 h-12 w-12 opacity-50" />
             <p>Nenhuma conta bloqueada encontrada</p>

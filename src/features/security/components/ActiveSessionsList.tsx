@@ -17,6 +17,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/ui/empty-state';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,7 +40,7 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
   const { user, session } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: sessions, isLoading } = useQuery({
+  const { data: sessions, isLoading, isError, refetch } = useQuery({
     queryKey: ['activeSessions', user?.id, limit],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -145,6 +146,22 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
           </div>
         ))}
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <EmptyState
+        type="insights"
+        size="sm"
+        title="Não foi possível carregar as sessões ativas"
+        description="Verifique a conexão e tente de novo."
+        action={
+          <Button variant="outline" onClick={() => void refetch()}>
+            Tentar de novo
+          </Button>
+        }
+      />
     );
   }
 

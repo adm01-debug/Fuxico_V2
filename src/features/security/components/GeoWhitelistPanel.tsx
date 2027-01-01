@@ -77,7 +77,7 @@ export default function GeoWhitelistPanel() {
   } | null>(null);
 
   // Fetch geo whitelist
-  const { data: geoWhitelist, isLoading } = useQuery({
+  const { data: geoWhitelist, isLoading, isError, refetch } = useQuery({
     queryKey: ['geoWhitelist'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -182,7 +182,7 @@ export default function GeoWhitelistPanel() {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Info banner */}
-        {activeCount === 0 && (
+        {!isError && activeCount === 0 && (
           <div className="flex items-center gap-3 rounded-lg border border-warning/20 bg-warning/10 p-4">
             <AlertTriangle className="h-5 w-5 text-warning" />
             <div>
@@ -226,6 +226,18 @@ export default function GeoWhitelistPanel() {
               () => (
                 <div className="flex items-center justify-center py-8">
                   <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              ),
+            ],
+            [
+              isError,
+              () => (
+                <div className="py-8 text-center">
+                  <p className="font-medium">Não foi possível carregar os países da whitelist</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
+                    Tentar de novo
+                  </Button>
                 </div>
               ),
             ],

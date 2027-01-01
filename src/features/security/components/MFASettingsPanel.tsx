@@ -46,7 +46,7 @@ export function MFASettingsPanel() {
   const generatedCodes = generate.data ?? [];
   const remainingLabel = `${remaining} ${remaining === 1 ? 'código disponível' : 'códigos disponíveis'}`;
 
-  const { data: mfaSettings, isLoading } = useQuery({
+  const { data: mfaSettings, isLoading, isError, refetch } = useQuery({
     queryKey: ['mfaSettings', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -187,6 +187,20 @@ export function MFASettingsPanel() {
       toast.success('Códigos copiados para a área de transferência');
     }
   };
+
+  if (isError) {
+    return (
+      <Card>
+        <CardContent className="py-8 text-center">
+          <p className="font-medium">Não foi possível carregar as configurações de MFA</p>
+          <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
+            Tentar de novo
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (isLoading) {
     return (
