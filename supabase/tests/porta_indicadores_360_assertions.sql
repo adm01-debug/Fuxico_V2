@@ -66,7 +66,7 @@ BEGIN
      OR v_r->>'data_de_estreia' IS DISTINCT FROM '2027-01-05' THEN
     RAISE EXCEPTION 'envelope errado: %', v_r - 'itens';
   END IF;
-  IF (v_r->>'gerado_em') !~ '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$'
+  IF (v_r->>'gerado_em') !~ '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d-03:00$'
      OR abs(extract(epoch FROM (v_r->>'gerado_em')::timestamptz - now())) > 1
      OR v_r->>'sinal_de_vida' IS DISTINCT FROM v_r->>'gerado_em' THEN
     RAISE EXCEPTION 'hora fora do contrato: %', v_r->>'gerado_em';
@@ -97,6 +97,13 @@ BEGIN
      OR (e#>'{periodo,fim}') IS NULL;
   IF v_n > 0 THEN RAISE EXCEPTION '% item(ns) fora do contrato', v_n; END IF;
 
+  -- periodo e endereco: fuso de Sao Paulo e dominio publicado
+  SELECT count(*) INTO v_n FROM jsonb_array_elements(v_r->'itens') e
+   WHERE (e#>>'{periodo,inicio}') !~ 'T00:00:00-03:00$'
+      OR (e#>>'{periodo,fim}') !~ '-03:00$'
+      OR e->>'referencia_abrir' IS DISTINCT FROM 'https://fuxico-v2.vercel.app/tracking';
+  IF v_n > 0 THEN RAISE EXCEPTION '% item(ns) com periodo ou endereco errado', v_n; END IF;
+
   -- 6. um codigo aparece no maximo uma vez, e nenhum e-mail ou nome de pessoa sai na resposta
   SELECT count(*) INTO v_n FROM (
     SELECT e->>'codigo' c FROM jsonb_array_elements(v_r->'itens') e GROUP BY 1 HAVING count(*) > 1
@@ -108,6 +115,18 @@ BEGIN
   END IF;
 
   RAISE NOTICE 'porta indicadores-360 do fuxico: ok (% itens)', jsonb_array_length(v_r->'itens');
+END $$;
+
+-- 7. leitura por GET (PostgREST abre a transacao somente leitura): responde do mesmo jeito.
+--    Fica por ultimo: dentro da transacao nao ha volta para leitura e escrita.
+SET LOCAL transaction_read_only = on;
+DO $$
+BEGIN
+  PERFORM set_config('request.headers', '{"x-indicadores-chave":"chave-teste-360"}', true);
+  IF public.indicadores_360_fuxico()->>'fonte' IS DISTINCT FROM 'fuxico' THEN
+    RAISE EXCEPTION 'porta nao respondeu em transacao somente leitura';
+  END IF;
+  RAISE NOTICE 'porta indicadores-360 do fuxico: leitura somente leitura ok';
 END $$;
 
 ROLLBACK;
