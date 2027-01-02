@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
 
+import { plural } from '@/lib/br-formats';
 interface AIFollowUpDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -78,7 +79,7 @@ function AIFollowUpDialogBase({
       setResult(data);
     } catch (error) {
       log.error('Error generating follow-up:', error);
-      toast.error('Erro ao gerar sugestões de follow-up');
+      toast.error('Erro ao gerar sugestões de acompanhamento');
     } finally {
       setIsLoading(false);
     }
@@ -125,11 +126,11 @@ function AIFollowUpDialogBase({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Follow-up Automático com IA
+            Acompanhamento automático com IA
           </DialogTitle>
         </DialogHeader>
 
-        <div role="region" aria-label="Dialog de Follow-up com IA" className="space-y-4">
+        <div role="region" aria-label="Diálogo de acompanhamento com IA" className="space-y-4">
           {/* Email Info */}
           <Card className="bg-muted/50">
             <CardContent className="pt-4">
@@ -140,7 +141,7 @@ function AIFollowUpDialogBase({
                 </div>
                 <div>
                   <span className="text-muted-foreground">Dias sem resposta:</span>
-                  <p className="font-medium">{email.days_since_sent} dias</p>
+                  <p className="font-medium">{plural(email.days_since_sent, 'dia', 'dias')}</p>
                 </div>
                 <div className="sm:col-span-2">
                   <span className="text-muted-foreground">Assunto original:</span>
@@ -166,7 +167,7 @@ function AIFollowUpDialogBase({
                     <SelectContent>
                       <SelectItem value="friendly">🤝 Amigável</SelectItem>
                       <SelectItem value="formal">👔 Formal</SelectItem>
-                      <SelectItem value="urgent">⚡ Urgente</SelectItem>
+                      <SelectItem value="urgent">Urgente</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -191,7 +192,7 @@ function AIFollowUpDialogBase({
                 ) : (
                   <>
                     <Sparkles className="h-4 w-4" />
-                    Gerar Sugestões de Follow-up
+                    Gerar sugestões de acompanhamento
                   </>
                 )}
               </Button>

@@ -194,7 +194,7 @@ export default function PushNotificationsTab() {
 
   const handleTestNotification = () => {
     const shown = showNotification({
-      title: '📧 Teste de notificação',
+      title: 'Teste de notificação',
       body: 'Se você está vendo isso, os alertas do navegador estão funcionando.',
       icon: '/icon-192.png',
       tag: 'fuxico-test',
@@ -387,7 +387,7 @@ export default function PushNotificationsTab() {
                 },
                 {
                   key: 'auto_reminder_enabled' as const,
-                  label: 'Lembrete automático de follow-up',
+                  label: 'Lembrete automático de acompanhamento',
                   value: preferences?.auto_reminder_enabled ?? false,
                 },
               ].map((row) => (

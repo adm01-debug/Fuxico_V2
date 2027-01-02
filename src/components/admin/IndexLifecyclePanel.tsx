@@ -35,6 +35,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatBytes, formatNumber } from '@/lib/br-formats';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
@@ -124,12 +125,6 @@ const REASON_LABELS: Record<string, string> = {
   index_not_found: 'Índice não encontrado',
 };
 
-function fmtBytes(bytes: number): string {
-  if (!Number.isFinite(bytes)) return '—';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} kB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
 
 function fmtWhen(ts: string | null): string {
   if (!ts) return '—';
@@ -477,8 +472,8 @@ function IndexLifecyclePanelBase() {
                 {VERDICT_LABELS[post.data.verdict ?? ''] ?? post.data.verdict ?? '—'}
               </Badge>
               <span className="text-xs text-muted-foreground">
-                custo antes {Number(post.data.baseline_total_cost).toFixed(2)} · depois{' '}
-                {Number(post.data.post_total_cost).toFixed(2)}
+                custo antes {formatNumber(Number(post.data.baseline_total_cost), 2)} · depois{' '}
+                {formatNumber(Number(post.data.post_total_cost), 2)}
               </span>
               <span className="text-xs">
                 {post.data.improved} melhorou · {post.data.neutral} neutro · {post.data.regressed}{' '}
@@ -537,7 +532,7 @@ function IndexLifecyclePanelBase() {
                   )}
                   <span className="text-xs">
                     {(activePreview ?? previewData)?.scans_recent_7d} leitura(s) em 7 dias ·{' '}
-                    {fmtBytes((activePreview ?? previewData)?.index_size_bytes ?? 0)}
+                    {formatBytes((activePreview ?? previewData)?.index_size_bytes ?? 0)}
                   </span>
                 </div>
                 <pre className="max-h-48 overflow-auto rounded-md border bg-muted/40 p-3 text-xs">

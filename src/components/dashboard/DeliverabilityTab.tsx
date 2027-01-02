@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useDeliverability, DomainStats } from '@/hooks/use-deliverability';
 import { toast } from 'sonner';
+import { formatNumber, formatPercent } from '@/lib/br-formats';
 
 function DeliverabilityTabBase() {
   const {
@@ -174,13 +175,13 @@ function DeliverabilityTabBase() {
               </p>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-2xl font-semibold tabular-nums">
-                  {totals?.deliveryRate.toFixed(1) || 0}%
+                  {formatPercent(totals?.deliveryRate || 0)}
                 </span>
                 <Badge className={`ml-auto ${healthStatus.color}`}>{healthStatus.status}</Badge>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {totals?.totalDelivered.toLocaleString() || 0} de{' '}
-                {totals?.totalSent.toLocaleString() || 0} entregues
+                {formatNumber(totals?.totalDelivered || 0) || 0} de{' '}
+                {formatNumber(totals?.totalSent || 0) || 0} entregues
               </p>
             </CardContent>
           </Card>
@@ -195,7 +196,7 @@ function DeliverabilityTabBase() {
                 <span
                   className={`text-2xl font-semibold tabular-nums ${(totals?.bounceRate || 0) > 5 ? 'text-destructive-strong' : 'text-success-strong'}`}
                 >
-                  {totals?.bounceRate.toFixed(1) || 0}%
+                  {formatPercent(totals?.bounceRate || 0)}
                 </span>
                 {(totals?.bounceRate || 0) > 5 ? (
                   <TrendingUp className="h-4 w-4 text-destructive-strong" />
@@ -204,7 +205,7 @@ function DeliverabilityTabBase() {
                 )}
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {totals?.totalBounced.toLocaleString() || 0} bounces
+                {formatNumber(totals?.totalBounced || 0) || 0} bounces
               </p>
             </CardContent>
           </Card>
@@ -217,11 +218,11 @@ function DeliverabilityTabBase() {
               </p>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-2xl font-semibold tabular-nums">
-                  {totals?.openRate.toFixed(1) || 0}%
+                  {formatPercent(totals?.openRate || 0)}
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {totals?.totalOpened.toLocaleString() || 0} aberturas
+                {formatNumber(totals?.totalOpened || 0) || 0} aberturas
               </p>
             </CardContent>
           </Card>
@@ -456,13 +457,13 @@ function DeliverabilityTabBase() {
                       <tr key={domain.domain} className="border-b hover:bg-muted/50">
                         <td className="px-2 py-3 font-medium">{domain.domain}</td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_sent).toLocaleString()}
+                          {formatNumber(Number(domain.total_sent))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_delivered).toLocaleString()}
+                          {formatNumber(Number(domain.total_delivered))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(domain.total_bounced).toLocaleString()}
+                          {formatNumber(Number(domain.total_bounced))}
                         </td>
                         <td className="px-2 py-3 text-right">
                           <span
@@ -472,7 +473,7 @@ function DeliverabilityTabBase() {
                                 : 'text-warning-strong'
                             }
                           >
-                            {Number(domain.delivery_rate).toFixed(1)}%
+                            {formatPercent(Number(domain.delivery_rate))}
                           </span>
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -483,7 +484,7 @@ function DeliverabilityTabBase() {
                                 : 'text-destructive-strong'
                             }
                           >
-                            {Number(domain.bounce_rate).toFixed(1)}%
+                            {formatPercent(Number(domain.bounce_rate))}
                           </span>
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -550,16 +551,16 @@ function DeliverabilityTabBase() {
                           {new Date(snap.created_at).toLocaleString('pt-BR')}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_sent).toLocaleString()}
+                          {formatNumber(Number(snap.emails_sent))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_delivered).toLocaleString()}
+                          {formatNumber(Number(snap.emails_delivered))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.emails_bounced).toLocaleString()}
+                          {formatNumber(Number(snap.emails_bounced))}
                         </td>
                         <td className="px-2 py-3 text-right">
-                          {Number(snap.delivery_rate).toFixed(1)}%
+                          {formatPercent(Number(snap.delivery_rate))}
                         </td>
                         <td className="px-2 py-3 text-right">
                           <Badge variant="outline" className={rep.color}>

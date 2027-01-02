@@ -45,7 +45,7 @@ function UnsubscribeTabBase() {
 
   const handleAddEmail = async () => {
     if (!newEmail.email || !newEmail.email.includes('@')) {
-      toast.error('Email inválido');
+      toast.error('E-mail inválido');
       return;
     }
 
@@ -61,7 +61,7 @@ function UnsubscribeTabBase() {
       .filter((e) => e.includes('@'));
 
     if (emails.length === 0) {
-      toast.error('Nenhum email válido encontrado');
+      toast.error('Nenhum e-mail válido encontrado');
       return;
     }
 
@@ -77,7 +77,7 @@ function UnsubscribeTabBase() {
   const sourceLabels: Record<string, { label: string; color: string }> = {
     manual: { label: 'Manual', color: 'bg-info/10/10 text-info-strong' },
     link: { label: 'Link', color: 'bg-success/10 text-success-strong' },
-    bounce: { label: 'Bounce', color: 'bg-warning/10 text-warning-strong' },
+    bounce: { label: 'Devolução', color: 'bg-warning/10 text-warning-strong' },
     complaint: { label: 'Reclamação', color: 'bg-destructive/10 text-destructive-strong' },
   };
 
@@ -141,7 +141,7 @@ function UnsubscribeTabBase() {
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'bounce').length}
             </p>
-            <p className="text-xs text-muted-foreground">Por bounce</p>
+            <p className="text-xs text-muted-foreground">Por devolução</p>
           </CardContent>
         </Card>
         <Card>
@@ -150,7 +150,7 @@ function UnsubscribeTabBase() {
             <p className="text-2xl font-bold">
               {unsubscribedEmails.filter((u) => u.source === 'link').length}
             </p>
-            <p className="text-xs text-muted-foreground">Via link</p>
+            <p className="text-xs text-muted-foreground">Por link</p>
           </CardContent>
         </Card>
       </div>
@@ -161,9 +161,9 @@ function UnsubscribeTabBase() {
             <div className="min-w-0">
               <CardTitle className="flex items-center gap-2">
                 <UserX className="h-5 w-5" />
-                Lista de Exclusão (Unsubscribe)
+                Lista de exclusão
               </CardTitle>
-              <CardDescription>Emails que não devem receber comunicações</CardDescription>
+              <CardDescription>E-mails que não devem receber comunicações</CardDescription>
             </div>
             <div className="flex flex-wrap gap-2">
               <Dialog open={isBulkOpen} onOpenChange={setIsBulkOpen}>
@@ -175,9 +175,9 @@ function UnsubscribeTabBase() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>Importar Emails em Massa</DialogTitle>
+                    <DialogTitle>Importar e-mails em massa</DialogTitle>
                     <DialogDescription>
-                      Cole uma lista de emails (um por linha ou separados por vírgula)
+                      Cole uma lista de e-mails (um por linha ou separados por vírgula)
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
@@ -189,7 +189,7 @@ function UnsubscribeTabBase() {
                     />
                     <p className="text-xs text-muted-foreground">
                       {bulkEmails.split(/[\n,;]/).filter((e) => e.trim().includes('@')).length}{' '}
-                      emails válidos detectados
+                      e-mails válidos detectados
                     </p>
                     <Button
                       onClick={handleBulkAdd}
@@ -201,7 +201,7 @@ function UnsubscribeTabBase() {
                       ) : (
                         <Upload className="mr-2 h-4 w-4" />
                       )}
-                      Importar Emails
+                      Importar e-mails
                     </Button>
                   </div>
                 </DialogContent>
@@ -216,12 +216,12 @@ function UnsubscribeTabBase() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>Adicionar Email à Lista de Exclusão</DialogTitle>
-                    <DialogDescription>Este email não receberá mais comunicações</DialogDescription>
+                    <DialogTitle>Adicionar e-mail à lista de exclusão</DialogTitle>
+                    <DialogDescription>Este e-mail não receberá mais comunicações</DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label htmlFor={emailFieldId}>Email</Label>
+                      <Label htmlFor={emailFieldId}>E-mail</Label>
                       <Input
                         id={emailFieldId}
                         type="email"
@@ -253,7 +253,7 @@ function UnsubscribeTabBase() {
                       ) : (
                         <Plus className="mr-2 h-4 w-4" />
                       )}
-                      Adicionar à Lista
+                      Adicionar e-mail
                     </Button>
                   </div>
                 </DialogContent>
@@ -266,7 +266,7 @@ function UnsubscribeTabBase() {
           <div className="relative mb-4">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Buscar email..."
+              placeholder="Buscar e-mail..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-8"
@@ -278,18 +278,18 @@ function UnsubscribeTabBase() {
               type="unsubscribe"
               title={
                 searchTerm
-                  ? `Nenhum email encontrado para "${searchTerm}"`
+                  ? `Nenhum e-mail encontrado para "${searchTerm}"`
                   : 'Nenhum email na lista de exclusão'
               }
               description={
                 searchTerm
                   ? 'Tente ajustar sua busca.'
-                  : 'Adicione emails que não devem receber comunicações.'
+                  : 'Adicione e-mails que não devem receber comunicações.'
               }
               action={
                 !searchTerm
                   ? {
-                      label: 'Adicionar Email',
+                      label: 'Adicionar e-mail',
                       onClick: () => setIsAddOpen(true),
                       icon: <Plus className="h-4 w-4" />,
                     }
@@ -354,18 +354,18 @@ function UnsubscribeTabBase() {
         </CardHeader>
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p>
-            • <strong>Manual:</strong> Adicione emails manualmente quando um contato solicitar
+            • <strong>Manual:</strong> Adicione e-mails manualmente quando um contato solicitar
             remoção.
           </p>
           <p>
-            • <strong>Via Link:</strong> Emails adicionados automaticamente quando o destinatário
+            • <strong>Por link:</strong> E-mails adicionados automaticamente quando o destinatário
             clica no link de descadastramento.
           </p>
           <p>
-            • <strong>Bounce:</strong> Emails inválidos detectados automaticamente.
+            • <strong>Devolução:</strong> E-mails inválidos detectados automaticamente.
           </p>
           <p>
-            • <strong>Reclamação:</strong> Emails que marcaram sua mensagem como spam.
+            • <strong>Reclamação:</strong> E-mails que marcaram sua mensagem como spam.
           </p>
           <p className="pt-2 text-xs">
             💡 Dica: Ao criar um novo rastreamento, verifique se o destinatário não está nesta

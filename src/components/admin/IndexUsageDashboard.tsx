@@ -13,6 +13,7 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatBytes } from '@/lib/br-formats';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -61,12 +62,6 @@ type ByTableRow = {
 const PERIODS = [7, 14, 30, 60, 90] as const;
 type Period = (typeof PERIODS)[number];
 
-function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes === 0) return '0 B';
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${units[i]}`;
-}
 
 function classificationBadge(c: RankingRow['classification']) {
   const map: Record<RankingRow['classification'], string> = {

@@ -114,12 +114,12 @@ export default function LeadScoringTab() {
   const handleRecalculate = async () => {
     try {
       const count = await recalculate.mutateAsync();
-      toast.success('Scores recalculados', {
+      toast.success('Pontuações recalculadas', {
         description: `${count} contatos atualizados com sucesso`,
       });
     } catch (error) {
       log.error('LeadScoringTab: falha ao recalcular scores', error);
-      toast.error('Erro ao recalcular', { description: 'Não foi possível recalcular os scores' });
+      toast.error('Erro ao recalcular', { description: 'Não foi possível recalcular as pontuações' });
     }
   };
 
@@ -224,14 +224,14 @@ export default function LeadScoringTab() {
             <EmptyState
               type="leads"
               title="Nenhum contato encontrado"
-              description='Clique em "Recalcular Todos" para gerar scores baseados no engajamento.'
+              description='Clique em "Recalcular Todos" para gerar pontuações baseadas no engajamento.'
             />
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Contato</TableHead>
-                  <TableHead className="whitespace-nowrap">Score</TableHead>
+                  <TableHead className="whitespace-nowrap">Pontuação</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
                   <TableHead numeric className="hidden whitespace-nowrap lg:table-cell">
                     Enviados
@@ -322,7 +322,7 @@ export default function LeadScoringTab() {
           )}
           {filteredContacts.length > 0 && (
             <p className="text-xs text-muted-foreground">
-              Score calculado por: aberturas (40pts) + cliques (40pts) + recência (20pts) - bounces
+              Pontuação calculada por: aberturas (40 pontos) + cliques (40 pontos) + recência (20 pontos) - devoluções
             </p>
           )}
         </CardContent>

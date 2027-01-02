@@ -47,7 +47,7 @@ export default function BenchmarkReportsTab() {
 
   const metrics: BenchmarkMetric[] = [
     {
-      name: 'Taxa de Abertura',
+      name: 'Taxa de abertura',
       yourValue: 42,
       industryAvg: 28,
       topPerformers: 55,
@@ -55,7 +55,7 @@ export default function BenchmarkReportsTab() {
       status: 'above',
     },
     {
-      name: 'Taxa de Cliques',
+      name: 'Taxa de cliques',
       yourValue: 8.5,
       industryAvg: 4.2,
       topPerformers: 12,
@@ -63,7 +63,7 @@ export default function BenchmarkReportsTab() {
       status: 'above',
     },
     {
-      name: 'Taxa de Bounce',
+      name: 'Taxa de devolução',
       yourValue: 2.1,
       industryAvg: 3.8,
       topPerformers: 0.8,
@@ -71,7 +71,7 @@ export default function BenchmarkReportsTab() {
       status: 'above',
     },
     {
-      name: 'Taxa de Rejeição',
+      name: 'Marcados como spam',
       yourValue: 0.3,
       industryAvg: 0.5,
       topPerformers: 0.1,
@@ -79,7 +79,7 @@ export default function BenchmarkReportsTab() {
       status: 'above',
     },
     {
-      name: 'Tempo até Abertura',
+      name: 'Tempo até abertura'é Abertura',
       yourValue: 4.2,
       industryAvg: 6.5,
       topPerformers: 2.1,
@@ -87,7 +87,7 @@ export default function BenchmarkReportsTab() {
       status: 'above',
     },
     {
-      name: 'Engajamento Médio',
+      name: 'Engajamento médio'édio',
       yourValue: 72,
       industryAvg: 45,
       topPerformers: 88,
@@ -99,7 +99,7 @@ export default function BenchmarkReportsTab() {
   // Métricas inversas (bounce, rejeição, tempo): menor é melhor, então o score
   // é quanto o topo do setor vale frente ao seu número, e não o contrário.
   const isInverseMetric = (name: string) =>
-    name.includes('Bounce') || name.includes('Rejeição') || name.includes('Tempo');
+    name.includes('Devolu') || name.includes('spam') || name.includes('Tempo');
 
   const radarData = metrics.map((m) => {
     const rawYou = isInverseMetric(m.name)
@@ -118,15 +118,15 @@ export default function BenchmarkReportsTab() {
 
   const barData = metrics.map((m) => ({
     name: m.name.split(' ').slice(-1)[0],
-    Você: m.yourValue,
-    'Média do Setor': m.industryAvg,
-    'Top Performers': m.topPerformers,
+    'Você': m.yourValue,
+    'Média do setor': m.industryAvg,
+    'Melhores do setor': m.topPerformers,
   }));
 
   const overallScore = Math.round(
     metrics.reduce((acc, m) => {
       const normalized =
-        m.name.includes('Bounce') || m.name.includes('Rejeição')
+        isInverseMetric(m.name)
           ? (m.industryAvg / Math.max(m.yourValue, 0.1)) * 100
           : (m.yourValue / m.topPerformers) * 100;
       return acc + Math.min(normalized, 100);
@@ -142,8 +142,8 @@ export default function BenchmarkReportsTab() {
             <Award className="h-6 w-6 text-warning-strong" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold">Relatórios Comparativos</h2>
-            <p className="text-sm text-muted-foreground">Compare sua performance com o mercado</p>
+            <h2 className="text-lg font-semibold">Relatórios comparativos</h2>
+            <p className="text-sm text-muted-foreground">Compare seu desempenho com o mercado</p>
           </div>
         </div>
 
@@ -179,7 +179,7 @@ export default function BenchmarkReportsTab() {
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="mb-1 text-sm text-muted-foreground">Score Geral de Performance</p>
+              <p className="mb-1 text-sm text-muted-foreground">Pontuação geral de desempenho</p>
               <div className="flex items-baseline gap-2">
                 <span className="text-4xl font-bold">{overallScore}</span>
                 <span className="text-lg text-muted-foreground">/100</span>
@@ -187,10 +187,10 @@ export default function BenchmarkReportsTab() {
               <p className="mt-1 text-sm">
                 {matchFirst(
                   [
-                    [overallScore >= 80, () => '🏆 Excelente! Acima dos top performers'],
-                    [overallScore >= 60, () => '✅ Bom! Acima da média do setor'],
+                    [overallScore >= 80, () => 'Excelente! Acima dos melhores do setor'],
+                    [overallScore >= 60, () => 'Bom! Acima da média do setor'],
                   ],
-                  () => '⚠️ Há espaço para melhorias'
+                  () => 'Há espaço para melhorias'
                 )}
               </p>
             </div>
@@ -210,10 +210,10 @@ export default function BenchmarkReportsTab() {
                 )}
                 {matchFirst(
                   [
-                    [overallScore >= 80, () => 'Top Performer'],
-                    [overallScore >= 60, () => 'Acima da Média'],
+                    [overallScore >= 80, () => 'Melhor do setor'],
+                    [overallScore >= 60, () => 'Acima da média'],
                   ],
-                  () => 'Em Desenvolvimento'
+                  () => 'Em desenvolvimento'
                 )}
               </Badge>
             </div>
@@ -224,10 +224,7 @@ export default function BenchmarkReportsTab() {
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {metrics.map((metric, i) => {
-          const isInverse =
-            metric.name.includes('Bounce') ||
-            metric.name.includes('Rejeição') ||
-            metric.name.includes('Tempo');
+          const isInverse = isInverseMetric(metric.name);
           const isGood = isInverse
             ? metric.yourValue < metric.industryAvg
             : metric.yourValue > metric.industryAvg;
@@ -281,7 +278,7 @@ export default function BenchmarkReportsTab() {
                         {metric.unit}
                       </span>
                       <span>
-                        Top: {metric.topPerformers}
+                        Melhores: {metric.topPerformers}
                         {metric.unit}
                       </span>
                     </div>
@@ -297,7 +294,7 @@ export default function BenchmarkReportsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Radar de Performance</CardTitle>
+            <CardTitle>Radar de desempenho</CardTitle>
             <CardDescription>Comparação visual com a média do setor</CardDescription>
           </CardHeader>
           <CardContent>
@@ -317,7 +314,7 @@ export default function BenchmarkReportsTab() {
                 />
                 <Radar
                   {...CHART_MOTION}
-                  name="Média do Setor"
+                  name="Média do setor"
                   dataKey="industry"
                   stroke="hsl(var(--muted-foreground))"
                   fill="hsl(var(--muted-foreground))"
@@ -333,7 +330,7 @@ export default function BenchmarkReportsTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Comparativo por Métrica</CardTitle>
+            <CardTitle>Comparativo por métrica</CardTitle>
             <CardDescription>Suas métricas vs. mercado</CardDescription>
           </CardHeader>
           <CardContent>
@@ -352,14 +349,14 @@ export default function BenchmarkReportsTab() {
                 />
                 <Bar
                   {...CHART_MOTION}
-                  dataKey="Média do Setor"
+                  dataKey="Média do setor"
                   fill="hsl(var(--muted-foreground))"
                   opacity={0.5}
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   {...CHART_MOTION}
-                  dataKey="Top Performers"
+                  dataKey="Melhores do setor"
                   fill="hsl(var(--chart-4))"
                   opacity={0.7}
                   radius={[4, 4, 0, 0]}

@@ -25,6 +25,7 @@ import { useCreateReminder } from '@/hooks/use-follow-up-reminders';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDialog';
 
+import { plural } from '@/lib/br-formats';
 // Devolve a mensagem de erro do primeiro link invalido (ou null quando todos servem).
 function findInvalidLink(raw: string): string | null {
   const lines = raw
@@ -94,7 +95,7 @@ function CreateTrackingDialogBase({
 
       toast.success('Rastreamento criado!', {
         description: preferences?.auto_reminder_enabled
-          ? `Pixel gerado e lembrete de ${preferences.auto_reminder_days} dias criado.`
+          ? `Pixel gerado e lembrete de ${plural(preferences.auto_reminder_days, 'dia', 'dias')} criado.`
           : 'O pixel de rastreamento foi gerado com sucesso.',
       });
     },

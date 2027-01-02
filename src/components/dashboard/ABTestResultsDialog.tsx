@@ -19,6 +19,7 @@ import {
 } from 'recharts';
 import { Trophy, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { CHART_LEGEND, CHART_MOTION } from '@/components/ui/chart';
+import { formatNumber, formatPercent } from '@/lib/br-formats';
 
 interface ABTest {
   id: string;
@@ -99,14 +100,14 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
             <div className="text-xs text-muted-foreground">Variante A</div>
             <div className="truncate font-medium">{test.variant_a_subject}</div>
             <div className="text-sm">
-              {test.variant_a_sends} envios · {stats.pA.toFixed(2)}% ± {stats.ciA.toFixed(2)}%
+              {formatNumber(test.variant_a_sends)} envios · {formatPercent(stats.pA, 2)} ± {formatPercent(stats.ciA, 2)}
             </div>
           </div>
           <div className="space-y-1 rounded-lg border p-4">
             <div className="text-xs text-muted-foreground">Variante B</div>
             <div className="truncate font-medium">{test.variant_b_subject}</div>
             <div className="text-sm">
-              {test.variant_b_sends} envios · {stats.pB.toFixed(2)}% ± {stats.ciB.toFixed(2)}%
+              {formatNumber(test.variant_b_sends)} envios · {formatPercent(stats.pB, 2)} ± {formatPercent(stats.ciB, 2)}
             </div>
           </div>
         </div>
@@ -118,7 +119,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
             ) : (
               <AlertTriangle className="h-4 w-4" />
             )}
-            Z = {stats.z.toFixed(2)} ·{' '}
+            Z = {formatNumber(stats.z, 2)} ·{' '}
             {stats.significant ? 'Significativo (95%)' : 'Sem significância'}
           </Badge>
           {test.winner && (
@@ -144,7 +145,7 @@ function ABTestResultsDialogBase({ test, open, onOpenChange }: Props) {
                   background: 'hsl(var(--card))',
                   border: '1px solid hsl(var(--border))',
                 }}
-                formatter={(v) => `${Number(v).toFixed(2)}%`}
+                formatter={(v) => formatPercent(Number(v), 2)}
               />
               <Legend {...CHART_LEGEND} />
               <Bar

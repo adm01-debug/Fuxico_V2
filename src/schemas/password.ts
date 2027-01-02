@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 /**
- * Tamanho minimo da senha. Fonte unica: a UI (indicador de forca, cadastro e
- * redefinicao) e a validacao de schema leem daqui. O Supabase Auth aceita
- * senhas menores; esta regra e a do produto.
+ * Tamanho mínimo da senha. Fonte unica: a UI (indicador de forca, cadastro e
+ * redefinição) e a validação de schema leem daqui. O Supabase Auth aceita
+ * senhas menores; esta regra é a do produto.
  */
 export const PASSWORD_MIN_LENGTH = 12;
 
@@ -15,7 +15,7 @@ export const passwordPolicySchema = z
   .regex(/\d/, 'A senha precisa ter um número')
   .regex(/[!@#$%^&*(),.?":{}|<>]/, 'A senha precisa ter um caractere especial');
 
-/** Regras exibidas ao usuario, na ordem em que aparecem no indicador. */
+/** Regras exibidas ao usuário, na ordem em que aparecem no indicador. */
 export const passwordRequirements: { label: string; test: (p: string) => boolean }[] = [
   {
     label: `Mínimo ${PASSWORD_MIN_LENGTH} caracteres`,

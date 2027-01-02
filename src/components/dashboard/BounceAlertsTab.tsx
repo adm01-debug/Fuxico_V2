@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useBounceAlerts } from '@/hooks/use-bounce-alerts';
 import { ErrorState } from '@/components/ui/error-state';
+import { formatPercent } from '@/lib/br-formats';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -258,7 +259,7 @@ function BounceAlertsTabBase() {
                       <p className="text-sm text-muted-foreground">
                         Taxa de bounce:{' '}
                         <span className="font-medium text-destructive">
-                          {alert.bounce_rate.toFixed(1)}%
+                          {formatPercent(alert.bounce_rate)}
                         </span>{' '}
                         (limite: {alert.threshold}%)
                       </p>
@@ -306,7 +307,7 @@ function BounceAlertsTabBase() {
                   <div>
                     <span className="font-medium">{alert.domain}</span>
                     <span className="ml-2 text-sm text-muted-foreground">
-                      {alert.bounce_rate.toFixed(1)}%
+                      {formatPercent(alert.bounce_rate)}
                     </span>
                   </div>
                   <span className="text-xs text-muted-foreground">

@@ -53,6 +53,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
+import { plural } from '@/lib/br-formats';
 import { Pagination } from '@/components/ui/pagination';
 
 const PAGE_SIZE = 20;
@@ -97,7 +98,7 @@ function FollowUpTabBase() {
 
   const handleCreate = async () => {
     if (!selectedEmail) {
-      toast.error('Selecione um email');
+      toast.error('Selecione um e-mail');
       return;
     }
 
@@ -184,7 +185,7 @@ function FollowUpTabBase() {
   if (isError) {
     return (
       <ErrorState
-        title="Não foi possível carregar os lembretes de follow-up"
+        title="Não foi possível carregar os lembretes de acompanhamento"
         description="Verifique a conexão e tente de novo."
         onRetry={() => refetch()}
       />
@@ -201,7 +202,7 @@ function FollowUpTabBase() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.pending}</div>
-            <p className="text-xs text-muted-foreground">Aguardando follow-up</p>
+            <p className="text-xs text-muted-foreground">Aguardando acompanhamento</p>
           </CardContent>
         </Card>
 
@@ -227,7 +228,7 @@ function FollowUpTabBase() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <div className="text-2xl font-bold">{stats.sent}</div>
-            <p className="text-xs text-muted-foreground">Follow-ups realizados</p>
+            <p className="text-xs text-muted-foreground">Acompanhamentos realizados</p>
           </CardContent>
         </Card>
       </div>
@@ -237,7 +238,7 @@ function FollowUpTabBase() {
         <div className="flex items-center justify-between rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3">
           <p className="flex items-center gap-2 text-sm font-medium">
             <BellRing className="h-4 w-4 text-destructive" />
-            {stats.due} {stats.due === 1 ? 'email precisa' : 'emails precisam'} de follow-up!
+            {stats.due} {stats.due === 1 ? 'e-mail precisa' : 'e-mails precisam'} de acompanhamento!
           </p>
           <Button
             size="sm"
@@ -280,19 +281,19 @@ function FollowUpTabBase() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="h-4 w-4" />
-              Novo Lembrete
+              Novo lembrete
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Criar Lembrete de Follow-up</DialogTitle>
+              <DialogTitle>Criar lembrete de acompanhamento</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Email</label>
+                <label className="text-sm font-medium">E-mail</label>
                 <Select value={selectedEmail} onValueChange={setSelectedEmail}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Selecione um email" />
+                    <SelectValue placeholder="Selecione um e-mail" />
                   </SelectTrigger>
                   <SelectContent>
                     {availableEmails.map((email) => (
@@ -322,7 +323,7 @@ function FollowUpTabBase() {
               </div>
 
               <Button onClick={handleCreate} className="w-full" disabled={createReminder.isPending}>
-                {createReminder.isPending ? 'Criando...' : 'Criar Lembrete'}
+                {createReminder.isPending ? 'Criando...' : 'Criar lembrete'}
               </Button>
             </div>
           </DialogContent>
@@ -367,7 +368,7 @@ function FollowUpTabBase() {
                           <EmptyState
                             type="followup"
                             title="Nenhum lembrete encontrado"
-                            description="Configure lembretes automáticos para fazer follow-up nos momentos certos."
+                            description="Configure lembretes automáticos para fazer acompanhamento nos momentos certos."
                             action={
                               <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
                                 <Plus className="h-4 w-4" />
@@ -400,7 +401,7 @@ function FollowUpTabBase() {
                           locale: ptBR,
                         })}
                       </TableCell>
-                      <TableCell className="hidden lg:table-cell">{reminder.reminder_days} dias</TableCell>
+                      <TableCell className="hidden lg:table-cell">{plural(reminder.reminder_days, 'dia', 'dias')}</TableCell>
                       <TableCell>
                         {getStatusBadge(
                           reminder.status,

@@ -81,7 +81,7 @@ export function CreateSequenceDialog({ open, onOpenChange, onSuccess }: CreateSe
         <DialogHeader>
           <DialogTitle>Nova Sequência de Email</DialogTitle>
           <DialogDescription>
-            Crie uma sequência automatizada de follow-ups baseada em comportamento do destinatário.
+            Crie uma sequência automatizada de acompanhamentos baseada em comportamento do destinatário.
           </DialogDescription>
         </DialogHeader>
 
@@ -93,7 +93,7 @@ export function CreateSequenceDialog({ open, onOpenChange, onSuccess }: CreateSe
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex: Follow-up Propostas"
+                placeholder="Ex: Acompanhamento de propostas"
                 required
               />
             </div>

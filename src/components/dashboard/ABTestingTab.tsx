@@ -38,6 +38,7 @@ import { ABTestResultsDialog } from './ABTestResultsDialog';
 import { ConfirmDialog } from './ConfirmDialog';
 import { pickFirst } from '@/lib/variant';
 
+import { plural } from '@/lib/br-formats';
 function SegmentPreviewLine({
   minScore,
   lastOpenDays,
@@ -60,7 +61,7 @@ function SegmentPreviewLine({
 
   const total = data?.length ?? 0;
 
-  let message = `${total} contato(s) elegíveis hoje. O disparo envia para no máximo 200 por rodada.`;
+  let message = `${plural(total, 'contato')} elegíveis hoje. O disparo envia para no máximo 200 por rodada.`;
   if (isLoading) message = 'Calculando o público elegível...';
   else if (isError) message = 'Não foi possível calcular o público agora.';
   else if (total === 0)
@@ -227,7 +228,7 @@ function ABTestingTabBase() {
                 <DialogHeader>
                   <DialogTitle>Criar Teste A/B</DialogTitle>
                   <DialogDescription>
-                    Configure dois assuntos diferentes para testar qual tem melhor performance
+                    Configure dois assuntos diferentes para testar qual tem melhor desempenho
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
@@ -248,7 +249,7 @@ function ABTestingTabBase() {
                     </Label>
                     <Input
                       id={formId + '-a-subject'}
-                      placeholder="Ex: 🔥 Oferta Imperdível - 50% OFF"
+                      placeholder="Ex: Oferta imperdível - 50% OFF"
                       value={newTest.variant_a_subject}
                       onChange={(e) =>
                         setNewTest((prev) => ({ ...prev, variant_a_subject: e.target.value }))
@@ -306,7 +307,7 @@ function ABTestingTabBase() {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
                         <Label htmlFor={formId + '-min-score'} className="text-xs text-muted-foreground">
-                          Score mínimo (0-100)
+                          Pontuação mínima (0-100)
                         </Label>
                         <Input
                           id={formId + '-min-score'}
@@ -416,7 +417,7 @@ function ABTestingTabBase() {
             <EmptyState
               type="abtesting"
               title="Nenhum teste A/B criado"
-              description="Compare diferentes assuntos de email para descobrir qual tem melhor performance e otimize suas taxas de abertura."
+              description="Compare diferentes assuntos de e-mail para descobrir qual tem melhor desempenho e otimize suas taxas de abertura."
               action={
                 <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
                   <Plus className="h-4 w-4" />
@@ -599,7 +600,7 @@ function ABTestingTabBase() {
                           {test.status === 'running' && suggestedWinner && (
                             <>
                               Variante <strong>{suggestedWinner}</strong> está com melhor
-                              performance ({suggestedWinner === 'A' ? openRateA : openRateB}% de
+                              desempenho ({suggestedWinner === 'A' ? openRateA : openRateB}% de
                               abertura)
                             </>
                           )}

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { TrendingUp, TrendingDown, Minus, Brain, Info } from 'lucide-react';
 import { useTrendPrediction } from '@/hooks/use-trend-prediction';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatPercent } from '@/lib/br-formats';
 import { ErrorState } from '@/components/ui/error-state';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
@@ -31,9 +32,9 @@ function TrendIcon({ trend }: { trend: 'up' | 'down' | 'stable' }) {
 function TrendBadge({ trend, metric }: { trend: 'up' | 'down' | 'stable'; metric: string }) {
   const labels = { up: 'Crescente', down: 'Decrescente', stable: 'Estável' };
   const descriptions = {
-    up: `A performance de ${metric} está aumentando em relação ao período anterior.`,
-    down: `A performance de ${metric} está diminuindo. Considere revisar sua estratégia.`,
-    stable: `A performance de ${metric} está consistente.`,
+    up: `O desempenho de ${metric} está aumentando em relação ao período anterior.`,
+    down: `O desempenho de ${metric} está diminuindo. Considere revisar sua estratégia.`,
+    stable: `O desempenho de ${metric} está consistente.`,
   };
   const variants: Record<string, 'default' | 'destructive' | 'secondary'> = {
     up: 'default',
@@ -129,7 +130,7 @@ function TrendPredictionTabBase() {
             Previsão de Tendências
           </CardTitle>
           <CardDescription>
-            Forecast de métricas futuras baseado em análise de dados históricos
+            Previsão de métricas futuras baseada em análise de dados históricos
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -154,13 +155,13 @@ function TrendPredictionTabBase() {
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Abertura Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedOpenRate.toFixed(1)}%
+                {formatPercent(data.summary.predictedOpenRate)}
               </p>
             </div>
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Cliques Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedClickRate.toFixed(1)}%
+                {formatPercent(data.summary.predictedClickRate)}
               </p>
             </div>
           </div>

@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/table';
 import { AlertTriangle, TrendingDown, CheckCircle2 } from 'lucide-react';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatPercent } from '@/lib/br-formats';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 
@@ -51,7 +52,7 @@ function rateBadge(rate: number) {
   );
   return (
     <Badge variant="outline" className={cn('font-mono text-xs', cls)}>
-      {rate.toFixed(2)}%
+      {formatPercent(rate, 2)}
     </Badge>
   );
 }
@@ -107,7 +108,7 @@ function WebhookFailureRatesTableBase() {
           <div className="rounded-lg border bg-card p-3">
             <p className="text-xs text-muted-foreground">Taxa global 24h</p>
             <p className="text-2xl font-bold">
-              {isLoading ? <Skeleton className="h-7 w-16" /> : `${globalRate.toFixed(2)}%`}
+              {isLoading ? <Skeleton className="h-7 w-16" /> : formatPercent(globalRate, 2)}
             </p>
           </div>
         </div>

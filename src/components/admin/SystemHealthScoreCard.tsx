@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Activity, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { ErrorBox } from '@/components/admin/PanelState';
+import { formatNumber } from '@/lib/br-formats';
 
 interface HealthResult {
   score: number;
@@ -73,7 +74,7 @@ function SystemHealthScoreCardBase() {
         ) : data ? (
           <>
             <div className="flex items-baseline gap-3">
-              <span className="text-4xl font-bold tabular-nums">{data.score.toFixed(1)}</span>
+              <span className="text-4xl font-bold tabular-nums">{formatNumber(data.score, 1)}</span>
               <span className="text-muted-foreground">/ 10</span>
               <Badge className={gradeColor(data.grade)}>Nota {data.grade}</Badge>
             </div>

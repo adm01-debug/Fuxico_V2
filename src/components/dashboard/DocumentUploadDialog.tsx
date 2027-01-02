@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { formatBytes } from '@/lib/br-formats';
 import {
   Dialog,
   DialogContent,
@@ -114,7 +115,7 @@ export function DocumentUploadDialog() {
             </div>
             {file && (
               <p className="text-sm text-muted-foreground">
-                {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                {file.name} ({formatBytes(file.size, 2)})
               </p>
             )}
           </div>

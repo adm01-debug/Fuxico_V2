@@ -25,6 +25,7 @@ import { AlertTriangle, RotateCcw, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatBytes } from '@/lib/br-formats';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
@@ -50,12 +51,6 @@ interface RestoreResult {
   sqlerrm?: string;
 }
 
-function fmtBytes(bytes: number | null): string {
-  if (bytes === null || !Number.isFinite(bytes)) return '—';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} kB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
 
 function fmtWhen(ts: string | null): string {
   if (!ts) return '—';
@@ -164,7 +159,7 @@ function IndexRestorePanelBase() {
                         {r.schema_name}.{r.table_name}
                       </TableCell>
                       <TableCell className="text-right font-mono">
-                        {fmtBytes(r.index_size_bytes)}
+                        {formatBytes(r.index_size_bytes ?? 0)}
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
                         {fmtWhen(r.dropped_at)}
@@ -203,7 +198,7 @@ function IndexRestorePanelBase() {
                 <p>
                   O índice voltará a existir em <code>{confirming?.schema_name}</code>.
                   <code>{confirming?.table_name}</code> ocupando{' '}
-                  {fmtBytes(confirming?.index_size_bytes ?? null)}. A recriação disputa lock com
+                  {formatBytes(confirming?.index_size_bytes ?? 0)}. A recriação disputa lock com
                   escritas na tabela — em tabelas grandes isso pode segurar gravações por alguns
                   segundos.
                 </p>
