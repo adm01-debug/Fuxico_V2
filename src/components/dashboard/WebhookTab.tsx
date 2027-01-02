@@ -2,7 +2,7 @@
 // FUXICO - Webhook Configuration Tab
 // =============================================================================
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import {
   useWebhookConfig,
   useWebhookLogs,
@@ -176,6 +176,7 @@ export default function WebhookTab() {
     );
   }
 
+  const eventsLabelId = useId();
   return (
     <div role="region" aria-label="WebhookTab" className="space-y-6">
       {/* Configuration Card */}
@@ -225,8 +226,12 @@ export default function WebhookTab() {
 
           {/* Events Selection */}
           <div className="space-y-4">
-            <Label>Eventos para notificar</Label>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <Label id={eventsLabelId}>Eventos para notificar</Label>
+            <div
+              role="group"
+              aria-labelledby={eventsLabelId}
+              className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+            >
               {AVAILABLE_EVENTS.map((event) => (
                 <div
                   key={event.id}

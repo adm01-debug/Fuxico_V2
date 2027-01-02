@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useId, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -29,6 +29,16 @@ import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDial
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
 
 function TemplatesTabBase() {
+  const newNameId = useId();
+  const newCategoryId = useId();
+  const newSubjectId = useId();
+  const newBodyId = useId();
+  const previewSubjectId = useId();
+  const previewBodyId = useId();
+  const editNameId = useId();
+  const editCategoryId = useId();
+  const editSubjectId = useId();
+  const editBodyId = useId();
   const {
     templates,
     isLoading,
@@ -238,16 +248,18 @@ function TemplatesTabBase() {
                 <div className="space-y-4 py-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Nome do Template</Label>
+                      <Label htmlFor={newNameId}>Nome do Template</Label>
                       <Input
+                        id={newNameId}
                         placeholder="Ex: Proposta Comercial"
                         value={newTemplate.name}
                         onChange={(e) => setNewTemplate({ ...newTemplate, name: e.target.value })}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Categoria</Label>
+                      <Label htmlFor={newCategoryId}>Categoria</Label>
                       <Input
+                        id={newCategoryId}
                         placeholder="Ex: Comercial"
                         value={newTemplate.category}
                         onChange={(e) =>
@@ -257,16 +269,18 @@ function TemplatesTabBase() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Assunto</Label>
+                    <Label htmlFor={newSubjectId}>Assunto</Label>
                     <Input
+                      id={newSubjectId}
                       placeholder="Use {{variavel}} para campos dinâmicos"
                       value={newTemplate.subject}
                       onChange={(e) => setNewTemplate({ ...newTemplate, subject: e.target.value })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Corpo do Email</Label>
+                    <Label htmlFor={newBodyId}>Corpo do Email</Label>
                     <Textarea
+                      id={newBodyId}
                       placeholder="Escreva o corpo do email..."
                       className="min-h-[200px]"
                       value={newTemplate.body}
@@ -399,12 +413,12 @@ function TemplatesTabBase() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
-              <Label className="text-sm text-muted-foreground">Assunto:</Label>
-              <p className="font-medium">{selectedTemplate?.subject}</p>
+              <Label htmlFor={previewSubjectId} className="text-sm text-muted-foreground">Assunto:</Label>
+              <p id={previewSubjectId} className="font-medium">{selectedTemplate?.subject}</p>
             </div>
             <div>
-              <Label className="text-sm text-muted-foreground">Corpo:</Label>
-              <div className="whitespace-pre-wrap rounded-lg bg-muted/30 p-4 text-sm">
+              <Label htmlFor={previewBodyId} className="text-sm text-muted-foreground">Corpo:</Label>
+              <div id={previewBodyId} className="whitespace-pre-wrap rounded-lg bg-muted/30 p-4 text-sm">
                 {selectedTemplate?.body}
               </div>
             </div>
@@ -439,30 +453,34 @@ function TemplatesTabBase() {
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Nome do Template</Label>
+                <Label htmlFor={editNameId}>Nome do Template</Label>
                 <Input
+                  id={editNameId}
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Categoria</Label>
+                <Label htmlFor={editCategoryId}>Categoria</Label>
                 <Input
+                  id={editCategoryId}
                   value={editForm.category}
                   onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Assunto</Label>
+              <Label htmlFor={editSubjectId}>Assunto</Label>
               <Input
+                id={editSubjectId}
                 value={editForm.subject}
                 onChange={(e) => setEditForm({ ...editForm, subject: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor={editBodyId}>Corpo do Email</Label>
               <Textarea
+                id={editBodyId}
                 className="min-h-[200px]"
                 value={editForm.body}
                 onChange={(e) => setEditForm({ ...editForm, body: e.target.value })}

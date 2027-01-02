@@ -242,7 +242,7 @@ function ABTestingTabBase() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="flex items-center gap-2">
+                    <Label htmlFor={formId + '-a-subject'} className="flex items-center gap-2">
                       <Badge variant="info">A</Badge>
                       Variante A - Assunto
                     </Label>
@@ -257,7 +257,7 @@ function ABTestingTabBase() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="flex items-center gap-2">
+                    <Label htmlFor={formId + '-b-subject'} className="flex items-center gap-2">
                       <Badge variant="info">B</Badge>
                       Variante B - Assunto
                     </Label>
@@ -299,7 +299,7 @@ function ABTestingTabBase() {
                   </div>
 
                   <div className="space-y-2 rounded-lg border p-3">
-                    <Label className="flex items-center gap-2">
+                    <Label id={formId + '-behavior'} className="flex items-center gap-2">
                       <Target className="h-4 w-4" />
                       Segmentação comportamental (opcional)
                     </Label>
@@ -380,7 +380,7 @@ function ABTestingTabBase() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="flex items-center gap-2">
+                    <Label htmlFor={formId + '-recipient'} className="flex items-center gap-2">
                       <Mail className="h-4 w-4" />
                       Email de Teste (opcional)
                     </Label>

@@ -108,6 +108,11 @@ function StepCard({
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState<StepFormData>(() => stepToFormData(step));
   const conditionId = useId();
+  const daysFieldId = useId();
+  const hoursFieldId = useId();
+  const subjectFieldId = useId();
+  const bodyFieldId = useId();
+  const activeFieldId = useId();
   const guard = useUnsavedChanges({
     when: isOpen && formDataDiffers(formData, stepToFormData(step)),
   });
@@ -175,8 +180,9 @@ function StepCard({
           <CardContent className="space-y-4 pt-0">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Dias após etapa anterior</Label>
+                <Label htmlFor={daysFieldId}>Dias após etapa anterior</Label>
                 <Input
+                  id={daysFieldId}
                   type="number"
                   min={0}
                   value={formData.delay_days}
@@ -184,8 +190,9 @@ function StepCard({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Horas adicionais</Label>
+                <Label htmlFor={hoursFieldId}>Horas adicionais</Label>
                 <Input
+                  id={hoursFieldId}
                   type="number"
                   min={0}
                   max={23}
@@ -217,8 +224,9 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Assunto do Email</Label>
+              <Label htmlFor={subjectFieldId}>Assunto do Email</Label>
               <Input
+                id={subjectFieldId}
                 value={formData.subject}
                 onChange={(e) => handleChange('subject', e.target.value)}
                 placeholder="Ex: Re: {{subject_original}}"
@@ -229,8 +237,9 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor={bodyFieldId}>Corpo do Email</Label>
               <Textarea
+                id={bodyFieldId}
                 value={formData.body}
                 onChange={(e) => handleChange('body', e.target.value)}
                 placeholder="Escreva o conteúdo do email..."
@@ -241,10 +250,11 @@ function StepCard({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Switch
+                  id={activeFieldId}
                   checked={formData.is_active}
                   onCheckedChange={(checked) => handleChange('is_active', checked)}
                 />
-                <Label>Etapa ativa</Label>
+                <Label htmlFor={activeFieldId}>Etapa ativa</Label>
               </div>
 
               <div className="flex items-center gap-2">
@@ -284,6 +294,10 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
   const [isAddingStep, setIsAddingStep] = useState(false);
   const [newStep, setNewStep] = useState<StepFormData>(EMPTY_STEP);
   const newConditionId = useId();
+  const newDaysFieldId = useId();
+  const newHoursFieldId = useId();
+  const newSubjectFieldId = useId();
+  const newBodyFieldId = useId();
   const newStepGuard = useUnsavedChanges({
     when: isAddingStep && formDataDiffers(newStep, EMPTY_STEP),
   });
@@ -351,8 +365,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Dias após etapa anterior</Label>
+                <Label htmlFor={newDaysFieldId}>Dias após etapa anterior</Label>
                 <Input
+                  id={newDaysFieldId}
                   type="number"
                   min={0}
                   value={newStep.delay_days}
@@ -362,8 +377,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
                 />
               </div>
               <div className="space-y-2">
-                <Label>Horas adicionais</Label>
+                <Label htmlFor={newHoursFieldId}>Horas adicionais</Label>
                 <Input
+                  id={newHoursFieldId}
                   type="number"
                   min={0}
                   max={23}
@@ -400,8 +416,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Assunto do Email</Label>
+              <Label htmlFor={newSubjectFieldId}>Assunto do Email</Label>
               <Input
+                id={newSubjectFieldId}
                 value={newStep.subject}
                 onChange={(e) => setNewStep((prev) => ({ ...prev, subject: e.target.value }))}
                 placeholder="Ex: Re: Proposta Comercial"
@@ -409,8 +426,9 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Corpo do Email</Label>
+              <Label htmlFor={newBodyFieldId}>Corpo do Email</Label>
               <Textarea
+                id={newBodyFieldId}
                 value={newStep.body}
                 onChange={(e) => setNewStep((prev) => ({ ...prev, body: e.target.value }))}
                 placeholder="Escreva o conteúdo do email..."

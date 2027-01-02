@@ -31,7 +31,6 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
-import { Label } from '@/components/ui/label';
 import { useMfaBackupCodes } from '@/hooks/use-mfa-backup-codes';
 
 export function MFASettingsPanel() {
@@ -357,7 +356,7 @@ export function MFASettingsPanel() {
                       </div>
                     )}
                     <div className="space-y-1">
-                      <Label className="text-xs">Ou digite o código manualmente:</Label>
+                      <div className="text-xs font-medium">Ou digite o código manualmente:</div>
                       <div className="flex items-center gap-2">
                         <code className="flex-1 break-all rounded bg-muted p-2 font-mono text-xs">
                           {secret}
@@ -376,8 +375,8 @@ export function MFASettingsPanel() {
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Código de 6 dígitos do app:</Label>
-                      <InputOTP maxLength={6} value={verifyCode} onChange={setVerifyCode}>
+                      <div className="text-xs font-medium">Código de 6 dígitos do app:</div>
+                      <InputOTP maxLength={6} value={verifyCode} onChange={setVerifyCode} aria-label="Código de 6 dígitos do app">
                         <InputOTPGroup className="justify-center">
                           <InputOTPSlot index={0} />
                           <InputOTPSlot index={1} />

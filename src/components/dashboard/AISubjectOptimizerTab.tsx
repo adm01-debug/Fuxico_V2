@@ -2,7 +2,7 @@
 // FUXICO - AI Subject Optimizer Tab
 // =============================================================================
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,6 +42,10 @@ interface Suggestion {
 }
 
 export default function AISubjectOptimizerTab() {
+  const subjectId = useId();
+  const contextId = useId();
+  const audienceId = useId();
+  const toneId = useId();
   const [originalSubject, setOriginalSubject] = useState('');
   const [context, setContext] = useState('');
   const [audience, setAudience] = useState('general');
@@ -134,8 +138,9 @@ export default function AISubjectOptimizerTab() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Assunto Original</Label>
+              <Label htmlFor={subjectId}>Assunto Original</Label>
               <Input
+                id={subjectId}
                 placeholder="Ex: Proposta Comercial Q1 2026"
                 value={originalSubject}
                 onChange={(e) => setOriginalSubject(e.target.value)}
@@ -143,8 +148,9 @@ export default function AISubjectOptimizerTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>Contexto (opcional)</Label>
+              <Label htmlFor={contextId}>Contexto (opcional)</Label>
               <Textarea
+                id={contextId}
                 placeholder="Descreva o conteúdo do email..."
                 value={context}
                 onChange={(e) => setContext(e.target.value)}
@@ -154,9 +160,9 @@ export default function AISubjectOptimizerTab() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label>Audiência</Label>
+                <Label htmlFor={audienceId}>Audiência</Label>
                 <Select value={audience} onValueChange={setAudience}>
-                  <SelectTrigger>
+                  <SelectTrigger id={audienceId}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -169,9 +175,9 @@ export default function AISubjectOptimizerTab() {
               </div>
 
               <div className="space-y-2">
-                <Label>Tom</Label>
+                <Label htmlFor={toneId}>Tom</Label>
                 <Select value={tone} onValueChange={setTone}>
-                  <SelectTrigger>
+                  <SelectTrigger id={toneId}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

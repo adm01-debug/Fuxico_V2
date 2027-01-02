@@ -155,7 +155,7 @@ export function CreateReportDialog({
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Métricas</Label>
+            <div className="text-sm font-medium">Métricas</div>
             <div className="grid grid-cols-2 gap-2">
               {metricOptions.map((option) => (
                 <div key={option.value} className="flex items-center space-x-2">
@@ -172,7 +172,7 @@ export function CreateReportDialog({
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Destinatários</Label>
+            <div className="text-sm font-medium">Destinatários</div>
             <div className="mb-2 flex flex-wrap gap-1">
               {newReport.recipients.map((email) => (
                 <Badge

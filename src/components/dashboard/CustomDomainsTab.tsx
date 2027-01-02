@@ -4,7 +4,7 @@
 // prova publica e remover o dominio. Backend: verify-custom-domain.
 // =============================================================================
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   DOMAIN_STATUS_LABELS,
   DOMAIN_VERIFICATION_LABELS,
@@ -78,11 +78,12 @@ function InstructionBlock({
   onCopy: (value: string, label: string) => void;
   copied: string | null;
 }) {
+  const fieldId = useId();
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <Label htmlFor={fieldId}>{label}</Label>
       <div className="flex items-center gap-2">
-        <Input value={value} readOnly className="font-mono text-xs" aria-label={label} />
+        <Input id={fieldId} value={value} readOnly className="font-mono text-xs" aria-label={label} />
         <Button
           variant="outline"
           size="sm"
