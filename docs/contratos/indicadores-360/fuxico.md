@@ -8,7 +8,8 @@ o envelope completo com `itens` vazio, nunca um 200 vazio nem um erro.
 - **Data de estreia:** 05/01/2027 — antes disso `itens` é `[]`.
 - **Contrato:** `Promo_360_V1/docs/contratos/indicadores-360/LEIAME.md` (v1.7) e
   `Promo_360_V1/supabase/contratos/indicadores-360.v1.schema.json` (a lei executável).
-- **Desfazer:** `supabase/voltas/20261231120000_porta_indicadores_360_fuxico/volta.sql`.
+- **Desfazer:** `supabase/voltas/20261231120000_porta_indicadores_360_fuxico/volta.sql` (porta inteira) e
+  `supabase/voltas/20270102130000_porta_indicadores_360_leitura_e_fuso/volta.sql` (só o ajuste de leitura e fuso).
 - **Asserções:** `supabase/tests/porta_indicadores_360_assertions.sql`.
 
 ## Já entrega
@@ -19,7 +20,8 @@ o envelope completo com `itens` vazio, nunca um 200 vazio nem um erro.
 | `P13.F2.I02` | Mensagens enviadas contra entregues | `tracked_emails` do dia com `delivery_status = 'delivered'`; unidade `mensagens`; `n_amostra` é o total enviado, então a razão sai de `valor / n_amostra` |
 | `P13.F2.I04` | Mensagens rejeitadas aguardando conserto | `tracked_emails` do dia com `delivery_status = 'bounced'`; unidade `mensagens`; `n_amostra` é o total enviado |
 
-Todos os itens usam `periodo.tipo = 'dia'`, com `inicio` e `fim` como instante UTC (`...Z`). Um item só
+Todos os itens usam `periodo.tipo = 'dia'`, com `inicio` e `fim` como instante no fuso de São Paulo
+(`...-03:00`, igual a `gerado_em`), e `referencia_abrir = https://fuxico-v2.vercel.app/tracking`. Um item só
 aparece quando `n_amostra > 0` — dia sem movimento devolve `itens` menor, nunca item com denominador zero.
 Nenhum item carrega dado pessoal: sem nome, sem e-mail, sem telefone, sem CPF na resposta.
 
@@ -52,6 +54,8 @@ não tem dado no Fuxico — não há registro de resposta nem evento de horário
   só desliga (`ativo = false`), e a chave passa a responder 401.
 - **Versão do contrato:** `indicadores_360_versao('fuxico')` devolve `'1'`. A função é fechada a `anon` e
   `authenticated`; só o `service_role` lê.
+- **Leitura por GET:** a transação é somente leitura, então `ultimo_acesso_em` só é gravado quando a
+  chamada permite escrita (POST). A leitura responde nos dois casos.
 - **Sinal de vida:** `sinal_de_vida` é igual a `gerado_em` e muda a cada chamada — é o que prova que a
   porta está viva e não é cache.
 - **`desde`** é aceito e ignorado: o Fuxico sempre devolve o período corrente completo (`periodo.tipo = 'dia'`).
