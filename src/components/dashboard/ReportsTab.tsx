@@ -12,6 +12,7 @@ import { useTrackingStats } from '@/features/tracking/hooks/use-tracking';
 import { useScheduledReports } from '@/hooks/use-scheduled-reports';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { CreateReportDialog } from './reports/CreateReportDialog';
 import { metricOptions } from './reports/report-metric-options';
 import { Plus, ChevronDown } from 'lucide-react';
@@ -20,6 +21,9 @@ function ReportsTabBase() {
   const {
     reports = [],
     isLoading,
+    isError: reportsError,
+    isFetching: reportsFetching,
+    refetch: refetchReports,
     createReport,
     toggleEnabled,
     addRecipient,
@@ -70,7 +74,14 @@ function ReportsTabBase() {
     csv: { label: 'CSV', icon: <TrendingUp className="h-4 w-4" /> },
   };
 
-  const { data: stats } = useTrackingStats();
+  const {
+    data: stats,
+    isLoading: statsLoading,
+    isError: statsError,
+    isFetching: statsFetching,
+    refetch: refetchStats,
+  } = useTrackingStats();
+  const statsFailed = statsError || (!statsLoading && !stats);
 
   if (isLoading) {
     return (
@@ -104,23 +115,55 @@ function ReportsTabBase() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4 text-center md:grid-cols-4">
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-primary">{stats?.totalEmails || 0}</p>
-              <p className="text-xs text-muted-foreground">Emails rastreados</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-success-strong">{stats?.totalOpens || 0}</p>
-              <p className="text-xs text-muted-foreground">Aberturas registradas</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold text-info-strong">{stats?.totalClicks || 0}</p>
-              <p className="text-xs text-muted-foreground">Cliques registrados</p>
-            </div>
-            <div className="rounded-lg bg-muted/50 p-4">
-              <p className="text-2xl font-bold">{stats?.totalEmails || 0}</p>
-              <p className="text-xs text-muted-foreground">Registros no período</p>
-            </div>
+            {statsLoading ? (
+              <>
+                {["Emails rastreados", "Aberturas registradas", "Cliques registrados", "Registros no período"].map((label) => (
+                  <div key={label} className="rounded-lg bg-muted/50 p-4">
+                    <Skeleton className="mx-auto h-8 w-16" />
+                    <p className="text-xs text-muted-foreground">{label}</p>
+                  </div>
+                ))}
+              </>
+            ) : statsFailed ? (
+              <>
+                {["Emails rastreados", "Aberturas registradas", "Cliques registrados", "Registros no período"].map((label) => (
+                  <div key={label} className="rounded-lg bg-muted/50 p-4">
+                    <p className="text-2xl font-bold">—</p>
+                    <p className="text-xs text-muted-foreground">Não carregou</p>
+                    <p className="text-xs text-muted-foreground">{label}</p>
+                  </div>
+                ))}
+              </>
+            ) : (
+              <>
+                <div className="rounded-lg bg-muted/50 p-4">
+                  <p className="text-2xl font-bold text-primary">{stats?.totalEmails ?? 0}</p>
+                  <p className="text-xs text-muted-foreground">Emails rastreados</p>
+                </div>
+                <div className="rounded-lg bg-muted/50 p-4">
+                  <p className="text-2xl font-bold text-success-strong">{stats?.totalOpens ?? 0}</p>
+                  <p className="text-xs text-muted-foreground">Aberturas registradas</p>
+                </div>
+                <div className="rounded-lg bg-muted/50 p-4">
+                  <p className="text-2xl font-bold text-info-strong">{stats?.totalClicks ?? 0}</p>
+                  <p className="text-xs text-muted-foreground">Cliques registrados</p>
+                </div>
+                <div className="rounded-lg bg-muted/50 p-4">
+                  <p className="text-2xl font-bold">{stats?.totalEmails ?? 0}</p>
+                  <p className="text-xs text-muted-foreground">Registros no período</p>
+                </div>
+              </>
+            )}
           </div>
+          {statsFailed && (
+            <ErrorState
+              title="Não foi possível carregar as estatísticas"
+              description="Verifique sua conexão e tente de novo."
+              isRetrying={statsFetching}
+              onRetry={() => void refetchStats()}
+              className="mt-4"
+            />
+          )}
         </CardContent>
       </Card>
 
@@ -143,7 +186,14 @@ function ReportsTabBase() {
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          {!reports || reports.length === 0 ? (
+          {reportsError ? (
+            <ErrorState
+              title="Não foi possível carregar os relatórios"
+              description="Verifique sua conexão e tente de novo."
+              isRetrying={reportsFetching}
+              onRetry={() => void refetchReports()}
+            />
+          ) : !reports || reports.length === 0 ? (
             <EmptyState
               type="reports"
               title="Nenhum relatório agendado"
@@ -271,7 +321,7 @@ function ReportsTabBase() {
                 </li>
               ))}
             </ul>
-            </ul>
+          )}
         </CardContent>
       </Card>
 
@@ -281,30 +331,39 @@ function ReportsTabBase() {
           <CardTitle>Estatísticas Rápidas</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-primary">{reports?.length || 0}</p>
-              <p className="text-xs text-muted-foreground">Relatórios configurados</p>
+          {reportsError ? (
+            <ErrorState
+              title="Não foi possível carregar as estatísticas dos relatórios"
+              description="Verifique sua conexão e tente de novo."
+              isRetrying={reportsFetching}
+              onRetry={() => void refetchReports()}
+            />
+          ) : (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="text-center">
+                <p className="text-2xl font-bold text-primary">{reports.length}</p>
+                <p className="text-xs text-muted-foreground">Relatórios configurados</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl font-bold text-success-strong">
+                  {reports.filter((r) => r.enabled).length}
+                </p>
+                <p className="text-xs text-muted-foreground">Ativos</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl font-bold">
+                  {reports.reduce((acc, r) => acc + (r.recipients?.length || 0), 0)}
+                </p>
+                <p className="text-xs text-muted-foreground">Destinatários</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl font-bold">
+                  {reports.filter((r) => r.last_sent_at).length}
+                </p>
+                <p className="text-xs text-muted-foreground">Já enviados</p>
+              </div>
             </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-success-strong">
-                {reports?.filter((r) => r.enabled).length || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Ativos</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold">
-                {reports?.reduce((acc, r) => acc + (r.recipients?.length || 0), 0) || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Destinatários</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold">
-                {reports?.filter((r) => r.last_sent_at).length || 0}
-              </p>
-              <p className="text-xs text-muted-foreground">Já enviados</p>
-            </div>
-          </div>
+          )}
         </CardContent>
       </Card>
     </div>

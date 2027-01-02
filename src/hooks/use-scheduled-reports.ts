@@ -63,7 +63,9 @@ export function useScheduledReports() {
   const {
     data: reports = [],
     isLoading,
+    isError,
     error,
+    refetch,
   } = useQuery({
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -238,7 +240,9 @@ export function useScheduledReports() {
   return {
     reports,
     isLoading,
+    isError,
     error,
+    refetch,
     createReport,
     updateReport,
     deleteReport,
