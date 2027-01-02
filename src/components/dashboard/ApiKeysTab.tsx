@@ -22,6 +22,12 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
   Table,
   TableBody,
   TableCell,
@@ -45,6 +51,7 @@ import {
   Loader2,
   Plug,
   Plus,
+  MoreHorizontal,
   RefreshCw,
   Send,
 } from 'lucide-react';
@@ -265,11 +272,11 @@ export default function ApiKeysTab() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Nome</TableHead>
-                      <TableHead>Chave</TableHead>
-                      <TableHead>Criada em</TableHead>
-                      <TableHead>Ultimo uso</TableHead>
+                      <TableHead className="hidden md:table-cell">Chave</TableHead>
+                      <TableHead className="hidden md:table-cell">Criada em</TableHead>
+                      <TableHead className="hidden md:table-cell">Último uso</TableHead>
                       <TableHead>Ativa</TableHead>
-                      <TableHead className="text-right">Acoes</TableHead>
+                      <TableHead className="text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -278,17 +285,22 @@ export default function ApiKeysTab() {
                       return (
                         <TableRow key={key.id}>
                           <TableCell className="font-medium">
-                            {key.name || <span className="text-muted-foreground">Sem nome</span>}
+                            <span className="block max-w-[150px] truncate">
+                              {key.name || <span className="text-muted-foreground">Sem nome</span>}
+                            </span>
+                            <code className="block max-w-[150px] truncate font-mono text-xs font-normal text-muted-foreground md:hidden">
+                              {maskApiKey(key.key)}
+                            </code>
                           </TableCell>
-                          <TableCell>
+                          <TableCell className="hidden md:table-cell">
                             <code className="rounded bg-muted px-2 py-1 text-xs">
                               {revealed ? key.key : maskApiKey(key.key)}
                             </code>
                           </TableCell>
-                          <TableCell className="text-sm text-muted-foreground">
+                          <TableCell className="hidden text-sm text-muted-foreground md:table-cell">
                             {formatDate(key.created_at)}
                           </TableCell>
-                          <TableCell className="text-sm text-muted-foreground">
+                          <TableCell className="hidden text-sm text-muted-foreground md:table-cell">
                             {formatDate(key.last_used_at)}
                           </TableCell>
                           <TableCell>
@@ -298,43 +310,73 @@ export default function ApiKeysTab() {
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center justify-end gap-1">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => toggleReveal(key.id)}
-                                aria-label={revealed ? 'Ocultar chave' : 'Revelar chave'}
-                              >
-                                {revealed ? (
-                                  <EyeOff className="h-4 w-4" />
-                                ) : (
-                                  <Eye className="h-4 w-4" />
-                                )}
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => copy(key.key, 'Chave')}
-                                aria-label="Copiar chave"
-                              >
-                                {copiedValue === key.key ? (
-                                  <Check className="h-4 w-4" />
-                                ) : (
-                                  <Copy className="h-4 w-4" />
-                                )}
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => handleTest(key)}
-                                disabled={testApiKey.isPending || !key.is_active}
-                                aria-label="Testar chave"
-                              >
-                                {testApiKey.isPending ? (
-                                  <Loader2 className="h-4 w-4 animate-spin" />
-                                ) : (
-                                  <Send className="h-4 w-4" />
-                                )}
-                              </Button>
+                              <div className="hidden items-center gap-1 md:flex">
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => toggleReveal(key.id)}
+                                  aria-label={revealed ? 'Ocultar chave' : 'Revelar chave'}
+                                >
+                                  {revealed ? (
+                                    <EyeOff className="h-4 w-4" />
+                                  ) : (
+                                    <Eye className="h-4 w-4" />
+                                  )}
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => copy(key.key, 'Chave')}
+                                  aria-label="Copiar chave"
+                                >
+                                  {copiedValue === key.key ? (
+                                    <Check className="h-4 w-4" />
+                                  ) : (
+                                    <Copy className="h-4 w-4" />
+                                  )}
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => handleTest(key)}
+                                  disabled={testApiKey.isPending || !key.is_active}
+                                  aria-label="Testar chave"
+                                >
+                                  {testApiKey.isPending ? (
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                  ) : (
+                                    <Send className="h-4 w-4" />
+                                  )}
+                                </Button>
+                              </div>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="icon" className="md:hidden" aria-label="Ações">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem onClick={() => toggleReveal(key.id)}>
+                                    {revealed ? (
+                                      <EyeOff className="mr-2 h-4 w-4" />
+                                    ) : (
+                                      <Eye className="mr-2 h-4 w-4" />
+                                    )}
+                                    {revealed ? 'Ocultar chave' : 'Revelar chave'}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem onClick={() => copy(key.key, 'Chave')}>
+                                    <Copy className="mr-2 h-4 w-4" />
+                                    Copiar chave
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => handleTest(key)}
+                                    disabled={testApiKey.isPending || !key.is_active}
+                                  >
+                                    <Send className="mr-2 h-4 w-4" />
+                                    Testar chave
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
                               <Switch
                                 checked={key.is_active}
                                 onCheckedChange={(checked) => handleToggle(key, checked)}
