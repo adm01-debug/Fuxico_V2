@@ -2080,7 +2080,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 px, sem rolagem lateral nas 4 tabelas, linha ≤ 72 px e botão de ação visível
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001, E008
-- Status: [ ]
+- Status: [x]
 
 ### E138 — Deixar todos os filtros de e-mail alcançáveis no celular
 
@@ -2094,7 +2094,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375×812 os 4 controles têm `getBoundingClientRect().right` até 375 e não há rolagem lateral na barra
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E001, E062
-- Status: [ ]
+- Status: [x]
 
 ### E139 — Arrumar filtros e tabela da Auditoria no celular
 
@@ -2108,7 +2108,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Aceite: Em 375 busca e filtro têm a mesma largura e a mesma margem esquerda; tabela sem rolagem lateral, 3 colunas; em 1366 a distância entre busca e filtro é de 16 px.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E081
-- Status: [ ]
+- Status: [x]
 
 ### E140 — Mostrar só o essencial das chaves de API e do histórico de webhooks no celular
 
@@ -2125,7 +2125,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
   - Fazer o histórico de webhooks caber no celular: Em 375 rolagem lateral da tabela = 0 com dados normais e extremos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E001
-- Status: [ ]
+- Status: [x]
 
 ### E141 — Colocar os acentos que faltam em 10 arquivos
 
