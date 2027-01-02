@@ -34,6 +34,11 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRealtimeNotifications } from '@/hooks/use-realtime-notifications';
+import type { TabId } from './DashboardSidebar';
+
+interface NotificationCenterProps {
+  onNavigate?: (tab: TabId) => void;
+}
 
 interface Notification {
   id: string;
@@ -99,7 +104,7 @@ const notificationTypeConfig = {
   },
 };
 
-function NotificationCenterBase() {
+function NotificationCenterBase({ onNavigate }: NotificationCenterProps) {
   const [notifications, setNotifications] = useLocalStorage<Notification[]>('notifications', []);
   const [settings, setSettings] = useLocalStorage<NotificationSettings>(
     'notification-settings',
@@ -148,6 +153,13 @@ function NotificationCenterBase() {
   const clearAll = () => {
     setNotifications([]);
     toast.success('Notificações limpas');
+  };
+
+  const handleOpenNotification = (notification: Notification) => {
+    markAsRead(notification.id);
+    setIsOpen(false);
+    setShowSettings(false);
+    onNavigate?.(notification.type === 'bounce' ? 'bouncealerts' : 'emails');
   };
 
   const removeNotification = (id: string, e: React.MouseEvent) => {
@@ -370,7 +382,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={markAllAsRead}
-                    className="h-7 gap-2 text-xs text-muted-foreground hover:text-foreground"
+                    className="gap-2 text-xs text-muted-foreground hover:text-foreground"
                     disabled={unreadCount === 0}
                   >
                     <CheckCheck className="h-4 w-4" />
@@ -380,7 +392,7 @@ function NotificationCenterBase() {
                     variant="ghost"
                     size="sm"
                     onClick={clearAll}
-                    className="h-7 gap-2 text-xs text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                    className="gap-2 text-xs text-destructive-strong hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash2 className="h-4 w-4" />
                     Limpar
@@ -419,10 +431,9 @@ function NotificationCenterBase() {
                             exit={{ opacity: 0, height: 0, marginBottom: 0 }}
                             transition={{ delay: index * 0.03 }}
                             className={cn(
-                              'group relative flex cursor-pointer items-start gap-3 px-4 py-3 transition-all hover:bg-muted/50',
+                              'relative flex items-start',
                               !notification.read && 'bg-primary/5'
                             )}
-                            onClick={() => markAsRead(notification.id)}
                           >
                             {/* Unread indicator */}
                             {!notification.read && (
@@ -433,6 +444,11 @@ function NotificationCenterBase() {
                               />
                             )}
 
+                            <button
+                              type="button"
+                              className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-4 pr-1 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                              onClick={() => handleOpenNotification(notification)}
+                            >
                             <div
                               className={cn(
                                 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all',
@@ -445,28 +461,18 @@ function NotificationCenterBase() {
                             </div>
 
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-start justify-between gap-2">
-                                <p
-                                  className={cn(
-                                    'truncate text-sm',
-                                    !notification.read && 'font-semibold'
-                                  )}
-                                >
-                                  {notification.title}
-                                </p>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="-mr-1 h-5 w-5 opacity-0 transition-opacity group-hover:opacity-100"
-                                  onClick={(e) => removeNotification(notification.id, e)}
-                                >
-                                  <X className="h-4 w-4" />
-                                </Button>
-                              </div>
+                              <p
+                                className={cn(
+                                  'truncate text-sm',
+                                  !notification.read && 'font-semibold'
+                                )}
+                              >
+                                {notification.title}
+                              </p>
                               <p className="mt-0.5 truncate text-xs text-muted-foreground">
                                 {notification.message}
                               </p>
-                              <div className="mt-2 flex items-center gap-2">
+                              <div className="mt-2 flex flex-wrap items-center gap-2">
                                 <Badge
                                   variant="outline"
                                   className={cn('px-2 py-0 text-xs', config.color, config.bgColor)}
@@ -481,6 +487,16 @@ function NotificationCenterBase() {
                                 </span>
                               </div>
                             </div>
+                            </button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="mr-1 mt-2 h-8 w-8 shrink-0 text-muted-foreground"
+                              aria-label={`Remover: ${notification.title}`}
+                              onClick={(e) => removeNotification(notification.id, e)}
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
                           </motion.div>
                         );
                       })}
