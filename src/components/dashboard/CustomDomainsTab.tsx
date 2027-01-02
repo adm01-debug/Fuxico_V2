@@ -44,6 +44,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -192,7 +193,7 @@ function InstructionsCard({
 }
 
 export default function CustomDomainsTab() {
-  const { data: domain, isLoading, isFetching, refetch } = useCustomDomain();
+  const { data: domain, isLoading, isFetching, isError, refetch } = useCustomDomain();
   const registerDomain = useRegisterCustomDomain();
   const verifyDomain = useVerifyCustomDomain();
   const removeDomain = useRemoveCustomDomain();
@@ -297,6 +298,17 @@ export default function CustomDomainsTab() {
                     <Skeleton className="h-10 w-full" />
                     <Skeleton className="h-10 w-2/3" />
                   </div>
+                ),
+              ],
+              [
+                isError,
+                () => (
+                  <ErrorState
+                    title="Não foi possível carregar o domínio próprio"
+                    description="Verifique a conexão e tente de novo."
+                    isRetrying={isFetching}
+                    onRetry={() => void refetch()}
+                  />
                 ),
               ],
               [

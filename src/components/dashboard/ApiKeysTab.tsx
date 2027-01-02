@@ -30,6 +30,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -65,7 +66,7 @@ const ZAPIER_PAYLOAD_EXAMPLE = `{
 
 export default function ApiKeysTab() {
   const queryClient = useQueryClient();
-  const { data: apiKeys, isLoading, isFetching } = useApiKeys();
+  const { data: apiKeys, isLoading, isFetching, isError, refetch } = useApiKeys();
   const createApiKey = useCreateApiKey();
   const setActive = useSetApiKeyActive();
   const testApiKey = useTestApiKey();
@@ -233,6 +234,17 @@ export default function ApiKeysTab() {
                   <div className="flex h-24 items-center justify-center">
                     <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                   </div>
+                ),
+              ],
+              [
+                isError,
+                () => (
+                  <ErrorState
+                    title="Não foi possível carregar as chaves de API"
+                    description="Verifique a conexão e tente de novo."
+                    isRetrying={isFetching}
+                    onRetry={() => void refetch()}
+                  />
                 ),
               ],
               [
