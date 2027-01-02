@@ -9,6 +9,7 @@
 // que nao existe.
 // =============================================================================
 
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -63,8 +64,13 @@ function corpoEstatico(sql) {
  * funcao, tabela, visao, coluna (tabela+campo), policy (nome+tabela),
  * gatilho (nome+tabela) e trava/constraint (nome+tabela).
  * Mesma lista para os dois programas: "existe" nunca diverge entre eles.
+ *
+ * `compararFuncao`: junta a cada funcao o md5 do corpo escrito no arquivo. Sem isso,
+ * um CREATE OR REPLACE que so muda o corpo saia como "ja estava no banco" e nunca era
+ * aplicado (02/01/2027, 20270102090000). Serve para quem vai aplicar UM arquivo; a
+ * reconciliacao do historico nao usa, porque funcao antiga ja foi trocada por outra.
  */
-export function objetosDa(sql) {
+export function objetosDa(sql, { compararFuncao = false } = {}) {
   const limpo = semComentario(sql);
   const corpo = corpoEstatico(sql);
   const alvos = [];
@@ -79,6 +85,13 @@ export function objetosDa(sql) {
 
   for (const m of limpo.matchAll(/\bCREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+([a-zA-Z_"][\w."]*)\s*\(/gi)) {
     add('funcao', semPublic(m[1]));
+  }
+  if (compararFuncao) {
+    const corpos = /\bCREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+([a-zA-Z_"][\w."]*)\s*\([^;]*?\bAS\s+(\$\w*\$)([\s\S]*?)\2/gi;
+    for (const m of String(sql).matchAll(corpos)) {
+      const alvo = alvos.find((a) => a.tipo === 'funcao' && a.nome === semPublic(m[1]));
+      if (alvo) alvo.md5 = createHash('md5').update(m[3]).digest('hex');
+    }
   }
   for (const m of limpo.matchAll(/\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z_"][\w."]*)/gi)) {
     add('tabela', semPublic(m[1]));
@@ -113,14 +126,14 @@ export function objetosDa(sql) {
  */
 export function sqlDeExiste(alvos) {
   const q = (texto) => `'${String(texto).replace(/'/g, "''")}'`;
-  const partes = alvos.map(({ tipo, nome, extra }, i) => {
+  const partes = alvos.map(({ tipo, nome, extra, md5 }, i) => {
     const n = q(nome);
     const e = q(extra);
     const t = q(tipo);
     if (tipo === 'funcao') {
       return `SELECT ${i} AS ordem, ${t} AS tipo, ${n} AS nome, ${e} AS extra,
         (EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace ns ON ns.oid = p.pronamespace
-          WHERE ns.nspname = 'public' AND p.proname = ${n})) AS existe`;
+          WHERE ns.nspname = 'public' AND p.proname = ${n}${md5 ? ` AND md5(p.prosrc) = ${q(md5)}` : ''})) AS existe`;
     }
     if (tipo === 'tabela' || tipo === 'visao') {
       const rel = tipo === 'tabela' ? "'r','p','f'" : "'v','m'";
