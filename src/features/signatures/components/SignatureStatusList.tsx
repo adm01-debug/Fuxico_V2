@@ -1,4 +1,14 @@
 import { useState } from 'react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -45,6 +55,7 @@ const INITIAL_VISIBLE = 5;
 function RequestRow({ request }: { request: SignatureRequest }) {
   const cancelRequest = useCancelSignatureRequest();
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const signedCount = request.signers.filter((signer) => signer.status === 'signed').length;
   const canCancel = request.status === 'sent' || request.status === 'in_progress';
@@ -73,12 +84,7 @@ function RequestRow({ request }: { request: SignatureRequest }) {
               className="h-7 px-2"
               loading={cancelRequest.isPending}
               disabled={cancelRequest.isPending}
-              onClick={() =>
-                cancelRequest.mutate(request.id, {
-                  onSuccess: () => toast.success('Solicitação cancelada'),
-                  onError: () => toast.error('Não foi possível cancelar'),
-                })
-              }
+              onClick={() => setConfirmOpen(true)}
             >
               {!cancelRequest.isPending && <XCircle className="h-3.5 w-3.5" />}
               Cancelar solicitação
@@ -138,6 +144,44 @@ function RequestRow({ request }: { request: SignatureRequest }) {
           </div>
         ))}
       </div>
+      {canCancel && (
+        <AlertDialog
+          open={confirmOpen}
+          onOpenChange={(open) => {
+            if (!open && !cancelRequest.isPending) setConfirmOpen(false);
+          }}
+        >
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Cancelar a solicitação de {request.documentName}?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Os links enviados a {request.signers.length}{' '}
+                {request.signers.length === 1 ? 'signatário deixa de' : 'signatários deixam de'}
+                funcionar. Não dá para desfazer.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={cancelRequest.isPending}>Voltar</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                disabled={cancelRequest.isPending}
+                onClick={(event) => {
+                  event.preventDefault();
+                  cancelRequest.mutate(request.id, {
+                    onSuccess: () => {
+                      toast.success('Solicitação cancelada');
+                      setConfirmOpen(false);
+                    },
+                    onError: () => toast.error('Não foi possível cancelar'),
+                  });
+                }}
+              >
+                Cancelar solicitação
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </li>
   );
 }
