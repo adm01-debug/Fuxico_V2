@@ -719,6 +719,43 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_logs_2027_04: {
+        Row: {
+          created_at: string
+          description: string | null
+          event_type: string
+          id: string
+          ip_address: string | null
+          metadata: Json | null
+          severity: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          event_type: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          severity?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          event_type?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          severity?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       audit_logs_default: {
         Row: {
           created_at: string
@@ -1017,6 +1054,228 @@ export type Database = {
           updated_at?: string
           user_id?: string
           version?: number
+        }
+        Relationships: []
+      }
+      crm_activities: {
+        Row: {
+          contact_email: string | null
+          contact_id: string | null
+          created_at: string
+          description: string
+          id: string
+          subject: string
+          tracking_id: string | null
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_email?: string | null
+          contact_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          subject: string
+          tracking_id?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          subject?: string
+          tracking_id?: string | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_contacts: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          emails_opened: number
+          emails_sent: number
+          id: string
+          last_contacted: string | null
+          list_ids: string[]
+          name: string | null
+          notes: string
+          phone: string | null
+          source: string
+          tags: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          emails_opened?: number
+          emails_sent?: number
+          id?: string
+          last_contacted?: string | null
+          list_ids?: string[]
+          name?: string | null
+          notes?: string
+          phone?: string | null
+          source?: string
+          tags?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          emails_opened?: number
+          emails_sent?: number
+          id?: string
+          last_contacted?: string | null
+          list_ids?: string[]
+          name?: string | null
+          notes?: string
+          phone?: string | null
+          source?: string
+          tags?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      crm_deals: {
+        Row: {
+          closed_at: string | null
+          contact_id: string | null
+          created_at: string
+          currency: string
+          id: string
+          notes: string
+          source: string | null
+          stage: string
+          title: string
+          updated_at: string
+          user_id: string
+          value: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string
+          source?: string | null
+          stage?: string
+          title: string
+          updated_at?: string
+          user_id: string
+          value?: number | null
+        }
+        Update: {
+          closed_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          notes?: string
+          source?: string | null
+          stage?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_deals_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_lists: {
+        Row: {
+          contact_count: number
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_count?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_count?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      crm_settings: {
+        Row: {
+          auto_create_deals: boolean
+          auto_register_activities: boolean
+          auto_sync_contacts: boolean
+          created_at: string
+          default_deal_stage: string
+          enabled: boolean
+          send_notifications: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_create_deals?: boolean
+          auto_register_activities?: boolean
+          auto_sync_contacts?: boolean
+          created_at?: string
+          default_deal_stage?: string
+          enabled?: boolean
+          send_notifications?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          auto_create_deals?: boolean
+          auto_register_activities?: boolean
+          auto_sync_contacts?: boolean
+          created_at?: string
+          default_deal_stage?: string
+          enabled?: boolean
+          send_notifications?: boolean
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1989,6 +2248,37 @@ export type Database = {
         }
         Relationships: []
       }
+      indicadores_360_chaves: {
+        Row: {
+          ativo: boolean
+          chave_hash: string
+          criado_em: string
+          id: string
+          nome: string
+          revogado_em: string | null
+          ultimo_acesso_em: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          chave_hash: string
+          criado_em?: string
+          id?: string
+          nome: string
+          revogado_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          chave_hash?: string
+          criado_em?: string
+          id?: string
+          nome?: string
+          revogado_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
+        Relationships: []
+      }
       internal_config: {
         Row: {
           created_at: string
@@ -2086,37 +2376,6 @@ export type Database = {
         Relationships: []
       }
       login_attempts: {
-        Row: {
-          created_at: string
-          email: string
-          id: string
-          ip_address: string | null
-          metadata: Json | null
-          success: boolean
-          user_agent: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          email: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          success?: boolean
-          user_agent?: string | null
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          success?: boolean
-          user_agent?: string | null
-        }
-        Relationships: []
-      }
-      login_attempts_2026_09: {
         Row: {
           created_at: string
           email: string
@@ -2303,6 +2562,37 @@ export type Database = {
         Relationships: []
       }
       login_attempts_2027_03: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          ip_address: string | null
+          metadata: Json | null
+          success: boolean
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          success?: boolean
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          success?: boolean
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      login_attempts_2027_04: {
         Row: {
           created_at: string
           email: string
@@ -2997,52 +3287,6 @@ export type Database = {
         }
         Relationships: []
       }
-      rate_limit_logs_2026_11: {
-        Row: {
-          city: string | null
-          country: string | null
-          created_at: string
-          endpoint: string
-          id: string
-          ip_address: string
-          is_blocked: boolean | null
-          request_count: number
-          user_agent: string | null
-          user_id: string | null
-          window_end: string
-          window_start: string
-        }
-        ComputedFields: never
-        Insert: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          endpoint: string
-          id?: string
-          ip_address: string
-          is_blocked?: boolean | null
-          request_count?: number
-          user_agent?: string | null
-          user_id?: string | null
-          window_end: string
-          window_start?: string
-        }
-        Update: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          endpoint?: string
-          id?: string
-          ip_address?: string
-          is_blocked?: boolean | null
-          request_count?: number
-          user_agent?: string | null
-          user_id?: string | null
-          window_end?: string
-          window_start?: string
-        }
-        Relationships: []
-      }
       rate_limit_logs_2026_12: {
         Row: {
           city: string | null
@@ -3182,6 +3426,52 @@ export type Database = {
         Relationships: []
       }
       rate_limit_logs_2027_03: {
+        Row: {
+          city: string | null
+          country: string | null
+          created_at: string
+          endpoint: string
+          id: string
+          ip_address: string
+          is_blocked: boolean | null
+          request_count: number
+          user_agent: string | null
+          user_id: string | null
+          window_end: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          endpoint: string
+          id?: string
+          ip_address: string
+          is_blocked?: boolean | null
+          request_count?: number
+          user_agent?: string | null
+          user_id?: string | null
+          window_end: string
+          window_start?: string
+        }
+        Update: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          endpoint?: string
+          id?: string
+          ip_address?: string
+          is_blocked?: boolean | null
+          request_count?: number
+          user_agent?: string | null
+          user_id?: string | null
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      rate_limit_logs_2027_04: {
         Row: {
           city: string | null
           country: string | null
@@ -3458,43 +3748,6 @@ export type Database = {
         Relationships: []
       }
       security_events: {
-        Row: {
-          created_at: string
-          description: string
-          event_type: string
-          id: string
-          ip_address: string | null
-          metadata: Json | null
-          severity: string
-          user_agent: string | null
-          user_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          description: string
-          event_type: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          severity?: string
-          user_agent?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          event_type?: string
-          id?: string
-          ip_address?: string | null
-          metadata?: Json | null
-          severity?: string
-          user_agent?: string | null
-          user_id?: string | null
-        }
-        Relationships: []
-      }
-      security_events_2026_06: {
         Row: {
           created_at: string
           description: string
@@ -3828,6 +4081,43 @@ export type Database = {
         Relationships: []
       }
       security_events_2027_03: {
+        Row: {
+          created_at: string
+          description: string
+          event_type: string
+          id: string
+          ip_address: string | null
+          metadata: Json | null
+          severity: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          event_type: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          severity?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          event_type?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          severity?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      security_events_2027_04: {
         Row: {
           created_at: string
           description: string
@@ -4479,46 +4769,6 @@ export type Database = {
           },
         ]
       }
-      tracking_events_2026_06: {
-        Row: {
-          created_at: string
-          event_type: string
-          id: string
-          ip_address: string | null
-          is_self_open: boolean | null
-          link_url: string | null
-          metadata: Json | null
-          referer: string | null
-          tracking_id: string
-          user_agent: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          event_type: string
-          id?: string
-          ip_address?: string | null
-          is_self_open?: boolean | null
-          link_url?: string | null
-          metadata?: Json | null
-          referer?: string | null
-          tracking_id: string
-          user_agent?: string | null
-        }
-        Update: {
-          created_at?: string
-          event_type?: string
-          id?: string
-          ip_address?: string | null
-          is_self_open?: boolean | null
-          link_url?: string | null
-          metadata?: Json | null
-          referer?: string | null
-          tracking_id?: string
-          user_agent?: string | null
-        }
-        Relationships: []
-      }
       tracking_events_2026_07: {
         Row: {
           created_at: string
@@ -4840,6 +5090,46 @@ export type Database = {
         Relationships: []
       }
       tracking_events_2027_03: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          ip_address: string | null
+          is_self_open: boolean | null
+          link_url: string | null
+          metadata: Json | null
+          referer: string | null
+          tracking_id: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          ip_address?: string | null
+          is_self_open?: boolean | null
+          link_url?: string | null
+          metadata?: Json | null
+          referer?: string | null
+          tracking_id: string
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          ip_address?: string | null
+          is_self_open?: boolean | null
+          link_url?: string | null
+          metadata?: Json | null
+          referer?: string | null
+          tracking_id?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      tracking_events_2027_04: {
         Row: {
           created_at: string
           event_type: string
@@ -5274,55 +5564,6 @@ export type Database = {
           },
         ]
       }
-      webhook_logs_2026_09: {
-        Row: {
-          attempts: number | null
-          created_at: string
-          duration_ms: number | null
-          error: string | null
-          event_type: string
-          id: string
-          payload: Json | null
-          response_body: string | null
-          response_status: number | null
-          success: boolean
-          tracking_id: string | null
-          user_id: string
-          webhook_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          attempts?: number | null
-          created_at?: string
-          duration_ms?: number | null
-          error?: string | null
-          event_type: string
-          id?: string
-          payload?: Json | null
-          response_body?: string | null
-          response_status?: number | null
-          success?: boolean
-          tracking_id?: string | null
-          user_id: string
-          webhook_id?: string | null
-        }
-        Update: {
-          attempts?: number | null
-          created_at?: string
-          duration_ms?: number | null
-          error?: string | null
-          event_type?: string
-          id?: string
-          payload?: Json | null
-          response_body?: string | null
-          response_status?: number | null
-          success?: boolean
-          tracking_id?: string | null
-          user_id?: string
-          webhook_id?: string | null
-        }
-        Relationships: []
-      }
       webhook_logs_2026_10: {
         Row: {
           attempts: number | null
@@ -5569,6 +5810,55 @@ export type Database = {
         Relationships: []
       }
       webhook_logs_2027_03: {
+        Row: {
+          attempts: number | null
+          created_at: string
+          duration_ms: number | null
+          error: string | null
+          event_type: string
+          id: string
+          payload: Json | null
+          response_body: string | null
+          response_status: number | null
+          success: boolean
+          tracking_id: string | null
+          user_id: string
+          webhook_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          event_type: string
+          id?: string
+          payload?: Json | null
+          response_body?: string | null
+          response_status?: number | null
+          success?: boolean
+          tracking_id?: string | null
+          user_id: string
+          webhook_id?: string | null
+        }
+        Update: {
+          attempts?: number | null
+          created_at?: string
+          duration_ms?: number | null
+          error?: string | null
+          event_type?: string
+          id?: string
+          payload?: Json | null
+          response_body?: string | null
+          response_status?: number | null
+          success?: boolean
+          tracking_id?: string | null
+          user_id?: string
+          webhook_id?: string | null
+        }
+        Relationships: []
+      }
+      webhook_logs_2027_04: {
         Row: {
           attempts: number | null
           created_at: string
@@ -5907,6 +6197,34 @@ export type Database = {
           user_id: string | null
         }
         ComputedFields: never
+        Relationships: []
+      }
+      indicadores_360_chaves_publicas: {
+        Row: {
+          ativo: boolean | null
+          criado_em: string | null
+          id: string | null
+          nome: string | null
+          revogado_em: string | null
+          ultimo_acesso_em: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean | null
+          criado_em?: string | null
+          id?: string | null
+          nome?: string | null
+          revogado_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
+        Update: {
+          ativo?: boolean | null
+          criado_em?: string | null
+          id?: string | null
+          nome?: string | null
+          revogado_em?: string | null
+          ultimo_acesso_em?: string | null
+        }
         Relationships: []
       }
       tracking_events_monthly_agg: {
@@ -6513,6 +6831,42 @@ export type Database = {
         }
         Returns: string
       }
+      crm_create_deal: {
+        Args: {
+          p_email?: string
+          p_source?: string
+          p_stage?: string
+          p_title: string
+          p_value?: number
+        }
+        Returns: {
+          id: string
+          is_new: boolean
+        }[]
+      }
+      crm_register_activity: {
+        Args: {
+          p_description?: string
+          p_email?: string
+          p_subject: string
+          p_tracking_id?: string
+          p_type: string
+        }
+        Returns: string
+      }
+      crm_upsert_contact: {
+        Args: {
+          p_company?: string
+          p_email: string
+          p_name?: string
+          p_phone?: string
+          p_source?: string
+        }
+        Returns: {
+          id: string
+          is_new: boolean
+        }[]
+      }
       db_health_check: { Args: Record<PropertyKey, never>; Returns: Json }
       dispatch_critical_alerts: {
         Args: Record<PropertyKey, never>
@@ -6680,6 +7034,20 @@ export type Database = {
         Args: { seq_id: string }
         Returns: undefined
       }
+      indicadores_360_chave_emitir: {
+        Args: { p_nome: string }
+        Returns: string
+      }
+      indicadores_360_chave_revogar: {
+        Args: { p_nome: string }
+        Returns: boolean
+      }
+      indicadores_360_fuxico: { Args: { desde?: string }; Returns: Json }
+      indicadores_360_fuxico_calcular: {
+        Args: { p_desde?: string }
+        Returns: Json
+      }
+      indicadores_360_versao: { Args: { p_fonte?: string }; Returns: string }
       internal_get_config: { Args: { _key: string }; Returns: string }
       is_country_allowed: { Args: { _country_code: string }; Returns: boolean }
       is_ip_blocked: { Args: { _ip_address: string }; Returns: boolean }
