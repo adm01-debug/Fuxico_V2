@@ -77,7 +77,16 @@ export const SequenceCard = React.memo(function SequenceCard({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="line-clamp-2" title={sequence.name}>
-              {sequence.name}
+              <button
+                type="button"
+                className="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(sequence.id);
+                }}
+              >
+                {sequence.name}
+              </button>
             </CardTitle>
             {sequence.description && (
               <p className="line-clamp-1 text-sm text-muted-foreground">{sequence.description}</p>

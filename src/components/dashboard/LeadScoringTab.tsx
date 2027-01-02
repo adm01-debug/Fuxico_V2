@@ -254,9 +254,17 @@ export default function LeadScoringTab() {
                     onClick={() => setSelectedContact(contact.email)}
                   >
                     <TableCell className="w-full max-w-0 px-3 py-2 font-medium">
-                      <span className="block truncate" title={contact.email}>
+                      <button
+                        type="button"
+                        className="block max-w-full truncate text-left font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        title={contact.email}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedContact(contact.email);
+                        }}
+                      >
                         {contact.email}
-                      </span>
+                      </button>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
                       <div className="flex items-center gap-2">

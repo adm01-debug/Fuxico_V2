@@ -1,7 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
 import {
   Mail,
   Eye,
@@ -204,13 +202,15 @@ export function createWizardSteps(
               checked: preferences.emailDigest,
             },
           ].map((pref, index) => (
-            <motion.div
+            <motion.button
               key={pref.id}
+              type="button"
+              aria-pressed={pref.checked}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + index * 0.05 }}
               className={cn(
-                'flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-all',
+                'flex w-full cursor-pointer items-center gap-3 rounded-lg border p-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 pref.checked
                   ? 'border-primary/30 bg-primary/5'
                   : 'border-border/50 bg-muted/30 hover:border-primary/20'
@@ -233,20 +233,21 @@ export function createWizardSteps(
                 />
               </div>
               <div className="flex-1">
-                <Label htmlFor={pref.id} className="cursor-pointer font-medium">
-                  {pref.label}
-                </Label>
+                <span className="block cursor-pointer font-medium">{pref.label}</span>
                 <p className="text-xs text-muted-foreground">{pref.description}</p>
               </div>
-              <Checkbox
-                id={pref.id}
-                checked={pref.checked}
-                onCheckedChange={(checked) =>
-                  setPreferences((prev) => ({ ...prev, [pref.id]: checked }))
-                }
-                className="h-5 w-5"
-              />
-            </motion.div>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'flex h-5 w-5 items-center justify-center rounded-sm border',
+                  pref.checked
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-input bg-background'
+                )}
+              >
+                {pref.checked && <Check className="h-4 w-4" />}
+              </span>
+            </motion.button>
           ))}
         </div>
       ),
@@ -293,35 +294,40 @@ export function createWizardSteps(
             <Check className="h-5 w-5" />
             <span className="font-medium">100% automático e invisível</span>
           </motion.div>
-          <motion.div
+          <motion.button
+            type="button"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-all',
+              'flex w-full cursor-pointer items-center gap-3 rounded-lg border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               preferences.installExtension
                 ? 'border-primary/30 bg-primary/5'
                 : 'border-border/50 bg-muted/30 hover:border-primary/20'
             )}
+            aria-pressed={preferences.installExtension}
             onClick={() =>
               setPreferences((prev) => ({ ...prev, installExtension: !prev.installExtension }))
             }
           >
-            <Checkbox
-              id="installExtension"
-              checked={preferences.installExtension}
-              onCheckedChange={(checked) =>
-                setPreferences((prev) => ({ ...prev, installExtension: !!checked }))
-              }
-              className="h-5 w-5"
-            />
-            <Label htmlFor="installExtension" className="flex-1 cursor-pointer text-left">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'flex h-5 w-5 items-center justify-center rounded-sm border',
+                preferences.installExtension
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-input bg-background'
+              )}
+            >
+              {preferences.installExtension && <Check className="h-4 w-4" />}
+            </span>
+            <span className="flex-1 cursor-pointer text-left">
               <span className="font-medium">Quero instalar a extensão depois</span>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <span className="mt-0.5 block text-xs text-muted-foreground">
                 Vamos te lembrar quando terminar o tour
-              </p>
-            </Label>
-          </motion.div>
+              </span>
+            </span>
+          </motion.button>
         </div>
       ),
     },
