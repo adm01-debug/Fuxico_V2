@@ -2128,7 +2128,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 - Status: [x]
 
 ### E141 — Colocar os acentos que faltam em 10 arquivos
-
+ — [x] E141 (b47a6686)
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
 - Problema: Textos sem acento em 10 arquivos: "Dominio proprio" no menu e no título, "Integracao com Zapier", "Acoes", "Ultimo uso", "Nao foi possivel copiar".
