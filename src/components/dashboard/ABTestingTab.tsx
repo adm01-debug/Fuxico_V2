@@ -35,6 +35,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { ABTestResultsDialog } from './ABTestResultsDialog';
+import { ConfirmDialog } from './ConfirmDialog';
 import { pickFirst } from '@/lib/variant';
 
 function SegmentPreviewLine({
@@ -90,6 +91,7 @@ function ABTestingTabBase() {
   } = useABTests();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [resultsTestId, setResultsTestId] = useState<string | null>(null);
+  const [testToDelete, setTestToDelete] = useState<{ id: string; name: string } | null>(null);
   const resultsTest = tests.find((t) => t.id === resultsTestId) ?? null;
   const [newTest, setNewTest] = useState({
     name: '',
@@ -497,7 +499,9 @@ function ABTestingTabBase() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          onClick={() => deleteTest.mutate(test.id)}
+                          title={'Excluir teste ' + test.name}
+                          onClick={() => setTestToDelete(test)}
+                          disabled={deleteTest.isPending}
                         >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
@@ -646,6 +650,20 @@ function ABTestingTabBase() {
         test={resultsTest as never}
         open={!!resultsTestId}
         onOpenChange={(o) => !o && setResultsTestId(null)}
+      />
+      <ConfirmDialog
+        open={!!testToDelete}
+        onOpenChange={(open) => { if (!open && !deleteTest.isPending) setTestToDelete(null); }}
+        title={'Excluir o teste ' + (testToDelete?.name ?? '') + '?'}
+        description='O teste e suas variações deixam de existir. Não dá para desfazer.'
+        confirmLabel='Excluir teste'
+        variant='danger'
+        isLoading={deleteTest.isPending}
+        onConfirm={async () => {
+          if (!testToDelete) return;
+          await deleteTest.mutateAsync(testToDelete.id);
+          setTestToDelete(null);
+        }}
       />
     </div>
   );

@@ -47,6 +47,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { ConfirmDialog } from './ConfirmDialog';
 
 const severityConfig = {
   info: { icon: Info, color: 'text-info-strong', bg: 'bg-info/10/10', badge: 'default' as const },
@@ -171,11 +172,12 @@ export default function NotificationHistoryTab() {
     unreadCount,
     markAsRead,
     markAllAsRead,
-    deleteNotification,
+    deleteNotificationMutation,
     clearAll,
   } = useNotificationHistory();
 
   // Filter states
+  const [notificationToDelete, setNotificationToDelete] = useState<NotificationHistoryItem | null>(null);
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [dateRange, setDateRange] = useState<DateRange | undefined>();
@@ -422,7 +424,7 @@ export default function NotificationHistoryTab() {
                       key={notification.id}
                       notification={notification}
                       onMarkAsRead={() => markAsRead(notification.id)}
-                      onDelete={() => deleteNotification(notification.id)}
+                      onDelete={() => setNotificationToDelete(notification)}
                     />
                   ))}
                 </div>
@@ -436,6 +438,20 @@ export default function NotificationHistoryTab() {
           )}
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={!!notificationToDelete}
+        onOpenChange={(open) => { if (!open && !deleteNotificationMutation.isPending) setNotificationToDelete(null); }}
+        title={'Excluir a notificação ' + (notificationToDelete?.title ?? '') + '?'}
+        description='A notificação some do histórico. Não dá para desfazer.'
+        confirmLabel='Excluir notificação'
+        variant='danger'
+        isLoading={deleteNotificationMutation.isPending}
+        onConfirm={async () => {
+          if (!notificationToDelete) return;
+          await deleteNotificationMutation.mutateAsync(notificationToDelete.id);
+          setNotificationToDelete(null);
+        }}
+      />
     </div>
   );
 }
