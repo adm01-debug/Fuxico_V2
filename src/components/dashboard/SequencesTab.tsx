@@ -15,6 +15,7 @@ import { ErrorState } from '@/components/ui/error-state';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
+import { formatPercent } from '@/lib/br-formats';
 import {
   useEmailSequences,
   useUpdateSequence,
@@ -173,7 +174,7 @@ function SequencesTabBase() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Taxa de Resposta</p>
-                <p className="text-2xl font-bold tabular-nums">{stats.replyRate.toFixed(1)}%</p>
+                <p className="text-2xl font-bold tabular-nums">{formatPercent(stats.replyRate)}</p>
               </div>
             </div>
           </CardContent>

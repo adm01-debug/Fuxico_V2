@@ -13,6 +13,7 @@ import * as RechartsPrimitive from 'recharts';
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 
 import { cn } from '@/lib/utils';
+import { formatNumber } from '@/lib/br-formats';
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const;
@@ -259,7 +260,7 @@ const ChartTooltipContent = forwardRef<
                       </div>
                       {item.value && (
                         <span className="font-mono font-medium tabular-nums text-foreground">
-                          {item.value.toLocaleString()}
+                          {formatNumber(Number(item.value))}
                         </span>
                       )}
                     </div>

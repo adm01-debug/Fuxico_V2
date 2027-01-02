@@ -15,6 +15,7 @@ import {
 import { AlertTriangle, Camera, ClipboardList } from 'lucide-react';
 import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatNumber } from '@/lib/br-formats';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 
@@ -70,7 +71,7 @@ function HealthScoreSnapshotHistoryBase() {
     mutationFn: () =>
       adminRpc<SnapshotRow>('admin_capture_health_score_snapshot', { _source: 'manual' }),
     onSuccess: (row) => {
-      toast.success(`Snapshot registrado — Nota ${row.grade} (${Number(row.score).toFixed(2)})`);
+      toast.success(`Snapshot registrado — Nota ${row.grade} (${formatNumber(Number(row.score), 2)})`);
       qc.invalidateQueries({ queryKey: ['admin_list_health_score_snapshots'] });
     },
     onError: (e: unknown) => {
@@ -114,7 +115,7 @@ function HealthScoreSnapshotHistoryBase() {
           <div className="space-y-3 rounded-lg border bg-card p-4">
             <div className="flex items-baseline gap-3">
               <span className="text-4xl font-bold tabular-nums">
-                {Number(latest.score).toFixed(2)}
+                {formatNumber(Number(latest.score), 2)}
               </span>
               <span className="text-muted-foreground">/ 10</span>
               <Badge variant="outline" className={cn('font-mono', gradeCls(latest.grade))}>
@@ -182,7 +183,7 @@ function HealthScoreSnapshotHistoryBase() {
                     <TableRow key={r.id}>
                       <TableCell className="text-xs">{fmt(r.created_at)}</TableCell>
                       <TableCell className="text-right font-mono">
-                        {Number(r.score).toFixed(2)}
+                        {formatNumber(Number(r.score), 2)}
                       </TableCell>
                       <TableCell>
                         <Badge

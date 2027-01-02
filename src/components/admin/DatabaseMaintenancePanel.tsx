@@ -26,6 +26,7 @@ import {
 import { Activity, AlertTriangle, CheckCircle2, Database, Lock, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatNumber } from '@/lib/br-formats';
 import { cn } from '@/lib/utils';
 import { matchFirst } from '@/lib/variant';
 
@@ -62,8 +63,8 @@ function fmtAge(seconds: number | null): string {
   const s = Math.max(0, Math.round(seconds));
   if (s < 90) return `${s}s`;
   if (s < 5400) return `${Math.round(s / 60)} min`;
-  if (s < 172800) return `${(s / 3600).toFixed(1)} h`;
-  return `${(s / 86400).toFixed(1)} dias`;
+  if (s < 172800) return `${formatNumber(s / 3600, 1)} h`;
+  return `${formatNumber(s / 86400, 1)} dias`;
 }
 
 function sevCls(severity: string) {

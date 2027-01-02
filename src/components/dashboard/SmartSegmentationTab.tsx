@@ -33,6 +33,7 @@ import {
 } from '@/hooks/use-lead-scoring';
 import { CHART_LEGEND, CHART_MOTION, CHART_TOOLTIP } from '@/components/ui/chart';
 
+import { plural } from '@/lib/br-formats';
 interface Segment {
   id: string;
   name: string;
@@ -269,7 +270,7 @@ export default function SmartSegmentationTab() {
     try {
       const processed = await recalculate.mutateAsync();
       toast.success('Segmentação recalculada', {
-        description: `${processed} contato(s) reclassificado(s) com base nos eventos registrados.`,
+        description: `${plural(processed, 'contato reclassificado', 'contatos reclassificados')} com base nos eventos registrados.`,
       });
     } catch (error) {
       toast.error('Não foi possível recalcular', {
@@ -350,7 +351,7 @@ export default function SmartSegmentationTab() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            {totalContacts} contato(s)
+            {plural(totalContacts, 'contato')}
           </Badge>
           {!isLoadingRole && isAdmin && (
             <Button
@@ -493,7 +494,7 @@ export default function SmartSegmentationTab() {
                         <p className="text-sm">{rec.action}</p>
                       </div>
                       <Badge variant="outline" className="shrink-0 text-xs">
-                        {rec.count === '--' ? '--' : `${rec.count} contato(s)`}
+                        {rec.count === '--' ? '--' : plural(Number(rec.count), 'contato')}
                       </Badge>
                     </motion.div>
                   ))}

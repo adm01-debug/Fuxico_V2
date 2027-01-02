@@ -17,6 +17,7 @@ import {
   useDeleteReminder,
 } from '@/hooks/use-follow-up-reminders';
 
+import { plural } from '@/lib/br-formats';
 interface DueReminderRow {
   id: string;
   tracking_id: string;
@@ -93,8 +94,8 @@ export function FollowUpRemindersCard() {
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {reminder.recipient_email ?? 'Destinatario desconhecido'} &middot;{' '}
-                      {daysSince(reminder.created_at)} dias sem abertura (alerta em{' '}
-                      {reminder.reminder_days} dias)
+                      {plural(daysSince(reminder.created_at), 'dia', 'dias')} sem abertura (alerta em{' '}
+                      {plural(reminder.reminder_days, 'dia', 'dias')})
                     </p>
                   </div>
                   <div className="flex flex-shrink-0 items-center gap-1">

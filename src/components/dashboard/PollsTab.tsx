@@ -33,6 +33,7 @@ import { Pagination } from '@/components/ui/pagination';
 import { ptBR } from 'date-fns/locale';
 import { BarChart3, Check, Copy, Link2, Lock, Play, Trash2, Vote } from 'lucide-react';
 
+import { plural } from '@/lib/br-formats';
 interface PollCardProps {
   poll: Poll;
   onRequestDelete: (poll: Poll) => void;
@@ -82,7 +83,7 @@ function PollCard({ poll, onRequestDelete, onShowVotes }: PollCardProps) {
               <Badge variant={expired ? 'destructive' : POLL_STATUS_VARIANTS[poll.status]}>
                 {expired ? 'Expirada' : POLL_STATUS_LABELS[poll.status]}
               </Badge>
-              <span>{total} voto(s)</span>
+              <span>{plural(total, 'voto')}</span>
               <span>·</span>
               <span>
                 criada{' '}
@@ -303,7 +304,7 @@ function PollsTabBase() {
             Enquetes
           </h2>
           <p className="text-sm text-muted-foreground">
-            {polls.length} enquete(s) · quem recebe o link vota sem criar conta
+            {plural(polls.length, 'enquete')} · quem recebe o link vota sem criar conta
           </p>
         </div>
         <Button type="button" onClick={() => setFormOpen(true)}>

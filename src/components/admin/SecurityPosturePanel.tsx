@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { adminRpc } from '@/lib/admin-rpc';
+import { formatNumber } from '@/lib/br-formats';
 import { cn } from '@/lib/utils';
 import { matchFirst, pickFirst } from '@/lib/variant';
 
@@ -484,7 +485,7 @@ export function SecurityPosturePanel() {
                               {fmtWhen(r.archived_at)}
                             </TableCell>
                             <TableCell className="text-right font-mono text-xs">
-                              {num(r.age_hours).toFixed(1)}
+                              {formatNumber(num(r.age_hours), 1)}
                             </TableCell>
                           </TableRow>
                         ))}

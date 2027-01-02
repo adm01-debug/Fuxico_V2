@@ -37,6 +37,7 @@ import {
   Legend,
 } from 'recharts';
 import { CHART_LEGEND, CHART_MOTION, CHART_TICK } from '@/components/ui/chart';
+import { formatNumber, formatPercent } from '@/lib/br-formats';
 
 const COLORS = [
   'hsl(var(--chart-1))',
@@ -260,7 +261,7 @@ function GeoAnalyticsTabBase() {
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={barData} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                    <XAxis type="number" />
+                    <XAxis type="number" tickFormatter={(v) => formatNumber(Number(v))} />
                     <YAxis type="category" dataKey="country" width={100} tick={CHART_TICK} />
                     <Tooltip
                       contentStyle={{
@@ -310,7 +311,7 @@ function GeoAnalyticsTabBase() {
                       paddingAngle={5}
                       dataKey="value"
                       label={({ name, percent }) =>
-                        `${name} ${(((percent ?? 0) as number) * 100).toFixed(0)}%`
+                        `${name} ${formatPercent(((percent ?? 0) as number) * 100, 0)}`
                       }
                       labelLine={false}
                     >

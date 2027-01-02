@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cosmeticInt, cosmeticRandom, cosmeticRange } from '@/lib/secure-random';
+import { formatNumber } from '@/lib/br-formats';
 
 interface ConfettiPiece {
   id: number;
@@ -217,7 +218,7 @@ export const AnimatedNumber = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, duration]);
 
-  return <span className={className}>{displayValue.toLocaleString()}</span>;
+  return <span className={className}>{formatNumber(displayValue)}</span>;
 };
 
 // Pulse ring effect for notifications

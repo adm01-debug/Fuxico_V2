@@ -53,6 +53,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
 import { matchFirst } from '@/lib/variant';
+import { plural } from '@/lib/br-formats';
 import { Pagination } from '@/components/ui/pagination';
 
 const PAGE_SIZE = 20;
@@ -400,7 +401,7 @@ function FollowUpTabBase() {
                           locale: ptBR,
                         })}
                       </TableCell>
-                      <TableCell className="hidden lg:table-cell">{reminder.reminder_days} dias</TableCell>
+                      <TableCell className="hidden lg:table-cell">{plural(reminder.reminder_days, 'dia', 'dias')}</TableCell>
                       <TableCell>
                         {getStatusBadge(
                           reminder.status,

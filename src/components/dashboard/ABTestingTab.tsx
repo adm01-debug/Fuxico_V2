@@ -38,6 +38,7 @@ import { ABTestResultsDialog } from './ABTestResultsDialog';
 import { ConfirmDialog } from './ConfirmDialog';
 import { pickFirst } from '@/lib/variant';
 
+import { plural } from '@/lib/br-formats';
 function SegmentPreviewLine({
   minScore,
   lastOpenDays,
@@ -60,7 +61,7 @@ function SegmentPreviewLine({
 
   const total = data?.length ?? 0;
 
-  let message = `${total} contato(s) elegíveis hoje. O disparo envia para no máximo 200 por rodada.`;
+  let message = `${plural(total, 'contato')} elegíveis hoje. O disparo envia para no máximo 200 por rodada.`;
   if (isLoading) message = 'Calculando o público elegível...';
   else if (isError) message = 'Não foi possível calcular o público agora.';
   else if (total === 0)

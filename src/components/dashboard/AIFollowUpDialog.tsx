@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { log } from '@/lib/logger';
 
+import { plural } from '@/lib/br-formats';
 interface AIFollowUpDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -140,7 +141,7 @@ function AIFollowUpDialogBase({
                 </div>
                 <div>
                   <span className="text-muted-foreground">Dias sem resposta:</span>
-                  <p className="font-medium">{email.days_since_sent} dias</p>
+                  <p className="font-medium">{plural(email.days_since_sent, 'dia', 'dias')}</p>
                 </div>
                 <div className="sm:col-span-2">
                   <span className="text-muted-foreground">Assunto original:</span>

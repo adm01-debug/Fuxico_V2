@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { TrendingUp, TrendingDown, Minus, Brain, Info } from 'lucide-react';
 import { useTrendPrediction } from '@/hooks/use-trend-prediction';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatPercent } from '@/lib/br-formats';
 import { ErrorState } from '@/components/ui/error-state';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TooltipWrapper } from '@/components/ui/tooltip-wrapper';
@@ -154,13 +155,13 @@ function TrendPredictionTabBase() {
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Abertura Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedOpenRate.toFixed(1)}%
+                {formatPercent(data.summary.predictedOpenRate)}
               </p>
             </div>
             <div className="rounded-lg border p-4">
               <p className="text-xs text-muted-foreground">Taxa de Cliques Prevista (7d)</p>
               <p className="text-2xl font-bold text-primary">
-                {data.summary.predictedClickRate.toFixed(1)}%
+                {formatPercent(data.summary.predictedClickRate)}
               </p>
             </div>
           </div>

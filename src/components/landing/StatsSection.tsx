@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Target, Zap, Mail, Clock } from 'lucide-react';
 import { staggerContainer, scaleIn } from './animations';
+import { formatNumber } from '@/lib/br-formats';
 
 const stats = [
   { value: '99.9', suffix: '%', label: 'Precisão de Rastreamento', icon: Target },
@@ -41,7 +42,7 @@ const AnimatedCounter = ({ value, suffix }: { value: string; suffix: string }) =
   return (
     <span className="font-mono tabular-nums">
       {value.includes('<') ? '<' : ''}
-      {numericValue % 1 !== 0 ? count.toFixed(1) : Math.round(count)}
+      {numericValue % 1 !== 0 ? formatNumber(count, 1) : formatNumber(Math.round(count))}
       {suffix}
     </span>
   );

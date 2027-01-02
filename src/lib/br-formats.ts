@@ -86,3 +86,46 @@ export const formatBRL = (value: number): string =>
 // ---------- Percentual ----------
 export const pct = (v: number): string =>
   v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+
+const numberFormatter = new Intl.NumberFormat('pt-BR');
+const percentFormatter = new Map<number, Intl.NumberFormat>();
+
+/** Número no formato brasileiro: 1.284 */
+export function formatNumber(value: number, decimals?: number): string {
+  if (!Number.isFinite(value)) return '—';
+  if (decimals === undefined) return numberFormatter.format(value);
+  const key = Math.max(0, Math.min(20, decimals));
+  let f = percentFormatter.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: key, maximumFractionDigits: key });
+    percentFormatter.set(key, f);
+  }
+  return f.format(value);
+}
+
+/**
+ * Percentual no formato brasileiro: 62,4% (até `casas` decimais, sem ",0" quando inteiro).
+ * Recebe o valor já em pontos percentuais (ex.: 62.4 → "62,4%").
+ */
+export function formatPercent(value: number, casas = 1): string {
+  if (!Number.isFinite(value)) return '—';
+  const fixed = value.toFixed(Math.max(0, Math.min(20, casas)));
+  const rounded = Number(fixed);
+  const decimals = Number.isInteger(rounded) ? 0 : Math.max(0, casas);
+  return `${formatNumber(rounded, decimals)}%`;
+}
+
+/** Tamanho em bytes legível: B, kB, MB, GB, TB */
+export function formatBytes(bytes: number, casas = 1): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const units = ['B', 'kB', 'MB', 'GB', 'TB'];
+  const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+  const value = bytes / Math.pow(1024, i);
+  return `${formatNumber(value, i === 0 ? 0 : casas)} ${units[i]}`;
+}
+
+/** `plural(1, 'voto', 'votos')` → "1 voto"; `plural(3, 'voto', 'votos')` → "3 votos". */
+export function plural(n: number, singular: string, pluralForm?: string): string {
+  const pluralWord = pluralForm ?? `${singular}s`;
+  return `${formatNumber(n)} ${n === 1 ? singular : pluralWord}`;
+}

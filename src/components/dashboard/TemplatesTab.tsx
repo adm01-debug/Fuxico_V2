@@ -26,6 +26,7 @@ import { extractTrackableLinks, injectTracking } from '@/features/tracking/lib/r
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { UnsavedChangesDialog } from '@/components/navigation/UnsavedChangesDialog';
 
+import { plural } from '@/lib/br-formats';
 const EMPTY_TEMPLATE = { name: '', subject: '', body: '', category: 'Geral' };
 
 function TemplatesTabBase() {
@@ -159,7 +160,7 @@ function TemplatesTabBase() {
       await navigator.clipboard.writeText(bodyWithTracking);
       incrementUsage.mutate(template.id);
       toast.success('Template copiado com tracking pronto!', {
-        description: `Pixel /api/public/track/open.gif + ${links.length} link(s) reescrito(s).`,
+        description: `Pixel /api/public/track/open.gif + ${plural(links.length, 'link reescrito', 'links reescritos')}.`,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Falha ao preparar tracking';
@@ -352,7 +353,7 @@ function TemplatesTabBase() {
                             {template.body.slice(0, 150)}...
                           </p>
                           <p className="mt-2 text-xs text-muted-foreground">
-                            Usado {template.usage_count}x
+                            Usado {plural(template.usage_count, 'vez', 'vezes')}
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-2">
