@@ -129,3 +129,14 @@ export { useSequenceWebhookLogs } from '@/features/sequences/hooks/useSequenceWe
 export { useDashboardWidgets } from './use-dashboard-widgets';
 
 export { useWhatsAppStats, type WhatsAppStats } from './use-whatsapp-stats';
+
+// =============================================================================
+// VERSION HISTORY
+// =============================================================================
+export {
+  useVersionHistory,
+  useRestoreVersion,
+  VERSIONED_ENTITIES,
+  type EntityVersion,
+  type VersionedEntity,
+} from './use-version-history';
