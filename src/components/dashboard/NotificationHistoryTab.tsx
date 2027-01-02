@@ -31,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { format, formatDistanceToNow, isAfter, isBefore, startOfDay, endOfDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { DateRange } from 'react-day-picker';
@@ -165,6 +166,8 @@ export default function NotificationHistoryTab() {
   const {
     notifications,
     isLoading,
+    error,
+    refetch,
     unreadCount,
     markAsRead,
     markAllAsRead,
@@ -277,6 +280,7 @@ export default function NotificationHistoryTab() {
           </div>
 
           {/* Filters */}
+          {!error && notifications.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-muted-foreground" />
@@ -367,11 +371,23 @@ export default function NotificationHistoryTab() {
               </span>
             )}
           </div>
+          )}
         </CardHeader>
 
         <CardContent>
           {matchFirst(
             [
+              [
+                !!error,
+                () => (
+                  <ErrorState
+                    title="Não foi possível carregar o histórico"
+                    description="Seus avisos continuam guardados."
+                    isRetrying={isLoading}
+                    onRetry={() => void refetch()}
+                  />
+                ),
+              ],
               [
                 notifications.length === 0,
                 () => (

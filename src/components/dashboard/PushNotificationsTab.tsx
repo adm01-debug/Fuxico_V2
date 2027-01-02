@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { toast } from 'sonner';
 import {
   Bell,
@@ -160,10 +161,12 @@ export default function PushNotificationsTab() {
   const {
     preferences,
     isLoading: preferencesLoading,
+    error: preferencesError,
+    refetch: refetchPreferences,
     updatePreferences,
     isUpdating,
   } = useUserPreferences();
-  const { data: notifications, isLoading, isError } = usePushNotifications();
+  const { data: notifications, isLoading, isError, refetch } = usePushNotifications();
   const sendPush = useSendPushNotification();
   const markRead = useMarkPushNotificationRead();
   const markAllRead = useMarkAllPushNotificationsRead();
@@ -255,11 +258,12 @@ export default function PushNotificationsTab() {
     }
   };
 
+  const statsUnavailable = isError || isLoading;
   const statCards = [
-    { label: 'Recebidas', value: String(stats.total), icon: Bell },
-    { label: 'Não lidas', value: String(stats.unread), icon: BellRing },
-    { label: 'Hoje', value: String(stats.today), icon: Clock },
-    { label: 'Última', value: stats.lastAt ? timeAgo(stats.lastAt) : '—', icon: CheckCheck },
+    { label: 'Recebidas', value: statsUnavailable ? '—' : String(stats.total), icon: Bell },
+    { label: 'Não lidas', value: statsUnavailable ? '—' : String(stats.unread), icon: BellRing },
+    { label: 'Hoje', value: statsUnavailable ? '—' : String(stats.today), icon: Clock },
+    { label: 'Última', value: !statsUnavailable && stats.lastAt ? timeAgo(stats.lastAt) : '—', icon: CheckCheck },
   ];
 
   return (
@@ -295,6 +299,7 @@ export default function PushNotificationsTab() {
                 <stat.icon className="mb-2 h-5 w-5 text-muted-foreground" />
                 <div className="truncate text-2xl font-bold">{stat.value}</div>
                 <p className="text-xs text-muted-foreground">{stat.label}</p>
+                {statsUnavailable && <p className="text-xs text-muted-foreground">Não carregou</p>}
               </CardContent>
             </Card>
           </motion.div>
@@ -360,6 +365,14 @@ export default function PushNotificationsTab() {
 
             <Separator />
 
+            {preferencesError ? (
+              <ErrorState
+                title="Não foi possível carregar suas preferências"
+                description="Seus ajustes continuam guardados."
+                isRetrying={preferencesLoading}
+                onRetry={() => void refetchPreferences()}
+              />
+            ) : (
             <div className="space-y-3">
               {[
                 {
@@ -389,6 +402,7 @@ export default function PushNotificationsTab() {
                 </div>
               ))}
             </div>
+            )}
           </CardContent>
         </Card>
 
@@ -407,6 +421,13 @@ export default function PushNotificationsTab() {
                   <Skeleton key={i} className="h-14 w-full" />
                 ))}
               </div>
+            ) : preferencesError ? (
+              <ErrorState
+                title="Não foi possível carregar os tipos de notificação"
+                description="Suas preferências continuam guardadas."
+                isRetrying={preferencesLoading}
+                onRetry={() => void refetchPreferences()}
+              />
             ) : (
               NOTIFICATION_TYPES.map((type) => (
                 <div key={type.key} className="flex items-center gap-3 rounded-lg border p-3">
@@ -444,7 +465,7 @@ export default function PushNotificationsTab() {
               size="sm"
               className="gap-2"
               loading={markAllRead.isPending}
-              disabled={stats.unread === 0 || markAllRead.isPending}
+              disabled={isError || stats.unread === 0 || items.length === 0 || markAllRead.isPending}
               onClick={handleMarkAllRead}
             >
               <CheckCheck className="h-4 w-4" />
@@ -459,10 +480,12 @@ export default function PushNotificationsTab() {
                 ))}
               </div>
             ) : isError ? (
-              <div className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
-                <AlertTriangle className="mb-1 h-4 w-4" />
-                Não foi possível carregar suas notificações.
-              </div>
+              <ErrorState
+                title="Não foi possível carregar as notificações"
+                description="Suas notificações continuam guardadas."
+                isRetrying={isLoading}
+                onRetry={() => void refetch()}
+              />
             ) : items.length === 0 ? (
               <EmptyState
                 type="notifications"
