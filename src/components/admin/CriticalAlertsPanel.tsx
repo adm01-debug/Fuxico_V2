@@ -546,9 +546,17 @@ export function CriticalAlertsPanel() {
                             </Badge>
                           </TableCell>
                           <TableCell className="max-w-md text-xs" title={a.description}>
-                            <div className="truncate">
+                            <button
+                              type="button"
+                              className="block w-full truncate text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              aria-label={`Abrir detalhes do alerta: ${a.description}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelected(a);
+                              }}
+                            >
                               <Highlight text={a.description} terms={highlightTerms} />
-                            </div>
+                            </button>
                             {snippet && (
                               <div className="mt-1 truncate font-mono text-xs text-muted-foreground">
                                 <Highlight text={snippet} terms={highlightTerms} />

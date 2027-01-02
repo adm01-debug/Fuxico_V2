@@ -37,7 +37,6 @@ function AuditConfigTabBase() {
   const updateConfig = useUpdateAuditConfig();
 
   const [domains, setDomains] = useState<string[]>([]);
-  const domainFieldId = useId();
   const businessStartId = useId();
   const businessEndId = useId();
   const timezoneId = useId();
