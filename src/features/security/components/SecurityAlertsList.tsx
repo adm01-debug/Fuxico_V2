@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { AlertTriangle, CheckCircle2, Info, XCircle, Clock, MapPin, Monitor } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, XCircle, Clock, MapPin, Monitor, ChevronRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -191,7 +191,8 @@ export function SecurityAlertsList({ limit, compact = false, onViewAll }: Securi
 
       {compact && alerts.length > 0 && onViewAll && (
         <Button variant="link" className="h-10 w-full" size="sm" onClick={onViewAll}>
-          Ver todos os alertas →
+          Ver todos os alertas
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
     </div>
