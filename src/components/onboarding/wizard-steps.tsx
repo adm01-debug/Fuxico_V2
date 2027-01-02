@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Label } from '@/components/ui/label';
 import {
   Mail,
   Eye,
@@ -234,9 +233,7 @@ export function createWizardSteps(
                 />
               </div>
               <div className="flex-1">
-                <Label htmlFor={pref.id} className="cursor-pointer font-medium">
-                  {pref.label}
-                </Label>
+                <span className="block cursor-pointer font-medium">{pref.label}</span>
                 <p className="text-xs text-muted-foreground">{pref.description}</p>
               </div>
               <span
@@ -297,7 +294,8 @@ export function createWizardSteps(
             <Check className="h-5 w-5" />
             <span className="font-medium">100% automático e invisível</span>
           </motion.div>
-          <motion.div
+          <motion.button
+            type="button"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
@@ -323,13 +321,13 @@ export function createWizardSteps(
             >
               {preferences.installExtension && <Check className="h-4 w-4" />}
             </span>
-            <Label htmlFor="installExtension" className="flex-1 cursor-pointer text-left">
+            <span className="flex-1 cursor-pointer text-left">
               <span className="font-medium">Quero instalar a extensão depois</span>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <span className="mt-0.5 block text-xs text-muted-foreground">
                 Vamos te lembrar quando terminar o tour
-              </p>
-            </Label>
-          </motion.div>
+              </span>
+            </span>
+          </motion.button>
         </div>
       ),
     },
