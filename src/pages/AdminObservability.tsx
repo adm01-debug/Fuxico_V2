@@ -44,6 +44,7 @@ import { RlsCanaryPanel } from '@/components/admin/RlsCanaryPanel';
 import { SecurityPosturePanel } from '@/components/admin/SecurityPosturePanel';
 import { DatabaseMaintenancePanel } from '@/components/admin/DatabaseMaintenancePanel';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 import type {
   AlertSanityCheck,
   CronFailureRow,
@@ -115,11 +116,18 @@ export default function AdminObservability() {
     setSearchParams(proximo, { replace: true });
   };
 
-  const { data: isAdmin, isLoading: checkingAdmin } = useQuery({
+  const {
+    data: isAdmin,
+    isLoading: checkingAdmin,
+    isError: isAdminError,
+    refetch: refetchAdmin,
+    isFetching: isRefetchingAdmin,
+  } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
-      const { data } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      const { data, error } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      if (error) throw error;
       return !!data;
     },
     enabled: !!user?.id,
@@ -195,6 +203,19 @@ export default function AdminObservability() {
       toast.error(`Falha ao reprocessar: ${e instanceof Error ? e.message : 'erro'}`);
     }
   };
+
+  if (isAdminError) {
+    return (
+      <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
+        <ErrorState
+          title="Não foi possível conferir seu acesso"
+          description="Verifique a conexão e tente de novo."
+          isRetrying={isRefetchingAdmin}
+          onRetry={() => refetchAdmin()}
+        />
+      </div>
+    );
+  }
 
   if (checkingAdmin || !isAdmin) {
     return (

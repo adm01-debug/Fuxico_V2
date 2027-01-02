@@ -8,7 +8,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Shield, Users, Plus, Search, MoreVertical, Trash2, Edit, Loader2 } from 'lucide-react';
+import { Shield, Users, Plus, Search, MoreVertical, Trash2, Edit } from 'lucide-react';
+import { ErrorState } from '@/components/ui/error-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import {
@@ -53,14 +55,21 @@ export default function Roles() {
   const [roleToRemove, setRoleToRemove] = useState<UserRole | null>(null);
 
   // Check if current user is admin
-  const { data: isAdmin, isLoading: isCheckingAdmin } = useQuery({
+  const {
+    data: isAdmin,
+    isLoading: isCheckingAdmin,
+    isError: isAdminError,
+    refetch: refetchAdmin,
+    isFetching: isRefetchingAdmin,
+  } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
-      const { data } = await supabase.rpc('has_role', {
+      const { data, error } = await supabase.rpc('has_role', {
         _user_id: user.id,
         _role: 'admin',
       });
+      if (error) throw error;
       return data;
     },
     enabled: !!user?.id,
@@ -146,8 +155,25 @@ export default function Roles() {
 
   if (isCheckingAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
+        <Skeleton className="h-10 w-64" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Skeleton className="h-64 w-full" />
+          <Skeleton className="h-64 w-full" />
+        </div>
+      </div>
+    );
+  }
+
+  if (isAdminError) {
+    return (
+      <div className="mx-auto w-full max-w-6xl p-4 md:p-6">
+        <ErrorState
+          title="Não foi possível conferir seu acesso"
+          description="Verifique a conexão e tente de novo."
+          isRetrying={isRefetchingAdmin}
+          onRetry={() => refetchAdmin()}
+        />
       </div>
     );
   }

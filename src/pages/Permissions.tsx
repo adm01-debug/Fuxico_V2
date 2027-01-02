@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 
 import { toast } from 'sonner';
 import { Shield, Key, Save, Loader2, Users, UserCog } from 'lucide-react';
+import { ErrorState } from '@/components/ui/error-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreatePermissionDialog, EditPermissionDialog } from './permissions/PermissionFormDialog';
@@ -44,11 +46,18 @@ export default function Permissions() {
     category: 'general',
   });
 
-  const { data: isAdmin, isLoading: isCheckingAdmin } = useQuery({
+  const {
+    data: isAdmin,
+    isLoading: isCheckingAdmin,
+    isError: isAdminError,
+    refetch: refetchAdmin,
+    isFetching: isRefetchingAdmin,
+  } = useQuery({
     queryKey: ['isAdmin', user?.id],
     queryFn: async () => {
       if (!user?.id) return false;
-      const { data } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      const { data, error } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+      if (error) throw error;
       return data;
     },
     enabled: !!user?.id,
@@ -192,12 +201,32 @@ export default function Permissions() {
   const userPermissionCount = rolePermissions?.filter((rp) => rp.role === 'user').length ?? 0;
   const adminPermissionCount = permissions?.length ?? 0;
 
-  if (isCheckingAdmin)
+  if (isCheckingAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin" />
+      <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
+        <Skeleton className="h-10 w-64" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Skeleton className="h-28 w-full" />
+          <Skeleton className="h-28 w-full" />
+          <Skeleton className="h-28 w-full" />
+        </div>
+        <Skeleton className="h-96 w-full" />
       </div>
     );
+  }
+
+  if (isAdminError) {
+    return (
+      <div className="mx-auto w-full max-w-6xl p-4 md:p-6">
+        <ErrorState
+          title="Não foi possível conferir seu acesso"
+          description="Verifique a conexão e tente de novo."
+          isRetrying={isRefetchingAdmin}
+          onRetry={() => refetchAdmin()}
+        />
+      </div>
+    );
+  }
 
   if (!isAdmin) {
     return (
