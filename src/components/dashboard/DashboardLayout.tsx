@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useCallback, useMemo, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SidebarProvider, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { DashboardSidebar, type TabId } from './DashboardSidebar';
@@ -210,8 +211,13 @@ const TAB_TO_TOUR_MAP: Partial<Record<TabId, string>> = {
 };
 
 export default function DashboardLayout() {
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-  const [tabHistory, setTabHistory] = useState<TabId[]>(['home']);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const abaParam = searchParams.get('aba');
+  const activeTab: TabId =
+    abaParam && Object.prototype.hasOwnProperty.call(TAB_COMPONENTS, abaParam)
+      ? (abaParam as TabId)
+      : 'home';
   const [showCreateTracking, setShowCreateTracking] = useState(false);
   const { tourState, setTourState, startTour, completeTour, hasCompletedTour, completedTours } =
     useOnboardingTour();
@@ -255,35 +261,45 @@ export default function DashboardLayout() {
   const handleTabChange = useCallback(
     (value: TabId) => {
       if (value === activeTab) return;
-      setTabHistory((prev) => [...prev, value]);
-      setActiveTab(value);
+      const next = new URLSearchParams(searchParams);
+      next.set('aba', value);
+      setSearchParams(next);
     },
-    [activeTab]
+    [activeTab, searchParams, setSearchParams]
+  );
+
+  const goToTab = useCallback(
+    (value: TabId) => {
+      if (value === activeTab) return;
+      const next = new URLSearchParams(searchParams);
+      next.set('aba', value);
+      setSearchParams(next);
+    },
+    [activeTab, searchParams, setSearchParams]
   );
 
   const handleBack = useCallback(() => {
-    if (tabHistory.length <= 1) return;
-
-    const newHistory = [...tabHistory];
-    newHistory.pop(); // Remove current
-    const prevTab = newHistory[newHistory.length - 1];
-
-    setTabHistory(newHistory);
-    setActiveTab(prevTab);
-  }, [tabHistory]);
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      const next = new URLSearchParams(searchParams);
+      next.set('aba', 'home');
+      setSearchParams(next, { replace: true });
+    }
+  }, [navigate, searchParams, setSearchParams]);
 
   // Keyboard shortcuts for navigation
   const keyboardBindings = useMemo(
     () => ({
-      'alt+h': () => setActiveTab('home'),
-      'alt+e': () => setActiveTab('emails'),
-      'alt+a': () => setActiveTab('analytics'),
-      'alt+l': () => setActiveTab('leads'),
-      'alt+s': () => setActiveTab('config'),
+      'alt+h': () => goToTab('home'),
+      'alt+e': () => goToTab('emails'),
+      'alt+a': () => goToTab('analytics'),
+      'alt+l': () => goToTab('leads'),
+      'alt+s': () => goToTab('config'),
       'alt+n': () => setShowCreateTracking(true),
       escape: () => handleBack(),
     }),
-    [handleBack]
+    [handleBack, goToTab]
   );
 
   useKeyboardNavigation(keyboardBindings);

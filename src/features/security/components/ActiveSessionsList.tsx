@@ -9,6 +9,7 @@ import {
   Clock,
   Trash2,
   CheckCircle2,
+  ChevronRight,
 } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -295,7 +296,8 @@ export function ActiveSessionsList({ limit, compact = false, onViewAll }: Active
 
       {compact && sessions.length > 0 && onViewAll && (
         <Button variant="link" className="h-10 w-full" size="sm" onClick={onViewAll}>
-          Ver todas as sessões →
+          Ver todas as sessões
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
     </div>
