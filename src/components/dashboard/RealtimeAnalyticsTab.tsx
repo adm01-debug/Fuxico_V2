@@ -168,6 +168,12 @@ export default function RealtimeAnalyticsTab() {
     return () => clearInterval(interval);
   }, [isLive]);
 
+  const connectionState: 'paused' | 'offline' | 'live' = !isLive
+    ? 'paused'
+    : connected
+      ? 'live'
+      : 'offline';
+
   const metrics: LiveMetric[] = [
     {
       label: 'Aberturas ao Vivo',
@@ -183,7 +189,7 @@ export default function RealtimeAnalyticsTab() {
       icon: MousePointerClick,
       color: 'text-info-strong',
     },
-    { label: 'Bounces', value: liveBounces, change: -3, icon: Mail, color: 'text-destructive' },
+    { label: 'Bounces', value: liveBounces, change: -3, icon: Mail, color: 'text-success-strong' },
     {
       label: 'Taxa de Engajamento',
       value: liveOpens > 0 ? Math.round((liveClicks / liveOpens) * 100) : 0,
@@ -205,16 +211,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="relative">
-            <Activity className="h-6 w-6 text-primary" />
-            {isLive && (
-              <motion.span
-                className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-success text-success-foreground"
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-            )}
-          </div>
+          <Activity className="h-6 w-6 text-primary" />
           <div>
             <h2 className="text-lg font-semibold">Analytics em Tempo Real</h2>
             <p className="text-sm text-muted-foreground">
@@ -224,16 +221,41 @@ export default function RealtimeAnalyticsTab() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant={connected ? 'default' : 'secondary'} className="gap-1">
-            {connected ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
-            {connected ? 'Conectado' : 'Desconectado'}
-          </Badge>
+          {connectionState === 'live' && (
+            <Badge
+              variant="outline"
+              className="gap-1 border-success/30 bg-success/10 text-success-strong"
+            >
+              <Wifi className="h-4 w-4" />
+              Ao vivo
+            </Badge>
+          )}
+          {connectionState === 'offline' && (
+            <Badge
+              variant="outline"
+              className="gap-1 border-destructive/30 bg-destructive/10 text-destructive-strong"
+            >
+              <WifiOff className="h-4 w-4" />
+              Sem conexão
+            </Badge>
+          )}
+          {connectionState === 'paused' && (
+            <Badge variant="secondary" className="gap-1">
+              <Pause className="h-4 w-4" />
+              Pausado
+            </Badge>
+          )}
           <Button variant="outline" size="sm" onClick={() => setIsLive(!isLive)} className="gap-2">
             {isLive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {isLive ? 'Pausar' : 'Ao Vivo'}
+            {isLive ? 'Pausar' : 'Retomar'}
           </Button>
         </div>
       </div>
+      {connectionState === 'offline' && (
+        <p className="-mt-3 text-sm text-muted-foreground">
+          Os eventos voltam quando a conexão for refeita
+        </p>
+      )}
 
       {/* Live Metrics Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -251,7 +273,11 @@ export default function RealtimeAnalyticsTab() {
                   <div
                     className={cn(
                       'flex items-center gap-0.5 text-xs font-medium',
-                      metric.change > 0 ? 'text-success-strong' : 'text-destructive'
+                      metric.change > 0
+                        ? 'text-success-strong'
+                        : metric.change < 0
+                          ? 'text-destructive-strong'
+                          : 'text-muted-foreground'
                     )}
                   >
                     {metric.change > 0 ? (
@@ -267,13 +293,6 @@ export default function RealtimeAnalyticsTab() {
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{metric.label}</p>
               </CardContent>
-              {isLive && (
-                <motion.div
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary/30"
-                  animate={{ scaleX: [0, 1] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
-              )}
             </Card>
           </motion.div>
         ))}
@@ -282,19 +301,7 @@ export default function RealtimeAnalyticsTab() {
       {/* Live Chart */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            Atividade nas Últimas 24h
-            {isLive && (
-              <Badge variant="outline" className="gap-1 text-xs">
-                <motion.span
-                  className="h-1.5 w-1.5 rounded-full bg-success text-success-foreground"
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                />
-                LIVE
-              </Badge>
-            )}
-          </CardTitle>
+          <CardTitle>Atividade nas Últimas 24h</CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={280}>
