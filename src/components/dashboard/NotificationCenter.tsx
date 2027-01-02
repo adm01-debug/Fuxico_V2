@@ -162,6 +162,7 @@ function NotificationCenterBase() {
           variant="ghost"
           size="icon"
           className="relative transition-colors hover:bg-primary/10"
+          aria-label={unreadCount ? `Notificações, ${unreadCount} não lidas` : 'Notificações'}
         >
           <AnimatePresence mode="wait">
             {unreadCount > 0 ? (
@@ -220,6 +221,8 @@ function NotificationCenterBase() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 rounded-lg"
+            aria-label="Configurar notificações"
+            aria-pressed={showSettings}
             onClick={() => setShowSettings(!showSettings)}
           >
             <Settings className={cn('h-4 w-4 transition-transform', showSettings && 'rotate-90')} />
