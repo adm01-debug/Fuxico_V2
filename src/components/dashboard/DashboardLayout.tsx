@@ -351,6 +351,7 @@ export default function DashboardLayout() {
                     variant="ghost"
                     size="icon"
                     className="h-10 w-10 md:hidden"
+                    aria-label="Buscar"
                     onClick={() => setSearchOpen(true)}
                   >
                     <Search className="h-5 w-5" />
@@ -362,6 +363,7 @@ export default function DashboardLayout() {
                   <Button
                     size="sm"
                     className="h-10 w-10 gap-2 px-0 sm:h-10 sm:w-auto sm:px-3"
+                    aria-label="Novo rastreamento"
                     onClick={() => setShowCreateTracking(true)}
                   >
                     <Plus className="h-5 w-5" />
@@ -381,6 +383,7 @@ export default function DashboardLayout() {
                     variant="ghost"
                     size="icon"
                     className="hidden h-10 w-10 sm:flex"
+                    aria-label="Atalhos de teclado"
                     onClick={() => setShortcutsOpen(true)}
                   >
                     <Keyboard className="h-5 w-5" />
