@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { useEffect, useState, type ReactNode } from 'react';
 
 interface RouteTransitionsProps {
@@ -11,6 +11,7 @@ interface RouteTransitionsProps {
  */
 export function RouteTransitions({ children }: RouteTransitionsProps) {
   const location = useLocation();
+  const navType = useNavigationType();
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -21,6 +22,10 @@ export function RouteTransitions({ children }: RouteTransitionsProps) {
     mq.addEventListener?.('change', update);
     return () => mq.removeEventListener?.('change', update);
   }, []);
+
+  useEffect(() => {
+    if (navType !== 'POP' && !location.hash) window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, navType]);
 
   if (reducedMotion) {
     return <>{children}</>;
