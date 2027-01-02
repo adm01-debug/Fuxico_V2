@@ -22,10 +22,17 @@ const requirements: PasswordRequirement[] = passwordRequirements;
 const strengthConfig = {
   0: { label: 'Muito fraca', color: 'bg-destructive', textColor: 'text-destructive' },
   1: { label: 'Fraca', color: 'bg-destructive', textColor: 'text-destructive' },
-  2: { label: 'Regular', color: 'bg-warning', textColor: 'text-warning' },
-  3: { label: 'Boa', color: 'bg-warning', textColor: 'text-warning' },
-  4: { label: 'Forte', color: 'bg-success', textColor: 'text-success' },
-  5: { label: 'Muito forte', color: 'bg-success', textColor: 'text-success' },
+  2: { label: 'Regular', color: 'bg-warning', textColor: 'text-warning-strong' },
+  3: { label: 'Boa', color: 'bg-warning', textColor: 'text-warning-strong' },
+  4: { label: 'Forte', color: 'bg-success', textColor: 'text-success-strong' },
+  5: { label: 'Muito forte', color: 'bg-success', textColor: 'text-success-strong' },
+};
+
+// Enquanto a senha não atinge o tamanho mínimo, ela não pode ser exibida como mais que "Fraca".
+const belowMinLengthConfig = {
+  label: 'Fraca',
+  color: 'bg-destructive',
+  textColor: 'text-destructive',
 };
 
 // Check if password has been breached using HaveIBeenPwned API with k-anonymity
@@ -87,7 +94,10 @@ export function PasswordStrengthIndicator({
   const analysis = useMemo(() => {
     const passedRequirements = requirements.filter((req) => req.test(password));
     const score = passedRequirements.length;
-    const config = strengthConfig[score as keyof typeof strengthConfig];
+    const config =
+      password.length < PASSWORD_MIN_LENGTH
+        ? belowMinLengthConfig
+        : strengthConfig[score as keyof typeof strengthConfig];
 
     return {
       score,
@@ -151,24 +161,6 @@ export function PasswordStrengthIndicator({
             style={{ width: `${isBreached ? 100 : analysis.percentage}%` }}
           />
         </div>
-        {/* Segmented indicators */}
-        <div className="flex gap-1">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className={cn(
-                'h-1 flex-1 rounded-full transition-colors duration-200',
-                matchFirst(
-                  [
-                    [isBreached, () => 'bg-destructive'],
-                    [i < analysis.score, () => analysis.config.color],
-                  ],
-                  () => 'bg-muted'
-                )
-              )}
-            />
-          ))}
-        </div>
       </div>
 
       {/* Requirements checklist */}
@@ -182,7 +174,7 @@ export function PasswordStrengthIndicator({
                   key={req.label}
                   className={cn(
                     'flex items-center gap-1.5 text-xs transition-colors',
-                    passed ? 'text-success' : 'text-muted-foreground'
+                    passed ? 'text-success-strong' : 'text-muted-foreground'
                   )}
                 >
                   {passed ? (
@@ -203,7 +195,7 @@ export function PasswordStrengthIndicator({
               matchFirst(
                 [
                   [isCheckingBreach, () => 'text-muted-foreground'],
-                  [isBreached === false, () => 'text-success'],
+                  [isBreached === false, () => 'text-success-strong'],
                   [isBreached === true, () => 'text-destructive'],
                 ],
                 () => 'text-muted-foreground'
@@ -252,7 +244,7 @@ export function PasswordStrengthIndicator({
               () => (
                 <>
                   <X className="h-4 w-4 flex-shrink-0" />
-                  <span>Verificação de vazamentos (mín. 8 caracteres)</span>
+                  <span>Verificação de vazamentos (mín. {PASSWORD_MIN_LENGTH} caracteres)</span>
                 </>
               )
             )}

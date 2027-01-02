@@ -164,19 +164,18 @@ export default function BlockedIPsPanel() {
               ),
             ],
             [
-              [
-                isError,
-                () => (
-                  <div className="py-8 text-center">
-                    <p className="font-medium">Não foi possível carregar os IPs bloqueados</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
-                    <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
-                      Tentar de novo
-                    </Button>
-                  </div>
-                ),
-              ],
-              [
+              isError,
+              () => (
+                <div className="py-8 text-center">
+                  <p className="font-medium">Não foi possível carregar os IPs bloqueados</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Verifique a conexão e tente de novo.</p>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
+                    Tentar de novo
+                  </Button>
+                </div>
+              ),
+            ],
+            [
               filteredIPs?.length === 0,
               () => (
                 <div className="py-8 text-center text-muted-foreground">Nenhum IP bloqueado</div>

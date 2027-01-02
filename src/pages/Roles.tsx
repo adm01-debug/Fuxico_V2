@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useUsersWithRoles } from '@/features/security/hooks/use-user-roles';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -76,7 +77,9 @@ export default function Roles() {
   });
 
   const { data: directoryUsers } = useUsersWithRoles();
-  const emailByUserId = new Map(directoryUsers?.map((u) => [u.user_id, u.email]) ?? []);
+  const emailByUserId = new Map<string, string>(
+    directoryUsers?.map((u: { user_id: string; email: string }) => [u.user_id, u.email]) ?? [],
+  );
 
   // Fetch all user roles
   const { data: userRoles, isLoading } = useQuery({
