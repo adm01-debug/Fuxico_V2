@@ -30,6 +30,8 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Shield, ShieldCheck, User, Search, UserMinus, UserPlus } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   useUsersWithRoles,
   useAssignRole,
@@ -50,7 +52,7 @@ export function UserRolesTab() {
     newRole?: 'admin' | 'user';
   } | null>(null);
 
-  const { data: users = [], isLoading } = useUsersWithRoles();
+  const { data: users = [], isLoading, isError, refetch, isFetching } = useUsersWithRoles();
   const assignRole = useAssignRole();
   const removeRole = useRemoveRole();
 
@@ -167,12 +169,45 @@ export function UserRolesTab() {
               ),
             ],
             [
+              isError,
+              () => (
+                <ErrorState
+                  title="Não foi possível carregar os usuários"
+                  isRetrying={isFetching}
+                  onRetry={() => refetch()}
+                />
+              ),
+            ],
+            [
               filteredUsers.length === 0,
               () => (
-                <div className="py-8 text-center text-muted-foreground">
-                  <User className="mx-auto mb-4 h-12 w-12 opacity-50" />
-                  <p>Nenhum usuário encontrado</p>
-                </div>
+                <EmptyState
+                  type="search"
+                  title={
+                    searchTerm.trim() !== '' || roleFilter !== 'all'
+                      ? 'Nenhum usuário com esses filtros'
+                      : 'Nenhum usuário ainda'
+                  }
+                  description={
+                    searchTerm.trim() !== '' || roleFilter !== 'all'
+                      ? 'Ajuste a busca ou limpe os filtros para ver todos os usuários.'
+                      : 'Os usuários aparecem aqui conforme acessam o sistema.'
+                  }
+                  action={
+                    searchTerm.trim() !== '' || roleFilter !== 'all' ? (
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setSearchTerm('');
+                          setRoleFilter('all');
+                        }}
+                      >
+                        Limpar filtros
+                      </Button>
+                    ) : undefined
+                  }
+                  size="sm"
+                />
               ),
             ],
           ],
