@@ -233,16 +233,18 @@ export default function LeadScoringTab() {
                   <TableHead>Contato</TableHead>
                   <TableHead className="whitespace-nowrap">Score</TableHead>
                   <TableHead className="whitespace-nowrap">Nível</TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap lg:table-cell">
                     Enviados
                   </TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap lg:table-cell">
                     Aberturas
                   </TableHead>
-                  <TableHead numeric className="whitespace-nowrap">
+                  <TableHead numeric className="hidden whitespace-nowrap lg:table-cell">
                     Cliques
                   </TableHead>
-                  <TableHead className="whitespace-nowrap">Última Interação</TableHead>
+                  <TableHead className="hidden whitespace-nowrap xl:table-cell">
+                    Última Interação
+                  </TableHead>
                   <TableHead className="whitespace-nowrap text-center">Histórico</TableHead>
                 </TableRow>
               </TableHeader>
@@ -275,16 +277,16 @@ export default function LeadScoringTab() {
                     <TableCell>
                       <ScoreBadge level={contact.score_level} />
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap lg:table-cell">
                       {contact.total_emails_sent}
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap lg:table-cell">
                       {contact.unique_opens}
                     </TableCell>
-                    <TableCell numeric className="whitespace-nowrap">
+                    <TableCell numeric className="hidden whitespace-nowrap lg:table-cell">
                       {contact.total_clicks}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                    <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground xl:table-cell">
                       {contact.last_interaction_at
                         ? format(new Date(contact.last_interaction_at), 'dd/MM/yyyy', {
                             locale: ptBR,

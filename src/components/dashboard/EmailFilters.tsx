@@ -295,7 +295,7 @@ function EmailFiltersBaseComponent({
         </div>
 
         {/* Filter row - Horizontal scroll on mobile */}
-        <div className="scrollbar-thin -mb-1 flex gap-2 overflow-x-auto pb-1 lg:mb-0 lg:pb-0">
+        <div className="scrollbar-thin -mb-1 grid grid-cols-2 gap-2 pb-1 sm:flex sm:flex-wrap lg:mb-0 lg:pb-0">
           {/* Status filter */}
           <Select
             value={filters.status}
@@ -303,7 +303,7 @@ function EmailFiltersBaseComponent({
               onFiltersChange({ ...filters, status: value as EmailFiltersState['status'] })
             }
           >
-            <SelectTrigger aria-label="Status" className="h-10 min-w-[130px] shrink-0 sm:w-[160px]">
+            <SelectTrigger aria-label="Status" className="h-10 w-full sm:w-[160px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -324,7 +324,7 @@ function EmailFiltersBaseComponent({
               <Button
                 aria-label="Selecionar período"
                 variant="outline"
-                className="h-10 min-w-[140px] shrink-0 justify-between sm:w-[180px]"
+                className="h-10 w-full justify-between sm:w-[180px]"
               >
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 shrink-0" />
@@ -388,10 +388,10 @@ function EmailFiltersBaseComponent({
               <Button
                 aria-label="Ordenar resultados"
                 variant="outline"
-                className="h-10 shrink-0 px-3"
+                className="h-10 w-full px-3 sm:w-auto"
               >
                 <ArrowUpDown className="h-4 w-4 sm:mr-2" />
-                <span className="hidden sm:inline">{sortSummary}</span>
+                <span className="truncate">{sortSummary}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -426,7 +426,7 @@ function EmailFiltersBaseComponent({
               <Button
                 aria-label="Filtros salvos"
                 variant="outline"
-                className="h-10 shrink-0 px-3"
+                className="h-10 w-full px-3 sm:w-auto"
                 disabled={isLoadingSaved}
               >
                 {isLoadingSaved ? (
@@ -434,7 +434,7 @@ function EmailFiltersBaseComponent({
                 ) : (
                   <Bookmark className="h-4 w-4 sm:mr-2" />
                 )}
-                <span className="hidden sm:inline">Filtros salvos</span>
+                <span>Filtros salvos</span>
                 {savedFilters.length > 0 && (
                   <Badge variant="secondary" className="ml-2 h-5 px-2 text-xs">
                     {savedFilters.length}

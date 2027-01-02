@@ -224,11 +224,11 @@ export default function AuditLogs() {
                           <Table>
                             <TableHeader>
                               <TableRow>
-                                <TableHead>Data/Hora</TableHead>
+                                <TableHead className="whitespace-nowrap">Data/Hora</TableHead>
                                 <TableHead>Evento</TableHead>
                                 <TableHead>Status</TableHead>
-                                <TableHead>Descrição</TableHead>
-                                <TableHead>IP</TableHead>
+                                <TableHead className="hidden md:table-cell">Descrição</TableHead>
+                                <TableHead className="hidden lg:table-cell">IP</TableHead>
                               </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -244,11 +244,18 @@ export default function AuditLogs() {
                                         : undefined
                                     }
                                   >
-                                    {log.created_at
-                                      ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', {
-                                          locale: ptBR,
-                                        })
-                                      : 'N/A'}
+                                    <span className="block">
+                                      {log.created_at
+                                        ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm', {
+                                            locale: ptBR,
+                                          })
+                                        : 'N/A'}
+                                    </span>
+                                    {log.description && (
+                                      <span className="block max-w-[220px] truncate text-xs font-normal text-muted-foreground md:hidden">
+                                        {log.description}
+                                      </span>
+                                    )}
                                   </TableCell>
                                   <TableCell className="whitespace-nowrap px-3 py-2">
                                     {getEventTypeLabel(log.event_type)}
@@ -257,12 +264,12 @@ export default function AuditLogs() {
                                     {getSeverityBadge(log.severity || 'info')}
                                   </TableCell>
                                   <TableCell
-                                    className="max-w-[300px] truncate px-3 py-2"
+                                    className="hidden max-w-[300px] truncate px-3 py-2 md:table-cell"
                                     title={log.description || ''}
                                   >
                                     {log.description}
                                   </TableCell>
-                                  <TableCell className="px-3 py-2 text-xs text-muted-foreground">
+                                  <TableCell className="hidden px-3 py-2 text-xs text-muted-foreground lg:table-cell">
                                     {log.ip_address || 'Sistema'}
                                   </TableCell>
                                 </TableRow>

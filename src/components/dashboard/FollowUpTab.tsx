@@ -336,9 +336,9 @@ function FollowUpTabBase() {
             <TableHeader>
               <TableRow>
                 <TableHead>Destinatário</TableHead>
-                <TableHead>Assunto</TableHead>
-                <TableHead>Enviado</TableHead>
-                <TableHead>Lembrar após</TableHead>
+                <TableHead className="hidden md:table-cell">Assunto</TableHead>
+                <TableHead className="hidden md:table-cell">Enviado</TableHead>
+                <TableHead className="hidden lg:table-cell">Lembrar após</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -383,17 +383,24 @@ function FollowUpTabBase() {
                 () =>
                   pageItems.map((reminder) => (
                     <TableRow key={reminder.id}>
-                      <TableCell className="font-medium">{reminder.recipient_email}</TableCell>
-                      <TableCell className="max-w-[200px] truncate">
+                      <TableCell className="font-medium">
+                        <span className="block max-w-[150px] truncate md:max-w-none">
+                          {reminder.recipient_email}
+                        </span>
+                        <span className="block truncate text-xs font-normal text-muted-foreground md:hidden">
+                          {reminder.subject || 'Sem assunto'}
+                        </span>
+                      </TableCell>
+                      <TableCell className="hidden max-w-[200px] truncate md:table-cell">
                         {reminder.subject || 'Sem assunto'}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden md:table-cell">
                         {formatDistanceToNow(new Date(reminder.email_created_at), {
                           addSuffix: true,
                           locale: ptBR,
                         })}
                       </TableCell>
-                      <TableCell>{reminder.reminder_days} dias</TableCell>
+                      <TableCell className="hidden lg:table-cell">{reminder.reminder_days} dias</TableCell>
                       <TableCell>
                         {getStatusBadge(
                           reminder.status,

@@ -256,15 +256,15 @@ function CampaignsTabBase() {
                     <TableHead className="w-full max-w-0">Campanha</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead numeric>Emails</TableHead>
-                    <TableHead numeric className="whitespace-nowrap">
+                    <TableHead numeric className="hidden whitespace-nowrap md:table-cell">
                       Abertura
                     </TableHead>
-                    <TableHead numeric className="whitespace-nowrap">
+                    <TableHead numeric className="hidden whitespace-nowrap md:table-cell">
                       Clique
                     </TableHead>
-                    <TableHead numeric>Taxa Abertura</TableHead>
-                    <TableHead numeric>Taxa Cliques</TableHead>
-                    <TableHead>Criada em</TableHead>
+                    <TableHead numeric className="hidden md:table-cell">Taxa Abertura</TableHead>
+                    <TableHead numeric className="hidden md:table-cell">Taxa Cliques</TableHead>
+                    <TableHead className="hidden lg:table-cell">Criada em</TableHead>
                     <TableHead className="w-12"></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -302,19 +302,19 @@ function CampaignsTabBase() {
                       <TableCell numeric className="font-medium">
                         {campaign.total_emails}
                       </TableCell>
-                      <TableCell numeric>{campaign.total_opens}</TableCell>
-                      <TableCell numeric>{campaign.total_clicks}</TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell numeric className="hidden md:table-cell">{campaign.total_opens}</TableCell>
+                      <TableCell numeric className="hidden md:table-cell">{campaign.total_clicks}</TableCell>
+                      <TableCell className="hidden text-right tabular-nums md:table-cell">
                         <Badge variant={campaign.open_rate >= 20 ? 'default' : 'secondary'}>
                           {campaign.open_rate}%
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="hidden text-right tabular-nums md:table-cell">
                         <Badge variant={campaign.click_rate >= 5 ? 'default' : 'secondary'}>
                           {campaign.click_rate}%
                         </Badge>
                       </TableCell>
-                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                      <TableCell className="hidden whitespace-nowrap text-muted-foreground lg:table-cell">
                         {formatCampaignDate(campaign.created_at)}
                       </TableCell>
                       <TableCell>
