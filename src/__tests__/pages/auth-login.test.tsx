@@ -110,14 +110,11 @@ describe('Auth - login', () => {
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-errada' } });
     submit();
 
-    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
-    const [title, opts] = toastError.mock.calls[0] as [
-      string,
-      { description?: string } | undefined,
-    ];
-    expect(title).toBe('Erro ao entrar');
-    expect(opts?.description).toBe('E-mail ou senha incorretos. Confira e tente de novo.');
-    expect(JSON.stringify(toastError.mock.calls)).not.toContain('auth/internal');
+    const alerts = await screen.findAllByRole('alert');
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toHaveTextContent('E-mail ou senha incorretos. Confira e tente de novo.');
+    expect(alerts[0].textContent).not.toContain('auth/internal');
+    expect(toastError).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -150,11 +147,11 @@ describe('Auth - login', () => {
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'qualquer-uma' } });
     submit();
 
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith('Não foi possível entrar agora', {
-        description: 'Tente novamente em instantes.',
-      })
-    );
+    const alerts = await screen.findAllByRole('alert');
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toHaveTextContent('Não foi possível entrar agora. Tente de novo em instantes.');
+    expect(alerts[0].textContent).not.toContain('rede fora');
+    expect(toastError).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /Entrar/i })).toBeEnabled();
   });
@@ -193,7 +190,7 @@ describe('Auth - login', () => {
     window.history.replaceState({}, '', '/auth?reason=idle');
     render(<Auth />);
 
-    expect(await screen.findByText('Sessão Expirada')).toBeInTheDocument();
+    expect(await screen.findByText('Sua sessão expirou')).toBeInTheDocument();
     expect(screen.getByText(/expirou por inatividade/i)).toBeInTheDocument();
   });
 });

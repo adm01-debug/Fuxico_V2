@@ -1,4 +1,4 @@
-import { type FormEvent } from 'react';
+import { type FormEvent, type RefObject } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,6 +18,11 @@ const formatLockoutTime = (seconds: number): string => {
   return `${hours}h ${remainingMinutes}min`;
 };
 
+export interface LoginFieldErrors {
+  email?: string;
+  password?: string;
+}
+
 interface LoginFormProps {
   email: string;
   setEmail: (v: string) => void;
@@ -30,10 +35,12 @@ interface LoginFormProps {
   lockoutSeconds: number;
   failedAttempts: number;
   onSubmit: (e: FormEvent) => void;
-  fieldErrors?: { email?: string; password?: string };
-  setFieldErrors?: (
-    updater: (prev: { email?: string; password?: string }) => { email?: string; password?: string }
-  ) => void;
+  fieldErrors?: LoginFieldErrors;
+  setFieldErrors?: (updater: (prev: LoginFieldErrors) => LoginFieldErrors) => void;
+  loginError?: string | null;
+  failedAttemptsError?: string | null;
+  emailRef?: RefObject<HTMLInputElement>;
+  passwordRef?: RefObject<HTMLInputElement>;
 }
 
 export const LoginForm = ({
@@ -50,6 +57,10 @@ export const LoginForm = ({
   onSubmit,
   fieldErrors,
   setFieldErrors,
+  loginError,
+  failedAttemptsError,
+  emailRef,
+  passwordRef,
 }: LoginFormProps) => (
   <form onSubmit={onSubmit} className="mt-4 space-y-4">
     <div className="space-y-2">
@@ -60,6 +71,7 @@ export const LoginForm = ({
         <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="login-email"
+          ref={emailRef}
           type="email"
           placeholder="seu@email.com"
           value={email}
@@ -75,7 +87,7 @@ export const LoginForm = ({
         />
       </div>
       {fieldErrors?.email && (
-        <p id="login-email-error" role="alert" className="text-xs font-medium text-destructive">
+        <p id="login-email-error" className="text-sm text-destructive-strong">
           {fieldErrors.email}
         </p>
       )}
@@ -88,6 +100,7 @@ export const LoginForm = ({
         <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
         <Input
           id="login-password"
+          ref={passwordRef}
           type={showPassword ? 'text' : 'password'}
           placeholder="••••••••"
           value={password}
@@ -118,7 +131,7 @@ export const LoginForm = ({
         </Button>
       </div>
       {fieldErrors?.password && (
-        <p id="login-password-error" role="alert" className="text-xs font-medium text-destructive">
+        <p id="login-password-error" className="text-sm text-destructive-strong">
           {fieldErrors.password}
         </p>
       )}
@@ -151,10 +164,30 @@ export const LoginForm = ({
           className="flex items-center gap-2 rounded-lg border border-warning/20 bg-warning/10 p-2 text-xs text-warning"
         >
           <AlertTriangle className="h-4 w-4 flex-shrink-0" />
-          <span>{5 - failedAttempts} tentativa(s) restante(s) antes do bloqueio</span>
+          <span>
+            {5 - failedAttempts === 1
+              ? 'Resta 1 tentativa antes do bloqueio'
+              : `Restam ${5 - failedAttempts} tentativas antes do bloqueio`}
+          </span>
         </motion.div>
       )}
     </AnimatePresence>
+
+    {failedAttemptsError && (
+      <div className="flex items-center gap-2 rounded-lg border border-warning/20 bg-warning/10 p-2 text-xs text-warning-strong">
+        <AlertTriangle className="h-4 w-4 flex-shrink-0" />
+        <span>{failedAttemptsError}</span>
+      </div>
+    )}
+
+    {loginError && (
+      <div
+        role="alert"
+        className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive-strong"
+      >
+        {loginError}
+      </div>
+    )}
 
     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
       <Button

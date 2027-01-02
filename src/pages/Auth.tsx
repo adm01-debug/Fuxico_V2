@@ -2,7 +2,7 @@
 // FUXICO - Auth Page (Decomposed)
 // =============================================================================
 
-import { useState, useEffect, useCallback, type FormEvent } from 'react';
+import { useState, useEffect, useCallback, useRef, type FormEvent } from 'react';
 import { log } from '@/lib/logger';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
@@ -21,9 +21,10 @@ import { motion } from 'framer-motion';
 import { FloatingOrbs, GridPattern } from '@/components/auth/AuthBackgrounds';
 import { AuthHeader } from '@/components/auth/AuthHeader';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
-import { LoginForm } from '@/components/auth/LoginForm';
+
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, UserPlus } from 'lucide-react';
+import { LoginForm, type LoginFieldErrors } from '@/components/auth/LoginForm';
 
 const formatLockoutTime = (seconds: number): string => {
   if (seconds < 60) return `${seconds} segundos`;
@@ -48,6 +49,10 @@ const Auth = () => {
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [authReason, setAuthReason] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [failedAttemptsError, setFailedAttemptsError] = useState<string | null>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -136,13 +141,30 @@ const Auth = () => {
     }
   };
 
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    setLoginError(null);
+  };
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value);
+    setLoginError(null);
+  };
+
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
-    const errors: { email?: string; password?: string } = {};
+    setLoginError(null);
+    setFailedAttemptsError(null);
+    const errors: LoginFieldErrors = {};
     if (!email.trim()) errors.email = 'Informe seu e-mail.';
     if (!password) errors.password = 'Informe sua senha.';
     setFieldErrors(errors);
     if (errors.email || errors.password) {
+      if (errors.email) {
+        emailRef.current?.focus();
+      } else {
+        passwordRef.current?.focus();
+      }
       return;
     }
     if (isLockedOut) {
@@ -155,15 +177,18 @@ const Auth = () => {
     try {
       const { error } = await signInWithEmail(email, password);
       if (error) {
-        toast.error('Erro ao entrar', {
-          description: 'E-mail ou senha incorretos. Confira e tente de novo.',
-        });
+        setLoginError('E-mail ou senha incorretos. Confira e tente de novo.');
         try {
           await recordLoginAttempt(false);
-          const { data } = await supabase.rpc('record_failed_login', {
+          const { data, error: failedLoginError } = await supabase.rpc('record_failed_login', {
             _email: email.toLowerCase(),
           });
-          if (data && data.length > 0) {
+          if (failedLoginError) {
+            log.warn('Error recording failed login', failedLoginError);
+            setFailedAttemptsError(
+              'Não foi possível contar esta tentativa. Saia e entre de novo para continuar.'
+            );
+          } else if (data && data.length > 0) {
             const result = data[0];
             setFailedAttempts(result.total_attempts);
             if (result.is_now_locked) {
@@ -188,9 +213,7 @@ const Auth = () => {
       }
     } catch (err) {
       log.warn('Unexpected sign in error', err);
-      toast.error('Não foi possível entrar agora', {
-        description: 'Tente novamente em instantes.',
-      });
+      setLoginError('Não foi possível entrar agora. Tente de novo em instantes.');
     } finally {
       setIsLoading(false);
     }
@@ -216,10 +239,11 @@ const Auth = () => {
               className="mb-4 border-warning/30 bg-warning/10 text-warning-strong"
             >
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Sessão Expirada</AlertTitle>
+              <AlertTitle>Sua sessão expirou</AlertTitle>
               <AlertDescription>{authReason}</AlertDescription>
             </Alert>
           )}
+
           <Card className="border-border/50 bg-card/80 shadow-lg backdrop-blur-xl">
             <CardHeader className="pb-2 text-center">
               <CardTitle className="font-display">Bem-vindo</CardTitle>
@@ -244,9 +268,9 @@ const Auth = () => {
               >
                 <LoginForm
                   email={email}
-                  setEmail={setEmail}
+                  setEmail={handleEmailChange}
                   password={password}
-                  setPassword={setPassword}
+                  setPassword={handlePasswordChange}
                   showPassword={showLoginPassword}
                   setShowPassword={setShowLoginPassword}
                   isLoading={isLoading}
@@ -255,6 +279,10 @@ const Auth = () => {
                   failedAttempts={failedAttempts}
                   fieldErrors={fieldErrors}
                   setFieldErrors={setFieldErrors}
+                  loginError={loginError}
+                  failedAttemptsError={failedAttemptsError}
+                  emailRef={emailRef}
+                  passwordRef={passwordRef}
                   onSubmit={handleEmailSignIn}
                 />
               </motion.div>
