@@ -148,6 +148,7 @@ export function useNotificationHistory(limit = 50) {
     markAsRead: markAsRead.mutate,
     markAllAsRead: markAllAsRead.mutate,
     deleteNotification: deleteNotification.mutate,
+    deleteNotificationMutation: deleteNotification,
     clearAll: clearAll.mutate,
     addNotification: addNotification.mutate,
   };

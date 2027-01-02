@@ -22,6 +22,7 @@ import { useUnsubscribedEmails } from '@/hooks/use-unsubscribed-emails';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 
 function UnsubscribeTabBase() {
   const {
@@ -38,6 +39,7 @@ function UnsubscribeTabBase() {
   const [searchTerm, setSearchTerm] = useState('');
   const [newEmail, setNewEmail] = useState({ email: '', reason: '' });
   const [bulkEmails, setBulkEmails] = useState('');
+  const [emailToRemove, setEmailToRemove] = useState<{ id: string; email: string } | null>(null);
 
   const handleAddEmail = async () => {
     if (!newEmail.email || !newEmail.email.includes('@')) {
@@ -326,7 +328,8 @@ function UnsubscribeTabBase() {
                       variant="ghost"
                       size="icon"
                       className="shrink-0"
-                      onClick={() => removeUnsubscribe.mutate(item.id)}
+                      title={'Remover ' + item.email + ' da lista de exclusão'}
+                      onClick={() => setEmailToRemove(item)}
                       disabled={removeUnsubscribe.isPending}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
@@ -365,6 +368,23 @@ function UnsubscribeTabBase() {
           </p>
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        open={!!emailToRemove}
+        onOpenChange={(open) => {
+          if (!open && !removeUnsubscribe.isPending) setEmailToRemove(null);
+        }}
+        title={`Remover ${emailToRemove?.email ?? ''} da lista de exclusão? Ele volta a poder receber envios.`}
+        description="Este contato volta a poder receber comunicações."
+        confirmLabel="Remover da lista"
+        variant="danger"
+        isLoading={removeUnsubscribe.isPending}
+        onConfirm={async () => {
+          if (!emailToRemove) return;
+          await removeUnsubscribe.mutateAsync(emailToRemove.id);
+          setEmailToRemove(null);
+        }}
+      />
     </div>
   );
 }

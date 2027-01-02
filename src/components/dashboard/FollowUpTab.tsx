@@ -48,6 +48,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { AIFollowUpDialog } from './AIFollowUpDialog';
+import { ConfirmDialog } from './ConfirmDialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { log } from '@/lib/logger';
@@ -71,6 +72,7 @@ function FollowUpTabBase() {
     tracking_id: string;
   } | null>(null);
   const [page, setPage] = useState(1);
+  const [reminderToDelete, setReminderToDelete] = useState<{ id: string; recipient_email: string } | null>(null);
 
   const { data: reminders = [], isLoading, isError, refetch } = useFollowUpReminders();
   const { data: dueReminders = [] } = useDueReminders();
@@ -130,16 +132,6 @@ function FollowUpTabBase() {
     } catch (error) {
       log.error('FollowUpTab: falha ao cancelar lembrete', error);
       toast.error('Erro ao cancelar lembrete');
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteReminder.mutateAsync(id);
-      toast.success('Lembrete excluído');
-    } catch (error) {
-      log.error('FollowUpTab: falha ao excluir lembrete', error);
-      toast.error('Erro ao excluir lembrete');
     }
   };
 
@@ -451,8 +443,9 @@ function FollowUpTabBase() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => handleDelete(reminder.id)}
-                            title="Excluir"
+                            onClick={() => setReminderToDelete(reminder)}
+                            title={'Excluir lembrete ' + reminder.recipient_email}
+                            disabled={deleteReminder.isPending}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
@@ -488,6 +481,26 @@ function FollowUpTabBase() {
           } catch (error) {
             log.error('FollowUpTab: falha ao criar lembrete rápido', error);
             toast.error('Erro ao criar lembrete');
+          }
+        }}
+      />
+      <ConfirmDialog
+        open={!!reminderToDelete}
+        onOpenChange={(open) => { if (!open && !deleteReminder.isPending) setReminderToDelete(null); }}
+        title={'Excluir o lembrete de ' + (reminderToDelete?.recipient_email ?? '') + '?'}
+        description='O lembrete deixa de aparecer na lista.'
+        confirmLabel='Excluir lembrete'
+        variant='danger'
+        isLoading={deleteReminder.isPending}
+        onConfirm={async () => {
+          if (!reminderToDelete) return;
+          try {
+            await deleteReminder.mutateAsync(reminderToDelete.id);
+            toast.success('Lembrete excluído');
+            setReminderToDelete(null);
+          } catch (error) {
+            log.error('FollowUpTab: falha ao excluir lembrete', error);
+            toast.error('Erro ao excluir lembrete');
           }
         }}
       />

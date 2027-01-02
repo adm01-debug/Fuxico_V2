@@ -559,9 +559,9 @@ function TemplatesTabBase() {
         onOpenChange={(open) => {
           if (!open && !deleteTemplate.isPending) setTemplateToDelete(null);
         }}
-        title={`Excluir o template ${templateToDelete?.name ?? ''}?`}
+        title={`Excluir o modelo ${templateToDelete?.name ?? ''}?`}
         description="O modelo deixa de aparecer na lista. Não dá para desfazer."
-        confirmLabel="Excluir template"
+        confirmLabel="Excluir modelo"
         variant="danger"
         isLoading={deleteTemplate.isPending}
         onConfirm={async () => {
