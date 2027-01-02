@@ -413,7 +413,7 @@ export default function Settings() {
 
                 {/* Warning Volume */}
                 <div className="space-y-2">
-                  <Label className="text-sm">Volume Aviso:</Label>
+                  <div className="text-sm">Volume Aviso:</div>
                   <div className="flex items-center gap-2">
                     {matchFirst(
                       [
@@ -431,6 +431,7 @@ export default function Settings() {
                       )
                     )}
                     <Slider
+                      aria-label="Volume Aviso"
                       value={[warningVolume]}
                       onValueChange={handleWarningVolumeChange}
                       onValueCommit={handleWarningVolumeCommit}
@@ -460,7 +461,7 @@ export default function Settings() {
 
                 {/* Critical Volume */}
                 <div className="space-y-2">
-                  <Label className="text-sm">Volume Crítico:</Label>
+                  <div className="text-sm">Volume Crítico:</div>
                   <div className="flex items-center gap-2">
                     {matchFirst(
                       [
@@ -478,6 +479,7 @@ export default function Settings() {
                       )
                     )}
                     <Slider
+                      aria-label="Volume Crítico"
                       value={[criticalVolume]}
                       onValueChange={handleCriticalVolumeChange}
                       onValueCommit={handleCriticalVolumeCommit}

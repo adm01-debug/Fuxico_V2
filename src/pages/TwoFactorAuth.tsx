@@ -12,7 +12,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Shield, Loader2, KeyRound, Copy, CheckCircle } from 'lucide-react';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
@@ -306,7 +305,7 @@ export default function TwoFactorAuth() {
               </div>
 
               <div className="space-y-2">
-                <Label>Ou digite o código manualmente:</Label>
+                <div className="text-xs font-medium">Ou digite o código manualmente:</div>
                 <div className="flex items-center gap-2">
                   <code className="flex-1 break-all rounded bg-muted p-2 font-mono text-sm">
                     {secret}
@@ -326,8 +325,8 @@ export default function TwoFactorAuth() {
               </div>
 
               <div className="space-y-2">
-                <Label>Digite o código de 6 dígitos do app:</Label>
-                <InputOTP maxLength={6} value={verifyCode} onChange={setVerifyCode}>
+                <div className="text-xs font-medium">Digite o código de 6 dígitos do app:</div>
+                <InputOTP maxLength={6} value={verifyCode} onChange={setVerifyCode} aria-label="Código de 6 dígitos do app">
                   <InputOTPGroup className="justify-center">
                     <InputOTPSlot index={0} />
                     <InputOTPSlot index={1} />

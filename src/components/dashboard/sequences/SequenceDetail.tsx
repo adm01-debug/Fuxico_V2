@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -53,6 +53,10 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
   const { data, isLoading, isError, refetch, isFetching } = useSequenceDetail(sequenceId);
   const updateSequence = useUpdateSequence();
 
+  const startHourId = useId();
+  const endHourId = useId();
+  const timezoneId = useId();
+  const weekendsId = useId();
   const [settings, setSettings] = useState<EmailSequence['settings'] | null>(null);
   const [hasSettingsChanges, setHasSettingsChanges] = useState(false);
 
@@ -252,12 +256,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Horário de Início</Label>
+                    <Label htmlFor={startHourId}>Horário de Início</Label>
                     <Select
                       value={String(settings.send_hours_start)}
                       onValueChange={(v) => updateSettings('send_hours_start', parseInt(v))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={startHourId}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -274,12 +278,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Horário de Término</Label>
+                    <Label htmlFor={endHourId}>Horário de Término</Label>
                     <Select
                       value={String(settings.send_hours_end)}
                       onValueChange={(v) => updateSettings('send_hours_end', parseInt(v))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={endHourId}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -297,12 +301,12 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Fuso Horário</Label>
+                  <Label htmlFor={timezoneId}>Fuso Horário</Label>
                   <Select
                     value={settings.timezone}
                     onValueChange={(v) => updateSettings('timezone', v)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={timezoneId}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -316,13 +320,14 @@ export function SequenceDetail({ sequenceId, onBack }: SequenceDetailProps) {
 
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label>Enviar nos finais de semana</Label>
+                    <Label htmlFor={weekendsId}>Enviar nos finais de semana</Label>
                     <p className="text-sm text-muted-foreground">
                       Se desativado, emails agendados para sábado/domingo serão enviados na
                       segunda-feira
                     </p>
                   </div>
                   <Switch
+                    id={weekendsId}
                     checked={settings.send_on_weekends}
                     onCheckedChange={(checked) => updateSettings('send_on_weekends', checked)}
                   />

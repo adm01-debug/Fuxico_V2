@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,6 +51,8 @@ export default function PasswordResetRequestsPanel() {
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState<PasswordResetRequest | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
+  const reqEmailId = useId();
+  const reqReasonId = useId();
 
   // Fetch requests
   const { data: requests, isLoading, isError, refetch } = useQuery({
@@ -155,6 +157,7 @@ export default function PasswordResetRequestsPanel() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por email"
             placeholder="Buscar por email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -277,12 +280,13 @@ export default function PasswordResetRequestsPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Email</Label>
-              <Input value={selectedRequest?.email || ''} disabled />
+              <Label htmlFor={reqEmailId}>Email</Label>
+              <Input id={reqEmailId} value={selectedRequest?.email || ''} disabled />
             </div>
             <div className="space-y-2">
-              <Label>Motivo da Rejeição</Label>
+              <Label htmlFor={reqReasonId}>Motivo da Rejeição</Label>
               <Textarea
+                id={reqReasonId}
                 placeholder="Ex: Solicitação suspeita, usuário não reconhecido..."
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}

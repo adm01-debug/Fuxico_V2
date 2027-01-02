@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useId, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,6 +34,8 @@ function UnsubscribeTabBase() {
     removeUnsubscribe,
     bulkAddUnsubscribe,
   } = useUnsubscribedEmails();
+  const emailFieldId = useId();
+  const reasonFieldId = useId();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isBulkOpen, setIsBulkOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -219,8 +221,9 @@ function UnsubscribeTabBase() {
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label>Email</Label>
+                      <Label htmlFor={emailFieldId}>Email</Label>
                       <Input
+                        id={emailFieldId}
                         type="email"
                         placeholder="email@exemplo.com"
                         value={newEmail.email}
@@ -230,8 +233,9 @@ function UnsubscribeTabBase() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Motivo (opcional)</Label>
+                      <Label htmlFor={reasonFieldId}>Motivo (opcional)</Label>
                       <Input
+                        id={reasonFieldId}
                         placeholder="Ex: Solicitou remoção por telefone"
                         value={newEmail.reason}
                         onChange={(e) =>

@@ -78,10 +78,10 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
         <div className="space-y-6 py-4">
           {/* Date Range */}
           <div className="space-y-3">
-            <Label className="flex items-center gap-2 text-sm font-medium">
+            <div className="flex items-center gap-2 text-sm font-medium">
               <Calendar className="h-4 w-4" />
               Período
-            </Label>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="dateFrom" className="text-xs text-muted-foreground">
@@ -112,7 +112,7 @@ function ExportDialogBase({ onExport, children }: ExportDialogProps) {
 
           {/* Options */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Opções</Label>
+            <div className="text-sm font-medium">Opções</div>
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
                 <Checkbox

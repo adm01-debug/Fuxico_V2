@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useId, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   createTracking,
@@ -57,6 +57,9 @@ function CreateTrackingDialogBase({
   onOpenChange: controlledOnOpenChange,
   trigger,
 }: CreateTrackingDialogProps = {}) {
+  const pixelCodeId = useId();
+  const wrappedLinksId = useId();
+  const trackingIdValueId = useId();
   const [internalOpen, setInternalOpen] = useState(false);
 
   // Support both controlled and uncontrolled modes
@@ -269,10 +272,11 @@ function CreateTrackingDialogBase({
 
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label className="text-sm font-medium">Código do pixel</Label>
+                <Label htmlFor={pixelCodeId} className="text-sm font-medium">Código do pixel</Label>
                 <p className="text-xs text-muted-foreground">Cole no corpo do email</p>
                 <div className="flex gap-2">
                   <Textarea
+                    id={pixelCodeId}
                     value={result.pixelHtml}
                     readOnly
                     className="min-h-[60px] font-mono text-xs"
@@ -298,13 +302,15 @@ function CreateTrackingDialogBase({
 
               {(result.wrappedLinks ?? []).length > 0 && (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">Links Rastreados</Label>
+                  <Label htmlFor={wrappedLinksId} className="text-sm font-medium">Links Rastreados</Label>
                   <div className="max-h-32 space-y-2 overflow-y-auto">
-                    {(result.wrappedLinks ?? []).map((link) => (
+                    {(result.wrappedLinks ?? []).map((link, index) => (
                       <div key={link.linkId} className="flex items-center gap-2">
                         <Input
+                          id={index === 0 ? wrappedLinksId : undefined}
                           value={link.wrapped}
                           readOnly
+                          aria-label={`Link rastreado ${link.original ?? ''}`.trim()}
                           className="h-10 flex-1 font-mono text-xs"
                         />
                         <Button
@@ -329,9 +335,10 @@ function CreateTrackingDialogBase({
               )}
 
               <div className="space-y-2">
-                <Label className="text-sm font-medium">ID do rastreamento</Label>
+                <Label htmlFor={trackingIdValueId} className="text-sm font-medium">ID do rastreamento</Label>
                 <div className="flex gap-2">
                   <Input
+                    id={trackingIdValueId}
                     value={result.trackingId}
                     readOnly
                     className="h-10 font-mono text-xs sm:text-sm"

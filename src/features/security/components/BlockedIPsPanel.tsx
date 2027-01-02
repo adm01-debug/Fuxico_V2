@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -46,6 +46,10 @@ export default function BlockedIPsPanel() {
   const [reason, setReason] = useState('');
   const [duration, setDuration] = useState('24h');
   const [isPermanent, setIsPermanent] = useState(false);
+  const blockIpId = useId();
+  const blockReasonId = useId();
+  const blockPermanentId = useId();
+  const blockDurationId = useId();
   const [ipToRemove, setIpToRemove] = useState<BlockedIP | null>(null);
 
   // Fetch blocked IPs
@@ -145,6 +149,7 @@ export default function BlockedIPsPanel() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por IP ou motivo"
             placeholder="Buscar por IP ou motivo..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -249,16 +254,18 @@ export default function BlockedIPsPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Endereço IP</Label>
+              <Label htmlFor={blockIpId}>Endereço IP</Label>
               <Input
+                id={blockIpId}
                 placeholder="192.168.1.1 ou 192.168.1.0/24"
                 value={newIP}
                 onChange={(e) => setNewIP(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Motivo</Label>
+              <Label htmlFor={blockReasonId}>Motivo</Label>
               <Textarea
+                id={blockReasonId}
                 placeholder="Atividade suspeita, tentativas de login..."
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
@@ -266,18 +273,18 @@ export default function BlockedIPsPanel() {
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Bloqueio Permanente</Label>
+                <Label htmlFor={blockPermanentId}>Bloqueio Permanente</Label>
                 <p className="text-xs text-muted-foreground">
                   O IP ficará bloqueado indefinidamente
                 </p>
               </div>
-              <Switch checked={isPermanent} onCheckedChange={setIsPermanent} />
+              <Switch id={blockPermanentId} checked={isPermanent} onCheckedChange={setIsPermanent} />
             </div>
             {!isPermanent && (
               <div className="space-y-2">
-                <Label>Duração</Label>
+                <Label htmlFor={blockDurationId}>Duração</Label>
                 <Select value={duration} onValueChange={setDuration}>
-                  <SelectTrigger>
+                  <SelectTrigger id={blockDurationId}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

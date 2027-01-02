@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -71,6 +71,7 @@ export default function GeoWhitelistPanel() {
   const [search, setSearch] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('');
+  const countryId = useId();
   const [countryToRemove, setCountryToRemove] = useState<{
     id: string;
     country_name: string;
@@ -211,6 +212,7 @@ export default function GeoWhitelistPanel() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar país"
             placeholder="Buscar país..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -270,6 +272,7 @@ export default function GeoWhitelistPanel() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Switch
+                      aria-label={`Ativar país ${entry.country_name ?? entry.country_code}`}
                       checked={entry.is_active}
                       onCheckedChange={(checked) =>
                         toggleMutation.mutate({ id: entry.id, isActive: checked })
@@ -303,9 +306,9 @@ export default function GeoWhitelistPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>País</Label>
+              <Label htmlFor={countryId}>País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger>
+                <SelectTrigger id={countryId}>
                   <SelectValue placeholder="Selecione um país" />
                 </SelectTrigger>
                 <SelectContent>

@@ -1,4 +1,4 @@
-import { memo, useState, useEffect } from 'react';
+import { memo, useState, useEffect, useId } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,6 +37,11 @@ function AuditConfigTabBase() {
   const updateConfig = useUpdateAuditConfig();
 
   const [domains, setDomains] = useState<string[]>([]);
+  const businessStartId = useId();
+  const businessEndId = useId();
+  const timezoneId = useId();
+  const volumeHourlyId = useId();
+  const volumeDailyId = useId();
   const [newDomain, setNewDomain] = useState('');
   const [businessStart, setBusinessStart] = useState('8');
   const [businessEnd, setBusinessEnd] = useState('18');
@@ -145,6 +150,7 @@ function AuditConfigTabBase() {
           </div>
           <div className="flex gap-2">
             <Input
+              aria-label="Novo domínio confiável"
               placeholder="exemplo.com.br"
               value={newDomain}
               onChange={(e) => setNewDomain(e.target.value)}
@@ -175,9 +181,9 @@ function AuditConfigTabBase() {
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <Label>Início</Label>
+              <Label htmlFor={businessStartId}>Início</Label>
               <Select value={businessStart} onValueChange={setBusinessStart}>
-                <SelectTrigger>
+                <SelectTrigger id={businessStartId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -190,9 +196,9 @@ function AuditConfigTabBase() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Fim</Label>
+              <Label htmlFor={businessEndId}>Fim</Label>
               <Select value={businessEnd} onValueChange={setBusinessEnd}>
-                <SelectTrigger>
+                <SelectTrigger id={businessEndId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -205,9 +211,9 @@ function AuditConfigTabBase() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Fuso Horário</Label>
+              <Label htmlFor={timezoneId}>Fuso Horário</Label>
               <Select value={timezone} onValueChange={setTimezone}>
-                <SelectTrigger>
+                <SelectTrigger id={timezoneId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -244,8 +250,9 @@ function AuditConfigTabBase() {
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label>Limite por Hora</Label>
+              <Label htmlFor={volumeHourlyId}>Limite por Hora</Label>
               <Input
+                id={volumeHourlyId}
                 type="number"
                 value={volumeHourly}
                 onChange={(e) => setVolumeHourly(e.target.value)}
@@ -255,8 +262,9 @@ function AuditConfigTabBase() {
               <p className="text-xs text-muted-foreground">Alertas de alta severidade</p>
             </div>
             <div className="space-y-2">
-              <Label>Limite Diário</Label>
+              <Label htmlFor={volumeDailyId}>Limite Diário</Label>
               <Input
+                id={volumeDailyId}
                 type="number"
                 value={volumeDaily}
                 onChange={(e) => setVolumeDaily(e.target.value)}

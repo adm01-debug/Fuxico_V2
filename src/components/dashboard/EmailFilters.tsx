@@ -273,6 +273,7 @@ function EmailFiltersBaseComponent({
         <div className="relative lg:max-w-sm lg:flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por destinatário ou assunto"
             placeholder="Buscar por destinatário ou assunto..."
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
@@ -280,6 +281,8 @@ function EmailFiltersBaseComponent({
           />
           {searchValue && (
             <button
+              type="button"
+              aria-label="Limpar busca"
               onClick={() => {
                 setSearchValue('');
                 onFiltersChange({ ...filters, search: '' });
@@ -300,7 +303,7 @@ function EmailFiltersBaseComponent({
               onFiltersChange({ ...filters, status: value as EmailFiltersState['status'] })
             }
           >
-            <SelectTrigger className="h-10 min-w-[130px] shrink-0 sm:w-[160px]">
+            <SelectTrigger aria-label="Status" className="h-10 min-w-[130px] shrink-0 sm:w-[160px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>

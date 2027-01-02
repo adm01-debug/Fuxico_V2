@@ -2,7 +2,6 @@ import { memo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Badge } from '@/components/ui/badge';
@@ -275,7 +274,7 @@ function ReportsTabBase() {
                     </CollapsibleTrigger>
                     <CollapsibleContent className="space-y-3 pb-2">
                       <div>
-                        <Label className="text-xs text-muted-foreground">Métricas incluídas:</Label>
+                        <div className="text-xs text-muted-foreground">Métricas incluídas:</div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {report.metrics.map((m) => (
                             <Badge key={m} variant="secondary" className="text-xs">
@@ -285,7 +284,7 @@ function ReportsTabBase() {
                         </div>
                       </div>
                       <div>
-                        <Label className="text-xs text-muted-foreground">Destinatários:</Label>
+                        <div className="text-xs text-muted-foreground">Destinatários:</div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {report.recipients.map((email) => (
                             <Badge

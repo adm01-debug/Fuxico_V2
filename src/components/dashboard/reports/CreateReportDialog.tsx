@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -52,6 +52,9 @@ export function CreateReportDialog({
     metrics: ['emails_sent', 'opens', 'clicks'] as string[],
   });
   const [recipientInput, setRecipientInput] = useState('');
+  const nameId = useId();
+  const frequencyId = useId();
+  const formatId = useId();
 
   const handleSubmit = async () => {
     if (!newReport.name) {
@@ -109,8 +112,9 @@ export function CreateReportDialog({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Nome do Relatório</Label>
+            <Label htmlFor={nameId}>Nome do Relatório</Label>
             <Input
+              id={nameId}
               placeholder="Ex: Resumo Semanal"
               value={newReport.name}
               onChange={(e) => setNewReport((prev) => ({ ...prev, name: e.target.value }))}
@@ -118,14 +122,14 @@ export function CreateReportDialog({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Frequência</Label>
+              <Label htmlFor={frequencyId}>Frequência</Label>
               <Select
                 value={newReport.report_type}
                 onValueChange={(v: 'daily' | 'weekly' | 'monthly') =>
                   setNewReport((prev) => ({ ...prev, report_type: v }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id={frequencyId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -136,12 +140,12 @@ export function CreateReportDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Formato</Label>
+              <Label htmlFor={formatId}>Formato</Label>
               <Select
                 value={newReport.format}
                 onValueChange={(v: 'email') => setNewReport((prev) => ({ ...prev, format: v }))}
               >
-                <SelectTrigger>
+                <SelectTrigger id={formatId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -151,7 +155,7 @@ export function CreateReportDialog({
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Métricas</Label>
+            <div className="text-sm font-medium">Métricas</div>
             <div className="grid grid-cols-2 gap-2">
               {metricOptions.map((option) => (
                 <div key={option.value} className="flex items-center space-x-2">
@@ -168,7 +172,7 @@ export function CreateReportDialog({
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Destinatários</Label>
+            <div className="text-sm font-medium">Destinatários</div>
             <div className="mb-2 flex flex-wrap gap-1">
               {newReport.recipients.map((email) => (
                 <Badge

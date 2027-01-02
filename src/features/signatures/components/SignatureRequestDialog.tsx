@@ -185,7 +185,7 @@ export function SignatureRequestDialog({
           <div className="space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label>Signatários</Label>
+                <span className="text-sm font-medium">Signatários</span>
                 <Button type="button" variant="ghost" size="sm" onClick={addSigner}>
                   <Plus className="mr-1 h-4 w-4" />
                   Adicionar

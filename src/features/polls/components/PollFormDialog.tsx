@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -26,6 +26,8 @@ const MAX_OPTIONS = 10;
 
 export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
   const createPoll = useCreatePoll();
+  const optionsLabelId = useId();
+  const multipleId = useId();
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState<string[]>(['', '']);
   const [allowMultipleVotes, setAllowMultipleVotes] = useState(false);
@@ -152,7 +154,7 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
             </div>
 
             <div className="space-y-2">
-              <Label>Opções</Label>
+              <Label id={optionsLabelId}>Opções</Label>
               {options.map((option, index) => (
                 <div key={index} className="flex items-center gap-2">
                   <Input
@@ -161,6 +163,7 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
                     placeholder={`Opção ${index + 1}`}
                     maxLength={120}
                     aria-label={`Opção ${index + 1}`}
+                    aria-labelledby={optionsLabelId}
                   />
                   <Button
                     type="button"
@@ -188,12 +191,16 @@ export function PollFormDialog({ open, onOpenChange }: PollFormDialogProps) {
 
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <p className="text-sm font-medium">Permitir mais de um voto</p>
+                <Label htmlFor={multipleId} className="text-sm font-medium">Permitir mais de um voto</Label>
                 <p className="text-xs text-muted-foreground">
                   Sem isso, cada visitante vota uma única vez.
                 </p>
               </div>
-              <Switch checked={allowMultipleVotes} onCheckedChange={setAllowMultipleVotes} />
+              <Switch
+                id={multipleId}
+                checked={allowMultipleVotes}
+                onCheckedChange={setAllowMultipleVotes}
+              />
             </div>
 
             <div className="space-y-2">

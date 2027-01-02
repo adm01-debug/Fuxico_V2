@@ -2,7 +2,7 @@
 // FUXICO - WhatsApp Business Integration Tab
 // =============================================================================
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,6 +42,11 @@ export default function WhatsAppIntegrationTab() {
     isUpdating,
   } = useWhatsAppConfig();
   const [localConfig, setLocalConfig] = useState<WhatsAppConfig | null>(null);
+  const enabledId = useId();
+  const phoneId = useId();
+  const apiKeyId = useId();
+  const delayId = useId();
+  const messageId = useId();
 
   // Sync local state with remote config when it loads
   useEffect(() => {
@@ -143,8 +148,9 @@ export default function WhatsAppIntegrationTab() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label>Ativar Integração</Label>
+              <Label htmlFor={enabledId}>Ativar Integração</Label>
               <Switch
+                id={enabledId}
                 checked={config.enabled}
                 onCheckedChange={(checked) => handleChange({ enabled: checked })}
                 disabled={isUpdating}
@@ -152,8 +158,9 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>Número de Telefone</Label>
+              <Label htmlFor={phoneId}>Número de Telefone</Label>
               <Input
+                id={phoneId}
                 placeholder="+55 11 99999-9999"
                 value={config.phone_number || ''}
                 onChange={(e) => handleChange({ phone_number: e.target.value })}
@@ -162,8 +169,9 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>API Key</Label>
+              <Label htmlFor={apiKeyId}>API Key</Label>
               <Input
+                id={apiKeyId}
                 type="password"
                 placeholder="Sua chave da API WhatsApp Business"
                 value={config.api_key || ''}
@@ -176,13 +184,13 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>Delay do Follow-up (horas)</Label>
+              <Label htmlFor={delayId}>Delay do Follow-up (horas)</Label>
               <Select
                 value={String(config.follow_up_delay)}
                 onValueChange={(v) => handleChange({ follow_up_delay: Number(v) })}
                 disabled={isUpdating}
               >
-                <SelectTrigger>
+                <SelectTrigger id={delayId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -196,8 +204,9 @@ export default function WhatsAppIntegrationTab() {
             </div>
 
             <div className="space-y-2">
-              <Label>Mensagem de Follow-up</Label>
+              <Label htmlFor={messageId}>Mensagem de Follow-up</Label>
               <Textarea
+                id={messageId}
                 value={config.follow_up_message || ''}
                 onChange={(e) => handleChange({ follow_up_message: e.target.value })}
                 rows={3}
