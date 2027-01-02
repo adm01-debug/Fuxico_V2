@@ -81,6 +81,7 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { LogOut, User as UserIcon, ShieldCheck, ScrollText } from 'lucide-react';
 import { toast } from 'sonner';
+import { TAB_LABELS } from './tab-labels';
 
 // =============================================================================
 // TIPOS
@@ -205,7 +206,7 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
       label: 'Visão Geral',
       icon: LayoutDashboard,
       defaultOpen: true,
-      items: [{ id: 'home', label: 'Início', icon: Home }],
+      items: [{ id: 'home', label: TAB_LABELS.home, icon: Home }],
     },
     {
       id: 'tracking',
@@ -213,26 +214,26 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
       icon: Mail,
       defaultOpen: true,
       items: [
-        { id: 'emails', label: 'Emails', icon: Mail },
-        { id: 'links', label: 'Links', icon: LinkIcon },
-        { id: 'documents', label: 'Documentos', icon: FileText },
-        { id: 'scheduling', label: 'Agendamento', icon: Clock },
-        { id: 'tracking_history', label: 'Histórico', icon: Activity },
+        { id: 'emails', label: TAB_LABELS.emails, icon: Mail },
+        { id: 'links', label: TAB_LABELS.links, icon: LinkIcon },
+        { id: 'documents', label: TAB_LABELS.documents, icon: FileText },
+        { id: 'scheduling', label: TAB_LABELS.scheduling, icon: Clock },
+        { id: 'tracking_history', label: TAB_LABELS.tracking_history, icon: Activity },
       ],
     },
     {
       id: 'analytics',
-      label: 'Analytics',
+      label: 'Relatórios e análises',
       icon: PieChart,
       items: [
-        { id: 'reports', label: 'Relatórios', icon: BarChart3 },
-        { id: 'analytics', label: 'Analytics Avançado', icon: TrendingUp },
-        { id: 'realtime', label: 'Tempo Real', icon: Radio, badge: 'new' as const },
-        { id: 'geo', label: 'Geo Analytics', icon: Globe },
-        { id: 'trends', label: 'Tendências', icon: TrendingUp, badge: 'new' as const },
-        { id: 'benchmark', label: 'Benchmark', icon: Award, badge: 'new' as const },
-        { id: 'ai-optimizer', label: 'Otimizador IA', icon: Wand2, badge: 'new' as const },
-        { id: 'insights', label: 'Insights IA', icon: Brain, badge: 'beta' as const },
+        { id: 'reports', label: TAB_LABELS.reports, icon: BarChart3 },
+        { id: 'analytics', label: TAB_LABELS.analytics, icon: TrendingUp },
+        { id: 'realtime', label: TAB_LABELS.realtime, icon: Radio, badge: 'new' as const },
+        { id: 'geo', label: TAB_LABELS.geo, icon: Globe },
+        { id: 'trends', label: TAB_LABELS.trends, icon: TrendingUp, badge: 'new' as const },
+        { id: 'benchmark', label: TAB_LABELS.benchmark, icon: Award, badge: 'new' as const },
+        { id: 'ai-optimizer', label: TAB_LABELS['ai-optimizer'], icon: Wand2, badge: 'new' as const },
+        { id: 'insights', label: TAB_LABELS.insights, icon: Brain, badge: 'beta' as const },
       ],
     },
     {
@@ -240,30 +241,30 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
       label: 'Engajamento',
       icon: Zap,
       items: [
-        { id: 'leads', label: 'Lead Scoring', icon: Flame },
-        { id: 'segmentation', label: 'Segmentação', icon: UsersRound, badge: 'new' as const },
-        { id: 'followup', label: 'Follow-up', icon: Bell },
-        { id: 'sequences', label: 'Sequências', icon: GitBranch, badge: 'new' as const },
-        { id: 'campaigns', label: 'Campanhas', icon: Target },
-        { id: 'polls', label: 'Enquetes', icon: Vote },
-        { id: 'abtesting', label: 'Teste A/B', icon: FlaskConical },
-        { id: 'unsubscribe', label: 'Exclusão', icon: UserX },
+        { id: 'leads', label: TAB_LABELS.leads, icon: Flame },
+        { id: 'segmentation', label: TAB_LABELS.segmentation, icon: UsersRound, badge: 'new' as const },
+        { id: 'followup', label: TAB_LABELS.followup, icon: Bell },
+        { id: 'sequences', label: TAB_LABELS.sequences, icon: GitBranch, badge: 'new' as const },
+        { id: 'campaigns', label: TAB_LABELS.campaigns, icon: Target },
+        { id: 'polls', label: TAB_LABELS.polls, icon: Vote },
+        { id: 'abtesting', label: TAB_LABELS.abtesting, icon: FlaskConical },
+        { id: 'unsubscribe', label: TAB_LABELS.unsubscribe, icon: UserX },
       ],
     },
     {
       id: 'deliverability',
-      label: 'Entregabilidade',
+      label: 'Entrega e avisos',
       icon: HeartPulse,
       items: [
-        { id: 'deliverability', label: 'Reputação', icon: HeartPulse },
+        { id: 'deliverability', label: TAB_LABELS.deliverability, icon: HeartPulse },
         {
           id: 'bouncealerts',
-          label: 'Alertas Bounce',
+          label: TAB_LABELS.bouncealerts,
           icon: AlertTriangle,
           badge: bounceAlertCount,
         },
-        { id: 'push-notifications', label: 'Push Notif.', icon: BellDot, badge: 'new' as const },
-        { id: 'notifications', label: 'Histórico', icon: BellRing },
+        { id: 'push-notifications', label: TAB_LABELS['push-notifications'], icon: BellDot, badge: 'new' as const },
+        { id: 'notifications', label: TAB_LABELS.notifications, icon: BellRing },
       ],
     },
     {
@@ -271,11 +272,11 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
       label: 'Administração',
       icon: Shield,
       items: [
-        { id: 'templates', label: 'Templates', icon: Settings },
-        { id: 'featureflags', label: 'Feature Flags', icon: Activity, badge: 'new' as const },
-        { id: 'audit', label: 'Segurança', icon: Shield },
-        { id: 'users', label: 'Usuários', icon: Users },
-        { id: 'config', label: 'Configuração', icon: Activity, href: '/settings' },
+        { id: 'templates', label: TAB_LABELS.templates, icon: Settings },
+        { id: 'featureflags', label: TAB_LABELS.featureflags, icon: Activity, badge: 'new' as const },
+        { id: 'audit', label: TAB_LABELS.audit, icon: Shield },
+        { id: 'users', label: TAB_LABELS.users, icon: Users },
+        { id: 'config', label: TAB_LABELS.config, icon: Activity, href: '/settings' },
         ...(isAdmin
           ? [
               {
@@ -306,11 +307,11 @@ function useMenuCategories(isAdmin: boolean): MenuCategory[] {
       label: 'Integrações',
       icon: Plug,
       items: [
-        { id: 'integrations', label: 'Slack/Teams', icon: Plug },
-        { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, badge: 'new' as const },
-        { id: 'webhooks', label: 'Webhooks', icon: Webhook },
-        { id: 'api-keys', label: 'API & Zapier', icon: KeyRound, badge: 'new' as const },
-        { id: 'custom-domains', label: 'Dominio proprio', icon: Globe, badge: 'new' as const },
+        { id: 'integrations', label: TAB_LABELS.integrations, icon: Plug },
+        { id: 'whatsapp', label: TAB_LABELS.whatsapp, icon: MessageCircle, badge: 'new' as const },
+        { id: 'webhooks', label: TAB_LABELS.webhooks, icon: Webhook },
+        { id: 'api-keys', label: TAB_LABELS['api-keys'], icon: KeyRound, badge: 'new' as const },
+        { id: 'custom-domains', label: TAB_LABELS['custom-domains'], icon: Globe, badge: 'new' as const },
       ],
     },
   ];

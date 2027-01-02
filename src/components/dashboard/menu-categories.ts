@@ -13,35 +13,36 @@ import {
   PieChart,
   TrendingUp,
 } from 'lucide-react';
+import { TAB_LABELS } from './tab-labels';
 
 export const MENU_CATEGORIES = [
   {
     id: 'overview',
     label: 'Visão Geral',
     icon: LayoutDashboard,
-    items: [{ id: 'home', label: 'Início', icon: Home }],
+    items: [{ id: 'home', label: TAB_LABELS.home, icon: Home }],
   },
   {
     id: 'tracking',
     label: 'Rastreamento',
     icon: Mail,
     items: [
-      { id: 'emails', label: 'Emails', icon: Mail },
-      { id: 'links', label: 'Links', icon: LinkIcon },
-      { id: 'documents', label: 'Documentos', icon: FileText },
-      { id: 'scheduling', label: 'Agendamento', icon: Clock },
-      { id: 'tracking_history', label: 'Histórico', icon: Activity },
+      { id: 'emails', label: TAB_LABELS.emails, icon: Mail },
+      { id: 'links', label: TAB_LABELS.links, icon: LinkIcon },
+      { id: 'documents', label: TAB_LABELS.documents, icon: FileText },
+      { id: 'scheduling', label: TAB_LABELS.scheduling, icon: Clock },
+      { id: 'tracking_history', label: TAB_LABELS.tracking_history, icon: Activity },
     ],
   },
   {
     id: 'analytics',
-    label: 'Analytics',
+    label: 'Relatórios e análises',
     icon: PieChart,
     items: [
-      { id: 'reports', label: 'Relatórios', icon: BarChart3 },
-      { id: 'analytics', label: 'Analytics Avançado', icon: TrendingUp },
-      { id: 'geo', label: 'Geo Analytics', icon: Globe },
-      { id: 'insights', label: 'Insights IA', icon: Brain },
+      { id: 'reports', label: TAB_LABELS.reports, icon: BarChart3 },
+      { id: 'analytics', label: TAB_LABELS.analytics, icon: TrendingUp },
+      { id: 'geo', label: TAB_LABELS.geo, icon: Globe },
+      { id: 'insights', label: TAB_LABELS.insights, icon: Brain },
     ],
   },
 ];

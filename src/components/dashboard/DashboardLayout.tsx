@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { DashboardSidebar, type TabId } from './DashboardSidebar';
 import MobileBottomNav from './MobileBottomNav';
 import DashboardBreadcrumbs from './DashboardBreadcrumbs';
+import { TAB_LABELS } from './tab-labels';
 import { JoyrideTour, TourTriggerButton, TourSelector } from '@/components/onboarding/JoyrideTour';
 import { useOnboardingTour } from '@/hooks/use-onboarding-tour';
 import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
@@ -111,45 +112,6 @@ const TAB_COMPONENTS: Record<TabId, React.LazyExoticComponent<React.ComponentTyp
   tracking_history: TrackingHistoryTab,
   'api-keys': ApiKeysTab,
   'custom-domains': CustomDomainsTab,
-};
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Início',
-  emails: 'Emails',
-  links: 'Links',
-  documents: 'Documentos',
-  reports: 'Relatórios',
-  analytics: 'Analytics Avançado',
-  geo: 'Geo Analytics',
-  scheduling: 'Agendamento',
-  deliverability: 'Reputação',
-  bouncealerts: 'Alertas Bounce',
-  notifications: 'Histórico',
-  leads: 'Lead Scoring',
-  followup: 'Follow-up',
-  insights: 'Insights IA',
-  campaigns: 'Campanhas',
-  polls: 'Enquetes',
-  abtesting: 'Teste A/B',
-  unsubscribe: 'Exclusão',
-  sequences: 'Sequências',
-  templates: 'Templates',
-  audit: 'Segurança',
-  users: 'Usuários',
-  config: 'Configuração',
-  webhooks: 'Webhooks',
-  integrations: 'Slack/Teams',
-  trends: 'Tendências',
-  featureflags: 'Feature Flags',
-  realtime: 'Tempo Real',
-  'ai-optimizer': 'Otimizador IA',
-  'push-notifications': 'Push Notifications',
-  whatsapp: 'WhatsApp',
-  benchmark: 'Benchmark',
-  segmentation: 'Segmentação',
-  tracking_history: 'Histórico de Tracking',
-  'api-keys': 'API & Zapier',
-  'custom-domains': 'Dominio proprio',
 };
 
 // =============================================================================

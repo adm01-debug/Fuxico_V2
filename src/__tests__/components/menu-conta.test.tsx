@@ -175,7 +175,7 @@ describe('Menu da conta na DashboardSidebar', () => {
     expect(screen.queryByText(/Perfis de acesso/i)).toBeNull();
     expect(screen.queryByText(/Observabilidade/i)).toBeNull();
     fireEvent.click(screen.getByText('Administração').closest('div') as HTMLElement);
-    expect(screen.getByText('Configuração')).toBeInTheDocument();
+    expect(screen.getByText('Configurações')).toBeInTheDocument();
   });
 
   it('exibe e navega pelos itens administrativos para admin', () => {

@@ -1,6 +1,7 @@
 import { ChevronRight, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { TabId } from '@/components/dashboard/DashboardSidebar';
+import { TAB_LABELS } from './tab-labels';
 
 interface BreadcrumbItem {
   label: string;
@@ -51,45 +52,6 @@ const TAB_CATEGORIES: Record<TabId, { category: string; categoryTab?: TabId }> =
   polls: { category: 'Engajamento', categoryTab: 'leads' },
   'api-keys': { category: 'Integrações', categoryTab: 'integrations' },
   'custom-domains': { category: 'Integrações', categoryTab: 'integrations' },
-};
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Início',
-  emails: 'Emails',
-  links: 'Links',
-  documents: 'Documentos',
-  reports: 'Relatórios',
-  analytics: 'Analytics Avançado',
-  geo: 'Geo Analytics',
-  scheduling: 'Agendamento',
-  deliverability: 'Reputação',
-  bouncealerts: 'Alertas Bounce',
-  notifications: 'Histórico',
-  leads: 'Lead Scoring',
-  followup: 'Follow-up',
-  insights: 'Insights IA',
-  campaigns: 'Campanhas',
-  abtesting: 'Teste A/B',
-  unsubscribe: 'Exclusão',
-  sequences: 'Sequências',
-  templates: 'Templates',
-  audit: 'Auditoria',
-  users: 'Usuários',
-  config: 'Configuração',
-  webhooks: 'Webhooks',
-  integrations: 'Slack/Teams',
-  trends: 'Tendências',
-  featureflags: 'Feature Flags',
-  realtime: 'Tempo Real',
-  'ai-optimizer': 'Otimizador IA',
-  'push-notifications': 'Push Notifications',
-  whatsapp: 'WhatsApp',
-  benchmark: 'Benchmark',
-  segmentation: 'Segmentação',
-  tracking_history: 'Histórico de Tracking',
-  polls: 'Enquetes',
-  'api-keys': 'API & Zapier',
-  'custom-domains': 'Domínio próprio',
 };
 
 export function DashboardBreadcrumbs({

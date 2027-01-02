@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { TabId } from './DashboardSidebar';
+import { TAB_LABELS } from './tab-labels';
 
 interface MobileNavItem {
   id: TabId;
@@ -34,29 +35,29 @@ interface MobileNavItem {
 
 // Main nav items (always visible)
 const MAIN_NAV_ITEMS: MobileNavItem[] = [
-  { id: 'home', label: 'Início', icon: Home },
-  { id: 'emails', label: 'Emails', icon: Mail },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'leads', label: 'Leads', icon: Zap },
+  { id: 'home', label: TAB_LABELS.home, icon: Home },
+  { id: 'emails', label: TAB_LABELS.emails, icon: Mail },
+  { id: 'analytics', label: TAB_LABELS.analytics, icon: BarChart3 },
+  { id: 'leads', label: TAB_LABELS.leads, icon: Zap },
 ];
 
 // Additional items in "More" menu
 const MORE_NAV_ITEMS: MobileNavItem[] = [
-  { id: 'links', label: 'Links', icon: Link2 },
-  { id: 'documents', label: 'Documentos', icon: FileText },
-  { id: 'sequences', label: 'Sequências', icon: GitBranch },
-  { id: 'campaigns', label: 'Campanhas', icon: Target },
-  { id: 'templates', label: 'Templates', icon: FileText },
-  { id: 'scheduling', label: 'Agendamento', icon: Calendar },
-  { id: 'followup', label: 'Follow-up', icon: Clock },
-  { id: 'deliverability', label: 'Reputação', icon: TrendingUp },
-  { id: 'geo', label: 'Geolocalização', icon: Globe },
-  { id: 'abtesting', label: 'Testes A/B', icon: TestTube },
-  { id: 'notifications', label: 'Notificações', icon: Bell },
-  { id: 'webhooks', label: 'Webhooks', icon: Webhook },
-  { id: 'users', label: 'Usuários', icon: Users },
-  { id: 'audit', label: 'Auditoria', icon: Shield },
-  { id: 'config', label: 'Configurações', icon: Settings },
+  { id: 'links', label: TAB_LABELS.links, icon: Link2 },
+  { id: 'documents', label: TAB_LABELS.documents, icon: FileText },
+  { id: 'sequences', label: TAB_LABELS.sequences, icon: GitBranch },
+  { id: 'campaigns', label: TAB_LABELS.campaigns, icon: Target },
+  { id: 'templates', label: TAB_LABELS.templates, icon: FileText },
+  { id: 'scheduling', label: TAB_LABELS.scheduling, icon: Calendar },
+  { id: 'followup', label: TAB_LABELS.followup, icon: Clock },
+  { id: 'deliverability', label: TAB_LABELS.deliverability, icon: TrendingUp },
+  { id: 'geo', label: TAB_LABELS.geo, icon: Globe },
+  { id: 'abtesting', label: TAB_LABELS.abtesting, icon: TestTube },
+  { id: 'notifications', label: TAB_LABELS.notifications, icon: Bell },
+  { id: 'webhooks', label: TAB_LABELS.webhooks, icon: Webhook },
+  { id: 'users', label: TAB_LABELS.users, icon: Users },
+  { id: 'audit', label: TAB_LABELS.audit, icon: Shield },
+  { id: 'config', label: TAB_LABELS.config, icon: Settings },
 ];
 
 interface MobileBottomNavProps {
