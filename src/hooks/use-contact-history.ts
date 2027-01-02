@@ -5,6 +5,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { isSendProven } from '@/features/tracking/lib/send-proof';
 
 export interface ContactEmail {
   id: string;
@@ -39,6 +40,7 @@ export interface ContactHistoryItem {
   link_url?: string | null;
   ip_address?: string | null;
   is_self_open?: boolean | null;
+  unsent?: boolean;
 }
 
 export function useContactHistory(email: string | null) {
@@ -100,6 +102,10 @@ export function useContactHistory(email: string | null) {
           timestamp: email.created_at ?? '',
           subject: email.subject,
           tracking_id: safeStr(email.tracking_id),
+          unsent: !isSendProven(
+            email.delivery_status,
+            events.filter((e) => e.tracking_id === email.tracking_id && !e.is_self_open).length
+          ),
         });
 
         if (email.delivery_status === 'bounced') {

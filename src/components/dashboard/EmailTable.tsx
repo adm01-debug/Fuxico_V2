@@ -16,6 +16,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { EmailFiltersComponent } from './EmailFilters';
 import { useEmailFilters, filterEmails, type EmailFilters } from '@/hooks/use-email-filters';
 import { EmailStatusBadge } from '@/components/ui/email-status-badge';
+import { isSendProven, NOT_SENT_LABEL, NOT_SENT_REASON } from '@/features/tracking/lib/send-proof';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { TrackingDetailSheet } from './TrackingDetailSheet';
 import { FollowUpRemindersCard } from './FollowUpRemindersCard';
@@ -30,12 +31,12 @@ interface EmailTableProps {
 // Helper to determine email status from tracking data
 function getEmailStatus(
   email: TrackedEmail
-): 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' {
+): 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' | 'pending' {
   if (email.delivery_status === 'bounced') return 'bounced';
   if ((email.clicks ?? 0) > 0) return 'clicked';
   if ((email.opens ?? 0) > 0) return 'opened';
   if (email.delivery_status === 'delivered') return 'delivered';
-  return 'sent';
+  return isSendProven(email.delivery_status) ? 'sent' : 'pending';
 }
 
 function EmailRow({
@@ -84,6 +85,8 @@ function EmailRow({
           </p>
           <EmailStatusBadge
             status={status}
+            customLabel={status === 'pending' ? NOT_SENT_LABEL : undefined}
+            title={status === 'pending' ? NOT_SENT_REASON : undefined}
             bounceType={email.bounce_type}
             bounceReason={email.bounce_reason}
             showIcon

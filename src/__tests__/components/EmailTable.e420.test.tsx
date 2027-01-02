@@ -293,3 +293,44 @@ describe('EmailTable (E420) — lista, detalhe, fechamento e erro de consulta', 
     expect(screen.queryByText(/Nenhum email rastreado/i)).not.toBeInTheDocument();
   });
 });
+
+describe('EmailTable (E660) — enviado só com envio comprovado', () => {
+  beforeEach(() => {
+    useTrackedEmailsMock.mockReset();
+    useEmailDetailMock.mockReset();
+    detailResult({ data: undefined });
+  });
+
+  it('lista marca como não enviado o que está pendente ou falhou', () => {
+    listResult({
+      data: [
+        email('trk-a', { delivery_status: 'pending' }),
+        email('trk-b', { delivery_status: 'failed' }),
+        email('trk-c', { delivery_status: 'sent' }),
+      ],
+    });
+    render(<EmailTable />);
+
+    expect(screen.getAllByText('Não enviado')).toHaveLength(2);
+    expect(screen.getAllByText('Enviado')).toHaveLength(1);
+  });
+
+  it('detalhe de pendente sem abertura diz "Registrado em", não "Enviado em"', () => {
+    listResult({ data: [email('trk-a', { delivery_status: 'pending' })] });
+    const pendente = detail('trk-a');
+    detailResult({
+      data: {
+        ...pendente,
+        email: { ...pendente.email, deliveryStatus: 'pending' },
+        summary: { ...pendente.summary, opens: 0 },
+      },
+    });
+    render(<EmailTable />);
+    fireEvent.click(screen.getByRole('button', { name: /trk-a@exemplo\.com/i }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Detalhe do rastreamento' });
+    expect(within(dialog).getByText(/Registrado em/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/Enviado em/)).not.toBeInTheDocument();
+    expect(within(dialog).getByText('Não enviado')).toBeInTheDocument();
+  });
+});
