@@ -124,13 +124,15 @@ function main() {
 
   const sha = sha256DoArquivo(abs);
   const shaVolta = sha256DoArquivo(voltaAbs);
-  const alvos = objetosDa(corpo);
+  const alvos = objetosDa(corpo, { compararFuncao: true });
 
   console.log(`migracao: modo ${aplicar ? 'APLICAR' : 'CONFERIR'}`);
   console.log(`migracao: arquivo   ${relativo}`);
   console.log(`migracao: sha256    ${sha}`);
   console.log(`migracao: desfazer  ${DIR_VOLTAS}/${versao}_${slug}/volta.sql (sha256 ${shaVolta})`);
   console.log(`migracao: objetos   ${alvos.length}`);
+  const semCorpo = alvos.filter((a) => a.tipo === 'funcao' && !a.md5).map((a) => a.nome);
+  if (semCorpo.length) console.log(`migracao: ATENCAO -- funcao medida so pelo nome, sem comparar o corpo: ${semCorpo.join(', ')}`);
 
   if (aplicar) {
     const fluxo = process.env.GITHUB_WORKFLOW_REF || '';
