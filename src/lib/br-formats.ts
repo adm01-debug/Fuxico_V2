@@ -82,3 +82,7 @@ export const formatBRL = (value: number): string =>
     style: 'currency',
     currency: 'BRL',
   }).format(Number.isFinite(value) ? value : 0);
+
+// ---------- Percentual ----------
+export const pct = (v: number): string =>
+  v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';

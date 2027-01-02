@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { MetricCardProps } from './types';
-import { matchFirst } from '@/lib/variant';
 
 function MiniSparkline({
   data,
@@ -70,10 +68,8 @@ function AnimatedNumber({ value, className }: { value: number | string; classNam
 export function MetricCard({
   title,
   value,
-  change,
-  changeLabel,
+  hint,
   icon,
-  trend = 'neutral',
   isLoading,
   className = '',
   sparklineData,
@@ -95,21 +91,6 @@ export function MetricCard({
     );
   }
 
-  const trendColor = matchFirst(
-    [
-      [trend === 'up', () => 'text-success-strong'],
-      [trend === 'down', () => 'text-destructive-strong'],
-    ],
-    () => 'text-muted-foreground'
-  );
-  const trendBg = matchFirst(
-    [
-      [trend === 'up', () => 'bg-success/10'],
-      [trend === 'down', () => 'bg-destructive/10'],
-    ],
-    () => 'bg-muted'
-  );
-
   return (
     <Card
       role="region"
@@ -121,16 +102,7 @@ export function MetricCard({
           {icon && <span className="flex-shrink-0 [&>svg]:h-4 [&>svg]:w-4">{icon}</span>}
           <p className="truncate text-sm font-medium">{title}</p>
           {sparklineData && sparklineData.length > 0 && (
-            <MiniSparkline
-              data={sparklineData}
-              color={matchFirst(
-                [
-                  [trend === 'up', () => 'hsl(var(--chart-3))'],
-                  [trend === 'down', () => 'hsl(var(--chart-5))'],
-                ],
-                () => 'hsl(var(--primary))'
-              )}
-            />
+            <MiniSparkline data={sparklineData} />
           )}
         </div>
         <div className="mt-2 flex flex-wrap items-baseline gap-2">
@@ -138,21 +110,7 @@ export function MetricCard({
             value={value}
             className="min-w-0 text-xl font-bold tabular-nums tracking-tight md:text-2xl"
           />
-          {change !== undefined && (
-            <span
-              className={cn(
-                'flex items-center gap-0.5 rounded-md px-2 py-0.5 text-xs font-medium',
-                trendBg,
-                trendColor
-              )}
-            >
-              {trend === 'up' && <ArrowUpRight className="h-4 w-4" />}
-              {trend === 'down' && <ArrowDownRight className="h-4 w-4" />}
-              {change > 0 ? '+' : ''}
-              {change}%
-            </span>
-          )}
-          {changeLabel && <span className="text-xs text-muted-foreground">{changeLabel}</span>}
+          {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
         </div>
       </CardContent>
     </Card>

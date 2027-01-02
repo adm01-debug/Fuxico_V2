@@ -36,7 +36,7 @@ import { MetricCard } from './home/MetricCard';
 import { RealtimeEvents } from './home/RealtimeEvents';
 import { BounceAlerts } from './home/BounceAlerts';
 import { WeeklyTrendChart } from './home/WeeklyTrendChart';
-import { matchFirst } from '@/lib/variant';
+import { pct } from '@/lib/br-formats';
 
 // =============================================================================
 // COMPONENTE PRINCIPAL
@@ -349,44 +349,21 @@ export default function DashboardHome({
           <MetricCard
             title="Aberturas"
             value={metrics.totalOpens.toLocaleString('pt-BR')}
-            change={metrics.openRate}
-            changeLabel="taxa"
+            hint={metrics.totalEmails > 0 ? `${pct(metrics.openRate)} de abertura` : undefined}
             icon={<Eye className="h-5 w-5 text-info-strong sm:h-6 sm:w-6" />}
-            trend={matchFirst(
-              [
-                [metrics.openRate > 20, () => 'up'],
-                [metrics.openRate < 10, () => 'down'],
-              ],
-              () => 'neutral'
-            )}
             isLoading={isLoadingStats}
           />
           <MetricCard
             title="Cliques"
             value={metrics.totalClicks.toLocaleString('pt-BR')}
-            change={metrics.clickRate}
-            changeLabel="taxa"
+            hint={metrics.totalEmails > 0 ? `${pct(metrics.clickRate)} de clique` : undefined}
             icon={<MousePointerClick className="h-5 w-5 text-success-strong sm:h-6 sm:w-6" />}
-            trend={matchFirst(
-              [
-                [metrics.clickRate > 5, () => 'up'],
-                [metrics.clickRate < 2, () => 'down'],
-              ],
-              () => 'neutral'
-            )}
             isLoading={isLoadingStats}
           />
           <MetricCard
             title="Taxa de Bounce"
-            value={`${metrics.bounceRate.toFixed(1)}%`}
+            hint={metrics.totalEmails > 0 ? pct(metrics.bounceRate) : undefined}
             icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
-            trend={matchFirst(
-              [
-                [metrics.bounceRate < 2, () => 'up'],
-                [metrics.bounceRate > 5, () => 'down'],
-              ],
-              () => 'neutral'
-            )}
             isLoading={isLoadingStats}
           />
         </section>
