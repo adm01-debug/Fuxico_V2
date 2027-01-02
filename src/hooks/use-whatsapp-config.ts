@@ -37,6 +37,7 @@ export function useWhatsAppConfig() {
     data: config,
     isLoading,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['whatsapp-config', user?.id],
     queryFn: async () => {
@@ -110,6 +111,7 @@ export function useWhatsAppConfig() {
     config: config ?? null,
     isLoading,
     error,
+    refetch,
     updateConfig: updateConfig.mutate,
     isUpdating: updateConfig.isPending,
   };
