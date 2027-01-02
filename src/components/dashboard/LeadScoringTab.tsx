@@ -260,7 +260,7 @@ export default function LeadScoringTab() {
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
                       <div className="flex items-center gap-2">
-                        <Progress value={contact.engagement_score} className="h-2 w-16" />
+                        <Progress value={contact.engagement_score} className="h-2 w-16" aria-label={`Pontuação de engajamento de ${contact.email}: ${contact.engagement_score}`} />
                         <span className="text-sm font-medium">{contact.engagement_score}</span>
                       </div>
                     </TableCell>
@@ -288,6 +288,7 @@ export default function LeadScoringTab() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8"
+                        aria-label={`Ver histórico de ${contact.email}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedContact(contact.email);
