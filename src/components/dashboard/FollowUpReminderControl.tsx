@@ -37,7 +37,7 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
     return (
       <div className="flex items-center gap-2 rounded-lg border border-border/60 p-3 text-xs text-muted-foreground">
         <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-        Lembrete agendado para {existing.reminder_days} dia(s) apos o envio.
+        Lembrete agendado para {existing.reminder_days} dia(s) após o envio.
       </div>
     );
   }
@@ -46,10 +46,10 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
     try {
       await createReminder.mutateAsync({ trackingId, reminderDays: Number(days) });
       toast.success('Lembrete agendado', {
-        description: `Voce sera avisado se nao houver abertura em ${days} dia(s).`,
+        description: `Você será avisado se não houver abertura em ${days} dia(s).`,
       });
     } catch (error) {
-      toast.error('Nao foi possivel agendar o lembrete', {
+      toast.error('Não foi possível agendar o lembrete', {
         description: error instanceof Error ? error.message : undefined,
       });
     }
@@ -58,7 +58,7 @@ export function FollowUpReminderControl({ trackingId }: FollowUpReminderControlP
   return (
     <div className="rounded-lg border border-border/60 p-3">
       <Label htmlFor={`reminder-days-${trackingId}`} className="text-xs font-medium">
-        Lembrar-me se este e-mail nao for aberto em
+        Lembrar-me se este e-mail não for aberto em
       </Label>
       <div className="mt-2 flex items-center gap-2">
         <Select value={days} onValueChange={setDays}>

@@ -74,7 +74,7 @@ describe('SlackTeamsTab', () => {
       recipientEmail: 'cliente@exemplo.com',
       webhookUrl: SLACK_URL,
     });
-    expect(await screen.findByText(/notificacao de teste enviada/i)).toBeTruthy();
+    expect(await screen.findByText(/notificação de teste enviada/i)).toBeTruthy();
   });
 
   it('nao envia nem salva quando a URL nao e de Slack/Teams', async () => {
@@ -83,12 +83,12 @@ describe('SlackTeamsTab', () => {
     typeUrl('https://meu-sistema.com/api/webhook');
     expect(screen.getByRole('button', { name: /enviar teste/i })).toBeDisabled();
 
-    fireEvent.click(screen.getByRole('button', { name: /salvar integracao/i }));
+    fireEvent.click(screen.getByRole('button', { name: /salvar integração/i }));
 
     expect(sendMock).not.toHaveBeenCalled();
     expect(saveMock).not.toHaveBeenCalled();
     expect(toastMock).toHaveBeenCalledWith(
-      'URL nao reconhecida',
+      'URL não reconhecida',
       expect.objectContaining({ description: expect.stringContaining('hooks.slack.com') })
     );
   });
@@ -113,7 +113,7 @@ describe('SlackTeamsTab', () => {
     render(<SlackTeamsTab />);
 
     typeUrl(TEAMS_URL);
-    fireEvent.click(screen.getByRole('button', { name: /salvar integracao/i }));
+    fireEvent.click(screen.getByRole('button', { name: /salvar integração/i }));
 
     await waitFor(() => expect(saveMock).toHaveBeenCalledTimes(1));
     expect(saveMock.mock.calls[0][0]).toMatchObject({ url: TEAMS_URL, is_active: true });

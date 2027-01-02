@@ -51,7 +51,7 @@ export function useDisconnectGmail() {
     mutationFn: async () => {
       const { data: auth } = await supabase.auth.getUser();
       const userId = auth.user?.id;
-      if (!userId) throw new Error('Usuario nao autenticado');
+      if (!userId) throw new Error('Usuário não autenticado');
 
       const { error } = await supabase.from('gmail_configurations').delete().eq('user_id', userId);
       if (error) throw error;

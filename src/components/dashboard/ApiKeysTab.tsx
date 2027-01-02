@@ -59,7 +59,7 @@ import {
 function formatDate(value: string | null) {
   if (!value) return '\u2014';
   try {
-    return format(new Date(value), "dd/MM/yyyy 'as' HH:mm", { locale: ptBR });
+    return format(new Date(value), "dd/MM/yyyy HH:mm", { locale: ptBR });
   } catch {
     return '\u2014';
   }
@@ -93,7 +93,7 @@ export default function ApiKeysTab() {
       toast.success(`${label} copiado`);
     } catch (error) {
       log.error('ApiKeysTab: falha ao copiar', error);
-      toast.error('Nao foi possivel copiar');
+      toast.error('Não foi possível copiar');
     }
   };
 
@@ -108,7 +108,7 @@ export default function ApiKeysTab() {
     } catch (error) {
       log.error('ApiKeysTab: falha ao criar chave', error);
       toast.error('Erro ao criar chave', {
-        description: 'Verifique sua conexao e tente novamente.',
+        description: 'Verifique sua conexão e tente novamente.',
       });
     }
   };
@@ -119,7 +119,7 @@ export default function ApiKeysTab() {
       toast.success(isActive ? 'Chave reativada' : 'Chave desativada', {
         description: isActive
           ? 'A chave volta a aceitar chamadas do Zapier.'
-          : 'Chamadas com esta chave serao recusadas.',
+          : 'Chamadas com esta chave serão recusadas.',
       });
     } catch (error) {
       log.error('ApiKeysTab: falha ao alterar chave', error);
@@ -130,7 +130,7 @@ export default function ApiKeysTab() {
   const handleTest = async (key: ApiKey) => {
     const result = await testApiKey.mutateAsync(key.key);
     if (result.success) {
-      toast.success('Chave valida', { description: 'O webhook respondeu 200 OK.' });
+      toast.success('Chave válida', { description: 'O webhook respondeu 200 OK.' });
       queryClient.invalidateQueries({ queryKey: API_KEYS_QUERY_KEY });
     } else {
       toast.error('Chave recusada', { description: `O webhook respondeu HTTP ${result.status}.` });
@@ -152,7 +152,7 @@ export default function ApiKeysTab() {
             <CardTitle>Chaves de API</CardTitle>
           </div>
           <CardDescription>
-            Chaves usadas por sistemas externos (Zapier, automacoes e integracoes proprias) para
+            Chaves usadas por sistemas externos (Zapier, automações e integrações próprias) para
             enviar eventos ao FUXICO.
           </CardDescription>
         </CardHeader>
@@ -191,7 +191,7 @@ export default function ApiKeysTab() {
               <div className="mt-3 flex items-center gap-2">
                 <code
                   className="flex-1 overflow-x-auto rounded bg-background px-2 py-2 text-xs"
-                  aria-label="Chave de API recem-criada"
+                  aria-label="Chave de API recém-criada"
                 >
                   {createdKey.key}
                 </code>
@@ -199,7 +199,7 @@ export default function ApiKeysTab() {
                   size="sm"
                   variant="outline"
                   onClick={() => copy(createdKey.key, 'Chave')}
-                  aria-label="Copiar chave recem-criada"
+                  aria-label="Copiar chave recém-criada"
                 >
                   {copiedValue === createdKey.key ? (
                     <Check className="h-4 w-4" />
@@ -260,7 +260,7 @@ export default function ApiKeysTab() {
                   <EmptyState
                     type="webhooks"
                     title="Nenhuma chave criada"
-                    description="Gere a primeira chave para integrar o FUXICO ao Zapier ou a outra automacao."
+                    description="Gere a primeira chave para integrar o FUXICO ao Zapier ou a outra automação."
                     size="sm"
                   />
                 ),
@@ -400,10 +400,10 @@ export default function ApiKeysTab() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Plug className="h-5 w-5 text-primary" />
-            <CardTitle>Integracao com Zapier</CardTitle>
+            <CardTitle>Integração com Zapier</CardTitle>
           </div>
           <CardDescription>
-            Use o webhook abaixo em uma acao do tipo &quot;Webhooks by Zapier&quot; para registrar
+            Use o webhook abaixo em uma ação do tipo &quot;Webhooks by Zapier&quot; para registrar
             eventos no FUXICO.
           </CardDescription>
         </CardHeader>
@@ -428,7 +428,7 @@ export default function ApiKeysTab() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="zapier-header">Cabecalho de autenticacao</Label>
+            <Label htmlFor="zapier-header">Cabeçalho de autenticação</Label>
             <Input
               id="zapier-header"
               value="x-api-key: SUA_CHAVE"
@@ -438,7 +438,7 @@ export default function ApiKeysTab() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="zapier-payload">Corpo da requisicao (JSON)</Label>
+            <Label htmlFor="zapier-payload">Corpo da requisição (JSON)</Label>
             <pre
               id="zapier-payload"
               className="overflow-x-auto rounded-lg border bg-muted/50 p-3 text-xs"
@@ -446,7 +446,7 @@ export default function ApiKeysTab() {
               <code>{ZAPIER_PAYLOAD_EXAMPLE}</code>
             </pre>
             <p className="text-xs text-muted-foreground">
-              Eventos aceitos sao registrados no seu historico de webhooks, junto com a origem
+              Eventos aceitos são registrados no seu histórico de webhooks, junto com a origem
               &quot;zapier&quot;.
             </p>
           </div>

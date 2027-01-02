@@ -55,7 +55,7 @@ import { Check, Copy, Globe, Loader2, RefreshCw, ShieldCheck, Trash2, XCircle } 
 function formatDate(value: string | null) {
   if (!value) return '\u2014';
   try {
-    return format(new Date(value), "dd/MM/yyyy 'as' HH:mm", { locale: ptBR });
+    return format(new Date(value), "dd/MM/yyyy HH:mm", { locale: ptBR });
   } catch {
     return '\u2014';
   }
@@ -149,8 +149,8 @@ function InstructionsCard({
             () => (
               <>
                 <p className="text-sm text-muted-foreground">
-                  Publique um arquivo de texto na raiz do dominio, acessivel publicamente, com o
-                  conteudo abaixo.
+                  Publique um arquivo de texto na raiz do domínio, acessível publicamente, com o
+                  conteúdo abaixo.
                 </p>
                 {instructions.type === 'file' ? (
                   <>
@@ -161,7 +161,7 @@ function InstructionsCard({
                       copied={copied}
                     />
                     <InstructionBlock
-                      label="Conteudo do arquivo"
+                      label="Conteúdo do arquivo"
                       value={instructions.fileContent}
                       onCopy={onCopy}
                       copied={copied}
@@ -175,8 +175,8 @@ function InstructionsCard({
         () => (
           <>
             <p className="text-sm text-muted-foreground">
-              Adicione a meta tag abaixo dentro da tag <code>&lt;head&gt;</code> da pagina inicial
-              do dominio.
+              Adicione a meta tag abaixo dentro da tag <code>&lt;head&gt;</code> da página inicial
+              do domínio.
             </p>
             {instructions.type === 'meta' ? (
               <InstructionBlock
@@ -220,14 +220,14 @@ export default function CustomDomainsTab() {
       toast.success(`${label} copiado`);
     } catch (error) {
       log.error('CustomDomainsTab: falha ao copiar', error);
-      toast.error('Nao foi possivel copiar');
+      toast.error('Não foi possível copiar');
     }
   };
 
   const handleRegister = async () => {
     const value = domainInput.trim().toLowerCase();
     if (!isValidDomain(value)) {
-      toast.error('Dominio invalido', {
+      toast.error('Domínio inválido', {
         description: 'Use o formato exemplo.com.br, sem http:// e sem caminho.',
       });
       return;
@@ -236,13 +236,13 @@ export default function CustomDomainsTab() {
     try {
       await registerDomain.mutateAsync({ domain: value, verificationType });
       setDomainInput('');
-      toast.success('Dominio registrado', {
-        description: 'Siga as instrucoes e clique em Verificar agora.',
+      toast.success('Domínio registrado', {
+        description: 'Siga as instruções e clique em Verificar agora.',
       });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao registrar dominio', error);
-      toast.error('Erro ao registrar dominio', {
-        description: 'Verifique o dominio e tente novamente.',
+      toast.error('Erro ao registrar domínio', {
+        description: 'Verifique o domínio e tente novamente.',
       });
     }
   };
@@ -255,13 +255,13 @@ export default function CustomDomainsTab() {
         domain: domain.domain,
         verificationType: domain.verification_type,
       });
-      toast.error(result.verified ? 'Dominio verificado' : 'Verificacao pendente', {
+      toast.error(result.verified ? 'Domínio verificado' : 'Verificação pendente', {
         description: result.message,
       });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao verificar dominio', error);
       toast.error('Erro ao verificar', {
-        description: 'Nao foi possivel consultar a prova publica agora.',
+        description: 'Não foi possível consultar a prova pública agora.',
       });
     }
   };
@@ -269,24 +269,24 @@ export default function CustomDomainsTab() {
   const handleRemove = async () => {
     try {
       await removeDomain.mutateAsync();
-      toast.success('Dominio removido', { description: 'Voce pode registrar outro dominio.' });
+      toast.success('Domínio removido', { description: 'Você pode registrar outro domínio.' });
     } catch (error) {
       log.error('CustomDomainsTab: falha ao remover dominio', error);
-      toast.error('Erro ao remover o dominio');
+      toast.error('Erro ao remover o domínio');
     }
   };
 
   return (
-    <div role="region" aria-label="Dominios proprios" className="space-y-6">
+    <div role="region" aria-label="Domínios próprios" className="space-y-6">
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" />
-            <CardTitle>Dominio proprio</CardTitle>
+            <CardTitle>Domínio próprio</CardTitle>
           </div>
           <CardDescription>
-            Use um dominio da sua marca nos links rastreados e nas paginas publicas. Um dominio por
-            conta; links com dominio proprio tem mais confianca e menos chance de cair em spam.
+            Use um domínio da sua marca nos links rastreados e nas páginas públicas. Um domínio por
+            conta; links com domínio próprio têm mais confiança e menos chance de cair em spam.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -365,10 +365,10 @@ export default function CustomDomainsTab() {
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Remover dominio?</AlertDialogTitle>
+                              <AlertDialogTitle>Remover domínio?</AlertDialogTitle>
                               <AlertDialogDescription>
                                 Os links que usam {domain?.domain} deixam de funcionar com esse
-                                dominio. Voce pode registrar novamente depois.
+                                domínio. Você pode registrar novamente depois.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -392,8 +392,8 @@ export default function CustomDomainsTab() {
                         />
                       ) : null}
                       <p className="text-xs text-muted-foreground">
-                        Ultima checagem: {formatDate(domain?.updated_at ?? null)}. A propagacao de
-                        DNS pode levar alguns minutos apos a criacao do registro.
+                        Última checagem: {formatDate(domain?.updated_at ?? null)}. A propagação de
+                        DNS pode levar alguns minutos após a criação do registro.
                       </p>
                     </div>
                   </div>
@@ -404,13 +404,13 @@ export default function CustomDomainsTab() {
               <div className="space-y-4">
                 <EmptyState
                   type="webhooks"
-                  title="Nenhum dominio registrado"
-                  description="Registre o dominio da sua marca para enviar emails e links com a sua identidade."
+                  title="Nenhum domínio registrado"
+                  description="Registre o domínio da sua marca para enviar emails e links com a sua identidade."
                   size="sm"
                 />
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                   <div className="flex-1 space-y-2">
-                    <Label htmlFor="custom-domain">Dominio</Label>
+                    <Label htmlFor="custom-domain">Domínio</Label>
                     <Input
                       id="custom-domain"
                       value={domainInput}
@@ -421,7 +421,7 @@ export default function CustomDomainsTab() {
                     />
                   </div>
                   <div className="space-y-2 sm:w-56">
-                    <Label htmlFor="custom-domain-type">Forma de verificacao</Label>
+                    <Label htmlFor="custom-domain-type">Forma de verificação</Label>
                     <Select
                       value={verificationType}
                       onValueChange={(value) =>
@@ -444,7 +444,7 @@ export default function CustomDomainsTab() {
                     ) : (
                       <Globe className="mr-2 h-4 w-4" />
                     )}
-                    Adicionar dominio
+                    Adicionar domínio
                   </Button>
                 </div>
                 <Button

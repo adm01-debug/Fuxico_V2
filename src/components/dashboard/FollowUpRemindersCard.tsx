@@ -48,7 +48,7 @@ export function FollowUpRemindersCard() {
       await updateStatus.mutateAsync({ id, status: 'sent' });
       toast.success('Lembrete marcado como visto');
     } catch (error) {
-      toast.error('Nao foi possivel atualizar o lembrete', {
+      toast.error('Não foi possível atualizar o lembrete', {
         description: error instanceof Error ? error.message : undefined,
       });
     }
@@ -59,7 +59,7 @@ export function FollowUpRemindersCard() {
       await deleteReminder.mutateAsync(id);
       toast.success('Lembrete removido');
     } catch (error) {
-      toast.error('Nao foi possivel remover o lembrete', {
+      toast.error('Não foi possível remover o lembrete', {
         description: error instanceof Error ? error.message : undefined,
       });
     }
@@ -93,7 +93,7 @@ export function FollowUpRemindersCard() {
                       {reminder.subject || 'Sem assunto'}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {reminder.recipient_email ?? 'Destinatario desconhecido'} &middot;{' '}
+                      {reminder.recipient_email ?? 'Destinatário desconhecido'} &middot;{' '}
                       {plural(daysSince(reminder.created_at), 'dia', 'dias')} sem abertura (alerta em{' '}
                       {plural(reminder.reminder_days, 'dia', 'dias')})
                     </p>
