@@ -1,4 +1,4 @@
-import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { handler } from './index.ts';
 import { MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -8,7 +8,10 @@ const CRON_TOKEN = 'tok-cron-relatorios';
 interface Captured {
   reports: Record<string, unknown>[];
   updates: Record<string, unknown>[];
-  updateResult: { data: Record<string, unknown>[] | null; error: { message: string } | null };
+  updateResult: {
+    data: Record<string, unknown>[] | null;
+    error: { message: string } | null;
+  };
   notified: Record<string, unknown>[];
   fetchCalls: number;
 }
@@ -50,8 +53,9 @@ function createAdmin(c: Captured): SupabaseClient<any> {
         return builder;
       },
       insert(rows: Record<string, unknown>[]) {
-        if (table === 'notification_history')
+        if (table === 'notification_history') {
           c.notified.push(...(Array.isArray(rows) ? rows : [rows]));
+        }
         return Promise.resolve({ error: null });
       },
       update(payload: Record<string, unknown>) {
@@ -236,7 +240,9 @@ Deno.test(
         n++;
         return n === 1
           ? new Response(JSON.stringify({ id: 're_1' }), { status: 200 })
-          : new Response(JSON.stringify({ message: 'recusado' }), { status: 422 });
+          : new Response(JSON.stringify({ message: 'recusado' }), {
+              status: 422,
+            });
       },
       async () => {
         const res = await handler(cronRequest(), createAdmin(c));
@@ -321,3 +327,47 @@ Deno.test(
     assertEquals(body.error, 'Unauthorized');
   }
 );
+
+Deno.test(
+  'relatorio: provedor responde 500 (indisponivel) nao grava enviado nem notifica',
+  async () => {
+    const c = baseCapture();
+    await withFetch(
+      async () =>
+        new Response(JSON.stringify({ message: 'erro interno' }), {
+          status: 500,
+        }),
+      async () => {
+        const res = await handler(cronRequest(), createAdmin(c));
+        assertEquals(res.status, 200);
+        const body = await res.json();
+        assertEquals(body.results[0].status, 'not_sent');
+        assertEquals(body.results[0].sent, 0);
+        assertEquals(body.results[0].not_sent, 1);
+        assertEquals(body.results[0].motivo, MOTIVO_SEM_ENVIO.RECUSA);
+        assertEquals(c.updates.length, 0);
+        assertEquals(c.notified.length, 0);
+      }
+    );
+  }
+);
+
+Deno.test('relatorio: falha de conexao com o provedor nao grava enviado nem notifica', async () => {
+  const c = baseCapture();
+  await withFetch(
+    async () => {
+      throw new TypeError('connection refused');
+    },
+    async () => {
+      const res = await handler(cronRequest(), createAdmin(c));
+      assertEquals(res.status, 200);
+      const body = await res.json();
+      assertEquals(body.results[0].status, 'not_sent');
+      assertEquals(body.results[0].sent, 0);
+      assertEquals(body.results[0].not_sent, 1);
+      assertEquals(body.results[0].motivo, MOTIVO_SEM_ENVIO.ERRO_PROVEDOR);
+      assertEquals(c.updates.length, 0);
+      assertEquals(c.notified.length, 0);
+    }
+  );
+});

@@ -129,7 +129,9 @@ type AdminClient = SupabaseClient<any>;
 
 export async function handler(req: Request, supabaseOverride?: AdminClient): Promise<Response> {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
-  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
   if (req.method !== 'POST' && req.method !== 'GET') {
     return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
   }
@@ -204,7 +206,11 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
     console.error('Error in webhook-sequences:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return jsonResponse(
-      { success: false, error: errorMessage, timestamp: new Date().toISOString() },
+      {
+        success: false,
+        error: errorMessage,
+        timestamp: new Date().toISOString(),
+      },
       500,
       corsHeaders
     );
@@ -323,14 +329,18 @@ async function fetchActiveSequence(
     .select('*')
     .eq('id', sequenceId)
     .single();
-  if (error || !data || (data as EmailSequence).status !== 'active') return null;
+  if (error || !data || (data as EmailSequence).status !== 'active') {
+    return null;
+  }
   return data as EmailSequence;
 }
 
 function isWithinSendWindow(settings: EmailSequence['settings']): boolean {
   const now = new Date();
   const hour = now.getHours();
-  if (hour < settings.send_hours_start || hour >= settings.send_hours_end) return false;
+  if (hour < settings.send_hours_start || hour >= settings.send_hours_end) {
+    return false;
+  }
   const day = now.getDay();
   if (!settings.send_on_weekends && (day === 0 || day === 6)) return false;
   return true;
@@ -360,7 +370,9 @@ async function markCompleted(
     .from('sequence_enrollments')
     .update({ status: 'completed', completed_at: new Date().toISOString() })
     .eq('id', enrollment.id);
-  await supabase.rpc('increment_sequence_completed', { seq_id: enrollment.sequence_id });
+  await supabase.rpc('increment_sequence_completed', {
+    seq_id: enrollment.sequence_id,
+  });
 }
 
 async function shouldSkipByTrigger(
@@ -389,6 +401,7 @@ async function executeStep(
   const trackingId = crypto.randomUUID();
   await supabase.from('tracked_emails').insert({
     tracking_id: trackingId,
+    delivery_status: 'pending',
     user_id: enrollment.user_id,
     recipient_email: enrollment.contact_email,
     subject,
@@ -401,7 +414,11 @@ async function executeStep(
   });
   await supabase.from('sequence_step_executions').insert(
     linhaExecucaoPasso(
-      { enrollment_id: enrollment.id, step_id: step.id, tracking_id: trackingId },
+      {
+        enrollment_id: enrollment.id,
+        step_id: step.id,
+        tracking_id: trackingId,
+      },
       {
         enviado: false,
         provedorMessageId: null,

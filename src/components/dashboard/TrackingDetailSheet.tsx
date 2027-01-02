@@ -28,6 +28,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { EmailStatusBadge, type EmailStatus } from '@/components/ui/email-status-badge';
+import { isSendProven, NOT_SENT_LABEL, NOT_SENT_REASON } from '@/features/tracking/lib/send-proof';
 import { useEmailDetail, type TrackingTimelineEntry } from '@/features/tracking/hooks/use-tracking';
 
 const KNOWN_STATUS: readonly EmailStatus[] = [
@@ -175,11 +176,21 @@ function TrackingDetailSheetBase({ trackingId, open, onOpenChange }: TrackingDet
                 <p className="text-sm font-medium text-foreground">{data.email.subject}</p>
               ) : null}
               <div className="flex flex-wrap items-center gap-2">
-                {isKnownStatus(data.email.deliveryStatus) ? (
+                {!isSendProven(data.email.deliveryStatus, data.summary.opens, clicks) ? (
+                  <EmailStatusBadge
+                    status="pending"
+                    customLabel={NOT_SENT_LABEL}
+                    title={NOT_SENT_REASON}
+                  />
+                ) : isKnownStatus(data.email.deliveryStatus) &&
+                  data.email.deliveryStatus !== 'pending' ? (
                   <EmailStatusBadge status={data.email.deliveryStatus} />
                 ) : null}
                 <span className="text-xs text-muted-foreground">
-                  Enviado em {formatMoment(data.email.createdAt)}
+                  {isSendProven(data.email.deliveryStatus, data.summary.opens, clicks)
+                    ? 'Enviado em'
+                    : 'Registrado em'}{' '}
+                  {formatMoment(data.email.createdAt)}
                 </span>
               </div>
 

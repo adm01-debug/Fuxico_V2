@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- structured logging / background job / test diagnostics */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
-import { verifyCronRequest, cronAuthStatus, cronAuthError } from '../_shared/cron-auth.ts';
+import { cronAuthError, cronAuthStatus, verifyCronRequest } from '../_shared/cron-auth.ts';
 
 interface SequenceEnrollment {
   id: string;
@@ -72,7 +72,9 @@ async function completarInscricao(supabase: AdminClient, enrollment: SequenceEnr
     .eq('id', enrollment.id);
 
   // Update sequence stats
-  await supabase.rpc('increment_sequence_completed', { seq_id: enrollment.sequence_id });
+  await supabase.rpc('increment_sequence_completed', {
+    seq_id: enrollment.sequence_id,
+  });
 
   console.log(`Enrollment ${enrollment.id} completed - no more steps`);
 }
@@ -220,6 +222,7 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
 
         await supabase.from('tracked_emails').insert({
           tracking_id: trackingId,
+          delivery_status: 'pending',
           user_id: enrollment.user_id,
           recipient_email: enrollment.contact_email,
           subject: subject,
@@ -232,14 +235,20 @@ export async function handler(req: Request, supabaseOverride?: AdminClient): Pro
         });
 
         // Sem chamada ao provedor aqui: o passo nao foi enviado e nao pode constar como enviado.
-        await supabase
-          .from('sequence_step_executions')
-          .insert(
-            linhaExecucaoPasso(
-              { enrollment_id: enrollment.id, step_id: stepData.id, tracking_id: trackingId },
-              { enviado: false, provedorMessageId: null, motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR }
-            )
-          );
+        await supabase.from('sequence_step_executions').insert(
+          linhaExecucaoPasso(
+            {
+              enrollment_id: enrollment.id,
+              step_id: stepData.id,
+              tracking_id: trackingId,
+            },
+            {
+              enviado: false,
+              provedorMessageId: null,
+              motivo: MOTIVO_SEM_ENVIO.SEM_PROVEDOR,
+            }
+          )
+        );
 
         // Move enrollment to next step
         await moveToNextStep(supabase, enrollment, stepData, enrollment.sequence_id);

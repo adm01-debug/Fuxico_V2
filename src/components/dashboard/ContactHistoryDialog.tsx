@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useContactHistory, ContactHistoryItem } from '@/hooks/use-contact-history';
+import { NOT_SENT_LABEL } from '@/features/tracking/lib/send-proof';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Mail, Eye, MousePointer, AlertTriangle, Loader2, ExternalLink } from 'lucide-react';
@@ -141,7 +142,9 @@ function ContactHistoryDialogBase({ email, open, onOpenChange }: ContactHistoryD
                         <div className="flex-1 rounded-lg border bg-card p-3 shadow-sm">
                           <div className="mb-1 flex items-center justify-between gap-2">
                             <Badge variant={getEventBadgeVariant(item.type)}>
-                              {getEventLabel(item.type)}
+                              {item.unsent
+                                ? `Email ${NOT_SENT_LABEL.toLowerCase()}`
+                                : getEventLabel(item.type)}
                               {item.is_self_open && ' (própria)'}
                             </Badge>
                             <span className="text-xs text-muted-foreground">

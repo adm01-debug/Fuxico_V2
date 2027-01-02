@@ -83,7 +83,14 @@ function SequencesTabBase() {
 
       if (error) throw error;
 
-      toast.success(`Processamento concluído: ${data?.processed || 0} emails enviados`);
+      const sent = data?.sent ?? 0;
+      if (sent > 0) {
+        toast.success(`Processamento concluído: ${sent} emails enviados`);
+      } else {
+        toast.info(
+          `Processamento concluído: ${data?.processed || 0} passos processados, nenhum email enviado`
+        );
+      }
       refetch();
     } catch (error) {
       log.error('Erro ao processar sequências:', error);

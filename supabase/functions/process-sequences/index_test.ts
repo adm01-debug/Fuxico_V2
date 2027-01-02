@@ -1,4 +1,4 @@
-import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { handler } from './index.ts';
 import { MOTIVO_SEM_ENVIO } from '../_shared/email-envio.ts';
 import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -48,7 +48,9 @@ function createAdmin(c: Captured): SupabaseClient<any> {
       },
       update(p: Record<string, unknown>) {
         op = 'update';
-        if (table === 'sequence_enrollments' && p) c.updates.push({ table, payload: p });
+        if (table === 'sequence_enrollments' && p) {
+          c.updates.push({ table, payload: p });
+        }
         return builder;
       },
       insert(rows: Record<string, unknown> | Record<string, unknown>[]) {
@@ -71,35 +73,43 @@ function createAdmin(c: Captured): SupabaseClient<any> {
         return builder;
       },
       single() {
-        if (table === 'email_sequences')
+        if (table === 'email_sequences') {
           return Promise.resolve({
             data: c.sequence,
             error: c.sequence ? null : { message: 'not found' },
           });
+        }
         if (table === 'sequence_steps') {
           const val = selectStr === 'delay_days, delay_hours' ? c.nextStep : c.step;
-          return Promise.resolve({ data: val, error: val ? null : { message: 'not found' } });
+          return Promise.resolve({
+            data: val,
+            error: val ? null : { message: 'not found' },
+          });
         }
-        if (table === 'sequence_step_executions')
+        if (table === 'sequence_step_executions') {
           return Promise.resolve({ data: c.prevExecution, error: null });
+        }
         return Promise.resolve({ data: null, error: null });
       },
       maybeSingle() {
-        if (table === 'internal_config')
+        if (table === 'internal_config') {
           return Promise.resolve({
             data: c.config === null ? null : { value: c.config },
             error: null,
           });
+        }
         return Promise.resolve({ data: null, error: null });
       },
       then(resolve: (v: unknown) => void) {
-        if (table === 'internal_config')
+        if (table === 'internal_config') {
           return Promise.resolve({
             data: c.config === null ? null : { value: c.config },
             error: null,
           }).then(resolve);
-        if (table === 'sequence_enrollments' && op === 'select')
+        }
+        if (table === 'sequence_enrollments' && op === 'select') {
           return Promise.resolve({ data: c.enrollments, error: null }).then(resolve);
+        }
         return Promise.resolve({ data: null, error: null }).then(resolve);
       },
     };
@@ -120,7 +130,12 @@ function sequence(over: Record<string, unknown> = {}): Record<string, unknown> {
     user_id: 'user-1',
     name: 'Onboarding',
     status: 'active',
-    settings: { send_hours_start: 0, send_hours_end: 24, send_on_weekends: true, timezone: 'UTC' },
+    settings: {
+      send_hours_start: 0,
+      send_hours_end: 24,
+      send_on_weekends: true,
+      timezone: 'UTC',
+    },
     ...over,
   };
 }
@@ -211,6 +226,7 @@ Deno.test('passo ativo e registrado como nao enviado sem provedor', async () => 
     `tracking_id invalido: ${exec.tracking_id}`
   );
   assertEquals(c.tracked.length, 1);
+  assertEquals(c.tracked[0].delivery_status, 'pending');
   assertEquals(c.tracked[0].subject, 'Olá Maria, tudo bem Maria Silva?');
   assertEquals(c.tracked[0].recipient_email, 'maria@exemplo.com');
   assertEquals(c.tracked[0].metadata, {
@@ -282,7 +298,11 @@ Deno.test('fora da janela de envio nao registra passo', async () => {
   const c = capturedBase();
   c.enrollments = [enrollment()];
   c.sequence = sequence({
-    settings: { send_hours_start: 0, send_hours_end: 0, send_on_weekends: true },
+    settings: {
+      send_hours_start: 0,
+      send_hours_end: 0,
+      send_on_weekends: true,
+    },
   });
   c.step = step();
   const res = await handler(req(), createAdmin(c));
