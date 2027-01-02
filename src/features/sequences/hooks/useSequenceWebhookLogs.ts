@@ -31,13 +31,15 @@ export function useSequenceWebhookLogs(limit = 20) {
       } = await supabase.auth.getUser();
       if (!user) return [];
 
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('webhook_logs')
         .select('id, event_type, success, response_status, error, payload, created_at')
         .eq('user_id', user.id)
         .eq('event_type', 'sequence_processing')
         .order('created_at', { ascending: false })
         .limit(limit);
+
+      if (error) throw error;
 
       return (data || []) as SequenceWebhookLog[];
     },

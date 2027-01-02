@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Plus, Search, Loader2, Play, Users, Send, MessageSquare } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { log } from '@/lib/logger';
@@ -39,7 +40,7 @@ function SequencesTabBase() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmProcessOpen, setConfirmProcessOpen] = useState(false);
 
-  const { data: sequences, isLoading, refetch } = useEmailSequences();
+  const { data: sequences, isLoading, isError, refetch, isFetching } = useEmailSequences();
   const updateSequence = useUpdateSequence();
   const deleteSequence = useDeleteSequence();
   const createSequence = useCreateSequence();
@@ -235,6 +236,17 @@ function SequencesTabBase() {
                   <Skeleton key={i} className="h-48" />
                 ))}
               </div>
+            ),
+          ],
+          [
+            isError,
+            () => (
+              <ErrorState
+                title="Não foi possível carregar as sequências"
+                description="Verifique sua conexão e tente de novo."
+                isRetrying={isFetching}
+                onRetry={() => refetch()}
+              />
             ),
           ],
           [

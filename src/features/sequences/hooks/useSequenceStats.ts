@@ -20,18 +20,20 @@ export function useSequenceStats(days: number = 30) {
       const startDate = startOfDay(subDays(new Date(), days));
 
       // Fetch enrollments
-      const { data: enrollments } = await supabase
+      const { data: enrollments, error: enrollmentsError } = await supabase
         .from('sequence_enrollments')
         .select('enrolled_at')
         .eq('user_id', user.id)
         .gte('enrolled_at', startDate.toISOString());
+      if (enrollmentsError) throw enrollmentsError;
 
       // Fetch replies from step executions
-      const { data: executions } = await supabase
+      const { data: executions, error: executionsError } = await supabase
         .from('sequence_step_executions')
         .select('replied_at, enrollment_id')
         .not('replied_at', 'is', null)
         .gte('replied_at', startDate.toISOString());
+      if (executionsError) throw executionsError;
 
       // Build daily stats map
       const statsMap = new Map<string, DailyStats>();
