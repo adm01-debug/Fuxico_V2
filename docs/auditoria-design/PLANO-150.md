@@ -2171,7 +2171,7 @@ Na ordem de execução. Nenhuma depende de etapa fora desta lista.
 
 ### E143 — Formatar números e percentuais em português
 
-- Onda: 9 Responsivo, textos e formatos
+- Onda: 9 Responsivo, textos e formatos — [x] E143 (668890bb)
 - Tipo: Padronização
 - Problema: Percentual sai com ponto ("100.0%", "87.0%") em 35 lugares e 18 números usam o formato do navegador; na mesma tela de Entregabilidade a data sai em português e a taxa em inglês.
 - Usuário percebe: Os números aparecem como no Brasil: 62,4% e 1.284.
