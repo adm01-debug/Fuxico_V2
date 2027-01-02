@@ -13,13 +13,60 @@ const TRANSPARENT_GIF = new Uint8Array([
   0x01, 0x00, 0x3b
 ]);
 
-Deno.serve(publicHandler(async (req, corsHeaders) => {
+type EdgeRuntimeLike = { waitUntil: (promise: Promise<unknown>) => void };
+
+// E205: o pixel e um beacon de imagem — a gravacao vai para depois da resposta
+// quando o runtime suporta waitUntil; sem ele, a gravacao continua aguardada.
+async function emSegundoPlano(work: Promise<unknown>): Promise<void> {
+  const runtime = (globalThis as { EdgeRuntime?: EdgeRuntimeLike }).EdgeRuntime;
+  if (runtime && typeof runtime.waitUntil === "function") {
+    runtime.waitUntil(work.catch((e) => console.error("caught:", e)));
+  } else {
+    await work.catch((e) => console.error("caught:", e));
+  }
+}
+
+async function registrarAbertura(trackingId: string, clientIP: string, userAgent: string): Promise<void> {
+  const supabase = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
+
+  // 3. Robust Deduplication: Check if there was an "open" event in the last 5 minutes from same IP/trackingId
+  // Increased from 60s to 300s to handle aggressive mail client pre-fetching and repeat opens
+  const dedupeWindow = new Date(Date.now() - 300000).toISOString();
+  const { data: recentEvent } = await supabase
+    .from("tracking_events")
+    .select("id")
+    .eq("tracking_id", trackingId)
+    .eq("event_type", "open")
+    .eq("ip_address", clientIP)
+    .gt("created_at", dedupeWindow)
+    .maybeSingle();
+
+  if (recentEvent) {
+    return;
+  }
+
+  const { data: email } = await supabase.from("tracked_emails").select("user_id, sender_email, sender_ip").eq("tracking_id", trackingId).maybeSingle();
+
+  // Self-open detection
+  const isSelfOpen = !!(email?.sender_ip && clientIP === email.sender_ip);
+
+  await supabase.from("tracking_events").insert({
+    tracking_id: trackingId,
+    event_type: "open",
+    ip_address: clientIP,
+    user_agent: userAgent,
+    is_self_open: isSelfOpen || false
+  });
+}
+
+export const handler = publicHandler(async (req, corsHeaders) => {
   const headers = {
     "Content-Type": "image/gif",
     "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
     "Pragma": "no-cache",
     "Expires": "0",
     "Access-Control-Allow-Origin": "*",
+    ...corsHeaders,
     "X-Content-Type-Options": "nosniff"
   };
 
@@ -48,41 +95,16 @@ Deno.serve(publicHandler(async (req, corsHeaders) => {
       return new Response(TRANSPARENT_GIF, { headers });
     }
 
-    const supabase = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
-
-    // 3. Robust Deduplication: Check if there was an "open" event in the last 5 minutes from same IP/trackingId
-    // Increased from 60s to 300s to handle aggressive mail client pre-fetching and repeat opens
-    const dedupeWindow = new Date(Date.now() - 300000).toISOString();
-    const { data: recentEvent } = await supabase
-      .from("tracking_events")
-      .select("id")
-      .eq("tracking_id", trackingId)
-      .eq("event_type", "open")
-      .eq("ip_address", clientIP)
-      .gt("created_at", dedupeWindow)
-      .maybeSingle();
-
-    if (recentEvent) {
-      return new Response(TRANSPARENT_GIF, { headers });
-    }
-
-    const { data: email } = await supabase.from("tracked_emails").select("user_id, sender_email, sender_ip").eq("tracking_id", trackingId).single();
-
-    // Self-open detection
-    const isSelfOpen = !!(email?.sender_ip && clientIP === email.sender_ip);
-
-    await supabase.from("tracking_events").insert({
-      tracking_id: trackingId,
-      event_type: "open",
-      ip_address: clientIP,
-      user_agent: userAgent,
-      is_self_open: isSelfOpen || false
-    });
+    await emSegundoPlano(registrarAbertura(trackingId, clientIP, userAgent));
 
     return new Response(TRANSPARENT_GIF, { headers });
   } catch (_error) {
     console.error("caught:", _error);
     return new Response(TRANSPARENT_GIF, { headers: { ...headers, ...corsHeaders } });
   }
-}));
+});
+
+if (import.meta.main) {
+  Deno.serve(handler);
+}
 
