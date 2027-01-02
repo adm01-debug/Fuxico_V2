@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,6 +35,8 @@ export default function IPWhitelistPanel() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [newIP, setNewIP] = useState('');
   const [description, setDescription] = useState('');
+  const ipFieldId = useId();
+  const ipDescId = useId();
   const [ipToRemove, setIpToRemove] = useState<WhitelistedIP | null>(null);
 
   // Fetch whitelisted IPs
@@ -138,6 +140,7 @@ export default function IPWhitelistPanel() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por IP ou descrição"
             placeholder="Buscar por IP ou descrição..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -203,6 +206,7 @@ export default function IPWhitelistPanel() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Switch
+                      aria-label={`Ativar IP ${ip.ip_address}`}
                       checked={ip.is_active}
                       onCheckedChange={(checked) =>
                         toggleMutation.mutate({ id: ip.id, isActive: checked })
@@ -236,16 +240,18 @@ export default function IPWhitelistPanel() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Endereço IP</Label>
+              <Label htmlFor={ipFieldId}>Endereço IP</Label>
               <Input
+                id={ipFieldId}
                 placeholder="192.168.1.1 ou 192.168.1.0/24"
                 value={newIP}
                 onChange={(e) => setNewIP(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Descrição (opcional)</Label>
+              <Label htmlFor={ipDescId}>Descrição (opcional)</Label>
               <Textarea
+                id={ipDescId}
                 placeholder="Servidor de produção, VPN corporativa..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}

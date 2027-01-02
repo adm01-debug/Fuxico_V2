@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -54,6 +54,8 @@ export default function Roles() {
   const [newUserId, setNewUserId] = useState('');
   const [newRole, setNewRole] = useState<'admin' | 'user'>('user');
   const [roleToRemove, setRoleToRemove] = useState<UserRole | null>(null);
+  const newUserIdFieldId = useId();
+  const newRoleFieldId = useId();
 
   // Check if current user is admin
   const {
@@ -263,6 +265,7 @@ export default function Roles() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Buscar por e-mail ou ID"
             placeholder="Buscar por e-mail ou ID…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -366,17 +369,18 @@ export default function Roles() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>ID do Usuário</Label>
+                <Label htmlFor={newUserIdFieldId}>ID do Usuário</Label>
                 <Input
+                  id={newUserIdFieldId}
                   placeholder="UUID do usuário"
                   value={newUserId}
                   onChange={(e) => setNewUserId(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Role</Label>
+                <Label htmlFor={newRoleFieldId}>Role</Label>
                 <Select value={newRole} onValueChange={(v: 'admin' | 'user') => setNewRole(v)}>
-                  <SelectTrigger>
+                  <SelectTrigger id={newRoleFieldId}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

@@ -1,4 +1,4 @@
-import { useState, memo } from 'react';
+import { useState, memo, useId } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -93,6 +93,7 @@ function ABTestingTabBase() {
   const [resultsTestId, setResultsTestId] = useState<string | null>(null);
   const [testToDelete, setTestToDelete] = useState<{ id: string; name: string } | null>(null);
   const resultsTest = tests.find((t) => t.id === resultsTestId) ?? null;
+  const formId = useId();
   const [newTest, setNewTest] = useState({
     name: '',
     variant_a_subject: '',
@@ -231,8 +232,9 @@ function ABTestingTabBase() {
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <div className="space-y-2">
-                    <Label>Nome do Teste</Label>
+                    <Label htmlFor={formId + '-name'}>Nome do Teste</Label>
                     <Input
+                      id={formId + '-name'}
                       placeholder="Ex: Teste Promoção Black Friday"
                       value={newTest.name}
                       onChange={(e) => setNewTest((prev) => ({ ...prev, name: e.target.value }))}
@@ -245,6 +247,7 @@ function ABTestingTabBase() {
                       Variante A - Assunto
                     </Label>
                     <Input
+                      id={formId + '-a-subject'}
                       placeholder="Ex: 🔥 Oferta Imperdível - 50% OFF"
                       value={newTest.variant_a_subject}
                       onChange={(e) =>
@@ -259,6 +262,7 @@ function ABTestingTabBase() {
                       Variante B - Assunto
                     </Label>
                     <Input
+                      id={formId + '-b-subject'}
                       placeholder="Ex: Só hoje: Metade do preço em tudo!"
                       value={newTest.variant_b_subject}
                       onChange={(e) =>
@@ -269,8 +273,9 @@ function ABTestingTabBase() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label>Corpo A (opcional)</Label>
+                      <Label htmlFor={formId + '-a-body'}>Corpo A (opcional)</Label>
                       <Textarea
+                        id={formId + '-a-body'}
                         rows={3}
                         placeholder="HTML/texto da variante A"
                         value={newTest.variant_a_body}
@@ -280,8 +285,9 @@ function ABTestingTabBase() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Corpo B (opcional)</Label>
+                      <Label htmlFor={formId + '-b-body'}>Corpo B (opcional)</Label>
                       <Textarea
+                        id={formId + '-b-body'}
                         rows={3}
                         placeholder="HTML/texto da variante B"
                         value={newTest.variant_b_body}
@@ -299,10 +305,11 @@ function ABTestingTabBase() {
                     </Label>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">
+                        <Label htmlFor={formId + '-min-score'} className="text-xs text-muted-foreground">
                           Score mínimo (0-100)
                         </Label>
                         <Input
+                          id={formId + '-min-score'}
                           type="number"
                           min={0}
                           max={100}
@@ -313,10 +320,11 @@ function ABTestingTabBase() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">
+                        <Label htmlFor={formId + '-last-open'} className="text-xs text-muted-foreground">
                           Abriu nos últimos (dias)
                         </Label>
                         <Input
+                          id={formId + '-last-open'}
                           type="number"
                           min={0}
                           max={365}
@@ -339,8 +347,9 @@ function ABTestingTabBase() {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label>Amostra mínima por variante</Label>
+                      <Label htmlFor={formId + '-sample'}>Amostra mínima por variante</Label>
                       <Input
+                        id={formId + '-sample'}
                         type="number"
                         min={10}
                         max={10000}
@@ -354,9 +363,10 @@ function ABTestingTabBase() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Promover vencedor automaticamente</Label>
+                      <Label htmlFor={formId + '-auto-promote'}>Promover vencedor automaticamente</Label>
                       <div className="flex h-10 items-center gap-2">
                         <Switch
+                          id={formId + '-auto-promote'}
                           checked={newTest.auto_promote}
                           onCheckedChange={(v) =>
                             setNewTest((prev) => ({ ...prev, auto_promote: v }))
@@ -375,6 +385,7 @@ function ABTestingTabBase() {
                       Email de Teste (opcional)
                     </Label>
                     <Input
+                      id={formId + '-recipient'}
                       placeholder="teste@exemplo.com"
                       value={newTest.recipient_email}
                       onChange={(e) =>

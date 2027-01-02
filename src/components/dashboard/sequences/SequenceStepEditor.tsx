@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -107,6 +107,7 @@ function StepCard({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState<StepFormData>(() => stepToFormData(step));
+  const conditionId = useId();
   const guard = useUnsavedChanges({
     when: isOpen && formDataDiffers(formData, stepToFormData(step)),
   });
@@ -195,14 +196,14 @@ function StepCard({
             </div>
 
             <div className="space-y-2">
-              <Label>Condição de Envio</Label>
+              <Label htmlFor={conditionId}>Condição de Envio</Label>
               <Select
                 value={formData.trigger_condition}
                 onValueChange={(v) =>
                   handleChange('trigger_condition', v as SequenceStep['trigger_condition'])
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id={conditionId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -282,6 +283,7 @@ function StepCard({
 export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProps) {
   const [isAddingStep, setIsAddingStep] = useState(false);
   const [newStep, setNewStep] = useState<StepFormData>(EMPTY_STEP);
+  const newConditionId = useId();
   const newStepGuard = useUnsavedChanges({
     when: isAddingStep && formDataDiffers(newStep, EMPTY_STEP),
   });
@@ -374,7 +376,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
             </div>
 
             <div className="space-y-2">
-              <Label>Condição de Envio</Label>
+              <Label htmlFor={newConditionId}>Condição de Envio</Label>
               <Select
                 value={newStep.trigger_condition}
                 onValueChange={(v) =>
@@ -384,7 +386,7 @@ export function SequenceStepEditor({ steps, sequenceId }: SequenceStepEditorProp
                   }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id={newConditionId}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

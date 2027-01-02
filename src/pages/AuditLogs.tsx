@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -39,6 +39,8 @@ export default function AuditLogs() {
   const [debouncedTerm, setDebouncedTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [page, setPage] = useState(1);
+  const searchFieldId = useId();
+  const typeFilterId = useId();
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedTerm(searchTerm), 300);
@@ -156,8 +158,9 @@ export default function AuditLogs() {
         <TabsContent value="events" className="space-y-6">
           <div className="flex flex-col items-end gap-4 md:flex-row">
             <div className="flex-1 space-y-2">
-              <label className="text-sm font-medium">Buscar nos registros</label>
+              <label htmlFor={searchFieldId} className="text-sm font-medium">Buscar nos registros</label>
               <Input
+                id={searchFieldId}
                 placeholder="Filtrar por descrição ou tipo..."
                 value={searchTerm}
                 onChange={(e) => {
@@ -168,7 +171,7 @@ export default function AuditLogs() {
               />
             </div>
             <div className="w-full space-y-2 md:w-[200px]">
-              <label className="text-sm font-medium">Tipo de Evento</label>
+              <label htmlFor={typeFilterId} className="text-sm font-medium">Tipo de Evento</label>
               <Select
                 value={typeFilter}
                 onValueChange={(value) => {
@@ -176,7 +179,7 @@ export default function AuditLogs() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger id={typeFilterId}>
                   <SelectValue placeholder="Todos os tipos" />
                 </SelectTrigger>
                 <SelectContent>

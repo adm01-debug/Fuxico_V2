@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
@@ -163,6 +163,12 @@ export function CriticalAlertsPanel() {
   const search = params.get('q') ?? '';
 
   const [refreshKey, setRefreshKey] = useState(0);
+  const hoursFieldId = useId();
+  const eventTypeFieldId = useId();
+  const severityFieldId = useId();
+  const dispatchFieldId = useId();
+  const searchFieldId = useId();
+  const pageSizeFieldId = useId();
   const [selected, setSelected] = useState<AlertRow | null>(null);
   const [searchInput, setSearchInput] = useState(search);
   const debouncedSearch = useDebouncedValue(searchInput, 400);
@@ -308,10 +314,11 @@ export function CriticalAlertsPanel() {
         {/* Filtros */}
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           <div>
-            <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
+            <label htmlFor={hoursFieldId} className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
               <Filter className="h-4 w-4" /> Janela (h)
             </label>
             <Input
+              id={hoursFieldId}
               type="number"
               min={1}
               max={720}
@@ -323,8 +330,9 @@ export function CriticalAlertsPanel() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-muted-foreground">Tipo de evento</label>
+            <label htmlFor={eventTypeFieldId} className="mb-1 block text-xs text-muted-foreground">Tipo de evento</label>
             <Input
+              id={eventTypeFieldId}
               placeholder="ex: archive_verification_spike"
               value={eventType}
               onChange={(e) => {
@@ -334,7 +342,7 @@ export function CriticalAlertsPanel() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-muted-foreground">Severidade</label>
+            <label htmlFor={severityFieldId} className="mb-1 block text-xs text-muted-foreground">Severidade</label>
             <Select
               value={severity}
               onValueChange={(v) => {
@@ -342,7 +350,7 @@ export function CriticalAlertsPanel() {
                 setPage(0);
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger id={severityFieldId}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -355,7 +363,7 @@ export function CriticalAlertsPanel() {
             </Select>
           </div>
           <div>
-            <label className="mb-1 block text-xs text-muted-foreground">Despacho</label>
+            <label htmlFor={dispatchFieldId} className="mb-1 block text-xs text-muted-foreground">Despacho</label>
             <Select
               value={dispatch}
               onValueChange={(v) => {
@@ -363,7 +371,7 @@ export function CriticalAlertsPanel() {
                 setPage(0);
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger id={dispatchFieldId}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -379,11 +387,12 @@ export function CriticalAlertsPanel() {
 
         {/* Busca textual avançada */}
         <div>
-          <label className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
+          <label htmlFor={searchFieldId} className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
             <Search className="h-4 w-4" /> Busca avançada (metadata, descrição, erro)
           </label>
           <div className="flex gap-2">
             <Input
+              id={searchFieldId}
               placeholder={`ex: timeout  "dead letter"  metadata:webhook_id  -skipped`}
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
@@ -577,7 +586,7 @@ export function CriticalAlertsPanel() {
                 {Math.min(total, page * pageSize + (alerts.data?.length ?? 0))} de {total}
               </div>
               <div className="flex items-center gap-2">
-                <label className="text-muted-foreground">Por página:</label>
+                <label htmlFor={pageSizeFieldId} className="text-muted-foreground">Por página:</label>
                 <Select
                   value={String(pageSize)}
                   onValueChange={(v) => {
@@ -585,7 +594,7 @@ export function CriticalAlertsPanel() {
                     setPage(0);
                   }}
                 >
-                  <SelectTrigger className="h-8 w-20">
+                  <SelectTrigger id={pageSizeFieldId} className="h-8 w-20">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

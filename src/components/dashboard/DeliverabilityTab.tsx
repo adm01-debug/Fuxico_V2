@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useId, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -50,6 +50,8 @@ function DeliverabilityTabBase() {
   } = useDeliverability();
   const [domainToCheck, setDomainToCheck] = useState('');
   const [blacklistDomain, setBlacklistDomain] = useState('');
+  const blacklistDomainFieldId = useId();
+  const domainToCheckFieldId = useId();
 
   const handleCheckDNS = () => {
     if (!domainToCheck.trim()) {
@@ -241,6 +243,8 @@ function DeliverabilityTabBase() {
           <CardContent className="space-y-4">
             <div className="flex gap-2">
               <Input
+                id={blacklistDomainFieldId}
+                aria-label="Domínio para verificar em blacklist"
                 placeholder="Digite o domínio (ex: empresa.com)"
                 value={blacklistDomain}
                 onChange={(e) => setBlacklistDomain(e.target.value)}
@@ -348,6 +352,8 @@ function DeliverabilityTabBase() {
           <CardContent className="space-y-4">
             <div className="flex gap-2">
               <Input
+                id={domainToCheckFieldId}
+                aria-label="Domínio para verificar SPF, DKIM e DMARC"
                 placeholder="Digite o domínio (ex: empresa.com)"
                 value={domainToCheck}
                 onChange={(e) => setDomainToCheck(e.target.value)}
