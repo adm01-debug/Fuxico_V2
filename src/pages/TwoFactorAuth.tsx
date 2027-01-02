@@ -314,6 +314,7 @@ export default function TwoFactorAuth() {
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label="Copiar código secreto"
                     onClick={() => {
                       navigator.clipboard.writeText(secret);
                       toast.success('Código copiado!');

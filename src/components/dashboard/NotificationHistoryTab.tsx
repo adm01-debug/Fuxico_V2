@@ -142,6 +142,7 @@ function NotificationCard({
                   className="h-8 w-8"
                   onClick={onMarkAsRead}
                   title="Marcar como lida"
+                  aria-label="Marcar como lida"
                 >
                   <Check className="h-4 w-4" />
                 </Button>
@@ -152,6 +153,7 @@ function NotificationCard({
                 className="h-8 w-8 text-destructive hover:text-destructive"
                 onClick={onDelete}
                 title="Excluir"
+                aria-label="Excluir notificação"
               >
                 <Trash2 className="h-4 w-4" />
               </Button>

@@ -345,6 +345,7 @@ function TemplatesTabBase() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={`Visualizar ${template.name}`}
                             onClick={() => handlePreview(template)}
                           >
                             <Eye className="h-4 w-4" />

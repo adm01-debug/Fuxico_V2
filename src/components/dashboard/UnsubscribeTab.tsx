@@ -329,6 +329,7 @@ function UnsubscribeTabBase() {
                       size="icon"
                       className="shrink-0"
                       title={'Remover ' + item.email + ' da lista de exclusão'}
+                      aria-label={'Remover ' + item.email + ' da lista de exclusão'}
                       onClick={() => setEmailToRemove(item)}
                       disabled={removeUnsubscribe.isPending}
                     >

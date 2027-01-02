@@ -256,6 +256,7 @@ export default function AISubjectOptimizerTab() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label="Copiar assunto sugerido"
                             onClick={() => copyToClipboard(suggestion.subject)}
                             className="shrink-0"
                           >
