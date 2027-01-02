@@ -1,3 +1,14 @@
+-- So para banco descartavel (pg-descartavel). Nunca em producao: recusa sem a marca.
+--   PGOPTIONS="-c fuxico.banco_de_teste=sim" psql "$URL" -v ON_ERROR_STOP=1 -f scripts/seed-test-data.sql
+BEGIN;
+
+DO $$
+BEGIN
+  IF current_setting('fuxico.banco_de_teste', true) IS DISTINCT FROM 'sim' THEN
+    RAISE EXCEPTION 'seed recusado: so roda em banco descartavel (ver o topo do arquivo)';
+  END IF;
+END $$;
+
 -- Email Templates
 INSERT INTO email_templates (user_id, name, subject, body, category) VALUES
 ('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Boas-vindas', 'Bem-vindo ao Fuxico!', '<h1>Ola!</h1><p>Seja bem-vindo a nossa plataforma de automacao de email.</p>', 'Boas-vindas'),
@@ -14,19 +25,19 @@ INSERT INTO campaigns (user_id, name, description, status) VALUES
 -- Tracked Emails (com dados realistas para o dashboard mostrar metricas)
 INSERT INTO tracked_emails (user_id, tracking_id, recipient_email, sender_email, subject, delivery_status, created_at) VALUES
 ('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_001_abc', 'cliente1@empresa.com', 'ti@promobrindes.com.br', 'Proposta Comercial Q4', 'delivered', NOW() - INTERVAL '5 days'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_002_def', 'cliente2@empresa.com', 'ti@promobrindes.com.br', 'Follow-up Proposta', 'opened', NOW() - INTERVAL '4 days'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_003_ghi', 'cliente3@empresa.com', 'ti@promobrindes.com.br', 'Newsletter Agosto', 'clicked', NOW() - INTERVAL '3 days'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_002_def', 'cliente2@empresa.com', 'ti@promobrindes.com.br', 'Follow-up Proposta', 'delivered', NOW() - INTERVAL '4 days'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_003_ghi', 'cliente3@empresa.com', 'ti@promobrindes.com.br', 'Newsletter Agosto', 'delivered', NOW() - INTERVAL '3 days'),
 ('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_004_jkl', 'cliente4@empresa.com', 'ti@promobrindes.com.br', 'Oferta Especial', 'delivered', NOW() - INTERVAL '2 days'),
 ('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_005_mno', 'cliente5@empresa.com', 'ti@promobrindes.com.br', 'Reuniao Agendada', 'bounced', NOW() - INTERVAL '1 day'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_006_pqr', 'cliente6@empresa.com', 'ti@promobrindes.com.br', 'Confirmacao de Recebimento', 'opened', NOW() - INTERVAL '12 hours'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_007_stu', 'cliente7@empresa.com', 'ti@promobrindes.com.br', 'Atualizacao Importante', 'clicked', NOW() - INTERVAL '6 hours'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_006_pqr', 'cliente6@empresa.com', 'ti@promobrindes.com.br', 'Confirmacao de Recebimento', 'delivered', NOW() - INTERVAL '12 hours'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_007_stu', 'cliente7@empresa.com', 'ti@promobrindes.com.br', 'Atualizacao Importante', 'delivered', NOW() - INTERVAL '6 hours'),
 ('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'track_008_vwx', 'cliente8@empresa.com', 'ti@promobrindes.com.br', 'Lembrete de Pagamento', 'delivered', NOW() - INTERVAL '2 hours');
 
 -- Email Sequences
 INSERT INTO email_sequences (user_id, name, description, trigger_type, status) VALUES
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Onboarding 5 dias', 'Sequencia automatica de boas-vindas', 'signup', 'active'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Reativacao Lead Frio', 'Reativar leads sem engajamento 30+ dias', 'inactivity', 'active'),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Pos-venda', 'Apos fechamento de venda', 'purchase', 'draft');
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Onboarding 5 dias', 'Sequencia automatica de boas-vindas', 'manual', 'active'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Reativacao Lead Frio', 'Reativar leads sem engajamento 30+ dias', 'on_no_response', 'active'),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Pos-venda', 'Apos fechamento de venda', 'manual', 'draft');
 
 -- Feature Flags
 INSERT INTO feature_flags (key, name, description, enabled, percentage) VALUES
@@ -36,11 +47,14 @@ INSERT INTO feature_flags (key, name, description, enabled, percentage) VALUES
 ('whatsapp_integration', 'Integracao WhatsApp', 'Permite envio via WhatsApp', false, 0);
 
 -- User Preferences
-INSERT INTO user_preferences (user_id, theme, language, notifications_enabled, email_notifications) VALUES
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'dark', 'pt-BR', true, true)
+INSERT INTO user_preferences (user_id, desktop_enabled, email_enabled) VALUES
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', true, true)
 ON CONFLICT (user_id) DO NOTHING;
 
 -- Webhook Configs
-INSERT INTO webhook_configs (user_id, name, url, events, enabled) VALUES
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Slack Notificacoes', 'https://hooks.slack.com/services/T00/B00/xxxxx', ARRAY['email.opened', 'email.clicked'], true),
-('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'Zapier CRM', 'https://hooks.zapier.com/hooks/catch/xxxxx', ARRAY['email.bounced', 'document.viewed'], false);
+INSERT INTO webhook_configs (user_id, url, events, is_active) VALUES
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'https://hooks.slack.com/services/T00/B00/xxxxx', ARRAY['email.opened', 'email.clicked'], true),
+('f1b31f10-d168-4743-a7b9-f1c19e66f030', 'https://hooks.zapier.com/hooks/catch/xxxxx', ARRAY['email.bounced', 'document.viewed'], false)
+ON CONFLICT (user_id) DO NOTHING; -- um webhook por usuario
+
+COMMIT;

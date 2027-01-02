@@ -8,6 +8,9 @@ import urllib.request
 import urllib.error
 import sys
 
+# E660: este script grava no banco de producao. Dado de teste so em banco descartavel.
+sys.exit("seed recusado: nao roda contra a producao; use scripts/seed-test-data.sql em banco descartavel")
+
 MCP_URL = "https://supabase-fuxico-v2-mcp.adm01.workers.dev/6e4b2f9c1a7d3e8f0c5b4a2d9e1c7f3b8a6d2e4f/mcp"
 USER_ID = "f1b31f10-d168-4743-a7b9-f1c19e66f030"
 
