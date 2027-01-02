@@ -362,7 +362,7 @@ export default function DashboardHome({
           />
           <MetricCard
             title="Taxa de Bounce"
-            hint={metrics.totalEmails > 0 ? pct(metrics.bounceRate) : undefined}
+            value={pct(metrics.bounceRate)}
             icon={<AlertTriangle className="h-5 w-5 text-warning-strong sm:h-6 sm:w-6" />}
             isLoading={isLoadingStats}
           />

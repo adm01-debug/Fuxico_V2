@@ -15,6 +15,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { CreateReportDialog } from './reports/CreateReportDialog';
 import { metricOptions } from './reports/report-metric-options';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { Plus, ChevronDown } from 'lucide-react';
 
 function ReportsTabBase() {
@@ -33,6 +34,8 @@ function ReportsTabBase() {
   const [recipientsByReport, setRecipientsByReport] = useState<Record<string, string>>({});
   const [expandedReports, setExpandedReports] = useState<Record<string, boolean>>({});
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [reportToDelete, setReportToDelete] = useState<(typeof reports)[number] | null>(null);
+  const [recipientToRemove, setRecipientToRemove] = useState<{ reportId: string; email: string; reportName: string } | null>(null);
 
   const formatDate = (dateStr?: string | null) => {
     if (!dateStr) return '-';
@@ -59,7 +62,7 @@ function ReportsTabBase() {
   };
 
   const handleRemoveRecipient = (reportId: string, email: string) => {
-    removeRecipient.mutate({ id: reportId, email });
+    setRecipientToRemove({ reportId, email, reportName: reports.find((r) => r.id === reportId)?.name ?? '' });
   };
 
   const typeLabels: Record<string, { label: string; icon: React.ReactNode }> = {
@@ -242,7 +245,7 @@ function ReportsTabBase() {
                         size="icon"
                         className="h-8 w-8"
                         aria-label={`Excluir relatório ${report.name}`}
-                        onClick={() => deleteReport.mutate(report.id)}
+                        onClick={() => setReportToDelete(report)}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
@@ -366,6 +369,40 @@ function ReportsTabBase() {
           )}
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        open={!!reportToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteReport.isPending) setReportToDelete(null);
+        }}
+        title={`Excluir o relatório ${reportToDelete?.name ?? ''}?`}
+        description="O relatório deixa de ser enviado. Não dá para desfazer."
+        confirmLabel="Excluir relatório"
+        variant="danger"
+        isLoading={deleteReport.isPending}
+        onConfirm={async () => {
+          if (!reportToDelete) return;
+          await deleteReport.mutateAsync(reportToDelete.id);
+          setReportToDelete(null);
+        }}
+      />
+
+      <ConfirmDialog
+        open={!!recipientToRemove}
+        onOpenChange={(open) => {
+          if (!open && !removeRecipient.isPending) setRecipientToRemove(null);
+        }}
+        title={`Remover ${recipientToRemove?.email ?? ''} do relatório ${recipientToRemove?.reportName ?? ''}?`}
+        description="O contato deixa de receber este relatório."
+        confirmLabel="Remover destinatário"
+        variant="danger"
+        isLoading={removeRecipient.isPending}
+        onConfirm={async () => {
+          if (!recipientToRemove) return;
+          await removeRecipient.mutateAsync({ id: recipientToRemove.reportId, email: recipientToRemove.email });
+          setRecipientToRemove(null);
+        }}
+      />
     </div>
   );
 }
