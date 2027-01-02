@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import {
   Dialog,
   DialogContent,
@@ -70,6 +71,7 @@ function CampaignsTabBase() {
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<CampaignWithStats | null>(null);
+  const [deletingCampaign, setDeletingCampaign] = useState<CampaignWithStats | null>(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
   const [page, setPage] = useState(1);
 
@@ -91,11 +93,6 @@ function CampaignsTabBase() {
     setFormData({ name: '', description: '' });
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Tem certeza que deseja excluir esta campanha?')) {
-      await deleteCampaign.mutateAsync(id);
-    }
-  };
 
   const handleArchive = async (campaign: CampaignWithStats) => {
     await updateCampaign.mutateAsync({
@@ -337,7 +334,7 @@ function CampaignsTabBase() {
                               {campaign.status === 'active' ? 'Arquivar' : 'Reativar'}
                             </DropdownMenuItem>
                             <DropdownMenuItem
-                              onClick={() => handleDelete(campaign.id)}
+                              onClick={() => setDeletingCampaign(campaign)}
                               className="text-destructive"
                             >
                               <Trash2 className="mr-2 h-4 w-4" />
@@ -412,6 +409,23 @@ function CampaignsTabBase() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!deletingCampaign}
+        onOpenChange={(open) => {
+          if (!open && !deleteCampaign.isPending) setDeletingCampaign(null);
+        }}
+        title={`Excluir a campanha ${deletingCampaign?.name ?? ''}?`}
+        description="Os dados de envio e acompanhamento dela deixam de aparecer. Não dá para desfazer."
+        confirmLabel="Excluir campanha"
+        variant="danger"
+        isLoading={deleteCampaign.isPending}
+        onConfirm={async () => {
+          if (!deletingCampaign) return;
+          await deleteCampaign.mutateAsync(deletingCampaign.id);
+          setDeletingCampaign(null);
+        }}
+      />
     </div>
   );
 }

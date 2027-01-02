@@ -265,9 +265,9 @@ export default function IPWhitelistPanel() {
       <ConfirmDialog
         open={!!ipToRemove}
         onOpenChange={(open) => {
-          if (!open) setIpToRemove(null);
+          if (!open && !removeMutation.isPending) setIpToRemove(null);
         }}
-        title={ipToRemove ? `Remover o IP ${ipToRemove.ip_address} da whitelist?` : ''}
+        title={ipToRemove ? `Remover o IP ${ipToRemove.ip_address} da lista de permissão?` : ''}
         description="O IP deixará de ter acesso liberado pela lista de permissão."
         confirmLabel="Remover IP"
         variant="danger"

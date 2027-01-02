@@ -20,6 +20,7 @@ import { useEmailTemplates, type EmailTemplate } from '@/hooks/use-email-templat
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { ConfirmDialog } from '@/components/dashboard/ConfirmDialog';
 import { createTracking } from '@/features/tracking/lib/tracking-api';
 import { extractTrackableLinks, injectTracking } from '@/features/tracking/lib/render-tracking';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
@@ -45,6 +46,10 @@ function TemplatesTabBase() {
   const [newTemplate, setNewTemplate] = useState(EMPTY_TEMPLATE);
   const [editingTemplate, setEditingTemplate] = useState<EmailTemplate | null>(null);
   const [editForm, setEditForm] = useState(EMPTY_TEMPLATE);
+  const [templateToDelete, setTemplateToDelete] = useState<EmailTemplate | null>(null);
+  const [copyTemplate, setCopyTemplate] = useState<EmailTemplate | null>(null);
+  const [recipientEmail, setRecipientEmail] = useState('');
+  const [isPreparingTracking, setIsPreparingTracking] = useState(false);
 
   const createIsDirty = Object.entries(newTemplate).some(
     ([key, value]) => value !== EMPTY_TEMPLATE[key as keyof typeof EMPTY_TEMPLATE]
@@ -98,18 +103,31 @@ function TemplatesTabBase() {
     }
   };
 
-  const handleCopyTemplate = async (template: (typeof templates)[0]) => {
+  const handleRequestCopyTemplate = (template: EmailTemplate) => {
+    setRecipientEmail('');
+    setCopyTemplate(template);
+  };
+
+  const handleConfirmCopyTemplate = async () => {
+    if (!copyTemplate) return;
+    const recipient = recipientEmail.trim();
+    if (!recipient) {
+      toast.error('Informe o e-mail do destinatário');
+      return;
+    }
+    setIsPreparingTracking(true);
+    try {
+      await prepareTemplateWithTracking(copyTemplate, recipient);
+      setCopyTemplate(null);
+      setRecipientEmail('');
+    } finally {
+      setIsPreparingTracking(false);
+    }
+  };
+
+  const prepareTemplateWithTracking = async (template: EmailTemplate, recipient: string) => {
     setIsPreparing(template.id);
     try {
-      // Solicita o destinatário para criar tracking end-to-end.
-      const recipient = window
-        .prompt('E-mail do destinatário (para gerar pixel + links de tracking):', '')
-        ?.trim();
-      if (!recipient) {
-        setIsPreparing(null);
-        return;
-      }
-
       const links = extractTrackableLinks(template.body);
       const tracking = await createTracking({
         recipientEmail: recipient,
@@ -152,9 +170,6 @@ function TemplatesTabBase() {
     setIsCreateOpen(false);
   };
 
-  const handleDeleteTemplate = (id: string) => {
-    deleteTemplate.mutate(id);
-  };
 
   const handlePreview = (template: (typeof templates)[0]) => {
     setSelectedTemplate(template);
@@ -345,7 +360,7 @@ function TemplatesTabBase() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleCopyTemplate(template)}
+                            onClick={() => handleRequestCopyTemplate(template)}
                             disabled={isPreparing === template.id}
                             aria-label="Copiar com tracking"
                           >
@@ -358,8 +373,9 @@ function TemplatesTabBase() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDeleteTemplate(template.id)}
+                            onClick={() => setTemplateToDelete(template)}
                             disabled={deleteTemplate.isPending}
+                            aria-label={`Excluir ${template.name}`}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
@@ -394,8 +410,8 @@ function TemplatesTabBase() {
             <Button
               className="w-full"
               onClick={() => {
-                if (selectedTemplate) handleCopyTemplate(selectedTemplate);
                 setIsPreviewOpen(false);
+                if (selectedTemplate) handleRequestCopyTemplate(selectedTemplate);
               }}
             >
               <Copy className="mr-2 h-4 w-4" />
@@ -487,6 +503,72 @@ function TemplatesTabBase() {
         open={editGuard.isBlocked}
         onConfirm={editGuard.discard}
         onCancel={editGuard.keepEditing}
+      />
+
+      <Dialog
+        open={!!copyTemplate}
+        onOpenChange={(open) => {
+          if (!open && !isPreparingTracking) {
+            setCopyTemplate(null);
+            setRecipientEmail('');
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Copiar template com tracking</DialogTitle>
+            <DialogDescription>
+              Informe o e-mail do destinatário para gerar o pixel e os links de acompanhamento.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="copy-template-recipient">E-mail do destinatário</Label>
+            <Input
+              id="copy-template-recipient"
+              type="email"
+              value={recipientEmail}
+              onChange={(event) => setRecipientEmail(event.target.value)}
+              placeholder="destinatario@empresa.com"
+              disabled={isPreparingTracking}
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-4">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setCopyTemplate(null);
+                setRecipientEmail('');
+              }}
+              disabled={isPreparingTracking}
+            >
+              Cancelar
+            </Button>
+            <Button
+              onClick={handleConfirmCopyTemplate}
+              disabled={!recipientEmail.trim() || isPreparingTracking}
+              loading={isPreparingTracking}
+            >
+              Copiar template
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        open={!!templateToDelete}
+        onOpenChange={(open) => {
+          if (!open && !deleteTemplate.isPending) setTemplateToDelete(null);
+        }}
+        title={`Excluir o template ${templateToDelete?.name ?? ''}?`}
+        description="O modelo deixa de aparecer na lista. Não dá para desfazer."
+        confirmLabel="Excluir template"
+        variant="danger"
+        isLoading={deleteTemplate.isPending}
+        onConfirm={async () => {
+          if (!templateToDelete) return;
+          await deleteTemplate.mutateAsync(templateToDelete.id);
+          setTemplateToDelete(null);
+        }}
       />
     </div>
   );

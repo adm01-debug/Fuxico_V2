@@ -372,7 +372,7 @@ export default function Roles() {
           onOpenChange={(open) => {
             if (!open && !deleteRoleMutation.isPending) setRoleToRemove(null);
           }}
-          title="Remover o perfil de acesso deste usuário?"
+          title={`Remover o perfil de acesso de ${emailByUserId.get(roleToRemove?.user_id ?? '') ?? roleToRemove?.user_id ?? ''}?`}
           description={`O usuário ${roleToRemove?.user_id ?? ''} deixa de ter as permissões do perfil ${roleToRemove?.role ?? ''}. Essa ação não pode ser desfeita.`}
           confirmLabel="Remover perfil"
           variant="danger"

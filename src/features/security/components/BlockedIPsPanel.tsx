@@ -309,12 +309,12 @@ export default function BlockedIPsPanel() {
       <ConfirmDialog
         open={!!ipToRemove}
         onOpenChange={(open) => {
-          if (!open) setIpToRemove(null);
+          if (!open && !removeMutation.isPending) setIpToRemove(null);
         }}
         title={ipToRemove ? `Desbloquear o IP ${ipToRemove.ip_address}?` : ''}
         description="O IP voltará a poder acessar o sistema."
         confirmLabel="Desbloquear IP"
-        variant="danger"
+        variant="info"
         isLoading={removeMutation.isPending}
         onConfirm={async () => {
           if (!ipToRemove) return;
