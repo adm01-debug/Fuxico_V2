@@ -12,6 +12,11 @@ const searchDialogContent = fs.readFileSync(
   'utf-8'
 );
 
+const tabLabelsContent = fs.readFileSync(
+  path.resolve(__dirname, '../../components/dashboard/tab-labels.ts'),
+  'utf-8'
+);
+
 // O hook de atalhos vive em módulo próprio (requisito de Fast Refresh).
 const searchHookContent = fs.readFileSync(
   path.resolve(__dirname, '../../hooks/use-global-search.ts'),
@@ -69,9 +74,9 @@ describe('GlobalSearchDialog - Categories', () => {
   const requiredCategories = [
     'Visão Geral',
     'Rastreamento',
-    'Analytics',
+    'Relatórios e análises',
     'Engajamento',
-    'Entregabilidade',
+    'Entrega e avisos',
     'Administração',
     'Integrações',
   ];
@@ -84,28 +89,35 @@ describe('GlobalSearchDialog - Categories', () => {
 });
 
 describe('GlobalSearchDialog - Labels', () => {
-  const requiredLabels = [
-    'Início',
-    'Emails Rastreados',
-    'Links Rastreados',
-    'Documentos',
-    'Relatórios',
-    'Tempo Real',
-    'Geo Analytics',
-    'Tendências',
-    'Lead Scoring',
-    'Follow-up',
-    'Sequências',
-    'Campanhas',
-    'Teste A/B',
-    'Reputação',
-    'Auditoria',
-    'Webhooks',
+  const requiredLabelRefs = [
+    'home',
+    'emails',
+    'links',
+    'documents',
+    'reports',
+    'realtime',
+    'geo',
+    'trends',
+    'leads',
+    'followup',
+    'sequences',
+    'campaigns',
+    'abtesting',
+    'deliverability',
+    'audit',
+    'webhooks',
   ];
 
-  requiredLabels.forEach((label) => {
-    it(`should have label '${label}'`, () => {
-      expect(searchDialogContent).toContain(`label: '${label}'`);
+  it('should consume the unique tab label source', () => {
+    expect(searchDialogContent).toContain("from './tab-labels'");
+    expect(searchDialogContent).toContain('TAB_LABELS');
+    expect(tabLabelsContent).toContain('export const TAB_LABELS');
+  });
+
+  requiredLabelRefs.forEach((key) => {
+    it(`should reference the shared label for '${key}'`, () => {
+      expect(searchDialogContent).toContain('TAB_LABELS.' + key);
+      expect(tabLabelsContent).toMatch(new RegExp('\\b' + key + ":\\s*'[^']+'"));
     });
   });
 });

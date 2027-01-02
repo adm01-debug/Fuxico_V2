@@ -12,6 +12,11 @@ const layoutContent = fs.readFileSync(
   'utf-8'
 );
 
+const tabLabelsContent = fs.readFileSync(
+  path.resolve(__dirname, '../../components/dashboard/tab-labels.ts'),
+  'utf-8'
+);
+
 describe('DashboardLayout - Tab Components Mapping', () => {
   const allTabs = [
     'home',
@@ -58,39 +63,44 @@ describe('DashboardLayout - Tab Components Mapping', () => {
 });
 
 describe('DashboardLayout - Tab Labels', () => {
-  const labelMappings: Record<string, string> = {
-    home: 'Início',
-    emails: 'Emails',
-    links: 'Links',
-    documents: 'Documentos',
-    reports: 'Relatórios',
-    analytics: 'Analytics Avançado',
-    geo: 'Geo Analytics',
-    scheduling: 'Agendamento',
-    deliverability: 'Reputação',
-    bouncealerts: 'Alertas Bounce',
-    notifications: 'Histórico',
-    leads: 'Lead Scoring',
-    followup: 'Follow-up',
-    campaigns: 'Campanhas',
-    abtesting: 'Teste A/B',
-    unsubscribe: 'Exclusão',
-    sequences: 'Sequências',
-    templates: 'Templates',
-    audit: 'Segurança',
-    users: 'Usuários',
-    webhooks: 'Webhooks',
-    trends: 'Tendências',
-    featureflags: 'Feature Flags',
-    realtime: 'Tempo Real',
-    whatsapp: 'WhatsApp',
-    benchmark: 'Benchmark',
-    segmentation: 'Segmentação',
-  };
+  const labelKeys = [
+    'home',
+    'emails',
+    'links',
+    'documents',
+    'reports',
+    'analytics',
+    'geo',
+    'scheduling',
+    'deliverability',
+    'bouncealerts',
+    'notifications',
+    'leads',
+    'followup',
+    'campaigns',
+    'abtesting',
+    'unsubscribe',
+    'sequences',
+    'templates',
+    'audit',
+    'users',
+    'webhooks',
+    'trends',
+    'featureflags',
+    'realtime',
+    'whatsapp',
+    'benchmark',
+    'segmentation',
+  ];
 
-  Object.entries(labelMappings).forEach(([tab, label]) => {
-    it(`tab '${tab}' should have label '${label}'`, () => {
-      expect(layoutContent).toContain(`'${label}'`);
+  it('should consume the unique tab label source', () => {
+    expect(layoutContent).toContain('TAB_LABELS[activeTab]');
+    expect(layoutContent).toContain("from './tab-labels'");
+  });
+
+  labelKeys.forEach((tab) => {
+    it(`tab '${tab}' should have a shared label`, () => {
+      expect(tabLabelsContent).toMatch(new RegExp('\\b' + tab + ":\\s*'[^']+'"));
     });
   });
 });

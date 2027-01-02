@@ -447,8 +447,8 @@ export const tourLabels: Record<string, string> = {
   dashboard: 'Tour Principal',
   links: 'Tour de Links',
   documents: 'Tour de Documentos',
-  analytics: 'Tour de Analytics',
-  leads: 'Tour de Lead Scoring',
-  emails: 'Tour de Emails',
-  geo: 'Tour de Geo Analytics',
+  analytics: 'Tour de Análise avançada',
+  leads: 'Tour de Pontuação de leads',
+  emails: 'Tour de E-mails',
+  geo: 'Tour de Geolocalização',
 };
