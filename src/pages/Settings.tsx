@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { NavigationHeader } from '@/components/navigation/NavigationHeader';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import {
   playNotificationSound,
   NOTIFICATION_SOUNDS,
@@ -64,9 +65,23 @@ import {
 } from '@/hooks/use-gmail-integration';
 
 export default function Settings() {
-  const { preferences, isLoading, updatePreferences, isUpdating } = useUserPreferences();
+  const {
+    preferences,
+    isLoading,
+    error: preferencesError,
+    refetch: refetchPreferences,
+    isFetching: isFetchingPreferences,
+    updatePreferences,
+    isUpdating,
+  } = useUserPreferences();
   const { user, signOut } = useAuth();
-  const { data: dsarRequests = [], isLoading: isDsarLoading } = useDsarRequests();
+  const {
+    data: dsarRequests = [],
+    isLoading: isDsarLoading,
+    isError: isDsarError,
+    isFetching: isFetchingDsar,
+    refetch: refetchDsar,
+  } = useDsarRequests();
   const requestExport = useRequestDsarExport();
   const refreshExport = useRefreshDsarExport();
   const requestDeletion = useRequestDsarDeletion();
@@ -90,7 +105,13 @@ export default function Settings() {
       setSigningOut(false);
     }
   };
-  const { data: gmailConfig, isLoading: isGmailLoading } = useGmailConfiguration();
+  const {
+    data: gmailConfig,
+    isLoading: isGmailLoading,
+    isError: isGmailError,
+    isFetching: isFetchingGmail,
+    refetch: refetchGmail,
+  } = useGmailConfiguration();
   const disconnectGmail = useDisconnectGmail();
 
   useEffect(() => {
@@ -118,6 +139,22 @@ export default function Settings() {
   const gmailSection = (() => {
     if (isGmailLoading) {
       return <Skeleton className="h-9 w-full sm:w-56" />;
+    }
+
+    if (isGmailError) {
+      return (
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm text-destructive-strong">Não foi possível carregar.</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetchGmail()}
+            disabled={isFetchingGmail}
+          >
+            {isFetchingGmail ? 'Tentando...' : 'Tentar de novo'}
+          </Button>
+        </div>
+      );
     }
 
     if (!gmailConfig) {
@@ -280,6 +317,28 @@ export default function Settings() {
     );
   }
 
+  const preferencesErrorState = (
+    <ErrorState
+      title="Não foi possível carregar suas preferências"
+      description="Verifique a conexão e tente de novo."
+      isRetrying={isFetchingPreferences}
+      onRetry={() => refetchPreferences()}
+    />
+  );
+  const dsarErrorLine = (
+    <div className="flex flex-wrap items-center gap-2">
+      <p className="text-sm text-destructive-strong">Não foi possível carregar.</p>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => refetchDsar()}
+        disabled={isFetchingDsar}
+      >
+        {isFetchingDsar ? 'Tentando...' : 'Tentar de novo'}
+      </Button>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto w-full max-w-[1400px] space-y-6 p-4 md:p-6">
@@ -289,6 +348,10 @@ export default function Settings() {
           fallbackPath="/dashboard"
         />
 
+        {preferencesError && preferencesErrorState}
+
+        {preferencesError ? null : (
+          <>
         {/* Notification Channels */}
         <Card>
           <CardHeader className="p-4 sm:p-6">
@@ -698,6 +761,8 @@ export default function Settings() {
             </div>
           </CardContent>
         </Card>
+          </>
+        )}
 
         {/* Google Integration */}
         <Card>
@@ -786,12 +851,13 @@ export default function Settings() {
               <div className="space-y-2">
                 <h4 className="text-sm font-medium">Solicitações</h4>
                 {isDsarLoading && <Skeleton className="h-14 w-full" />}
-                {!isDsarLoading && dsarRequests.length === 0 && (
+                {!isDsarLoading && isDsarError && dsarErrorLine}
+                {!isDsarLoading && !isDsarError && dsarRequests.length === 0 && (
                   <p className="text-xs text-muted-foreground">
                     Nenhuma exportação solicitada ainda.
                   </p>
                 )}
-                {!isDsarLoading && dsarRequests.length > 0 && (
+                {!isDsarLoading && !isDsarError && dsarRequests.length > 0 && (
                   <ul className="divide-y rounded-md border">
                     {dsarRequests.map((request) => {
                       const isInline = request.export_path?.startsWith('inline:') ?? false;
