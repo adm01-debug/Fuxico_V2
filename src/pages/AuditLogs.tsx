@@ -28,6 +28,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditTab } from '@/components/dashboard/AuditTab';
 import { matchFirst } from '@/lib/variant';
 import { Pagination } from '@/components/ui/pagination';
+import { Button } from '@/components/ui/button';
+import { ErrorState } from '@/components/ui/error-state';
 
 const PAGE_SIZE = 20;
 
@@ -43,7 +45,13 @@ export default function AuditLogs() {
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
-  const { data: logsPage, isLoading } = useQuery({
+  const {
+    data: logsPage,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useQuery({
     queryKey: ['audit-logs', typeFilter, page, debouncedTerm],
     queryFn: async () => {
       const from = (page - 1) * PAGE_SIZE;
@@ -74,6 +82,13 @@ export default function AuditLogs() {
 
   const rows = logsPage?.rows ?? [];
   const total = logsPage?.count ?? 0;
+  const hasFilters = debouncedTerm.trim() !== '' || typeFilter !== 'all';
+  const clearFilters = () => {
+    setSearchTerm('');
+    setDebouncedTerm('');
+    setTypeFilter('all');
+    setPage(1);
+  };
 
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
@@ -188,6 +203,17 @@ export default function AuditLogs() {
                     () => <div className="flex justify-center py-8">Carregando auditoria...</div>,
                   ],
                   [
+                    isError,
+                    () => (
+                      <ErrorState
+                        title="Não foi possível carregar os eventos"
+                        description="Seus registros de auditoria continuam guardados."
+                        isRetrying={isFetching}
+                        onRetry={() => void refetch()}
+                      />
+                    ),
+                  ],
+                  [
                     rows.length > 0,
                     () => (
                       <div>
@@ -251,15 +277,27 @@ export default function AuditLogs() {
                     ),
                   ],
                 ],
-                () => (
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <Filter className="mb-4 h-12 w-12 text-muted-foreground" />
-                    <h3 className="text-lg font-medium">Nenhum log encontrado</h3>
-                    <p className="text-muted-foreground">
-                      Não existem registros que correspondam aos seus filtros atuais.
-                    </p>
-                  </div>
-                )
+                () =>
+                  hasFilters ? (
+                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                      <Filter className="mb-4 h-12 w-12 text-muted-foreground" />
+                      <h3 className="text-lg font-medium">Nenhum evento com esses filtros</h3>
+                      <p className="text-muted-foreground">
+                        Tente buscar por outro termo ou tipo de evento.
+                      </p>
+                      <Button variant="outline" className="mt-4" onClick={clearFilters}>
+                        Limpar filtros
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                      <Filter className="mb-4 h-12 w-12 text-muted-foreground" />
+                      <h3 className="text-lg font-medium">Nenhum evento registrado</h3>
+                      <p className="text-muted-foreground">
+                        Os eventos de auditoria aparecerão aqui quando acontecerem.
+                      </p>
+                    </div>
+                  )
               )}
             </CardContent>
           </Card>

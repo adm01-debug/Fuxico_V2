@@ -30,6 +30,7 @@ import {
 import { toast } from 'sonner';
 import { ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { matchFirst } from '@/lib/variant';
+import { ErrorState } from '@/components/ui/error-state';
 
 function AuditTabBase() {
   const { data: isAdmin, isLoading: isLoadingAdmin } = useIsAdmin();
@@ -39,17 +40,32 @@ function AuditTabBase() {
   const [typeFilter, setTypeFilter] = useState<string>('all');
 
   const canLoadAudit = isAdmin === true;
-  const { data: stats } = useAuditStats({ enabled: canLoadAudit });
-  const { data: alerts = [], isLoading: isLoadingAlerts } = useFraudAlerts(showResolved, {
+  const { data: stats, isError: isErrorStats } = useAuditStats({ enabled: canLoadAudit });
+  const {
+    data: alerts = [],
+    isLoading: isLoadingAlerts,
+    isError: isErrorAlerts,
+    refetch: refetchAlerts,
+  } = useFraudAlerts(showResolved, {
     enabled: canLoadAudit,
   });
-  const { data: logs = [], isLoading: isLoadingLogs } = useEmailAuditLogs(
+  const {
+    data: logs = [],
+    isLoading: isLoadingLogs,
+    isError: isErrorLogs,
+    refetch: refetchLogs,
+  } = useEmailAuditLogs(
     {
       direction: directionFilter === 'all' ? undefined : (directionFilter as 'sent' | 'received'),
     },
     { enabled: canLoadAudit }
   );
-  const { data: userActivity = [] } = useUserActivitySummary({ enabled: canLoadAudit });
+  const {
+    data: userActivity = [],
+    isLoading: isLoadingActivity,
+    isError: isErrorActivity,
+    refetch: refetchActivity,
+  } = useUserActivitySummary({ enabled: canLoadAudit });
   const resolveAlert = useResolveAlert();
 
   const filteredAlerts = alerts.filter((alert) => {
@@ -100,7 +116,7 @@ function AuditTabBase() {
       aria-label="Painel de Auditoria de Emails"
       id="audit-emails"
     >
-      <AuditStatsCards stats={stats} />
+      <AuditStatsCards stats={stats} isError={isErrorStats} />
 
       <Tabs defaultValue="alerts" className="space-y-4">
         <TabsList>
@@ -201,6 +217,17 @@ function AuditTabBase() {
                     ),
                   ],
                   [
+                    isErrorAlerts,
+                    () => (
+                      <ErrorState
+                        title="Não foi possível carregar os alertas"
+                        description="Os alertas continuam guardados."
+                        isRetrying={isLoadingAlerts}
+                        onRetry={() => void refetchAlerts()}
+                      />
+                    ),
+                  ],
+                  [
                     filteredAlerts.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
@@ -281,6 +308,17 @@ function AuditTabBase() {
                     ),
                   ],
                   [
+                    isErrorLogs,
+                    () => (
+                      <ErrorState
+                        title="Não foi possível carregar os logs de email"
+                        description="Os registros continuam guardados."
+                        isRetrying={isLoadingLogs}
+                        onRetry={() => void refetchLogs()}
+                      />
+                    ),
+                  ],
+                  [
                     logs.length === 0,
                     () => (
                       <div className="py-8 text-center text-muted-foreground">
@@ -323,12 +361,38 @@ function AuditTabBase() {
               <CardDescription>Resumo de emails por usuário hoje</CardDescription>
             </CardHeader>
             <CardContent>
-              {userActivity.length === 0 ? (
-                <div className="py-8 text-center text-muted-foreground">
-                  <Users className="mx-auto mb-4 h-12 w-12 opacity-50" />
-                  <p>Nenhuma atividade registrada hoje</p>
-                </div>
-              ) : (
+              {matchFirst(
+                [
+                  [
+                    isLoadingActivity,
+                    () => (
+                      <div className="flex justify-center py-8">
+                        <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-primary"></div>
+                      </div>
+                    ),
+                  ],
+                  [
+                    isErrorActivity,
+                    () => (
+                      <ErrorState
+                        title="Não foi possível carregar a atividade por usuário"
+                        description="O resumo continua guardado."
+                        isRetrying={isLoadingActivity}
+                        onRetry={() => void refetchActivity()}
+                      />
+                    ),
+                  ],
+                  [
+                    userActivity.length === 0,
+                    () => (
+                      <div className="py-8 text-center text-muted-foreground">
+                        <Users className="mx-auto mb-4 h-12 w-12 opacity-50" />
+                        <p>Nenhuma atividade registrada hoje</p>
+                      </div>
+                    ),
+                  ],
+                ],
+                () => (
                 <Table aria-label="Tabela de atividade por usuário">
                   <TableHeader>
                     <TableRow>
@@ -361,6 +425,7 @@ function AuditTabBase() {
                     ))}
                   </TableBody>
                 </Table>
+                )
               )}
             </CardContent>
           </Card>

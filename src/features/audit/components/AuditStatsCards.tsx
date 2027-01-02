@@ -9,7 +9,13 @@ interface AuditStats {
   userCount?: number;
 }
 
-export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
+export function AuditStatsCards({
+  stats,
+  isError = false,
+}: {
+  stats?: AuditStats | null;
+  isError?: boolean;
+}) {
   const cards = [
     {
       title: 'Emails Enviados',
@@ -51,8 +57,12 @@ export function AuditStatsCards({ stats }: { stats?: AuditStats | null }) {
               <Icon className={`h-4 w-4 ${card.iconClass || 'text-muted-foreground'}`} />
             </CardHeader>
             <CardContent>
-              <div className={`text-2xl font-bold ${card.valueClass || ''}`}>{card.value}</div>
-              <p className="text-xs text-muted-foreground">{card.subtitle}</p>
+              <div className={`text-2xl font-bold ${isError ? '' : card.valueClass || ''}`}>
+                {isError ? '—' : card.value}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {isError ? 'Não carregou' : card.subtitle}
+              </p>
             </CardContent>
           </Card>
         );
