@@ -30,6 +30,7 @@ function DeliverabilityTabBase() {
   const {
     data,
     isLoading,
+    isFetching,
     error,
     refetch,
     checkDNS,
@@ -121,9 +122,14 @@ function DeliverabilityTabBase() {
             <Save className="h-4 w-4" />
             {isSavingSnapshot ? 'Salvando...' : 'Salvar snapshot'}
           </Button>
-          <Button onClick={() => refetch()} variant="outline" size="sm">
-            <RefreshCw className="h-4 w-4" />
-            Atualizar
+          <Button
+            onClick={() => refetch()}
+            variant="outline"
+            size="sm"
+            disabled={isFetching}
+          >
+            <RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+            {isFetching ? 'Atualizando...' : 'Atualizar'}
           </Button>
         </div>
       </div>
@@ -251,7 +257,7 @@ function DeliverabilityTabBase() {
                 ) : (
                   <Search className="h-4 w-4" />
                 )}
-                Verificar Blacklists
+                {isCheckingBlacklist ? 'Verificando...' : 'Verificar Blacklists'}
               </Button>
             </div>
 
@@ -354,7 +360,7 @@ function DeliverabilityTabBase() {
                 ) : (
                   <Shield className="h-4 w-4" />
                 )}
-                Verificar DNS
+                {isCheckingDNS ? 'Verificando...' : 'Verificar DNS'}
               </Button>
             </div>
 

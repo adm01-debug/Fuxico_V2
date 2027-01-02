@@ -137,6 +137,9 @@ export function useBounceAlerts() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
     },
+    onError: () => {
+      toast.error('Não foi possível marcar o alerta como lido. Tente de novo.');
+    },
   });
 
   const resolveAlert = useMutation({
@@ -154,6 +157,9 @@ export function useBounceAlerts() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['bounce-alerts'] });
       toast.success('Alerta resolvido');
+    },
+    onError: () => {
+      toast.error('Não foi possível resolver o alerta. Tente de novo.');
     },
   });
 
@@ -222,6 +228,9 @@ export function useBounceAlerts() {
         toast.warning(`${count} novo(s) alerta(s) de bounce detectado(s)`);
       }
     },
+    onError: () => {
+      toast.error('Não foi possível verificar os alertas de devolução. Tente de novo.');
+    },
   });
 
   const unreadCount = alertsQuery.data?.filter((a) => !a.is_read && !a.is_resolved).length || 0;
@@ -230,6 +239,7 @@ export function useBounceAlerts() {
     alerts: alertsQuery.data || [],
     thresholds: thresholdsQuery.data,
     isLoading: alertsQuery.isLoading || thresholdsQuery.isLoading,
+    isFetching: alertsQuery.isFetching || thresholdsQuery.isFetching,
     isError: alertsQuery.isError || thresholdsQuery.isError,
     refetch: () =>
       Promise.all([alertsQuery.refetch(), thresholdsQuery.refetch()]).then(() => undefined),

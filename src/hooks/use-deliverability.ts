@@ -79,7 +79,13 @@ export interface DeliverabilitySnapshot {
 export function useDeliverability() {
   const queryClient = useQueryClient();
 
-  const { data, isLoading, error, refetch } = useQuery<DeliverabilityData>({
+  const {
+    data,
+    isLoading,
+    isFetching,
+    error,
+    refetch,
+  } = useQuery<DeliverabilityData>({
     queryKey: ['deliverability-stats'],
     queryFn: async () => {
       const {
@@ -150,6 +156,9 @@ export function useDeliverability() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['deliverability-stats'] });
     },
+    onError: () => {
+      toast.error('Não foi possível verificar o DNS. Tente de novo.');
+    },
   });
 
   const checkBlacklistMutation = useMutation({
@@ -171,6 +180,9 @@ export function useDeliverability() {
       }
 
       return response.json();
+    },
+    onError: () => {
+      toast.error('Não foi possível consultar as listas de bloqueio. Tente de novo.');
     },
   });
 
@@ -249,6 +261,7 @@ export function useDeliverability() {
   return {
     data,
     isLoading,
+    isFetching,
     error,
     refetch,
     checkDNS: checkDNSMutation.mutate,

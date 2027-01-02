@@ -23,6 +23,7 @@ function BounceAlertsTabBase() {
     alerts,
     thresholds,
     isLoading,
+    isFetching,
     isError,
     refetch,
     unreadCount,
@@ -77,6 +78,15 @@ function BounceAlertsTabBase() {
           </p>
         </div>
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+          >
+            <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+            {isFetching ? 'Atualizando...' : 'Atualizar'}
+          </Button>
           <Button variant="outline" size="sm" onClick={() => setShowSettings(!showSettings)}>
             <Settings className="mr-2 h-4 w-4" />
             Configurar Limites
