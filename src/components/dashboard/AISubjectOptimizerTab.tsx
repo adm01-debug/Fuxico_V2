@@ -22,6 +22,16 @@ import { Brain, Sparkles, Clock, Copy, Lightbulb, Loader2, Wand2 } from 'lucide-
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { matchFirst, thresholdVariant } from '@/lib/variant';
+import { EmptyState } from '@/components/ui/empty-state';
+
+const parseOpenRateScore = (value: unknown): number => {
+  const raw = typeof value === 'number' ? String(value) : typeof value === 'string' ? value : '';
+  const percent = raw.match(/(\d+(?:[.,]\d+)?)/);
+  if (!percent) return 60;
+  const points = Number(percent[1].replace(',', '.'));
+  if (!Number.isFinite(points)) return 60;
+  return Math.max(1, Math.min(100, Math.round(60 + points)));
+};
 
 interface Suggestion {
   subject: string;
@@ -39,6 +49,7 @@ export default function AISubjectOptimizerTab() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [bestTimes, setBestTimes] = useState<{ hour: string; score: number }[]>([]);
+  const [failed, setFailed] = useState(false);
 
   const generateSuggestions = async () => {
     if (!originalSubject.trim()) {
@@ -47,101 +58,49 @@ export default function AISubjectOptimizerTab() {
     }
 
     setLoading(true);
+    setFailed(false);
     try {
-      const { data, error } = await supabase.functions.invoke('ai-insights', {
+      const { data, error } = await supabase.functions.invoke('suggest-subject', {
         body: {
-          type: 'subject_optimization',
-          subject: originalSubject,
-          context,
-          audience,
+          context: [originalSubject, context].filter((v) => v && v.trim()).join('\n'),
+          recipientType: audience,
           tone,
+          language: 'pt-BR',
         },
       });
 
       if (error) throw error;
 
-      // Use AI response or fallback to generated suggestions
-      const aiSuggestions: Suggestion[] =
-        data?.suggestions || generateFallbackSuggestions(originalSubject, tone, audience);
+      const raw: unknown[] = Array.isArray(data?.suggestions) ? data.suggestions : [];
+      const aiSuggestions: Suggestion[] = raw
+        .map((item) => item as { subject?: unknown; reason?: unknown; estimatedOpenRate?: unknown })
+        .filter(
+          (s) =>
+            typeof s?.subject === 'string' &&
+            s.subject.trim().length > 0 &&
+            s.subject.trim() !== 'Não foi possível gerar sugestões'
+        )
+        .map((s) => ({
+          subject: String(s.subject),
+          score: parseOpenRateScore(s.estimatedOpenRate),
+          reason: typeof s.reason === 'string' ? s.reason : '',
+        }));
+      if (aiSuggestions.length === 0) {
+        throw new Error('Resposta sem sugestões');
+      }
       setSuggestions(aiSuggestions);
-
-      // Generate best send times
-      setBestTimes([
-        { hour: '08:00 - 09:00', score: 92 },
-        { hour: '10:00 - 11:00', score: 87 },
-        { hour: '14:00 - 15:00', score: 78 },
-        { hour: '17:00 - 18:00', score: 71 },
-        { hour: '20:00 - 21:00', score: 65 },
-      ]);
+      setBestTimes([]);
+      setFailed(false);
 
       toast.success('Sugestões geradas com sucesso!');
     } catch {
-      // Fallback with local generation
-      const fallback = generateFallbackSuggestions(originalSubject, tone, audience);
-      setSuggestions(fallback);
-      setBestTimes([
-        { hour: '08:00 - 09:00', score: 92 },
-        { hour: '10:00 - 11:00', score: 87 },
-        { hour: '14:00 - 15:00', score: 78 },
-        { hour: '17:00 - 18:00', score: 71 },
-        { hour: '20:00 - 21:00', score: 65 },
-      ]);
-      toast.success('Sugestões geradas localmente');
+      setSuggestions([]);
+      setBestTimes([]);
+      setFailed(true);
+      toast.error('Não foi possível gerar as sugestões. Tente de novo em instantes.');
     } finally {
       setLoading(false);
     }
-  };
-
-  const generateFallbackSuggestions = (
-    subject: string,
-    tone: string,
-    audience: string
-  ): Suggestion[] => {
-    const toneMap: Record<string, string[]> = {
-      professional: ['Importante:', 'Atualização:', 'Informamos:'],
-      casual: ['Ei,', 'Olha só:', 'Novidade:'],
-      urgent: ['⚡ Urgente:', '🔥 Última chance:', '⏰ Prazo final:'],
-      friendly: ['😊', '🎉', '✨'],
-    };
-    const prefixes = toneMap[tone] || toneMap.professional;
-
-    return [
-      {
-        subject: `${prefixes[0]} ${subject}`,
-        score: 89,
-        reason: 'Prefixo de importância aumenta taxa de abertura em ~23%',
-        emoji: '📈',
-        bestTime: '08:30',
-      },
-      {
-        subject: subject.length > 50 ? subject.slice(0, 47) + '...' : subject + ' - Não perca!',
-        score: 82,
-        reason: 'Assuntos entre 40-50 caracteres têm melhor performance',
-        emoji: '✂️',
-        bestTime: '10:00',
-      },
-      {
-        subject: `[${audience === 'b2b' ? 'Exclusivo' : 'Para você'}] ${subject}`,
-        score: 78,
-        reason: 'Personalização com tags aumenta engajamento em ~18%',
-        emoji: '🎯',
-        bestTime: '14:00',
-      },
-      {
-        subject: `Pergunta: ${subject}?`,
-        score: 75,
-        reason: 'Assuntos em formato de pergunta geram ~15% mais aberturas',
-        emoji: '❓',
-        bestTime: '17:00',
-      },
-      {
-        subject: `${subject} (${new Date().toLocaleDateString('pt-BR', { month: 'short' })})`,
-        score: 72,
-        reason: 'Referência temporal cria senso de relevância',
-        emoji: '📅',
-        bestTime: '09:00',
-      },
-    ];
   };
 
   const copyToClipboard = (text: string) => {
@@ -328,6 +287,18 @@ export default function AISubjectOptimizerTab() {
                   </motion.div>
                 ))}
               </motion.div>
+            ) : failed ? (
+              <EmptyState
+                type="analytics"
+                size="sm"
+                title="A IA não respondeu"
+                description="Não foi possível gerar as sugestões. Tente de novo em instantes."
+                action={
+                  <Button variant="outline" onClick={() => generateSuggestions()} disabled={loading}>
+                    {loading ? 'Tentando…' : 'Tentar de novo'}
+                  </Button>
+                }
+              />
             ) : (
               <Card className="border-dashed">
                 <CardContent className="p-8 text-center">
@@ -350,7 +321,7 @@ export default function AISubjectOptimizerTab() {
                   <Clock className="h-4 w-4" />
                   Melhores Horários para Envio
                 </CardTitle>
-                <CardDescription>Baseado no comportamento da sua audiência</CardDescription>
+                <CardDescription>Horários informados pela IA para este envio</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
